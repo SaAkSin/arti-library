@@ -1,3 +1,74 @@
 {
-  "references": []
+  "references": [
+    {
+      "id": "python-3-11-docs",
+      "version": "3.11",
+      "kind": "documentation",
+      "title": "Python 3.11 문서",
+      "url": "https://docs.python.org/3.11/"
+    },
+    {
+      "id": "python-3-11-whatsnew",
+      "version": "3.11",
+      "kind": "changes",
+      "title": "What's New In Python 3.11",
+      "url": "https://docs.python.org/3.11/whatsnew/3.11.html"
+    },
+    {
+      "id": "python-3-12-docs",
+      "version": "3.12",
+      "kind": "documentation",
+      "title": "Python 3.12 문서",
+      "url": "https://docs.python.org/3.12/"
+    },
+    {
+      "id": "python-3-12-whatsnew",
+      "version": "3.12",
+      "kind": "changes",
+      "title": "What's New In Python 3.12",
+      "url": "https://docs.python.org/3.12/whatsnew/3.12.html"
+    },
+    {
+      "id": "python-3-13-docs",
+      "version": "3.13",
+      "kind": "documentation",
+      "title": "Python 3.13 문서",
+      "url": "https://docs.python.org/3.13/"
+    },
+    {
+      "id": "python-3-13-whatsnew",
+      "version": "3.13",
+      "kind": "changes",
+      "title": "What's New In Python 3.13",
+      "url": "https://docs.python.org/3.13/whatsnew/3.13.html"
+    },
+    {
+      "id": "python-3-14-docs",
+      "version": "3.14",
+      "kind": "documentation",
+      "title": "Python 3.14 문서",
+      "url": "https://docs.python.org/3.14/"
+    },
+    {
+      "id": "python-3-14-whatsnew",
+      "version": "3.14",
+      "kind": "changes",
+      "title": "What's New In Python 3.14",
+      "url": "https://docs.python.org/3.14/whatsnew/3.14.html"
+    },
+    {
+      "id": "python-3-15-docs",
+      "version": "3.15",
+      "kind": "documentation",
+      "title": "Python 3.15 문서",
+      "url": "https://docs.python.org/3.15/"
+    },
+    {
+      "id": "python-3-15-whatsnew",
+      "version": "3.15",
+      "kind": "changes",
+      "title": "What's New In Python 3.15",
+      "url": "https://docs.python.org/3.15/whatsnew/3.15.html"
+    }
+  ]
 }

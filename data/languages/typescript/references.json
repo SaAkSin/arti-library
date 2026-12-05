@@ -1,3 +1,172 @@
 {
-  "references": []
+  "references": [
+    {
+      "id": "typescript-5-0-release-notes",
+      "version": "5.0",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.0 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+    },
+    {
+      "id": "typescript-5-0-announcement",
+      "version": "5.0",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.0",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/"
+    },
+    {
+      "id": "typescript-5-1-release-notes",
+      "version": "5.1",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.1 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html"
+    },
+    {
+      "id": "typescript-5-1-announcement",
+      "version": "5.1",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.1",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-1/"
+    },
+    {
+      "id": "typescript-5-2-release-notes",
+      "version": "5.2",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.2 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html"
+    },
+    {
+      "id": "typescript-5-2-announcement",
+      "version": "5.2",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.2",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-2/"
+    },
+    {
+      "id": "typescript-5-3-release-notes",
+      "version": "5.3",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.3 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html"
+    },
+    {
+      "id": "typescript-5-3-announcement",
+      "version": "5.3",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.3",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-3/"
+    },
+    {
+      "id": "typescript-5-4-release-notes",
+      "version": "5.4",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.4 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html"
+    },
+    {
+      "id": "typescript-5-4-announcement",
+      "version": "5.4",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.4",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-4/"
+    },
+    {
+      "id": "typescript-5-5-release-notes",
+      "version": "5.5",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.5 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html"
+    },
+    {
+      "id": "typescript-5-5-announcement",
+      "version": "5.5",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.5",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/"
+    },
+    {
+      "id": "typescript-5-6-release-notes",
+      "version": "5.6",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.6 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html"
+    },
+    {
+      "id": "typescript-5-6-announcement",
+      "version": "5.6",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.6",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-6/"
+    },
+    {
+      "id": "typescript-5-7-release-notes",
+      "version": "5.7",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.7 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html"
+    },
+    {
+      "id": "typescript-5-7-announcement",
+      "version": "5.7",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.7",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-7/"
+    },
+    {
+      "id": "typescript-5-8-release-notes",
+      "version": "5.8",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.8 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html"
+    },
+    {
+      "id": "typescript-5-8-announcement",
+      "version": "5.8",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.8",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-8/"
+    },
+    {
+      "id": "typescript-5-9-release-notes",
+      "version": "5.9",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 5.9 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html"
+    },
+    {
+      "id": "typescript-5-9-announcement",
+      "version": "5.9",
+      "kind": "changes",
+      "title": "Announcing TypeScript 5.9",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-5-9/"
+    },
+    {
+      "id": "typescript-6-0-release-notes",
+      "version": "6.0",
+      "kind": "documentation",
+      "title": "TypeScript 문서: TypeScript 6.0 릴리스 노트",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html"
+    },
+    {
+      "id": "typescript-6-0-announcement",
+      "version": "6.0",
+      "kind": "changes",
+      "title": "Announcing TypeScript 6.0",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/"
+    },
+    {
+      "id": "typescript-7-0-docs",
+      "version": "7.0",
+      "kind": "documentation",
+      "title": "TypeScript 핸드북",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+    },
+    {
+      "id": "typescript-7-0-announcement",
+      "version": "7.0",
+      "kind": "changes",
+      "title": "Announcing TypeScript 7.0",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    }
+  ]
 }

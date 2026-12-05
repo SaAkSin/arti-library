@@ -1,0 +1,575 @@
+{
+  "cases": [
+    {
+      "id": "value-match-example",
+      "file": "value_match_example.rs",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ok\nok\nmissing\nother"
+      }
+    },
+    {
+      "id": "value-match-missing-arm",
+      "file": "value_match_missing_arm.rs",
+      "targets": [
+        "cells/value-match",
+        "cells/exhaustive-match"
+      ],
+      "facts": [
+        "rust-match-exhaustive"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0004"
+      }
+    },
+    {
+      "id": "structural-match-example",
+      "file": "structural_match_example.rs",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6.00\n3.14\n1 4"
+      }
+    },
+    {
+      "id": "match-guard-example",
+      "file": "match_guard_example.rs",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "음수\n영\n양의 짝수\n양의 홀수"
+      }
+    },
+    {
+      "id": "match-guard-not-exhaustive",
+      "file": "match_guard_not_exhaustive.rs",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0004"
+      }
+    },
+    {
+      "id": "exhaustive-match-example",
+      "file": "exhaustive_match_example.rs",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true"
+      }
+    },
+    {
+      "id": "exhaustive-match-missing-variant",
+      "file": "exhaustive_match_missing_variant.rs",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "facts": [
+        "rust-match-exhaustive"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0004.*Yellow"
+      }
+    },
+    {
+      "id": "single-pattern-check-example",
+      "file": "single_pattern_check_example.rs",
+      "targets": [
+        "cells/single-pattern-check"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "짝수 4"
+      }
+    },
+    {
+      "id": "anonymous-function-example",
+      "file": "anonymous_function_example.rs",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11"
+      }
+    },
+    {
+      "id": "capture-by-value-example",
+      "file": "capture_by_value_example.rs",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "facts": [
+        "rust-closure-capture-modes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1100 20"
+      }
+    },
+    {
+      "id": "capture-by-value-moved-string",
+      "file": "capture_by_value_moved_string.rs",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "facts": [
+        "rust-closure-capture-modes"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0382"
+      }
+    },
+    {
+      "id": "capture-by-reference-example",
+      "file": "capture_by_reference_example.rs",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "facts": [
+        "rust-closure-capture-modes",
+        "rust-fn-traits"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "capture-by-reference-borrowed",
+      "file": "capture_by_reference_borrowed.rs",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "facts": [
+        "rust-closure-capture-modes"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0502"
+      }
+    },
+    {
+      "id": "capture-in-loop-example",
+      "file": "capture_in_loop_example.rs",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[1, 2, 3]"
+      }
+    },
+    {
+      "id": "capture-in-loop-without-move",
+      "file": "capture_in_loop_without_move.rs",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0373|E0597"
+      }
+    },
+    {
+      "id": "higher-order-function-example",
+      "file": "higher_order_function_example.rs",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      }
+    },
+    {
+      "id": "higher-order-function-fnmut-to-fn",
+      "file": "higher_order_function_fnmut_to_fn.rs",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "facts": [
+        "rust-fn-traits"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0525|E0594|E0596"
+      }
+    },
+    {
+      "id": "higher-order-function-fnmut-param",
+      "file": "higher_order_function_fnmut_param.rs",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "facts": [
+        "rust-fn-traits"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "higher-order-function-fnonce-twice",
+      "file": "higher_order_function_fnonce_twice.rs",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "facts": [
+        "rust-fn-traits"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0382"
+      }
+    },
+    {
+      "id": "return-closure-example",
+      "file": "return_closure_example.rs",
+      "targets": [
+        "cells/return-closure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "15\n10"
+      }
+    },
+    {
+      "id": "return-closure-without-move",
+      "file": "return_closure_without_move.rs",
+      "targets": [
+        "cells/return-closure"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "E0373|E0597"
+      }
+    },
+    {
+      "id": "callable-reference-example",
+      "file": "callable_reference_example.rs",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[1, 2, 3]"
+      }
+    },
+    {
+      "id": "change-1-56-disjoint-capture",
+      "file": "change_1_56_disjoint_capture.rs",
+      "targets": [
+        "changes/rust-1-56-disjoint-closure-captures"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2 12"
+      },
+      "since": "1.56",
+      "before": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "change-1-56-disjoint-capture-2018",
+      "file": "change_1_56_disjoint_capture_2018.rs",
+      "targets": [
+        "changes/rust-1-56-disjoint-closure-captures"
+      ],
+      "mode": "compile",
+      "options": {
+        "edition": "2018"
+      },
+      "expect": {
+        "result": "fail",
+        "output": "E0499"
+      }
+    },
+    {
+      "id": "change-1-65-let-else",
+      "file": "change_1_65_let_else.rs",
+      "targets": [
+        "changes/rust-1-65-let-else"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "8080 0"
+      },
+      "since": "1.65",
+      "before": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "change-1-80-exclusive-range",
+      "file": "change_1_80_exclusive_range.rs",
+      "targets": [
+        "changes/rust-1-80-exclusive-range-patterns"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A B A"
+      },
+      "since": "1.80",
+      "before": {
+        "result": "fail",
+        "output": "exclusive range pattern"
+      }
+    },
+    {
+      "id": "change-1-82-omit-empty",
+      "file": "change_1_82_omit_empty.rs",
+      "targets": [
+        "changes/rust-1-82-omit-empty-patterns"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      },
+      "since": "1.82",
+      "before": {
+        "result": "fail",
+        "output": "E0005"
+      }
+    },
+    {
+      "id": "change-1-82-omit-empty-previous",
+      "file": "change_1_82_omit_empty_previous.rs",
+      "targets": [
+        "changes/rust-1-82-omit-empty-patterns"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      }
+    },
+    {
+      "id": "change-1-85-async-closures",
+      "file": "change_1_85_async_closures.rs",
+      "targets": [
+        "changes/rust-1-85-async-closures"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "만듦"
+      },
+      "since": "1.85",
+      "before": {
+        "result": "fail",
+        "output": "async closures are unstable|E0658"
+      }
+    },
+    {
+      "id": "change-1-88-let-chains",
+      "file": "change_1_88_let_chains.rs",
+      "targets": [
+        "changes/rust-1-88-let-chains"
+      ],
+      "options": {
+        "edition": "2024"
+      },
+      "expect": {
+        "result": "pass",
+        "stdout": "8080"
+      },
+      "since": "1.88",
+      "before": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "change-1-95-if-let-guards",
+      "file": "change_1_95_if_let_guards.rs",
+      "targets": [
+        "changes/rust-1-95-if-let-guards"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "8\nno\nno"
+      },
+      "since": "1.95",
+      "before": {
+        "result": "fail",
+        "output": "guards are experimental|E0658"
+      }
+    },
+    {
+      "id": "style-rust-snake-case-good",
+      "file": "style_rust_snake_case_good.rs",
+      "targets": [
+        "styles/rust-snake-case"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-snake-case-bad",
+      "file": "style_rust_snake_case_bad.rs",
+      "targets": [
+        "styles/rust-snake-case"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "fail",
+        "output": "non[-_]snake[-_]case"
+      }
+    },
+    {
+      "id": "style-rust-camel-case-types-good",
+      "file": "style_rust_camel_case_types_good.rs",
+      "targets": [
+        "styles/rust-camel-case-types"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-camel-case-types-bad",
+      "file": "style_rust_camel_case_types_bad.rs",
+      "targets": [
+        "styles/rust-camel-case-types"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "fail",
+        "output": "non[-_]camel[-_]case[-_]types"
+      }
+    },
+    {
+      "id": "style-rust-upper-case-constants-good",
+      "file": "style_rust_upper_case_constants_good.rs",
+      "targets": [
+        "styles/rust-upper-case-constants"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-upper-case-constants-bad",
+      "file": "style_rust_upper_case_constants_bad.rs",
+      "targets": [
+        "styles/rust-upper-case-constants"
+      ],
+      "mode": "compile",
+      "options": {
+        "deny_warnings": true
+      },
+      "expect": {
+        "result": "fail",
+        "output": "non[-_]upper[-_]case[-_]globals"
+      }
+    },
+    {
+      "id": "style-rust-rustfmt-indent-good",
+      "file": "style_rust_rustfmt_indent_good.rs",
+      "targets": [
+        "styles/rust-rustfmt-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-rustfmt-indent-compiles",
+      "file": "style_rust_rustfmt_indent_compiles.rs",
+      "targets": [
+        "styles/rust-rustfmt-indent"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-rustfmt-indent-bad",
+      "file": "style_rust_rustfmt_indent_bad.rs",
+      "targets": [
+        "styles/rust-rustfmt-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "style-rust-match-arm-comma-good",
+      "file": "style_rust_match_arm_comma_good.rs",
+      "targets": [
+        "styles/rust-match-arm-comma"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-match-arm-comma-compiles",
+      "file": "style_rust_match_arm_comma_compiles.rs",
+      "targets": [
+        "styles/rust-match-arm-comma"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-rust-match-arm-comma-bad",
+      "file": "style_rust_match_arm_comma_bad.rs",
+      "targets": [
+        "styles/rust-match-arm-comma"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    }
+  ]
+}

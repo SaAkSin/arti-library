@@ -1,3 +1,229 @@
 {
-  "changes": []
+  "changes": [
+    {
+      "id": "typescript-5-3-switch-true-narrowing",
+      "name": "switch (true) 좁히기",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": "match-guard",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "switch (true)의 case 조건으로는 타입이 좁혀지지 않아 if와 else if로 썼습니다.",
+        "example": "if (typeof value === \"string\") {\n  return value.toUpperCase();\n}"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 릴리스 노트: switch (true) Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#switch-true-narrowing"
+        }
+      ]
+    },
+    {
+      "id": "typescript-5-4-closure-narrowing",
+      "name": "마지막 대입 뒤 클로저의 좁히기 유지",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": "capture-by-reference",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "클로저 안에서는 바깥에서 좁힌 타입이 풀려, 좁힌 값을 새 const에 담아 그 const를 붙잡았습니다.",
+        "example": "const text = value;\nreturn () => text.toUpperCase();"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 릴리스 노트: Preserved Narrowing in Closures Following Last Assignments",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#preserved-narrowing-in-closures-following-last-assignments"
+        }
+      ]
+    },
+    {
+      "id": "typescript-5-5-inferred-type-predicates",
+      "name": "타입 술어 추론",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": "higher-order-function",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "filter에 넘기는 함수에 타입 술어를 직접 적었습니다.",
+        "example": "const values = [1, undefined, 3].filter((v): v is number => v !== undefined);"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 릴리스 노트: Inferred Type Predicates",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#inferred-type-predicates"
+        }
+      ]
+    }
+  ]
 }

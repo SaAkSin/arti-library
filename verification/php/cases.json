@@ -1,0 +1,472 @@
+{
+  "cases": [
+    {
+      "id": "value-match-example",
+      "file": "value-match-example.php",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ok\nok\nmissing\nother"
+      }
+    },
+    {
+      "id": "value-match-strict",
+      "file": "value-match-strict.php",
+      "targets": [
+        "cells/value-match"
+      ],
+      "facts": [
+        "php-match-strict"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "other\nswitch는 느슨한 비교로 맞음"
+      }
+    },
+    {
+      "id": "value-match-introduced",
+      "file": "value-match-introduced.php",
+      "targets": [
+        "cells/value-match"
+      ],
+      "facts": [
+        "php-match-strict"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "missing"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "syntax error"
+      }
+    },
+    {
+      "id": "value-match-unhandled",
+      "file": "value-match-unhandled.php",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "UnhandledMatchError"
+      }
+    },
+    {
+      "id": "value-match-no-destructuring",
+      "file": "value-match-no-destructuring.php",
+      "targets": [
+        "cells/value-match"
+      ],
+      "facts": [
+        "php-match-no-destructuring"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배열 값끼리 비교\n9"
+      }
+    },
+    {
+      "id": "structural-match-alternative",
+      "file": "structural-match-alternative.php",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2차원 (1, 2)\n3차원 (1, 2, 3)\n알 수 없는 모양"
+      }
+    },
+    {
+      "id": "structural-match-missing-key",
+      "file": "structural-match-missing-key.php",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Undefined array key 1",
+        "stdout": "NULL"
+      }
+    },
+    {
+      "id": "match-guard-alternative",
+      "file": "match-guard-alternative.php",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "음수\n영\n양의 짝수\n양의 홀수"
+      }
+    },
+    {
+      "id": "match-guard-non-bool",
+      "file": "match-guard-non-bool.php",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "bool이 아니라 맞지 않음"
+      }
+    },
+    {
+      "id": "exhaustive-match-alternative",
+      "file": "exhaustive-match-alternative.php",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Red -> Green\nYellow -> Red\nGreen -> Yellow"
+      }
+    },
+    {
+      "id": "exhaustive-match-runtime-only",
+      "file": "exhaustive-match-runtime-only.php",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "UnhandledMatchError"
+      }
+    },
+    {
+      "id": "single-pattern-check-alternative",
+      "file": "single-pattern-check-alternative.php",
+      "targets": [
+        "cells/single-pattern-check"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "받은 값 42\n실패"
+      }
+    },
+    {
+      "id": "anonymous-function-example",
+      "file": "anonymous-function-example.php",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11"
+      }
+    },
+    {
+      "id": "anonymous-function-no-auto-capture",
+      "file": "anonymous-function-no-auto-capture.php",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Undefined variable \\$base",
+        "stdout": "1"
+      }
+    },
+    {
+      "id": "anonymous-function-create-function-removed",
+      "file": "anonymous-function-create-function-removed.php",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Call to undefined function create_function"
+      }
+    },
+    {
+      "id": "capture-by-value-example",
+      "file": "capture-by-value-example.php",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1100"
+      }
+    },
+    {
+      "id": "capture-by-value-arrow",
+      "file": "capture-by-value-arrow.php",
+      "targets": [
+        "cells/capture-by-value",
+        "cells/capture-by-reference",
+        "cells/anonymous-function"
+      ],
+      "facts": [
+        "php-arrow-fn-by-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1100\n0"
+      }
+    },
+    {
+      "id": "capture-by-reference-example",
+      "file": "capture-by-reference-example.php",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "facts": [
+        "php-use-by-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "capture-in-loop-example",
+      "file": "capture-in-loop-example.php",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1,2,3"
+      }
+    },
+    {
+      "id": "capture-in-loop-reference",
+      "file": "capture-in-loop-reference.php",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "facts": [
+        "php-use-by-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3,3,3"
+      }
+    },
+    {
+      "id": "higher-order-function-example",
+      "file": "higher-order-function-example.php",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7\n5"
+      }
+    },
+    {
+      "id": "higher-order-function-late-error",
+      "file": "higher-order-function-late-error.php",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError"
+      }
+    },
+    {
+      "id": "return-closure-example",
+      "file": "return-closure-example.php",
+      "targets": [
+        "cells/return-closure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "15"
+      }
+    },
+    {
+      "id": "callable-reference-example",
+      "file": "callable-reference-example.php",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1,2,3\n1,2,3\n안녕 a,안녕 b"
+      }
+    },
+    {
+      "id": "callable-reference-bare-name",
+      "file": "callable-reference-bare-name.php",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Undefined constant \"strlen\""
+      }
+    },
+    {
+      "id": "change-8-2-self-callable-deprecated",
+      "file": "change-8-2-self-callable-deprecated.php",
+      "targets": [
+        "changes/php-8-2-deprecate-partially-supported-callables"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Deprecated: Use of \"self\" in callables is deprecated",
+        "stdout": "hello"
+      }
+    },
+    {
+      "id": "change-8-5-closure-in-const-expr",
+      "file": "change-8-5-closure-in-const-expr.php",
+      "targets": [
+        "changes/php-8-5-closures-in-const-expr"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "10"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "change-8-5-closure-in-const-expr-previous",
+      "file": "change-8-5-closure-in-const-expr-previous.php",
+      "targets": [
+        "changes/php-8-5-closures-in-const-expr"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "10"
+      }
+    },
+    {
+      "id": "change-8-5-fcc-in-const-expr",
+      "file": "change-8-5-fcc-in-const-expr.php",
+      "targets": [
+        "changes/php-8-5-fcc-in-const-expr"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "style-php-elseif-good",
+      "file": "style-php-elseif-good.php",
+      "targets": [
+        "styles/php-elseif"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-elseif-bad",
+      "file": "style-php-elseif-bad.php",
+      "targets": [
+        "styles/php-elseif"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "style-php-closure-spacing-good",
+      "file": "style-php-closure-spacing-good.php",
+      "targets": [
+        "styles/php-closure-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-closure-spacing-bad",
+      "file": "style-php-closure-spacing-bad.php",
+      "targets": [
+        "styles/php-closure-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "style-php-control-braces-good",
+      "file": "style-php-control-braces-good.php",
+      "targets": [
+        "styles/php-control-braces"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-control-braces-bad",
+      "file": "style-php-control-braces-bad.php",
+      "targets": [
+        "styles/php-control-braces"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "style-php-lowercase-constants-good",
+      "file": "style-php-lowercase-constants-good.php",
+      "targets": [
+        "styles/php-lowercase-constants"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-lowercase-constants-bad",
+      "file": "style-php-lowercase-constants-bad.php",
+      "targets": [
+        "styles/php-lowercase-constants"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    },
+    {
+      "id": "style-php-indent-spaces-good",
+      "file": "style-php-indent-spaces-good.php",
+      "targets": [
+        "styles/php-indent-spaces"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-indent-spaces-bad",
+      "file": "style-php-indent-spaces-bad.php",
+      "targets": [
+        "styles/php-indent-spaces"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail"
+      }
+    }
+  ]
+}

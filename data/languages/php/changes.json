@@ -1,3 +1,145 @@
 {
-  "changes": []
+  "changes": [
+    {
+      "id": "php-8-2-deprecate-partially-supported-callables",
+      "name": "\"self::method\" 같은 부분 지원 callable 폐기",
+      "version": "8.2",
+      "kind": "deprecated",
+      "concept": "callable-reference",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "call_user_func('self::hello')처럼 self·parent·static을 담은 문자열이나 배열로 메서드를 넘겼습니다. 8.2부터 폐기 경고가 납니다. self::hello(...)나 [self::class, 'hello']로 바꿉니다.",
+        "example": "call_user_func('self::hello');"
+      },
+      "sources": [
+        {
+          "title": "PHP RFC: Deprecate partially supported callables",
+          "url": "https://wiki.php.net/rfc/deprecate_partially_supported_callables"
+        },
+        {
+          "title": "php-src UPGRADING (PHP 8.2)",
+          "url": "https://github.com/php/php-src/blob/PHP-8.2/UPGRADING"
+        }
+      ]
+    },
+    {
+      "id": "php-8-5-closures-in-const-expr",
+      "name": "상수 식 안의 static 익명 함수",
+      "version": "8.5",
+      "kind": "added",
+      "concept": "anonymous-function",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "상수 식에는 익명 함수를 쓸 수 없어, 매개변수 기본값을 null로 두고 함수 안에서 기본 함수를 골랐습니다.",
+        "example": "function apply(int $n, ?Closure $f = null): int\n{\n    $f ??= static fn (int $x): int => $x * 2;\n    return $f($n);\n}"
+      },
+      "sources": [
+        {
+          "title": "PHP RFC: Closures in const expressions",
+          "url": "https://wiki.php.net/rfc/closures_in_const_expr"
+        },
+        {
+          "title": "php-src UPGRADING (PHP 8.5)",
+          "url": "https://github.com/php/php-src/blob/PHP-8.5/UPGRADING"
+        }
+      ]
+    },
+    {
+      "id": "php-8-5-fcc-in-const-expr",
+      "name": "상수 식 안의 first-class callable",
+      "version": "8.5",
+      "kind": "added",
+      "concept": "callable-reference",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "previous": {
+        "description": "상수에는 함수 이름 문자열을 담고, 쓸 때 호출했습니다.",
+        "example": "const LENGTH = 'strlen';\necho (LENGTH)('abcd');"
+      },
+      "sources": [
+        {
+          "title": "PHP RFC: First Class Callables in constant expressions",
+          "url": "https://wiki.php.net/rfc/fcc_in_const_expr"
+        },
+        {
+          "title": "php-src UPGRADING (PHP 8.5)",
+          "url": "https://github.com/php/php-src/blob/PHP-8.5/UPGRADING"
+        }
+      ]
+    }
+  ]
 }
