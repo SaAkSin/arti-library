@@ -1,0 +1,444 @@
+{
+  "note": "tools/verify_laravel.py --write가 만든 마지막 실행 결과입니다. 손으로 고치지 않습니다.",
+  "checked_on": "2026-12-06",
+  "framework": "laravel",
+  "php": "8.3",
+  "summary": {
+    "verified": 13,
+    "unverified": 0,
+    "failed": 0
+  },
+  "items": [
+    {
+      "target": "changes/laravel-12-has-uuids-version-7",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "uuid-default-version",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        },
+        {
+          "id": "uuid-version4-trait",
+          "matched": [
+            "Laravel 11:fail",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        },
+        {
+          "id": "uuid-version7-trait-previous",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:fail",
+            "Laravel 13:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-image-rule-excludes-svg",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "image-rule-svg",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-merge-if-missing-dot-keys",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "merge-if-missing-dot-keys",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-prevent-request-forgery",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "prevent-request-forgery",
+          "matched": [
+            "Laravel 12:fail",
+            "Laravel 13:pass"
+          ]
+        },
+        {
+          "id": "prevent-request-forgery-previous",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-job-attempted-exception",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "job-attempted-exception",
+          "matched": [
+            "Laravel 12:warn",
+            "Laravel 13:pass"
+          ]
+        },
+        {
+          "id": "job-attempted-exception-previous",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:warn"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-container-call-nullable-default",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "container-call-nullable-default",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-model-casts-method",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "model-casts-method",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-route-controller-array",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "route-controller-array",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-use-validated-input",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "validated-input",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-not-operator-space",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "pint-not-operator-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "pint-not-operator-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-concat-no-space",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "pint-concat-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "pint-concat-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "runtime_requirements/12",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.1.34"
+        },
+        {
+          "runtime": "php",
+          "version": "8.2.35"
+        }
+      ],
+      "cases": [
+        {
+          "id": "install-12-php-8.2",
+          "matched": [
+            "Laravel 12 · PHP 8.2:pass"
+          ]
+        },
+        {
+          "id": "install-12-php-8.1",
+          "matched": [
+            "Laravel 12 · PHP 8.1:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "runtime_requirements/13",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.2.35"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "install-13-php-8.3",
+          "matched": [
+            "Laravel 13 · PHP 8.3:pass"
+          ]
+        },
+        {
+          "id": "install-13-php-8.2",
+          "matched": [
+            "Laravel 13 · PHP 8.2:fail"
+          ]
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "laravel-13-php-minimum",
+      "statement": "Laravel 13의 PHP 최소 버전은 8.3이다",
+      "status": "verified",
+      "targets": [
+        "runtime_requirements/13"
+      ]
+    }
+  ]
+}

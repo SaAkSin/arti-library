@@ -156,9 +156,22 @@ class SampleTest(CheckFormatTestCase):
                 kinds = {ref["kind"] for ref in references if ref["version"] == version}
                 self.assertEqual(kinds, {"documentation", "changes"}, f"{language} {version}")
         self.assertEqual(levels, {"same", "similar", "none"})
+
+    def test_laravel_sample_scope(self) -> None:
+        """Laravel 시범 자료: 버전별 변경·권장 관례 5개 안팎, 다루는 버전마다 참고자료와 필요한 PHP 버전."""
+        categories = self.repo.read(CATEGORIES)["categories"]
+        versions = next(item["versions"] for category in categories for item in category["items"] if item["id"] == "laravel")
+        changes = self.repo.read("data/frameworks/laravel/changes.json")["changes"]
+        self.assertTrue(4 <= len(changes) <= 7)
+        self.assertTrue(all(change["previous"]["description"] for change in changes))
+        practices = self.repo.read("data/frameworks/laravel/practices.json")["practices"]
+        self.assertTrue(4 <= len(practices) <= 6)
+        references = self.repo.read("data/frameworks/laravel/references.json")["references"]
         requirements = self.repo.read(LARAVEL_REQUIREMENTS)["runtime_requirements"]
-        self.assertEqual(len(requirements), 1)
-        self.assertEqual(requirements[0]["verification"]["status"], "unverified")
+        self.assertEqual(sorted(requirement["version"] for requirement in requirements), sorted(versions))
+        for version in versions:
+            kinds = {ref["kind"] for ref in references if ref["version"] == version}
+            self.assertEqual(kinds, {"documentation", "changes"}, f"laravel {version}")
 
     def test_categories_and_areas(self) -> None:
         categories = self.repo.read(CATEGORIES)["categories"]
@@ -255,7 +268,8 @@ class DuplicateIdentifierTest(CheckFormatTestCase):
             LARAVEL_REQUIREMENTS,
             lambda data: data["runtime_requirements"].append(dict(data["runtime_requirements"][0])),
         )
-        self.assertViolation(f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/1/version", "식별자가 중복됩니다: 12")
+        index = len(self.repo.read(LARAVEL_REQUIREMENTS)["runtime_requirements"]) - 1
+        self.assertViolation(f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/{index}/version", "식별자가 중복됩니다: 12")
 
     def test_duplicate_json_key(self) -> None:
         path = self.repo.root / CONCEPTS

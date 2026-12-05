@@ -1,3 +1,219 @@
 {
-  "changes": []
+  "changes": [
+    {
+      "id": "laravel-12-has-uuids-version-7",
+      "name": "HasUuids가 UUIDv7을 만들고, UUIDv4가 필요하면 HasVersion4Uuids를 씀",
+      "version": "12",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "11.57.2"
+          },
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "11까지는 HasUuids가 순서 있는 UUIDv4(Str::orderedUuid)를 만들었고, UUIDv7이 필요하면 HasVersion7Uuids를 썼습니다. 12에서는 HasVersion7Uuids가 없어져 HasUuids로 바꿔야 합니다.",
+        "example": "class Shipment extends Model\n{\n    use HasVersion7Uuids;\n}"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x 업그레이드 안내: Models and UUIDv7",
+          "url": "https://laravel.com/docs/12.x/upgrade#models-and-uuidv7"
+        }
+      ]
+    },
+    {
+      "id": "laravel-12-image-rule-excludes-svg",
+      "name": "image 검증 규칙이 SVG를 거부하고, 허용하려면 image:allow_svg를 씀",
+      "version": "12",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "11.57.2"
+          },
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "11까지는 image 규칙만으로 SVG 파일도 통과했습니다.",
+        "example": "$validation->make(['logo' => $logo], ['logo' => 'image']);"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x 업그레이드 안내: Image Validation Now Excludes SVGs",
+          "url": "https://laravel.com/docs/12.x/upgrade#image-validation"
+        }
+      ]
+    },
+    {
+      "id": "laravel-12-merge-if-missing-dot-keys",
+      "name": "mergeIfMissing에 넘긴 점 표기 키가 중첩 배열 안으로 합쳐짐",
+      "version": "12",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "11.57.2"
+          },
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "11까지는 'user.last_name' 같은 키가 점이 들어간 최상위 키로 그대로 들어갔습니다. 중첩 배열 안에 값을 넣으려면 배열을 직접 합쳐 merge로 넣어야 했습니다."
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x 업그레이드 안내: Nested Array Request Merging",
+          "url": "https://laravel.com/docs/12.x/upgrade#nested-array-request-merging"
+        }
+      ]
+    },
+    {
+      "id": "laravel-13-prevent-request-forgery",
+      "name": "CSRF 미들웨어를 PreventRequestForgery라는 이름으로 가리킴",
+      "version": "13",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "12까지는 VerifyCsrfToken(또는 ValidateCsrfToken)을 가리켰습니다. 13에서도 옛 이름은 새 클래스를 잇는 폐기 예정 별칭으로 남아 있습니다.",
+        "example": "->withoutMiddleware([VerifyCsrfToken::class]);"
+      },
+      "sources": [
+        {
+          "title": "Laravel 13.x 업그레이드 안내: Request Forgery Protection",
+          "url": "https://laravel.com/docs/13.x/upgrade#request-forgery-protection"
+        }
+      ]
+    },
+    {
+      "id": "laravel-13-job-attempted-exception",
+      "name": "JobAttempted 이벤트에서 예외 객체를 exception 속성으로 읽음",
+      "version": "13",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "12까지는 exceptionOccurred 속성(참·거짓)으로 예외가 났는지만 알 수 있었습니다. 13에서는 이 속성이 없습니다.",
+        "example": "return $event->exceptionOccurred ? '예외 있음' : '예외 없음';"
+      },
+      "sources": [
+        {
+          "title": "Laravel 13.x 업그레이드 안내: JobAttempted Event Exception Payload",
+          "url": "https://laravel.com/docs/13.x/upgrade#jobattempted-event-exception-payload"
+        }
+      ]
+    },
+    {
+      "id": "laravel-13-container-call-nullable-default",
+      "name": "Container::call이 바인딩 없는 nullable 클래스 매개변수에 기본값 null을 넣음",
+      "version": "13",
+      "kind": "changed",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "12까지는 바인딩이 없어도 Container::call이 그 클래스 객체를 만들어 넣었습니다. 13에서 객체를 꼭 받으려면 nullable 기본값을 빼고 받거나 바인딩을 등록합니다.",
+        "example": "$optional = $container->call(function (?ReportClock $clock = null) {"
+      },
+      "sources": [
+        {
+          "title": "Laravel 13.x 업그레이드 안내: Container::call and Nullable Class Defaults",
+          "url": "https://laravel.com/docs/13.x/upgrade#containercall-and-nullable-class-defaults"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,259 @@
+{
+  "php": "8.3",
+  "facts": [
+    {
+      "id": "laravel-13-php-minimum",
+      "statement": "Laravel 13의 PHP 최소 버전은 8.3이다",
+      "targets": [
+        "runtime_requirements/13"
+      ],
+      "origin": "issue"
+    }
+  ],
+  "cases": [
+    {
+      "id": "uuid-default-version",
+      "file": "change-12-uuid-default-version.php",
+      "targets": [
+        "changes/laravel-12-has-uuids-version-7"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      },
+      "since": "12",
+      "previous": "11",
+      "before": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "uuid-version4-trait",
+      "file": "change-12-uuid-version4-trait.php",
+      "targets": [
+        "changes/laravel-12-has-uuids-version-7"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "12",
+      "previous": "11",
+      "before": {
+        "result": "fail",
+        "output": "HasVersion4Uuids\" not found"
+      }
+    },
+    {
+      "id": "uuid-version7-trait-previous",
+      "file": "change-12-uuid-version7-trait.php",
+      "targets": [
+        "changes/laravel-12-has-uuids-version-7"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "HasVersion7Uuids\" not found"
+      },
+      "since": "12",
+      "previous": "11",
+      "before": {
+        "result": "pass",
+        "stdout": "7"
+      }
+    },
+    {
+      "id": "image-rule-svg",
+      "file": "change-12-image-svg.php",
+      "targets": [
+        "changes/laravel-12-image-rule-excludes-svg"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "image: 거부\nimage:allow_svg: 통과"
+      },
+      "since": "12",
+      "previous": "11",
+      "before": {
+        "result": "pass",
+        "stdout": "image: 통과\nimage:allow_svg: 통과"
+      }
+    },
+    {
+      "id": "merge-if-missing-dot-keys",
+      "file": "change-12-merge-if-missing.php",
+      "targets": [
+        "changes/laravel-12-merge-if-missing-dot-keys"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "{\"user\":{\"first_name\":\"Mina\",\"last_name\":\"Kim\"}}"
+      },
+      "since": "12",
+      "previous": "11",
+      "before": {
+        "result": "pass",
+        "stdout": "{\"user\":{\"first_name\":\"Mina\"},\"user.last_name\":\"Kim\"}"
+      }
+    },
+    {
+      "id": "prevent-request-forgery",
+      "file": "change-13-prevent-request-forgery.php",
+      "targets": [
+        "changes/laravel-13-prevent-request-forgery"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "PreventRequestForgery\nPreventRequestForgery\n옛 이름은 새 클래스를 잇는 별칭"
+      },
+      "since": "13",
+      "before": {
+        "result": "fail",
+        "output": "PreventRequestForgery\" does not exist"
+      }
+    },
+    {
+      "id": "prevent-request-forgery-previous",
+      "file": "change-13-prevent-request-forgery-previous.php",
+      "targets": [
+        "changes/laravel-13-prevent-request-forgery"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "VerifyCsrfToken\n폐기 표시 있음"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "VerifyCsrfToken\n폐기 표시 없음"
+      }
+    },
+    {
+      "id": "job-attempted-exception",
+      "file": "change-13-job-attempted-exception.php",
+      "targets": [
+        "changes/laravel-13-job-attempted-exception"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "결제 서버 응답 없음"
+      },
+      "since": "13",
+      "before": {
+        "result": "warn",
+        "output": "Undefined property: Illuminate\\\\Queue\\\\Events\\\\JobAttempted::\\$exception\\b"
+      }
+    },
+    {
+      "id": "job-attempted-exception-previous",
+      "file": "change-13-job-attempted-exception-previous.php",
+      "targets": [
+        "changes/laravel-13-job-attempted-exception"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Undefined property: Illuminate\\\\Queue\\\\Events\\\\JobAttempted::\\$exceptionOccurred"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "예외 있음"
+      }
+    },
+    {
+      "id": "container-call-nullable-default",
+      "file": "change-13-container-call-nullable.php",
+      "targets": [
+        "changes/laravel-13-container-call-nullable-default"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "nullable 기본값: null\n기본값 없음: ReportClock"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "nullable 기본값: ReportClock\n기본값 없음: ReportClock"
+      }
+    },
+    {
+      "id": "model-casts-method",
+      "file": "practice-model-casts-method.php",
+      "targets": [
+        "practices/laravel-model-casts-method"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "bool(true)\n{\"theme\":\"dark\"}\ndark"
+      }
+    },
+    {
+      "id": "route-controller-array",
+      "file": "practice-route-array-action.php",
+      "targets": [
+        "practices/laravel-route-controller-array"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "글: hello"
+      }
+    },
+    {
+      "id": "validated-input",
+      "file": "practice-validated-input.php",
+      "targets": [
+        "practices/laravel-use-validated-input"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "name,email"
+      }
+    },
+    {
+      "id": "pint-not-operator-good",
+      "file": "practice-pint-not-operator-good.php",
+      "targets": [
+        "practices/laravel-pint-not-operator-space"
+      ],
+      "expect": {
+        "result": "pass"
+      },
+      "mode": "style"
+    },
+    {
+      "id": "pint-not-operator-bad",
+      "file": "practice-pint-not-operator-bad.php",
+      "targets": [
+        "practices/laravel-pint-not-operator-space"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "not_operator_with_successor_space"
+      },
+      "mode": "style"
+    },
+    {
+      "id": "pint-concat-good",
+      "file": "practice-pint-concat-good.php",
+      "targets": [
+        "practices/laravel-pint-concat-no-space"
+      ],
+      "expect": {
+        "result": "pass"
+      },
+      "mode": "style"
+    },
+    {
+      "id": "pint-concat-bad",
+      "file": "practice-pint-concat-bad.php",
+      "targets": [
+        "practices/laravel-pint-concat-no-space"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "concat_space"
+      },
+      "mode": "style"
+    }
+  ]
+}

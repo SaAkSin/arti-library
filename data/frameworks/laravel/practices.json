@@ -1,3 +1,161 @@
 {
-  "practices": []
+  "practices": [
+    {
+      "id": "laravel-model-casts-method",
+      "rule": "모델 속성의 캐스트는 casts() 메서드가 돌려주는 배열에 적는다.",
+      "example": "protected function casts(): array\n{\n    return [\n        'is_admin' => 'boolean',\n        'preferences' => 'array',\n    ];\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x Eloquent: Attribute Casting",
+          "url": "https://laravel.com/docs/12.x/eloquent-mutators#attribute-casting"
+        },
+        {
+          "title": "Laravel 13.x Eloquent: Attribute Casting",
+          "url": "https://laravel.com/docs/13.x/eloquent-mutators#attribute-casting"
+        }
+      ]
+    },
+    {
+      "id": "laravel-route-controller-array",
+      "rule": "라우트의 컨트롤러 동작은 [컨트롤러::class, '메서드'] 배열로 적는다.",
+      "example": "Route::get('/articles/{slug}', [ArticleController::class, 'show']);",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x Controllers: Basic Controllers",
+          "url": "https://laravel.com/docs/12.x/controllers#basic-controllers"
+        },
+        {
+          "title": "Laravel 13.x Controllers: Basic Controllers",
+          "url": "https://laravel.com/docs/13.x/controllers#basic-controllers"
+        }
+      ]
+    },
+    {
+      "id": "laravel-use-validated-input",
+      "rule": "검증을 통과한 값은 validated()로 꺼내 쓰고, 요청 값 전체를 그대로 저장하지 않는다.",
+      "example": "$data = $validator->validated();",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "laravel",
+            "version": "12.75.0"
+          },
+          {
+            "runtime": "laravel",
+            "version": "13.45.0"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x Validation: Working With Validated Input",
+          "url": "https://laravel.com/docs/12.x/validation#working-with-validated-input"
+        },
+        {
+          "title": "Laravel 13.x Validation: Working With Validated Input",
+          "url": "https://laravel.com/docs/13.x/validation#working-with-validated-input"
+        }
+      ]
+    },
+    {
+      "id": "laravel-pint-not-operator-space",
+      "rule": "부정 연산자 ! 뒤에는 한 칸을 띄운다(Laravel Pint 기본 프리셋).",
+      "example": "if (! $title) {\n    return false;\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "pint",
+            "version": "1.32.3"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Laravel 13.x Laravel Pint",
+          "url": "https://laravel.com/docs/13.x/pint"
+        },
+        {
+          "title": "Laravel Pint의 laravel 프리셋 규칙 목록",
+          "url": "https://github.com/laravel/pint/blob/main/resources/presets/laravel.php"
+        }
+      ]
+    },
+    {
+      "id": "laravel-pint-concat-no-space",
+      "rule": "문자열을 잇는 . 연산자 앞뒤에는 공백을 두지 않는다(Laravel Pint 기본 프리셋).",
+      "example": "return 'Hello, '.$name.'!';",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "pint",
+            "version": "1.32.3"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Laravel 13.x Laravel Pint",
+          "url": "https://laravel.com/docs/13.x/pint"
+        },
+        {
+          "title": "Laravel Pint의 laravel 프리셋 규칙 목록",
+          "url": "https://github.com/laravel/pint/blob/main/resources/presets/laravel.php"
+        }
+      ]
+    }
+  ]
 }
