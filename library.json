@@ -1,0 +1,38 @@
+{
+  "format_version": "1.0",
+  "areas": "data/areas.json",
+  "categories": "data/categories.json",
+  "concepts": "data/concepts.json",
+  "items": {
+    "php": {
+      "cells": "data/languages/php/cells.json",
+      "changes": "data/languages/php/changes.json",
+      "styles": "data/languages/php/styles.json",
+      "references": "data/languages/php/references.json"
+    },
+    "typescript": {
+      "cells": "data/languages/typescript/cells.json",
+      "changes": "data/languages/typescript/changes.json",
+      "styles": "data/languages/typescript/styles.json",
+      "references": "data/languages/typescript/references.json"
+    },
+    "rust": {
+      "cells": "data/languages/rust/cells.json",
+      "changes": "data/languages/rust/changes.json",
+      "styles": "data/languages/rust/styles.json",
+      "references": "data/languages/rust/references.json"
+    },
+    "python": {
+      "cells": "data/languages/python/cells.json",
+      "changes": "data/languages/python/changes.json",
+      "styles": "data/languages/python/styles.json",
+      "references": "data/languages/python/references.json"
+    },
+    "laravel": {
+      "changes": "data/frameworks/laravel/changes.json",
+      "practices": "data/frameworks/laravel/practices.json",
+      "references": "data/frameworks/laravel/references.json",
+      "runtime_requirements": "data/frameworks/laravel/runtime-requirements.json"
+    }
+  }
+}

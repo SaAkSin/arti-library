@@ -1,0 +1,479 @@
+"""형식 검사(tools/check_format.py)의 테스트.
+
+저장소의 실제 원본을 임시 폴더에 복사한 뒤 한 곳씩 깨뜨려, 검사가 파일과 위치를 보고하고
+0이 아닌 종료 코드로 끝나는지 확인한다.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from typing import Any, Callable, List
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import check_format  # noqa: E402
+
+PHP_CELLS = "data/languages/php/cells.json"
+TS_CELLS = "data/languages/typescript/cells.json"
+PHP_REFERENCES = "data/languages/php/references.json"
+PHP_CHANGES = "data/languages/php/changes.json"
+PHP_STYLES = "data/languages/php/styles.json"
+LARAVEL_CHANGES = "data/frameworks/laravel/changes.json"
+LARAVEL_REQUIREMENTS = "data/frameworks/laravel/runtime-requirements.json"
+CONCEPTS = "data/concepts.json"
+CATEGORIES = "data/categories.json"
+AREAS = "data/areas.json"
+
+
+class SampleRepository:
+    """저장소 원본의 임시 복사본."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        shutil.copy2(REPO_ROOT / check_format.ENTRY_FILE, root / check_format.ENTRY_FILE)
+        shutil.copytree(REPO_ROOT / "data", root / "data")
+
+    def read(self, rel: str) -> Any:
+        return json.loads((self.root / rel).read_text(encoding="utf-8"))
+
+    def write(self, rel: str, data: Any) -> None:
+        (self.root / rel).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def edit(self, rel: str, change: Callable[[Any], None]) -> None:
+        data = self.read(rel)
+        change(data)
+        self.write(rel, data)
+
+    def violations(self) -> List[str]:
+        violations, _ = check_format.check_repository(self.root)
+        return [str(violation) for violation in violations]
+
+
+def reference(version: str = "8.4", **extra: Any) -> dict:
+    entry = {
+        "id": f"php-{version.replace('.', '-')}-manual",
+        "version": version,
+        "kind": "documentation",
+        "title": "PHP 매뉴얼",
+        "url": "https://www.php.net/manual/en/",
+    }
+    entry.update(extra)
+    return entry
+
+
+def language_change(**extra: Any) -> dict:
+    entry = {
+        "id": "php-8-4-example-change",
+        "name": "예시 변경",
+        "version": "8.4",
+        "kind": "added",
+        "concept": "value-match",
+        "verification": {"status": "unverified"},
+    }
+    entry.update(extra)
+    return entry
+
+
+class CheckFormatTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        self._temp = tempfile.TemporaryDirectory()
+        self.repo = SampleRepository(Path(self._temp.name))
+
+    def tearDown(self) -> None:
+        self._temp.cleanup()
+
+    def assertViolation(self, location: str, fragment: str) -> None:
+        """`파일#/포인터` 위치에 fragment를 담은 위반이 있는지 확인한다."""
+        violations = self.repo.violations()
+        matched = [line for line in violations if line.startswith(f"{location}: ") and fragment in line]
+        self.assertTrue(
+            matched,
+            f"위치 {location}에 '{fragment}' 위반이 없습니다.\n실제 위반:\n" + "\n".join(violations),
+        )
+        exit_code = self.run_main()
+        self.assertNotEqual(exit_code, 0)
+
+    def run_main(self) -> int:
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return check_format.main(["--root", str(self.repo.root)])
+
+
+class SampleTest(CheckFormatTestCase):
+    def test_repository_sample_passes(self) -> None:
+        self.assertEqual(self.repo.violations(), [])
+        self.assertEqual(self.run_main(), 0)
+
+    def test_command_line_reports_location_and_fails(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].pop("verification"))
+        result = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "tools" / "check_format.py"), "--root", str(self.repo.root)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"{PHP_CELLS}#/cells/0: 필수 필드가 없습니다: verification", result.stdout)
+
+    def test_command_line_passes_repository(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "tools" / "check_format.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("형식 검사 통과", result.stdout)
+
+    def test_sample_scope(self) -> None:
+        """최소 표본: value-match의 네 언어 칸과 Laravel 항목 하나, 모두 미검증."""
+        concepts = self.repo.read(CONCEPTS)["concepts"]
+        self.assertEqual([concept["id"] for concept in concepts], ["value-match"])
+        self.assertEqual(concepts[0]["area"], 6)
+        levels = {}
+        for language in ("php", "typescript", "rust", "python"):
+            cells = self.repo.read(f"data/languages/{language}/cells.json")["cells"]
+            self.assertEqual([cell["concept"] for cell in cells], ["value-match"])
+            self.assertEqual(cells[0]["verification"]["status"], "unverified")
+            levels[language] = cells[0]["correspondence"]
+        self.assertEqual(set(levels.values()), {"same", "similar", "none"})
+        requirements = self.repo.read(LARAVEL_REQUIREMENTS)["runtime_requirements"]
+        self.assertEqual(len(requirements), 1)
+        self.assertEqual(requirements[0]["verification"]["status"], "unverified")
+
+    def test_categories_and_areas(self) -> None:
+        categories = self.repo.read(CATEGORIES)["categories"]
+        self.assertEqual([category["id"] for category in categories], ["language", "framework", "database"])
+        self.assertEqual(
+            [item["id"] for item in categories[0]["items"]],
+            ["php", "typescript", "rust", "python"],
+        )
+        self.assertEqual([item["id"] for item in categories[1]["items"]], ["laravel"])
+        self.assertEqual(categories[2]["items"], [])
+        areas = self.repo.read(AREAS)["areas"]
+        self.assertEqual([area["number"] for area in areas], list(range(1, 23)))
+        self.assertEqual(areas[5]["name"], "조건문과 패턴 매칭")
+        self.assertEqual(areas[21]["name"], "메타프로그래밍")
+
+
+class MissingFieldTest(CheckFormatTestCase):
+    def test_cell_without_concept(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].pop("concept"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0", "필수 필드가 없습니다: concept")
+
+    def test_concept_without_intent(self) -> None:
+        self.repo.edit(CONCEPTS, lambda data: data["concepts"][0].pop("intent"))
+        self.assertViolation(f"{CONCEPTS}#/concepts/0", "필수 필드가 없습니다: intent")
+
+    def test_item_without_versions(self) -> None:
+        self.repo.edit(CATEGORIES, lambda data: data["categories"][0]["items"][0].pop("versions"))
+        self.assertViolation(f"{CATEGORIES}#/categories/0/items/0", "필수 필드가 없습니다: versions")
+
+    def test_area_without_name(self) -> None:
+        self.repo.edit(AREAS, lambda data: data["areas"][3].pop("name"))
+        self.assertViolation(f"{AREAS}#/areas/3", "필수 필드가 없습니다: name")
+
+    def test_entry_without_format_version(self) -> None:
+        self.repo.edit(check_format.ENTRY_FILE, lambda data: data.pop("format_version"))
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/", "필수 필드가 없습니다: format_version")
+
+    def test_entry_without_item_file(self) -> None:
+        self.repo.edit(check_format.ENTRY_FILE, lambda data: data["items"]["rust"].pop("styles"))
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/items/rust", "필수 필드가 없습니다: styles")
+
+    def test_missing_data_file(self) -> None:
+        (self.repo.root / PHP_STYLES).unlink()
+        self.assertViolation(f"{PHP_STYLES}#/", "파일이 없습니다")
+
+    def test_nested_source_without_url(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0]["sources"][1].pop("url"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/sources/1", "필수 필드가 없습니다: url")
+
+    def test_cell_without_sources_entries(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(sources=[]))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/sources", "근거 링크가 하나 이상")
+
+    def test_framework_change_without_previous(self) -> None:
+        change = {
+            "id": "example",
+            "name": "예시 변경",
+            "version": "13",
+            "kind": "changed",
+            "verification": {"status": "unverified"},
+        }
+        self.repo.write(LARAVEL_CHANGES, {"changes": [change]})
+        self.assertViolation(f"{LARAVEL_CHANGES}#/changes/0", "필수 필드가 없습니다: previous")
+
+
+class DuplicateIdentifierTest(CheckFormatTestCase):
+    def test_duplicate_concept(self) -> None:
+        self.repo.edit(CONCEPTS, lambda data: data["concepts"].append(dict(data["concepts"][0])))
+        self.assertViolation(f"{CONCEPTS}#/concepts/1/id", "식별자가 중복됩니다: value-match")
+
+    def test_duplicate_cell_for_concept(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"].append(dict(data["cells"][0])))
+        self.assertViolation(f"{PHP_CELLS}#/cells/1/concept", "식별자가 중복됩니다: value-match")
+
+    def test_duplicate_item_across_categories(self) -> None:
+        def change(data: Any) -> None:
+            data["categories"][1]["items"][0]["id"] = "php"
+
+        self.repo.edit(CATEGORIES, change)
+        self.assertViolation(f"{CATEGORIES}#/categories/1/items/0/id", "식별자가 중복됩니다: php")
+
+    def test_duplicate_reference_id(self) -> None:
+        first = reference("8.4")
+        second = reference("8.5", id=first["id"])
+        self.repo.write(PHP_REFERENCES, {"references": [first, second]})
+        self.assertViolation(f"{PHP_REFERENCES}#/references/1/id", "식별자가 중복됩니다")
+
+    def test_duplicate_area_number(self) -> None:
+        self.repo.edit(AREAS, lambda data: data["areas"][1].update(number=1))
+        self.assertViolation(f"{AREAS}#/areas/1/number", "영역 번호가 중복됩니다: 1")
+
+    def test_duplicate_runtime_requirement_version(self) -> None:
+        self.repo.edit(
+            LARAVEL_REQUIREMENTS,
+            lambda data: data["runtime_requirements"].append(dict(data["runtime_requirements"][0])),
+        )
+        self.assertViolation(f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/1/version", "식별자가 중복됩니다: 12")
+
+    def test_duplicate_json_key(self) -> None:
+        path = self.repo.root / CONCEPTS
+        text = path.read_text(encoding="utf-8").replace('"area": 6', '"area": 6, "area": 7', 1)
+        path.write_text(text, encoding="utf-8")
+        self.assertViolation(f"{CONCEPTS}#/", "같은 키가 두 번 있습니다: area")
+
+
+class DanglingReferenceTest(CheckFormatTestCase):
+    def test_concept_points_to_missing_area(self) -> None:
+        self.repo.edit(CONCEPTS, lambda data: data["concepts"][0].update(area=23))
+        self.assertViolation(f"{CONCEPTS}#/concepts/0/area", "없는 영역을 가리킵니다: 23")
+
+    def test_cell_points_to_missing_concept(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(concept="null-safe-access"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/concept", "없는 개념을 가리킵니다: null-safe-access")
+
+    def test_change_points_to_missing_concept(self) -> None:
+        self.repo.write(PHP_CHANGES, {"changes": [language_change(concept="no-such-concept")]})
+        self.assertViolation(f"{PHP_CHANGES}#/changes/0/concept", "없는 개념을 가리킵니다: no-such-concept")
+
+    def test_entry_points_to_missing_item(self) -> None:
+        def change(data: Any) -> None:
+            data["items"]["go"] = dict(data["items"]["php"])
+
+        self.repo.edit(check_format.ENTRY_FILE, change)
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/items/go", "분류·항목 목록에 없는 항목을 가리킵니다: go")
+
+    def test_framework_points_to_missing_runtime(self) -> None:
+        self.repo.edit(CATEGORIES, lambda data: data["categories"][1]["items"][0].update(runtime="ruby"))
+        self.assertViolation(f"{CATEGORIES}#/categories/1/items/0/runtime", "없는 언어 항목을 가리킵니다: ruby")
+
+    def test_entry_points_to_missing_file(self) -> None:
+        self.repo.edit(check_format.ENTRY_FILE, lambda data: data.update(concepts="data/no-such.json"))
+        self.assertViolation("data/no-such.json#/", "파일이 없습니다")
+
+
+class AllowedValueTest(CheckFormatTestCase):
+    def test_invalid_correspondence(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(correspondence="partial"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/correspondence", "허용되지 않은 대응 수준입니다: 'partial'")
+
+    def test_invalid_change_kind(self) -> None:
+        self.repo.write(PHP_CHANGES, {"changes": [language_change(kind="renamed")]})
+        self.assertViolation(f"{PHP_CHANGES}#/changes/0/kind", "허용되지 않은 변경 종류입니다: 'renamed'")
+
+    def test_invalid_verification_status(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(verification={"status": "checked"}))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/verification/status", "허용되지 않은 검증 상태입니다: 'checked'")
+
+    def test_invalid_verification_status_on_runtime_requirement(self) -> None:
+        self.repo.edit(
+            LARAVEL_REQUIREMENTS,
+            lambda data: data["runtime_requirements"][0].update(verification={"status": "검증됨"}),
+        )
+        self.assertViolation(
+            f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/0/verification/status",
+            "허용되지 않은 검증 상태입니다",
+        )
+
+    def test_verified_with_requires_verified_status(self) -> None:
+        self.repo.edit(
+            PHP_CELLS,
+            lambda data: data["cells"][0].update(
+                verification={"status": "unverified", "verified_with": [{"runtime": "php", "version": "8.4.1"}]}
+            ),
+        )
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/verification/verified_with", "verified일 때만")
+
+    def test_verified_without_verified_with(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(verification={"status": "verified"}))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/verification", "verified_with")
+
+    def test_verified_with_empty_list(self) -> None:
+        self.repo.edit(
+            LARAVEL_REQUIREMENTS,
+            lambda data: data["runtime_requirements"][0].update(
+                verification={"status": "verified", "verified_with": [], "checked_on": "2026-12-05"}
+            ),
+        )
+        self.assertViolation(
+            f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/0/verification/verified_with",
+            "검증한 실행기가 하나 이상",
+        )
+
+    def test_verified_cell_with_runtime_passes(self) -> None:
+        self.repo.edit(
+            PHP_CELLS,
+            lambda data: data["cells"][0].update(
+                verification={
+                    "status": "verified",
+                    "verified_with": [{"runtime": "php", "version": "8.4.1"}],
+                    "checked_on": "2026-12-05",
+                }
+            ),
+        )
+        self.assertEqual(self.repo.violations(), [])
+
+    def test_unsupported_format_version(self) -> None:
+        self.repo.edit(check_format.ENTRY_FILE, lambda data: data.update(format_version="2.0"))
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/format_version", "지원하지 않는 형식 버전")
+
+    def test_unknown_field(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(level="same"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/level", "형식에 없는 필드입니다: level")
+
+    def test_invalid_version_text(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(introduced="8.4.1"))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/introduced", "주 또는 주.부 버전")
+
+    def test_unsorted_item_versions(self) -> None:
+        self.repo.edit(
+            CATEGORIES,
+            lambda data: data["categories"][0]["items"][0].update(versions=["8.2", "8.4", "8.3"]),
+        )
+        self.assertViolation(f"{CATEGORIES}#/categories/0/items/0/versions/2", "오름차순")
+
+    def test_rust_versions_compare_numerically(self) -> None:
+        """1.100은 1.99보다 뒤라서 오름차순 위반이 아니다."""
+        rust = next(
+            item
+            for item in self.repo.read(CATEGORIES)["categories"][0]["items"]
+            if item["id"] == "rust"
+        )
+        self.assertEqual(rust["versions"][-2:], ["1.99", "1.100"])
+        self.assertLess(check_format.version_key("1.99"), check_format.version_key("1.100"))
+        self.assertEqual(self.repo.violations(), [])
+
+    def test_database_items_not_defined(self) -> None:
+        self.repo.edit(
+            CATEGORIES,
+            lambda data: data["categories"][2]["items"].append({"id": "mysql", "name": "MySQL", "versions": ["8.4"]}),
+        )
+        self.assertViolation(f"{CATEGORIES}#/categories/2/items", "데이터베이스 항목의 자료 형식을 정하지 않았습니다")
+
+
+class CorrespondenceRuleTest(CheckFormatTestCase):
+    def test_none_without_alternative(self) -> None:
+        self.repo.edit(TS_CELLS, lambda data: data["cells"][0].pop("alternative"))
+        self.assertViolation(f"{TS_CELLS}#/cells/0", "대안 작성법(alternative)이 있어야 합니다")
+
+    def test_none_with_incomplete_alternative(self) -> None:
+        self.repo.edit(TS_CELLS, lambda data: data["cells"][0]["alternative"].pop("example"))
+        self.assertViolation(f"{TS_CELLS}#/cells/0/alternative", "필수 필드가 없습니다: example")
+
+    def test_alternative_only_for_none(self) -> None:
+        def change(data: Any) -> None:
+            data["cells"][0]["alternative"] = {"description": "대안", "example": "x"}
+
+        self.repo.edit(PHP_CELLS, change)
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/alternative", "none일 때만")
+
+    def test_similar_requires_differences(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(differences=[]))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/differences", "의미 차이가 하나 이상")
+
+    def test_same_has_no_differences(self) -> None:
+        rust_cells = "data/languages/rust/cells.json"
+        self.repo.edit(rust_cells, lambda data: data["cells"][0].update(differences=["함정"]))
+        self.assertViolation(f"{rust_cells}#/cells/0/differences", "same이면 의미 차이를 적지 않습니다")
+
+
+class ItemVersionReferenceTest(CheckFormatTestCase):
+    def test_reference_with_unlisted_version(self) -> None:
+        self.repo.write(PHP_REFERENCES, {"references": [reference("8.1")]})
+        self.assertViolation(f"{PHP_REFERENCES}#/references/0/version", "다루는 버전 목록에 없는 버전입니다: 8.1")
+
+    def test_reference_with_listed_version_passes(self) -> None:
+        self.repo.write(PHP_REFERENCES, {"references": [reference("8.4"), reference("8.5")]})
+        self.assertEqual(self.repo.violations(), [])
+
+    def test_framework_reference_with_unlisted_version(self) -> None:
+        laravel_references = "data/frameworks/laravel/references.json"
+        entry = {
+            "id": "laravel-11-upgrade",
+            "version": "11",
+            "kind": "changes",
+            "title": "Laravel 11 업그레이드 안내",
+            "url": "https://laravel.com/docs/11.x/upgrade",
+        }
+        self.repo.write(laravel_references, {"references": [entry]})
+        self.assertViolation(f"{laravel_references}#/references/0/version", "다루는 버전 목록에 없는 버전입니다: 11")
+
+    def test_reference_has_no_verification(self) -> None:
+        self.repo.write(PHP_REFERENCES, {"references": [reference(verification={"status": "verified"})]})
+        self.assertViolation(f"{PHP_REFERENCES}#/references/0/verification", "검증 상태를 달지 않습니다")
+
+    def test_change_with_unlisted_version(self) -> None:
+        self.repo.write(PHP_CHANGES, {"changes": [language_change(version="8.0")]})
+        self.assertViolation(f"{PHP_CHANGES}#/changes/0/version", "다루는 버전 목록에 없는 버전입니다: 8.0")
+
+    def test_style_with_unlisted_version(self) -> None:
+        style = {
+            "id": "example-style",
+            "rule": "규칙",
+            "example": "<?php",
+            "versions": ["8.4", "9.0"],
+            "verification": {"status": "unverified"},
+            "sources": [{"title": "PER Coding Style", "url": "https://www.php-fig.org/per/coding-style/"}],
+        }
+        self.repo.write(PHP_STYLES, {"styles": [style]})
+        self.assertViolation(f"{PHP_STYLES}#/styles/0/versions/1", "다루는 버전 목록에 없는 버전입니다: 9.0")
+
+    def test_runtime_requirement_with_unlisted_version(self) -> None:
+        self.repo.edit(LARAVEL_REQUIREMENTS, lambda data: data["runtime_requirements"][0].update(version="11"))
+        self.assertViolation(
+            f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/0/version",
+            "다루는 버전 목록에 없는 버전입니다: 11",
+        )
+
+
+class FileProblemTest(CheckFormatTestCase):
+    def test_invalid_json_reports_line(self) -> None:
+        (self.repo.root / CONCEPTS).write_text('{"concepts": [\n  {"id": "value-match"\n   "area": 6}]}', encoding="utf-8")
+        self.assertViolation(f"{CONCEPTS}#/", "JSON 문법 오류(줄 3")
+        # 개념 파일을 읽지 못한 원인 하나만 보고하고, 개념을 가리키는 칸마다 위반을 반복하지 않는다.
+        self.assertEqual(len(self.repo.violations()), 1)
+
+    def test_path_outside_repository(self) -> None:
+        self.repo.edit(check_format.ENTRY_FILE, lambda data: data.update(concepts="../concepts.json"))
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/concepts", "상대 경로")
+
+    def test_same_file_twice(self) -> None:
+        self.repo.edit(
+            check_format.ENTRY_FILE,
+            lambda data: data["items"]["php"].update(styles=data["items"]["php"]["changes"]),
+        )
+        self.assertViolation(f"{check_format.ENTRY_FILE}#/items/php/styles", "같은 파일을 두 곳에서 가리킵니다")
+
+
+if __name__ == "__main__":
+    unittest.main()

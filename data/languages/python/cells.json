@@ -1,0 +1,33 @@
+{
+  "cells": [
+    {
+      "concept": "value-match",
+      "correspondence": "similar",
+      "syntax": "match 식:\n    case 패턴 | 패턴:\n        ...\n    case _:\n        ...",
+      "example": "match code:\n    case 200 | 201:\n        label = \"ok\"\n    case 404:\n        label = \"missing\"\n    case _:\n        label = \"other\"",
+      "introduced": "3.10",
+      "previous": {
+        "description": "if/elif 연쇄로 값을 차례로 비교한다.",
+        "example": "if code in (200, 201):\n    label = \"ok\"\nelif code == 404:\n    label = \"missing\"\nelse:\n    label = \"other\""
+      },
+      "differences": [
+        "식이 아니라 문이라서 값을 돌려주지 않습니다. 결과는 case마다 변수에 담습니다.",
+        "점이 없는 이름(case OK:)은 비교가 아니라 값을 새 변수에 담는 캡처 패턴입니다. 상수와 비교하려면 Status.OK처럼 점이 있는 이름을 씁니다.",
+        "리터럴은 ==로 비교하지만 None·True·False는 is로 비교합니다."
+      ],
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "PEP 634: Structural Pattern Matching: Specification",
+          "url": "https://peps.python.org/pep-0634/"
+        },
+        {
+          "title": "PEP 636: Structural Pattern Matching: Tutorial",
+          "url": "https://peps.python.org/pep-0636/"
+        }
+      ]
+    }
+  ]
+}

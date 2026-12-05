@@ -1,0 +1,25 @@
+{
+  "cells": [
+    {
+      "concept": "value-match",
+      "correspondence": "same",
+      "syntax": "match 식 { 패턴 | 패턴 => 결과, _ => 결과 }",
+      "example": "let label = match code {\n    200 | 201 => \"ok\",\n    404 => \"missing\",\n    _ => \"other\",\n};",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "모든 경우를 다루지 않으면 컴파일 오류가 납니다. 나머지 경우는 _로 받습니다."
+      ],
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Match expressions",
+          "url": "https://doc.rust-lang.org/reference/expressions/match-expr.html"
+        }
+      ]
+    }
+  ]
+}

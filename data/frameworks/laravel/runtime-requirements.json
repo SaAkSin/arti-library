@@ -1,0 +1,17 @@
+{
+  "runtime_requirements": [
+    {
+      "version": "12",
+      "minimum": "8.2",
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "Laravel 12.x 릴리스 노트: 지원 정책",
+          "url": "https://laravel.com/docs/12.x/releases"
+        }
+      ]
+    }
+  ]
+}
