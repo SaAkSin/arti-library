@@ -89,12 +89,12 @@ data/frameworks/<항목>/runtime-requirements.json  프레임워크의 버전별
 | 필드 | 필수 | 내용 |
 | --- | --- | --- |
 | `status` | 예 | 아래 허용 값 중 하나 |
-| `verified_with` | 아니요 | `status`가 `verified`일 때만. 확인한 실행기 목록. 항목마다 `runtime`(식별자, 예: `php`)과 `version`(예: `"8.4.1"`) |
+| `verified_with` | `status`가 `verified`일 때 | `status`가 `verified`일 때만 적고, 그때는 하나 이상 있어야 합니다. 검증 스크립트를 실행한 실행기 목록. 항목마다 `runtime`(식별자, 예: `php`)과 `version`(예: `"8.4.1"`) |
 | `checked_on` | 아니요 | `status`가 `verified`일 때만. 확인한 날짜(`YYYY-MM-DD`) |
 
 | 값 | 화면 이름 | 뜻 |
 | --- | --- | --- |
-| `verified` | 검증됨 | 실행이나 원문 대조로 사실을 확인했습니다 |
+| `verified` | 검증됨 | 검증 스크립트로 실행해 사실을 확인했습니다. 실행한 실행기를 `verified_with`에 적습니다 |
 | `unverified` | 미검증 | 아직 확인하지 않았습니다. 화면에서 숨기지 않고 **미검증**으로 표시합니다. MCP는 `verified: false`로 돌려줍니다 |
 
 참고자료는 검증 상태를 달지 않습니다.
@@ -345,6 +345,7 @@ python3 tools/check_format.py
 - 식별자 중복(항목, 개념, 영역 번호, 언어별 칸의 개념, 파일 안의 `id`, 필요한 언어 버전의 `version`, 한 JSON 객체 안의 같은 키)
 - 없는 영역·개념·항목·언어 항목·파일을 가리키는 참조
 - 허용되지 않은 분류·대응 수준·변경 종류·검증 상태·참고자료 종류
+- 검증 상태 규칙 위반(`verified`인데 `verified_with`가 없음, `unverified`인데 `verified_with`·`checked_on`이 있음)
 - 대응 수준 규칙 위반(`none`인데 대안 작성법이 없음, `similar`인데 의미 차이가 없음 등)
 - 항목의 다루는 버전 목록에 없는 버전으로 적은 참고자료·변화·변경·스타일·관례·필요한 언어 버전
 - 오름차순이 아니거나 중복된 다루는 버전 목록, 22개가 아니거나 순서가 틀린 영역, 지원하지 않는 형식 버전

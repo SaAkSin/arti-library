@@ -262,7 +262,11 @@ class Checker:
             optional={"verified_with": self.verified_with, "checked_on": self.date},
         ):
             return False
-        if value.get("status") != "verified":
+        if value.get("status") == "verified":
+            # 검증됨은 검증 스크립트의 실행 결과로만 단다. 어떤 실행기로 확인했는지가 있어야 한다.
+            if "verified_with" not in value:
+                self.report(file, pointer, "검증 상태가 verified이면 검증한 실행기(verified_with)가 하나 이상 있어야 합니다")
+        else:
             for key in ("verified_with", "checked_on"):
                 if key in value:
                     self.report(file, pointer_join(pointer, key), f"{key}는 검증 상태가 verified일 때만 적습니다")

@@ -314,6 +314,22 @@ class AllowedValueTest(CheckFormatTestCase):
         )
         self.assertViolation(f"{PHP_CELLS}#/cells/0/verification/verified_with", "verified일 때만")
 
+    def test_verified_without_verified_with(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].update(verification={"status": "verified"}))
+        self.assertViolation(f"{PHP_CELLS}#/cells/0/verification", "verified_with")
+
+    def test_verified_with_empty_list(self) -> None:
+        self.repo.edit(
+            LARAVEL_REQUIREMENTS,
+            lambda data: data["runtime_requirements"][0].update(
+                verification={"status": "verified", "verified_with": [], "checked_on": "2026-12-05"}
+            ),
+        )
+        self.assertViolation(
+            f"{LARAVEL_REQUIREMENTS}#/runtime_requirements/0/verification/verified_with",
+            "검증한 실행기가 하나 이상",
+        )
+
     def test_verified_cell_with_runtime_passes(self) -> None:
         self.repo.edit(
             PHP_CELLS,
