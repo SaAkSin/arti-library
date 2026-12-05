@@ -10,6 +10,8 @@
 ## 실행 검증
 
 - [실행 검증](verification.md) — `python3 tools/verify_examples.py`로 언어 예제를 버전별 실행기로 돌려 검증 상태를 정하는 방법, 검증 사례 형식, 실행기 찾는 순서와 결과 파일입니다.
+- [Laravel 실행 검증](laravel-verification.md) — `python3 tools/verify_laravel.py`로 Laravel을 PHP 버전별로 실제 설치하고 버전별 변경·권장 관례·필요한 PHP 버전을 검증하는 방법, 사례 형식, 실행기 찾는 순서와 결과 파일입니다.
+- [Laravel 실행 검증](laravel-verification.md) — `python3 tools/verify_laravel.py`로 Laravel을 PHP 버전별로 실제 설치해 필요한 PHP 버전을 확인하고, 버전별 변경·권장 관례 사례를 Laravel 버전별로 실행하는 방법, 사례 형식과 결과 파일입니다.
 
 ## 작업 기록
 

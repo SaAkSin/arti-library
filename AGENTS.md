@@ -34,6 +34,14 @@ python3 tools/verify_examples.py --write
 
 실행기를 찾는 방법, 사례를 적는 형식과 판정 규칙은 [실행 검증](docs/verification.md)에 있습니다. 실행기 없이 자료가 마지막 실행 결과와 같은지만 볼 때는 `python3 tools/verify_examples.py --check`를 씁니다.
 
+Laravel 자료나 `verification/laravel/`의 사례를 바꿨다면 `python3 tools/verify_laravel.py --write`로 다시 설치·실행해 기록합니다. 방법은 [Laravel 실행 검증](docs/laravel-verification.md)에 있습니다.
+
+Laravel 자료나 `verification/laravel/`의 사례를 바꿨다면 Laravel을 PHP 버전별로 실제 설치해 다시 실행합니다. 실행 방법은 [Laravel 실행 검증](docs/laravel-verification.md)에 있고, 마지막 결과와 같은지만 볼 때는 `--check`를 씁니다.
+
+```sh
+python3 tools/verify_laravel.py --write
+```
+
 ## 프로젝트 문서 찾기
 
 - [프로젝트 안내 문서](docs/README.md): 형식과 운영 방법을 찾는 첫 목록

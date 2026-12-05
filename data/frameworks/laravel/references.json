@@ -1,3 +1,46 @@
 {
-  "references": []
+  "references": [
+    {
+      "id": "laravel-12-docs",
+      "version": "12",
+      "kind": "documentation",
+      "title": "Laravel 12.x 공식 문서",
+      "url": "https://laravel.com/docs/12.x"
+    },
+    {
+      "id": "laravel-12-upgrade",
+      "version": "12",
+      "kind": "changes",
+      "title": "Laravel 12.x 업그레이드 안내",
+      "url": "https://laravel.com/docs/12.x/upgrade"
+    },
+    {
+      "id": "laravel-12-releases",
+      "version": "12",
+      "kind": "changes",
+      "title": "Laravel 12.x 릴리스 노트",
+      "url": "https://laravel.com/docs/12.x/releases"
+    },
+    {
+      "id": "laravel-13-docs",
+      "version": "13",
+      "kind": "documentation",
+      "title": "Laravel 13.x 공식 문서",
+      "url": "https://laravel.com/docs/13.x"
+    },
+    {
+      "id": "laravel-13-upgrade",
+      "version": "13",
+      "kind": "changes",
+      "title": "Laravel 13.x 업그레이드 안내",
+      "url": "https://laravel.com/docs/13.x/upgrade"
+    },
+    {
+      "id": "laravel-13-releases",
+      "version": "13",
+      "kind": "changes",
+      "title": "Laravel 13.x 릴리스 노트",
+      "url": "https://laravel.com/docs/13.x/releases"
+    }
+  ]
 }
