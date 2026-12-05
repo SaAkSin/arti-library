@@ -1,3 +1,74 @@
 {
-  "references": []
+  "references": [
+    {
+      "id": "php-8-2-migration",
+      "version": "8.2",
+      "kind": "documentation",
+      "title": "PHP 매뉴얼: PHP 8.1.x에서 8.2.x로 옮기기",
+      "url": "https://www.php.net/manual/en/migration82.php"
+    },
+    {
+      "id": "php-8-2-upgrading",
+      "version": "8.2",
+      "kind": "changes",
+      "title": "php-src UPGRADING (PHP 8.2)",
+      "url": "https://github.com/php/php-src/blob/PHP-8.2/UPGRADING"
+    },
+    {
+      "id": "php-8-3-migration",
+      "version": "8.3",
+      "kind": "documentation",
+      "title": "PHP 매뉴얼: PHP 8.2.x에서 8.3.x로 옮기기",
+      "url": "https://www.php.net/manual/en/migration83.php"
+    },
+    {
+      "id": "php-8-3-upgrading",
+      "version": "8.3",
+      "kind": "changes",
+      "title": "php-src UPGRADING (PHP 8.3)",
+      "url": "https://github.com/php/php-src/blob/PHP-8.3/UPGRADING"
+    },
+    {
+      "id": "php-8-4-migration",
+      "version": "8.4",
+      "kind": "documentation",
+      "title": "PHP 매뉴얼: PHP 8.3.x에서 8.4.x로 옮기기",
+      "url": "https://www.php.net/manual/en/migration84.php"
+    },
+    {
+      "id": "php-8-4-upgrading",
+      "version": "8.4",
+      "kind": "changes",
+      "title": "php-src UPGRADING (PHP 8.4)",
+      "url": "https://github.com/php/php-src/blob/PHP-8.4/UPGRADING"
+    },
+    {
+      "id": "php-8-5-migration",
+      "version": "8.5",
+      "kind": "documentation",
+      "title": "PHP 매뉴얼: PHP 8.4.x에서 8.5.x로 옮기기",
+      "url": "https://www.php.net/manual/en/migration85.php"
+    },
+    {
+      "id": "php-8-5-upgrading",
+      "version": "8.5",
+      "kind": "changes",
+      "title": "php-src UPGRADING (PHP 8.5)",
+      "url": "https://github.com/php/php-src/blob/PHP-8.5/UPGRADING"
+    },
+    {
+      "id": "php-8-6-migration",
+      "version": "8.6",
+      "kind": "documentation",
+      "title": "PHP 매뉴얼: PHP 8.5.x에서 8.6.x로 옮기기",
+      "url": "https://www.php.net/manual/en/migration86.php"
+    },
+    {
+      "id": "php-8-6-upgrading",
+      "version": "8.6",
+      "kind": "changes",
+      "title": "php-src UPGRADING (PHP 8.6)",
+      "url": "https://github.com/php/php-src/blob/PHP-8.6/UPGRADING"
+    }
+  ]
 }

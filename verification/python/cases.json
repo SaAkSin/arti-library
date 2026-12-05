@@ -1,0 +1,420 @@
+{
+  "cases": [
+    {
+      "id": "value-match-example",
+      "file": "value_match_example.py",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ok\nok\nmissing\nother"
+      }
+    },
+    {
+      "id": "value-match-introduced",
+      "file": "value_match_introduced.py",
+      "targets": [
+        "cells/value-match",
+        "cells/structural-match"
+      ],
+      "facts": [
+        "python-match-structural"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "missing"
+      },
+      "since": "3.10",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError"
+      }
+    },
+    {
+      "id": "value-match-capture-pattern",
+      "file": "value_match_capture_pattern.py",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "OK에 404가 담김"
+      }
+    },
+    {
+      "id": "value-match-capture-unreachable",
+      "file": "value_match_capture_unreachable.py",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "SyntaxError: name capture 'OK' makes remaining patterns unreachable"
+      }
+    },
+    {
+      "id": "value-match-singleton-is",
+      "file": "value_match_singleton_is.py",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0: 0과 같은 값\nFalse: False와 같은 객체"
+      }
+    },
+    {
+      "id": "value-match-not-expression",
+      "file": "value_match_not_expression.py",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "SyntaxError"
+      }
+    },
+    {
+      "id": "structural-match-example",
+      "file": "structural_match_example.py",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "facts": [
+        "python-match-structural"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2차원 (1, 2)\n2차원 (3, 4)\n3차원 (1, 2, 3)\n알 수 없는 모양"
+      }
+    },
+    {
+      "id": "structural-match-class-pattern",
+      "file": "structural_match_class_pattern.py",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "facts": [
+        "python-match-structural"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "y축 위, y=5\nx=3, y=4"
+      }
+    },
+    {
+      "id": "match-guard-example",
+      "file": "match_guard_example.py",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "음수\n영\n양의 짝수\n양의 홀수"
+      }
+    },
+    {
+      "id": "exhaustive-match-example",
+      "file": "exhaustive_match_example.py",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "RED -> GREEN\nYELLOW -> RED\nGREEN -> YELLOW"
+      }
+    },
+    {
+      "id": "exhaustive-match-runtime-only",
+      "file": "exhaustive_match_runtime_only.py",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "AssertionError"
+      }
+    },
+    {
+      "id": "single-pattern-check-example",
+      "file": "single_pattern_check_example.py",
+      "targets": [
+        "cells/single-pattern-check"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "받은 값 42\n실패"
+      }
+    },
+    {
+      "id": "anonymous-function-example",
+      "file": "anonymous_function_example.py",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['a', 'bb', 'ccc']"
+      }
+    },
+    {
+      "id": "anonymous-function-expression-only",
+      "file": "anonymous_function_expression_only.py",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "SyntaxError"
+      }
+    },
+    {
+      "id": "capture-by-value-example",
+      "file": "capture_by_value_example.py",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1100"
+      }
+    },
+    {
+      "id": "capture-by-value-late-binding",
+      "file": "capture_by_value_late_binding.py",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "facts": [
+        "python-late-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1200"
+      }
+    },
+    {
+      "id": "capture-by-reference-example",
+      "file": "capture_by_reference_example.py",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "capture-by-reference-without-nonlocal",
+      "file": "capture_by_reference_without_nonlocal.py",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "UnboundLocalError"
+      }
+    },
+    {
+      "id": "capture-in-loop-example",
+      "file": "capture_in_loop_example.py",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[1, 2, 3]"
+      }
+    },
+    {
+      "id": "capture-in-loop-late-binding",
+      "file": "capture_in_loop_late_binding.py",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "facts": [
+        "python-late-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[3, 3, 3]"
+      }
+    },
+    {
+      "id": "higher-order-function-example",
+      "file": "higher_order_function_example.py",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      }
+    },
+    {
+      "id": "return-closure-example",
+      "file": "return_closure_example.py",
+      "targets": [
+        "cells/return-closure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "15"
+      }
+    },
+    {
+      "id": "callable-reference-example",
+      "file": "callable_reference_example.py",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[1, 2, 3]\n['a->b', 'a->c']"
+      }
+    },
+    {
+      "id": "change-3-11-assert-never",
+      "file": "change_3_11_assert_never.py",
+      "targets": [
+        "changes/python-3-11-assert-never"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "정수"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "ImportError: cannot import name 'assert_never'"
+      }
+    },
+    {
+      "id": "change-3-11-assert-never-previous",
+      "file": "change_3_11_assert_never_previous.py",
+      "targets": [
+        "changes/python-3-11-assert-never"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "처리하지 않은 값: 'blue'"
+      }
+    },
+    {
+      "id": "style-python-no-lambda-assignment-good",
+      "file": "style_python_no_lambda_assignment_good.py",
+      "targets": [
+        "styles/python-no-lambda-assignment"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-python-no-lambda-assignment-bad",
+      "file": "style_python_no_lambda_assignment_bad.py",
+      "targets": [
+        "styles/python-no-lambda-assignment"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "E731"
+      }
+    },
+    {
+      "id": "style-python-none-comparison-good",
+      "file": "style_python_none_comparison_good.py",
+      "targets": [
+        "styles/python-none-comparison"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-python-none-comparison-bad",
+      "file": "style_python_none_comparison_bad.py",
+      "targets": [
+        "styles/python-none-comparison"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "E711"
+      }
+    },
+    {
+      "id": "style-python-isinstance-good",
+      "file": "style_python_isinstance_good.py",
+      "targets": [
+        "styles/python-isinstance"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-python-isinstance-bad",
+      "file": "style_python_isinstance_bad.py",
+      "targets": [
+        "styles/python-isinstance"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "E721"
+      }
+    },
+    {
+      "id": "style-python-blank-lines-good",
+      "file": "style_python_blank_lines_good.py",
+      "targets": [
+        "styles/python-blank-lines"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-python-blank-lines-bad",
+      "file": "style_python_blank_lines_bad.py",
+      "targets": [
+        "styles/python-blank-lines"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "E302"
+      }
+    },
+    {
+      "id": "style-python-indent-good",
+      "file": "style_python_indent_good.py",
+      "targets": [
+        "styles/python-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-python-indent-bad",
+      "file": "style_python_indent_bad.py",
+      "targets": [
+        "styles/python-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "E111"
+      }
+    }
+  ]
+}

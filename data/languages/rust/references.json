@@ -1,3 +1,634 @@
 {
-  "references": []
+  "references": [
+    {
+      "id": "rust-1-56-std",
+      "version": "1.56",
+      "kind": "documentation",
+      "title": "Rust 1.56.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.56.0/std/"
+    },
+    {
+      "id": "rust-1-56-release",
+      "version": "1.56",
+      "kind": "changes",
+      "title": "Announcing Rust 1.56.0",
+      "url": "https://blog.rust-lang.org/2021/10/21/Rust-1.56.0/"
+    },
+    {
+      "id": "rust-1-57-std",
+      "version": "1.57",
+      "kind": "documentation",
+      "title": "Rust 1.57.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.57.0/std/"
+    },
+    {
+      "id": "rust-1-57-release",
+      "version": "1.57",
+      "kind": "changes",
+      "title": "Announcing Rust 1.57.0",
+      "url": "https://blog.rust-lang.org/2021/12/02/Rust-1.57.0/"
+    },
+    {
+      "id": "rust-1-58-std",
+      "version": "1.58",
+      "kind": "documentation",
+      "title": "Rust 1.58.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.58.0/std/"
+    },
+    {
+      "id": "rust-1-58-release",
+      "version": "1.58",
+      "kind": "changes",
+      "title": "Announcing Rust 1.58.0",
+      "url": "https://blog.rust-lang.org/2022/01/13/Rust-1.58.0/"
+    },
+    {
+      "id": "rust-1-59-std",
+      "version": "1.59",
+      "kind": "documentation",
+      "title": "Rust 1.59.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.59.0/std/"
+    },
+    {
+      "id": "rust-1-59-release",
+      "version": "1.59",
+      "kind": "changes",
+      "title": "Announcing Rust 1.59.0",
+      "url": "https://blog.rust-lang.org/2022/02/24/Rust-1.59.0/"
+    },
+    {
+      "id": "rust-1-60-std",
+      "version": "1.60",
+      "kind": "documentation",
+      "title": "Rust 1.60.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.60.0/std/"
+    },
+    {
+      "id": "rust-1-60-release",
+      "version": "1.60",
+      "kind": "changes",
+      "title": "Announcing Rust 1.60.0",
+      "url": "https://blog.rust-lang.org/2022/04/07/Rust-1.60.0/"
+    },
+    {
+      "id": "rust-1-61-std",
+      "version": "1.61",
+      "kind": "documentation",
+      "title": "Rust 1.61.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.61.0/std/"
+    },
+    {
+      "id": "rust-1-61-release",
+      "version": "1.61",
+      "kind": "changes",
+      "title": "Announcing Rust 1.61.0",
+      "url": "https://blog.rust-lang.org/2022/05/19/Rust-1.61.0/"
+    },
+    {
+      "id": "rust-1-62-std",
+      "version": "1.62",
+      "kind": "documentation",
+      "title": "Rust 1.62.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.62.0/std/"
+    },
+    {
+      "id": "rust-1-62-release",
+      "version": "1.62",
+      "kind": "changes",
+      "title": "Announcing Rust 1.62.0",
+      "url": "https://blog.rust-lang.org/2022/06/30/Rust-1.62.0/"
+    },
+    {
+      "id": "rust-1-63-std",
+      "version": "1.63",
+      "kind": "documentation",
+      "title": "Rust 1.63.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.63.0/std/"
+    },
+    {
+      "id": "rust-1-63-release",
+      "version": "1.63",
+      "kind": "changes",
+      "title": "Announcing Rust 1.63.0",
+      "url": "https://blog.rust-lang.org/2022/08/11/Rust-1.63.0/"
+    },
+    {
+      "id": "rust-1-64-std",
+      "version": "1.64",
+      "kind": "documentation",
+      "title": "Rust 1.64.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.64.0/std/"
+    },
+    {
+      "id": "rust-1-64-release",
+      "version": "1.64",
+      "kind": "changes",
+      "title": "Announcing Rust 1.64.0",
+      "url": "https://blog.rust-lang.org/2022/09/22/Rust-1.64.0/"
+    },
+    {
+      "id": "rust-1-65-std",
+      "version": "1.65",
+      "kind": "documentation",
+      "title": "Rust 1.65.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.65.0/std/"
+    },
+    {
+      "id": "rust-1-65-release",
+      "version": "1.65",
+      "kind": "changes",
+      "title": "Announcing Rust 1.65.0",
+      "url": "https://blog.rust-lang.org/2022/11/03/Rust-1.65.0/"
+    },
+    {
+      "id": "rust-1-66-std",
+      "version": "1.66",
+      "kind": "documentation",
+      "title": "Rust 1.66.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.66.0/std/"
+    },
+    {
+      "id": "rust-1-66-release",
+      "version": "1.66",
+      "kind": "changes",
+      "title": "Announcing Rust 1.66.0",
+      "url": "https://blog.rust-lang.org/2022/12/15/Rust-1.66.0/"
+    },
+    {
+      "id": "rust-1-67-std",
+      "version": "1.67",
+      "kind": "documentation",
+      "title": "Rust 1.67.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.67.0/std/"
+    },
+    {
+      "id": "rust-1-67-release",
+      "version": "1.67",
+      "kind": "changes",
+      "title": "Announcing Rust 1.67.0",
+      "url": "https://blog.rust-lang.org/2023/01/26/Rust-1.67.0/"
+    },
+    {
+      "id": "rust-1-68-std",
+      "version": "1.68",
+      "kind": "documentation",
+      "title": "Rust 1.68.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.68.0/std/"
+    },
+    {
+      "id": "rust-1-68-release",
+      "version": "1.68",
+      "kind": "changes",
+      "title": "Announcing Rust 1.68.0",
+      "url": "https://blog.rust-lang.org/2023/03/09/Rust-1.68.0/"
+    },
+    {
+      "id": "rust-1-69-std",
+      "version": "1.69",
+      "kind": "documentation",
+      "title": "Rust 1.69.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.69.0/std/"
+    },
+    {
+      "id": "rust-1-69-release",
+      "version": "1.69",
+      "kind": "changes",
+      "title": "Announcing Rust 1.69.0",
+      "url": "https://blog.rust-lang.org/2023/04/20/Rust-1.69.0/"
+    },
+    {
+      "id": "rust-1-70-std",
+      "version": "1.70",
+      "kind": "documentation",
+      "title": "Rust 1.70.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.70.0/std/"
+    },
+    {
+      "id": "rust-1-70-release",
+      "version": "1.70",
+      "kind": "changes",
+      "title": "Announcing Rust 1.70.0",
+      "url": "https://blog.rust-lang.org/2023/06/01/Rust-1.70.0/"
+    },
+    {
+      "id": "rust-1-71-std",
+      "version": "1.71",
+      "kind": "documentation",
+      "title": "Rust 1.71.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.71.0/std/"
+    },
+    {
+      "id": "rust-1-71-release",
+      "version": "1.71",
+      "kind": "changes",
+      "title": "Announcing Rust 1.71.0",
+      "url": "https://blog.rust-lang.org/2023/07/13/Rust-1.71.0/"
+    },
+    {
+      "id": "rust-1-72-std",
+      "version": "1.72",
+      "kind": "documentation",
+      "title": "Rust 1.72.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.72.0/std/"
+    },
+    {
+      "id": "rust-1-72-release",
+      "version": "1.72",
+      "kind": "changes",
+      "title": "Announcing Rust 1.72.0",
+      "url": "https://blog.rust-lang.org/2023/08/24/Rust-1.72.0/"
+    },
+    {
+      "id": "rust-1-73-std",
+      "version": "1.73",
+      "kind": "documentation",
+      "title": "Rust 1.73.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.73.0/std/"
+    },
+    {
+      "id": "rust-1-73-release",
+      "version": "1.73",
+      "kind": "changes",
+      "title": "Announcing Rust 1.73.0",
+      "url": "https://blog.rust-lang.org/2023/10/05/Rust-1.73.0/"
+    },
+    {
+      "id": "rust-1-74-std",
+      "version": "1.74",
+      "kind": "documentation",
+      "title": "Rust 1.74.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.74.0/std/"
+    },
+    {
+      "id": "rust-1-74-release",
+      "version": "1.74",
+      "kind": "changes",
+      "title": "Announcing Rust 1.74.0",
+      "url": "https://blog.rust-lang.org/2023/11/16/Rust-1.74.0/"
+    },
+    {
+      "id": "rust-1-75-std",
+      "version": "1.75",
+      "kind": "documentation",
+      "title": "Rust 1.75.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.75.0/std/"
+    },
+    {
+      "id": "rust-1-75-release",
+      "version": "1.75",
+      "kind": "changes",
+      "title": "Announcing Rust 1.75.0",
+      "url": "https://blog.rust-lang.org/2023/12/28/Rust-1.75.0/"
+    },
+    {
+      "id": "rust-1-76-std",
+      "version": "1.76",
+      "kind": "documentation",
+      "title": "Rust 1.76.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.76.0/std/"
+    },
+    {
+      "id": "rust-1-76-release",
+      "version": "1.76",
+      "kind": "changes",
+      "title": "Announcing Rust 1.76.0",
+      "url": "https://blog.rust-lang.org/2024/02/08/Rust-1.76.0/"
+    },
+    {
+      "id": "rust-1-77-std",
+      "version": "1.77",
+      "kind": "documentation",
+      "title": "Rust 1.77.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.77.0/std/"
+    },
+    {
+      "id": "rust-1-77-release",
+      "version": "1.77",
+      "kind": "changes",
+      "title": "Announcing Rust 1.77.0",
+      "url": "https://blog.rust-lang.org/2024/03/21/Rust-1.77.0/"
+    },
+    {
+      "id": "rust-1-78-std",
+      "version": "1.78",
+      "kind": "documentation",
+      "title": "Rust 1.78.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.78.0/std/"
+    },
+    {
+      "id": "rust-1-78-release",
+      "version": "1.78",
+      "kind": "changes",
+      "title": "Announcing Rust 1.78.0",
+      "url": "https://blog.rust-lang.org/2024/05/02/Rust-1.78.0/"
+    },
+    {
+      "id": "rust-1-79-std",
+      "version": "1.79",
+      "kind": "documentation",
+      "title": "Rust 1.79.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.79.0/std/"
+    },
+    {
+      "id": "rust-1-79-release",
+      "version": "1.79",
+      "kind": "changes",
+      "title": "Announcing Rust 1.79.0",
+      "url": "https://blog.rust-lang.org/2024/06/13/Rust-1.79.0/"
+    },
+    {
+      "id": "rust-1-80-std",
+      "version": "1.80",
+      "kind": "documentation",
+      "title": "Rust 1.80.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.80.0/std/"
+    },
+    {
+      "id": "rust-1-80-release",
+      "version": "1.80",
+      "kind": "changes",
+      "title": "Announcing Rust 1.80.0",
+      "url": "https://blog.rust-lang.org/2024/07/25/Rust-1.80.0/"
+    },
+    {
+      "id": "rust-1-81-std",
+      "version": "1.81",
+      "kind": "documentation",
+      "title": "Rust 1.81.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.81.0/std/"
+    },
+    {
+      "id": "rust-1-81-release",
+      "version": "1.81",
+      "kind": "changes",
+      "title": "Announcing Rust 1.81.0",
+      "url": "https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/"
+    },
+    {
+      "id": "rust-1-82-std",
+      "version": "1.82",
+      "kind": "documentation",
+      "title": "Rust 1.82.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.82.0/std/"
+    },
+    {
+      "id": "rust-1-82-release",
+      "version": "1.82",
+      "kind": "changes",
+      "title": "Announcing Rust 1.82.0",
+      "url": "https://blog.rust-lang.org/2024/10/17/Rust-1.82.0/"
+    },
+    {
+      "id": "rust-1-83-std",
+      "version": "1.83",
+      "kind": "documentation",
+      "title": "Rust 1.83.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.83.0/std/"
+    },
+    {
+      "id": "rust-1-83-release",
+      "version": "1.83",
+      "kind": "changes",
+      "title": "Announcing Rust 1.83.0",
+      "url": "https://blog.rust-lang.org/2024/11/28/Rust-1.83.0/"
+    },
+    {
+      "id": "rust-1-84-std",
+      "version": "1.84",
+      "kind": "documentation",
+      "title": "Rust 1.84.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.84.0/std/"
+    },
+    {
+      "id": "rust-1-84-release",
+      "version": "1.84",
+      "kind": "changes",
+      "title": "Announcing Rust 1.84.0",
+      "url": "https://blog.rust-lang.org/2025/01/09/Rust-1.84.0/"
+    },
+    {
+      "id": "rust-1-85-std",
+      "version": "1.85",
+      "kind": "documentation",
+      "title": "Rust 1.85.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.85.0/std/"
+    },
+    {
+      "id": "rust-1-85-release",
+      "version": "1.85",
+      "kind": "changes",
+      "title": "Announcing Rust 1.85.0",
+      "url": "https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/"
+    },
+    {
+      "id": "rust-1-86-std",
+      "version": "1.86",
+      "kind": "documentation",
+      "title": "Rust 1.86.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.86.0/std/"
+    },
+    {
+      "id": "rust-1-86-release",
+      "version": "1.86",
+      "kind": "changes",
+      "title": "Announcing Rust 1.86.0",
+      "url": "https://blog.rust-lang.org/2025/04/03/Rust-1.86.0/"
+    },
+    {
+      "id": "rust-1-87-std",
+      "version": "1.87",
+      "kind": "documentation",
+      "title": "Rust 1.87.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.87.0/std/"
+    },
+    {
+      "id": "rust-1-87-release",
+      "version": "1.87",
+      "kind": "changes",
+      "title": "Announcing Rust 1.87.0",
+      "url": "https://blog.rust-lang.org/2025/05/15/Rust-1.87.0/"
+    },
+    {
+      "id": "rust-1-88-std",
+      "version": "1.88",
+      "kind": "documentation",
+      "title": "Rust 1.88.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.88.0/std/"
+    },
+    {
+      "id": "rust-1-88-release",
+      "version": "1.88",
+      "kind": "changes",
+      "title": "Announcing Rust 1.88.0",
+      "url": "https://blog.rust-lang.org/2025/06/26/Rust-1.88.0/"
+    },
+    {
+      "id": "rust-1-89-std",
+      "version": "1.89",
+      "kind": "documentation",
+      "title": "Rust 1.89.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.89.0/std/"
+    },
+    {
+      "id": "rust-1-89-release",
+      "version": "1.89",
+      "kind": "changes",
+      "title": "Announcing Rust 1.89.0",
+      "url": "https://blog.rust-lang.org/2025/08/07/Rust-1.89.0/"
+    },
+    {
+      "id": "rust-1-90-std",
+      "version": "1.90",
+      "kind": "documentation",
+      "title": "Rust 1.90.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.90.0/std/"
+    },
+    {
+      "id": "rust-1-90-release",
+      "version": "1.90",
+      "kind": "changes",
+      "title": "Announcing Rust 1.90.0",
+      "url": "https://blog.rust-lang.org/2025/09/18/Rust-1.90.0/"
+    },
+    {
+      "id": "rust-1-91-std",
+      "version": "1.91",
+      "kind": "documentation",
+      "title": "Rust 1.91.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.91.0/std/"
+    },
+    {
+      "id": "rust-1-91-release",
+      "version": "1.91",
+      "kind": "changes",
+      "title": "Announcing Rust 1.91.0",
+      "url": "https://blog.rust-lang.org/2025/10/30/Rust-1.91.0/"
+    },
+    {
+      "id": "rust-1-92-std",
+      "version": "1.92",
+      "kind": "documentation",
+      "title": "Rust 1.92.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.92.0/std/"
+    },
+    {
+      "id": "rust-1-92-release",
+      "version": "1.92",
+      "kind": "changes",
+      "title": "Announcing Rust 1.92.0",
+      "url": "https://blog.rust-lang.org/2025/12/11/Rust-1.92.0/"
+    },
+    {
+      "id": "rust-1-93-std",
+      "version": "1.93",
+      "kind": "documentation",
+      "title": "Rust 1.93.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.93.0/std/"
+    },
+    {
+      "id": "rust-1-93-release",
+      "version": "1.93",
+      "kind": "changes",
+      "title": "Announcing Rust 1.93.0",
+      "url": "https://blog.rust-lang.org/2026/01/22/Rust-1.93.0/"
+    },
+    {
+      "id": "rust-1-94-std",
+      "version": "1.94",
+      "kind": "documentation",
+      "title": "Rust 1.94.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.94.0/std/"
+    },
+    {
+      "id": "rust-1-94-release",
+      "version": "1.94",
+      "kind": "changes",
+      "title": "Announcing Rust 1.94.0",
+      "url": "https://blog.rust-lang.org/2026/03/05/Rust-1.94.0/"
+    },
+    {
+      "id": "rust-1-95-std",
+      "version": "1.95",
+      "kind": "documentation",
+      "title": "Rust 1.95.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.95.0/std/"
+    },
+    {
+      "id": "rust-1-95-release",
+      "version": "1.95",
+      "kind": "changes",
+      "title": "Announcing Rust 1.95.0",
+      "url": "https://blog.rust-lang.org/2026/04/16/Rust-1.95.0/"
+    },
+    {
+      "id": "rust-1-96-std",
+      "version": "1.96",
+      "kind": "documentation",
+      "title": "Rust 1.96.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.96.0/std/"
+    },
+    {
+      "id": "rust-1-96-release",
+      "version": "1.96",
+      "kind": "changes",
+      "title": "Announcing Rust 1.96.0",
+      "url": "https://blog.rust-lang.org/2026/05/28/Rust-1.96.0/"
+    },
+    {
+      "id": "rust-1-97-std",
+      "version": "1.97",
+      "kind": "documentation",
+      "title": "Rust 1.97.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.97.0/std/"
+    },
+    {
+      "id": "rust-1-97-release",
+      "version": "1.97",
+      "kind": "changes",
+      "title": "Announcing Rust 1.97.0",
+      "url": "https://blog.rust-lang.org/2026/07/09/Rust-1.97.0/"
+    },
+    {
+      "id": "rust-1-98-std",
+      "version": "1.98",
+      "kind": "documentation",
+      "title": "Rust 1.98.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.98.0/std/"
+    },
+    {
+      "id": "rust-1-98-release",
+      "version": "1.98",
+      "kind": "changes",
+      "title": "Announcing Rust 1.98.0",
+      "url": "https://blog.rust-lang.org/2026/08/20/Rust-1.98.0/"
+    },
+    {
+      "id": "rust-1-99-std",
+      "version": "1.99",
+      "kind": "documentation",
+      "title": "Rust 1.99.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.99.0/std/"
+    },
+    {
+      "id": "rust-1-99-release",
+      "version": "1.99",
+      "kind": "changes",
+      "title": "Announcing Rust 1.99.0",
+      "url": "https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/"
+    },
+    {
+      "id": "rust-1-100-std",
+      "version": "1.100",
+      "kind": "documentation",
+      "title": "Rust 1.100.0 표준 라이브러리 문서",
+      "url": "https://doc.rust-lang.org/1.100.0/std/"
+    },
+    {
+      "id": "rust-1-100-release",
+      "version": "1.100",
+      "kind": "changes",
+      "title": "Announcing Rust 1.100.0",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
+    }
+  ]
 }

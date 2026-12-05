@@ -1,0 +1,124 @@
+# 실행 검증
+
+언어 자료(언어별 칸, 버전별 변화, 코딩 스타일)의 검증 상태는 검증 스크립트의 실행 결과로만 정합니다. 사람이나 에이전트가 손으로 `verified`를 적지 않습니다. 이 문서는 검증 스크립트를 실행하는 방법과 검증 사례를 적는 방법을 설명합니다.
+
+## 한 번에 실행하기
+
+저장소 루트에서 다음 명령을 실행합니다. 네 언어(PHP·TypeScript·Rust·Python)의 모든 사례를 버전별 실행기로 돌리고, 자료마다 통과·실패·미실행과 이유를 보고합니다.
+
+```sh
+python3 tools/verify_examples.py
+```
+
+| 옵션 | 하는 일 |
+| --- | --- |
+| (없음) | 실행하고 보고만 합니다. 자료 파일은 바꾸지 않습니다 |
+| `--write` | 실행 결과를 자료의 `verification`과 `verification/results.json`에 기록합니다 |
+| `--check` | 실행하지 않고, 자료의 검증 상태가 `verification/results.json`의 마지막 결과와 같은지만 확인합니다. 실행기가 없어도 됩니다 |
+| `--language <언어>` | 그 언어만 실행합니다. 여러 번 쓸 수 있습니다. `--write`와 함께 쓰면 그 언어의 결과만 바꿉니다 |
+| `--offline` | 실행기를 내려받지 않습니다(`npx`·`uv python install`·`docker pull`을 하지 않음) |
+| `--jobs <수>` | 동시에 돌릴 실행 수. 기본값은 CPU 수입니다 |
+| `--json` | 보고를 JSON으로 출력합니다 |
+
+종료 코드는 다음과 같습니다.
+
+- `0`: 기대와 다른 결과가 없습니다. 실행기가 없어 미실행인 칸이 있어도 0입니다(미검증과 이유는 보고에 남습니다).
+- `1`: 기대와 다른 결과가 있거나, 자료의 예제가 검증 파일에 없거나, `--check`에서 불일치를 찾았습니다.
+- `2`: 사례 정의가 잘못돼 실행을 시작하지 못했습니다.
+
+자료를 바꾼 뒤에는 형식 검사, 실행 검증(`--write`), 테스트 순서로 실행합니다.
+
+```sh
+python3 tools/check_format.py
+python3 tools/verify_examples.py --write
+python3 -m unittest discover -s tests
+```
+
+## 판정 규칙
+
+검증 상태를 다는 자료 하나는 `verified`가 되려면 다음을 모두 만족해야 합니다.
+
+1. 그 자료를 대상으로 하는 검증 사례가 하나 이상 있습니다.
+2. 모든 사례가 필요한 모든 버전에서 실행됐고, 결과가 기대와 같습니다.
+3. 언어별 칸과 코딩 스타일은 자료의 예제(`example`, 대응 수준 `none`이면 `alternative.example`)가 그 자료의 검증 파일 중 하나에 그대로 들어 있습니다. 줄마다 앞뒤 공백은 무시하므로 들여쓰기 깊이는 달라도 됩니다.
+
+조건을 하나라도 못 지키면 `unverified`입니다. 이유는 `verification/results.json`에 남습니다. 기록할 때 `verified_with`에는 실제로 실행한 실행기와 버전(패치 버전까지)을, `checked_on`에는 실행한 날짜를 적습니다.
+
+### 버전별로 무엇을 확인하나
+
+| 사례 | 실행하는 버전과 기대 |
+| --- | --- |
+| `since` 없음 | 다루는 모든 버전에서 `expect`. 다루는 범위보다 오래된 문법(예: PHP 8.0의 `match`)은 이렇게 범위 안의 모든 버전에서 통과하는지만 봅니다 |
+| `since` 있음(새 문법·동작 변경) | 다루는 버전 중 `since`보다 앞선 버전과 **직전 버전**에서는 `before`, 나머지에서는 `expect`. 도입 버전이나 직전 버전이 다루는 범위 밖이면(예: Rust 1.56의 직전 1.55, PHP `match`의 도입 8.0과 직전 7.4) 그 버전도 따로 실행합니다. 직전 버전에서도 통과하는 잘못된 예제는 실패로 잡힙니다 |
+| `mode: style` | 버전과 무관한 스타일 도구를 한 번 실행합니다 |
+
+직전 버전은 `since`가 다루는 버전 목록 안이면 그 앞 항목, 아니면 부 버전에서 1을 뺀 값입니다. 부 버전이 0이면(예: `7.0`) 사례에 `previous`를 적습니다.
+
+## 검증 사례 적기
+
+사례는 언어마다 `verification/<언어>/cases.json`에 적고, 검증 파일은 같은 폴더에 둡니다.
+
+```json
+{
+  "id": "change-8-5-fcc-in-const-expr",
+  "file": "change-8-5-fcc-in-const-expr.php",
+  "targets": ["changes/php-8-5-fcc-in-const-expr"],
+  "expect": { "result": "pass", "stdout": "4" },
+  "since": "8.5",
+  "before": { "result": "fail", "output": "Constant expression contains invalid operations" }
+}
+```
+
+| 필드 | 필수 | 내용 |
+| --- | --- | --- |
+| `id` | 예 | 사례 식별자. 언어 안에서 유일합니다 |
+| `file` | 예 | 검증 파일 이름 |
+| `targets` | `facts`가 없을 때 | 검증하는 자료. `cells/<개념>`, `changes/<식별자>`, `styles/<식별자>` |
+| `facts` | 아니요 | 확인하는 [미확인] 사실의 식별자(`verification/facts.json`) |
+| `mode` | 아니요 | `run`(기본: 실행하고 출력 비교), `compile`(컴파일만), `style`(스타일 도구) |
+| `options` | 아니요 | 언어별 옵션. TypeScript `flags`(기본 `["--strict"]`), Rust `edition`(기본 `2021`)·`deny_warnings`, PHP 스타일 `standard`(기본 `PSR12`) |
+| `expect` | 예 | 기대 결과. `result`는 `pass`(경고 없이 통과)·`fail`(실패)·`warn`(경고와 함께 통과). `stdout`은 기대 출력, `output`은 진단에서 찾을 정규식(`warn`이면 필수) |
+| `since` | 아니요 | 도입·변경 버전. 적으면 `before`가 필요합니다 |
+| `before` | `since`가 있을 때 | `since` 전 버전의 기대 결과. 모양은 `expect`와 같습니다 |
+| `previous` | 아니요 | 직전 버전을 직접 지정합니다 |
+
+[미확인] 사실은 `verification/facts.json`에 적고, 그 사실을 확인하는 사례의 `facts`에 식별자를 넣습니다. 사실은 연결된 사례가 모두 기대대로 나오면 검증됨이 됩니다.
+
+## 실행기 찾기
+
+검증 스크립트는 실행기 위치를 코드에 적지 않고 다음 순서로 찾습니다. 앞에서 찾으면 뒤는 보지 않습니다. 어디서도 찾지 못한 버전의 칸은 미검증으로 남기고 이유를 보고합니다.
+
+| 언어 | 실행기 | 찾는 순서 |
+| --- | --- | --- |
+| PHP | `php` | 환경 변수 `LIBRARY_RUNTIME_PHP_8_4` → PATH의 `php8.4`·`php84` → `brew --prefix php@8.4` → PATH의 `php`(버전이 맞을 때) → docker 이미지 `php:8.4-cli` |
+| PHP 스타일 | PHP_CodeSniffer | `LIBRARY_PHPCS` → PATH의 `phpcs`. `PSR12` 표준으로 검사합니다 |
+| Python | `python` | `LIBRARY_RUNTIME_PYTHON_3_12` → `uv python find 3.12`(없으면 `uv python install 3.12`) → PATH의 `python3.12` |
+| Python 스타일 | pycodestyle | `LIBRARY_PYCODESTYLE` → PATH의 `pycodestyle` → `uvx pycodestyle` |
+| Rust | `rustc` | `LIBRARY_RUNTIME_RUST_1_64` → rustup에 설치된 `1.64` 도구 모음 |
+| Rust 스타일 | rustfmt | `LIBRARY_RUSTFMT` → rustup 도구 모음 중 가장 새 버전의 `rustfmt` |
+| TypeScript | `tsc` + `node` | `LIBRARY_RUNTIME_TYPESCRIPT_5_4`(tsc 경로) → `npx --package typescript@5.4`. node는 `LIBRARY_NODE` → PATH의 `node` |
+
+PHP는 `php.ini`를 읽지 않고(`-n`) 모든 경고를 표준 오류로 내보내게 실행합니다. TypeScript는 `--strict --target es2020`으로 컴파일하고 node로 실행합니다.
+
+Rust는 버전마다 도구 모음이 필요하고 자동으로 설치하지 않습니다. 하나에 수백 MB가 들므로, 공간이 넉넉한 곳에 `RUSTUP_HOME`을 따로 두고 설치할 수 있습니다.
+
+```sh
+rustup toolchain install 1.64 --profile minimal
+rustup component add rustfmt --toolchain 1.100
+```
+
+PHP_CodeSniffer는 Composer로 설치하고 `LIBRARY_PHPCS`에 실행 파일 경로를 넣거나 PATH에 둡니다.
+
+```sh
+composer global require squizlabs/php_codesniffer
+```
+
+## 결과 파일
+
+`verification/results.json`은 `--write`가 만든 마지막 실행 결과입니다. 손으로 고치지 않습니다.
+
+- `languages.<언어>.summary`: 검증됨·미검증·실패 수
+- `languages.<언어>.items[]`: 자료마다 상태, `verified_with` 또는 미검증 이유(`reasons`), 사례별로 기대대로 나온 버전(`matched`)과 기대와 다른 버전(`mismatched`)·실행하지 못한 버전(`missing`)
+- `facts[]`: [미확인] 사실마다 상태와 확인한 사례, 미검증 이유
+
+`python3 tools/verify_examples.py --check`와 테스트(`tests/test_verify_examples.py`)가 자료의 검증 상태와 이 파일이 맞는지 확인합니다.

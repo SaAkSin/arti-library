@@ -13,12 +13,925 @@
         "switch는 엄격 비교(===)로 견주고, break나 return이 없으면 다음 case로 이어서 실행합니다."
       ],
       "verification": {
-        "status": "unverified"
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
       },
       "sources": [
         {
           "title": "TypeScript Handbook: Narrowing",
           "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "TypeScript Handbook: Exhaustiveness checking",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking"
+        }
+      ]
+    },
+    {
+      "concept": "structural-match",
+      "correspondence": "none",
+      "introduced": null,
+      "previous": null,
+      "alternative": {
+        "description": "구조 패턴 문법이 없습니다. 유니언의 각 모양에 구분 필드(kind)를 두고, switch로 그 값을 비교해 타입을 좁힌 뒤 속성을 읽습니다.",
+        "example": "type Shape =\n  | { kind: \"circle\"; radius: number }\n  | { kind: \"rect\"; width: number; height: number };\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case \"circle\":\n      return Math.PI * shape.radius ** 2;\n    case \"rect\":\n      return shape.width * shape.height;\n  }\n}"
+      },
+      "differences": [
+        "좁히기 전에는 한쪽 모양에만 있는 속성을 읽을 수 없습니다. 구분 필드 비교가 패턴 역할을 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Discriminated unions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions"
+        }
+      ]
+    },
+    {
+      "concept": "match-guard",
+      "correspondence": "none",
+      "introduced": null,
+      "previous": null,
+      "alternative": {
+        "description": "경우에 조건을 붙이는 문법이 없습니다. if와 else if를 차례로 적어 처음 참인 조건의 길을 고릅니다.",
+        "example": "function label(n: number): string {\n  if (n === 0) {\n    return \"영\";\n  } else if (n < 0) {\n    return \"음수\";\n  } else if (n % 2 === 0) {\n    return \"양의 짝수\";\n  }\n  return \"양의 홀수\";\n}"
+      },
+      "differences": [],
+      "notes": [
+        "switch (true)의 case에 조건을 적을 수도 있습니다. 5.3부터는 그 case 안에서 타입이 좁혀집니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "TypeScript 5.3 릴리스 노트: switch (true) Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#switch-true-narrowing"
+        }
+      ]
+    },
+    {
+      "concept": "exhaustive-match",
+      "correspondence": "none",
+      "introduced": null,
+      "previous": null,
+      "alternative": {
+        "description": "전용 문법이 없습니다. default에서 남은 값을 never 타입 변수에 담으면, 빠진 경우가 있을 때 그 값이 never가 아니어서 컴파일 오류가 납니다.",
+        "example": "type Light = \"red\" | \"yellow\" | \"green\";\n\nfunction next(light: Light): Light {\n  switch (light) {\n    case \"red\":\n      return \"green\";\n    case \"green\":\n      return \"yellow\";\n    case \"yellow\":\n      return \"red\";\n    default: {\n      const unreachable: never = light;\n      return unreachable;\n    }\n  }\n}"
+      },
+      "differences": [
+        "컴파일러가 알려 주는 것은 never 대입 오류입니다. 빠진 경우의 이름은 오류 문구의 타입에서 읽습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Exhaustiveness checking",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking"
+        }
+      ]
+    },
+    {
+      "concept": "single-pattern-check",
+      "correspondence": "none",
+      "introduced": null,
+      "previous": null,
+      "alternative": {
+        "description": "한 패턴만 확인하는 문법이 없습니다. if로 구분 필드를 확인해 타입을 좁힌 뒤 그 모양의 속성을 읽습니다.",
+        "example": "type Result = { ok: true; value: number } | { ok: false; error: string };\n\nfunction show(result: Result): string {\n  if (result.ok) {\n    return `받은 값 ${result.value}`;\n  }\n  return `실패: ${result.error}`;\n}"
+      },
+      "differences": [
+        "좁히지 않고 한쪽 모양의 속성을 읽으면 컴파일 오류가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Discriminated unions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions"
+        }
+      ]
+    },
+    {
+      "concept": "anonymous-function",
+      "correspondence": "same",
+      "syntax": "(매개변수: 타입): 반환타입 => 식\nfunction (매개변수) { 본문 }",
+      "example": "const double = (x: number): number => x * 2;\nconsole.log([1, 2, 3].map((n) => double(n)).join(\",\")); // 2,4,6",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        }
+      ]
+    },
+    {
+      "concept": "capture-by-value",
+      "correspondence": "none",
+      "introduced": null,
+      "previous": null,
+      "alternative": {
+        "description": "만들 때의 값을 붙잡는 문법이 없습니다. 값을 함수 인자로 넘겨 새 변수에 담고, 그 변수를 붙잡는 함수를 돌려받습니다.",
+        "example": "function makeWithTax(rate: number) {\n  return (price: number): number => price + (price * rate) / 100;\n}\n\nlet rate = 10;\nconst withTax = makeWithTax(rate);\nrate = 20;\nconsole.log(withTax(1000)); // 1100"
+      },
+      "differences": [
+        "클로저는 변수 자체를 붙잡아 호출할 때의 값을 읽습니다. 바깥 rate를 바로 읽으면 1200이 나옵니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Variable Declarations",
+          "url": "https://www.typescriptlang.org/docs/handbook/variable-declarations.html"
+        }
+      ]
+    },
+    {
+      "concept": "capture-by-reference",
+      "correspondence": "same",
+      "syntax": "let 변수 = 값;\nconst 함수 = () => { 변수 += 1; };",
+      "example": "let count = 0;\nconst increment = (): void => {\n  count += 1;\n};\nincrement();\nincrement();\nconsole.log(count); // 2",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "5.4부터 마지막 대입 뒤에 만든 클로저 안에서는 바깥에서 좁힌 타입이 그대로 유지됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Variable Declarations",
+          "url": "https://www.typescriptlang.org/docs/handbook/variable-declarations.html"
+        }
+      ]
+    },
+    {
+      "concept": "capture-in-loop",
+      "correspondence": "similar",
+      "syntax": "for (let 값 = 처음; 조건; 증감) { 목록.push(() => 값); }",
+      "example": "const printers: Array<() => number> = [];\nfor (let n = 1; n <= 3; n++) {\n  printers.push(() => n);\n}\nconsole.log(printers.map((p) => p()).join(\",\")); // 1,2,3",
+      "introduced": "1.4",
+      "previous": null,
+      "differences": [
+        "var로 선언한 반복 변수는 반복 전체가 한 변수를 나눠 써서 모든 함수가 반복이 끝난 뒤의 값을 봅니다. let은 반복마다 새 변수를 만듭니다."
+      ],
+      "notes": [
+        "ES5로 내보낼 때 반복 안에서 붙잡은 let은 1.8부터 쓸 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Variable Declarations",
+          "url": "https://www.typescriptlang.org/docs/handbook/variable-declarations.html"
+        },
+        {
+          "title": "TypeScript 1.4 릴리스 노트: let declarations",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html"
+        },
+        {
+          "title": "TypeScript 1.8 릴리스 노트: Allow captured let/const in loops",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html"
+        }
+      ]
+    },
+    {
+      "concept": "higher-order-function",
+      "correspondence": "same",
+      "syntax": "function 이름(f: (입력: 타입) => 반환타입) { f(값); }",
+      "example": "function applyTwice(f: (n: number) => number, x: number): number {\n  return f(f(x));\n}\n\nconsole.log(applyTwice((n) => n + 3, 1)); // 7",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "5.5부터 filter에 넘긴 화살표 함수에서 타입 술어를 추론해, 걸러진 배열의 타입이 좁혀집니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        }
+      ]
+    },
+    {
+      "concept": "return-closure",
+      "correspondence": "same",
+      "syntax": "function 이름(값: 타입): (x: 타입) => 반환타입 { return (x) => ...; }",
+      "example": "function multiplier(factor: number): (x: number) => number {\n  return (x) => x * factor;\n}\n\nconst triple = multiplier(3);\nconsole.log(triple(5)); // 15",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        }
+      ]
+    },
+    {
+      "concept": "callable-reference",
+      "correspondence": "similar",
+      "syntax": "함수이름\n(x) => 객체.메서드(x)",
+      "example": "function lengthOf(text: string): number {\n  return text.length;\n}\n\nconsole.log([\"a\", \"bb\", \"ccc\"].map(lengthOf).join(\",\")); // 1,2,3",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "메서드를 값으로 넘기면 this가 떨어집니다. 객체.메서드 대신 (x) => 객체.메서드(x)나 객체.메서드.bind(객체)를 넘깁니다.",
+        "map은 값과 함께 인덱스를 둘째 인자로 넘깁니다. [\"1\", \"2\", \"3\"].map(parseInt)는 [1, NaN, NaN]입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "22.14.0"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: More on Functions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        {
+          "title": "TypeScript Handbook: Classes - this at Runtime",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#this-at-runtime-in-classes"
         }
       ]
     }

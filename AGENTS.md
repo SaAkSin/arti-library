@@ -24,6 +24,16 @@ python3 tools/check_format.py
 python3 -m unittest discover -s tests
 ```
 
+## 실행 검증
+
+언어 자료의 검증 상태는 검증 스크립트의 실행 결과로만 정합니다. 손으로 `verified`를 적지 않습니다. 언어 자료나 `verification/`의 검증 사례를 바꿨다면 버전별 실행기로 다시 실행해 결과를 기록합니다.
+
+```sh
+python3 tools/verify_examples.py --write
+```
+
+실행기를 찾는 방법, 사례를 적는 형식과 판정 규칙은 [실행 검증](docs/verification.md)에 있습니다. 실행기 없이 자료가 마지막 실행 결과와 같은지만 볼 때는 `python3 tools/verify_examples.py --check`를 씁니다.
+
 ## 프로젝트 문서 찾기
 
 - [프로젝트 안내 문서](docs/README.md): 형식과 운영 방법을 찾는 첫 목록

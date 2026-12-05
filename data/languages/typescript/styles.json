@@ -1,3 +1,349 @@
 {
-  "styles": []
+  "styles": [
+    {
+      "id": "ts-strict-no-implicit-any",
+      "rule": "strict를 켜고, 타입을 알 수 없어 암시적으로 any가 되는 매개변수를 두지 않습니다.",
+      "example": "function double(x: number): number {\n  return x * 2;\n}\n\nconsole.log(double(2));",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TSConfig Reference: noImplicitAny",
+          "url": "https://www.typescriptlang.org/tsconfig/#noImplicitAny"
+        },
+        {
+          "title": "TSConfig Reference: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ]
+    },
+    {
+      "id": "ts-strict-null-checks",
+      "rule": "null이나 undefined일 수 있는 값은 확인한 뒤 씁니다.",
+      "example": "function size(text: string | null): number {\n  return text === null ? 0 : text.length;\n}\n\nconsole.log(size(null));",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TSConfig Reference: strictNullChecks",
+          "url": "https://www.typescriptlang.org/tsconfig/#strictNullChecks"
+        },
+        {
+          "title": "TSConfig Reference: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ]
+    },
+    {
+      "id": "ts-unknown-in-catch",
+      "rule": "catch로 받은 오류는 unknown으로 보고, 좁힌 뒤에 속성을 읽습니다.",
+      "example": "try {\n  JSON.parse(\"{\");\n} catch (error) {\n  if (error instanceof Error) {\n    console.log(error.message);\n  }\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TSConfig Reference: useUnknownInCatchVariables",
+          "url": "https://www.typescriptlang.org/tsconfig/#useUnknownInCatchVariables"
+        },
+        {
+          "title": "TSConfig Reference: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ]
+    },
+    {
+      "id": "ts-no-fallthrough",
+      "rule": "switch의 case는 break나 return으로 끝내 다음 case로 이어지지 않게 합니다.",
+      "example": "function label(code: number): string {\n  let text = \"other\";\n  switch (code) {\n    case 200:\n      text = \"ok\";\n      break;\n    case 404:\n      text = \"missing\";\n      break;\n  }\n  return text;\n}\n\nconsole.log(label(200));",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TSConfig Reference: noFallthroughCasesInSwitch",
+          "url": "https://www.typescriptlang.org/tsconfig/#noFallthroughCasesInSwitch"
+        },
+        {
+          "title": "TSConfig Reference: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ]
+    },
+    {
+      "id": "ts-no-implicit-returns",
+      "rule": "값을 돌려주는 함수는 모든 경로에서 return합니다.",
+      "example": "function sign(n: number): string {\n  if (n < 0) {\n    return \"음수\";\n  }\n  return \"0 이상\";\n}\n\nconsole.log(sign(1));",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "TSConfig Reference: noImplicitReturns",
+          "url": "https://www.typescriptlang.org/tsconfig/#noImplicitReturns"
+        },
+        {
+          "title": "TSConfig Reference: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ]
+    }
+  ]
 }

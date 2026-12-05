@@ -1,0 +1,250 @@
+"""실행 검증 스크립트(tools/verify_examples.py)의 테스트.
+
+실제 실행기 대신 가짜 실행기로 사례를 돌려, 버전별 판정·직전 버전 확인·미실행 이유·기록과 일치 확인을 본다.
+마지막 두 테스트는 저장소의 실제 사례 정의와 자료가 마지막 실행 결과와 맞는지 확인한다(실행기는 쓰지 않음).
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import verify_examples as ve  # noqa: E402
+
+
+class FakeExecutor(ve.Executor):
+    """검증 파일 내용(JSON)에 적힌 버전별 결과를 돌려주는 가짜 실행기.
+
+    파일 내용 예: {"*": [0, "ok", ""], "1.1": [1, "", "error"], "missing": ["1.3"]}
+    값은 [종료 코드, 표준 출력, 진단]이다. 맨 앞의 // 줄(자료 예제)은 무시한다.
+    """
+
+    language = "toy"
+
+    def __init__(self) -> None:
+        super().__init__(offline=True)
+        self.calls: List[Optional[str]] = []
+
+    def execute(self, mode: str, version: Optional[str], source: Path, workdir: Path, options: Dict[str, Any]) -> ve.Outcome:
+        self.calls.append(version)
+        lines = [line for line in source.read_text(encoding="utf-8").splitlines() if not line.startswith("//")]
+        table = json.loads("\n".join(lines))
+        if version in table.get("missing", []):
+            return ve.Outcome(exit_code=None, missing_reason=f"toy {version} 실행기 없음")
+        exit_code, stdout, diagnostics = table.get(version or "tool", table["*"])
+        return ve.Outcome(exit_code=exit_code, stdout=stdout, diagnostics=diagnostics, runtimes=[("toy", f"{version or '0'}.0")])
+
+
+class ToyRepository:
+    """언어 항목 하나(toy)만 있는 임시 저장소."""
+
+    def __init__(self, root: Path, versions: List[str]) -> None:
+        self.root = root
+        files = {kind: f"data/toy/{kind}.json" for kind in ("cells", "changes", "styles", "references")}
+        self.write("library.json", {"format_version": "1.0", "areas": "data/areas.json", "categories": "data/categories.json",
+                                    "concepts": "data/concepts.json", "items": {"toy": files}})
+        self.write("data/categories.json", {"categories": [{"id": "language", "name": "언어", "items": [
+            {"id": "toy", "name": "Toy", "versions": versions}]}]})
+        self.write("data/toy/cells.json", {"cells": [{
+            "concept": "value-match", "correspondence": "same", "syntax": "match", "example": "match x {}",
+            "introduced": "1.0", "previous": None, "differences": [], "verification": {"status": "unverified"},
+            "sources": [{"title": "t", "url": "https://example.com"}]}]})
+        self.write("data/toy/changes.json", {"changes": [{
+            "id": "toy-1-2-feature", "name": "기능", "version": "1.2", "kind": "added", "concept": "value-match",
+            "verification": {"status": "unverified"}}]})
+        self.write("data/toy/styles.json", {"styles": []})
+        self.write("data/toy/references.json", {"references": []})
+        self.write("verification/facts.json", {"facts": [{"id": "toy-fact", "language": "toy", "statement": "사실", "origin": "issue"}]})
+        self.cases: List[Dict[str, Any]] = []
+
+    def write(self, rel: str, data: Any) -> None:
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def read(self, rel: str) -> Any:
+        return json.loads((self.root / rel).read_text(encoding="utf-8"))
+
+    def add_case(self, case_id: str, table: Dict[str, Any], prefix: str = "// match x {}\n", **fields: Any) -> None:
+        name = f"{case_id}.toy"
+        path = self.root / "verification" / "toy" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(prefix + json.dumps(table), encoding="utf-8")
+        entry = {"id": case_id, "file": name}
+        entry.update(fields)
+        self.cases.append(entry)
+        self.write("verification/toy/cases.json", {"cases": self.cases})
+
+    def verify(self) -> Dict[str, Any]:
+        self.executor = FakeExecutor()
+        _, report = ve.verify(self.root, None, {"toy": self.executor}, jobs=2)
+        return report
+
+    @staticmethod
+    def item(report: Dict[str, Any], target: str) -> Dict[str, Any]:
+        return next(item for item in report["languages"]["toy"]["items"] if item["target"] == target)
+
+
+PASS = {"*": [0, "ok", ""]}
+
+
+class VerifyExamplesTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = ToyRepository(Path(self.temp.name), ["1.1", "1.2", "1.3"])
+        self.repo.add_case("cell-example", PASS, targets=["cells/value-match"], expect={"result": "pass", "stdout": "ok"})
+
+    def test_previous_version(self) -> None:
+        self.assertEqual(ve.previous_version("1.65", ["1.56", "1.100"]), "1.64")
+        self.assertEqual(ve.previous_version("8.5", ["8.2", "8.3", "8.4", "8.5"]), "8.4")
+        self.assertEqual(ve.previous_version("3.11", ["3.11", "3.12"]), "3.10")
+        self.assertIsNone(ve.previous_version("7.0", ["7.0"]))
+
+    def test_all_versions_pass_marks_verified(self) -> None:
+        report = self.repo.verify()
+        item = self.repo.item(report, "cells/value-match")
+        self.assertEqual(item["status"], "verified")
+        self.assertEqual([entry["version"] for entry in item["verified_with"]], ["1.1.0", "1.2.0", "1.3.0"])
+        self.assertEqual(item["outcome"], "pass")
+        output = io.StringIO()
+        ve.print_report(report, output)
+        self.assertIn("통과   cells/value-match", output.getvalue())
+        self.assertFalse(ve.has_failures(report))
+
+    def test_introduced_version_passes_and_previous_fails(self) -> None:
+        self.repo.add_case("change", {"*": [0, "", ""], "1.1": [1, "", "unknown syntax"]}, targets=["changes/toy-1-2-feature"],
+                           expect={"result": "pass"}, since="1.2", before={"result": "fail", "output": "unknown syntax"})
+        report = self.repo.verify()
+        self.assertEqual(self.repo.item(report, "changes/toy-1-2-feature")["status"], "verified")
+
+    def test_example_passing_on_previous_version_is_failure(self) -> None:
+        """도입 버전 전에도 통과하는 잘못된 예제는 실패로 잡는다(REQ-006)."""
+        self.repo.add_case("change", PASS, targets=["changes/toy-1-2-feature"],
+                           expect={"result": "pass"}, since="1.2", before={"result": "fail"})
+        report = self.repo.verify()
+        item = self.repo.item(report, "changes/toy-1-2-feature")
+        self.assertEqual(item["status"], "unverified")
+        self.assertIn("change 1.1: 기대: 실패, 실제: 통과", item["reasons"])
+        self.assertEqual(item["outcome"], "fail")
+        self.assertTrue(ve.has_failures(report))
+
+    def test_previous_version_outside_covered_range_is_run(self) -> None:
+        self.repo = ToyRepository(Path(self.temp.name), ["1.2", "1.3"])
+        self.repo.add_case("cell-example", PASS, targets=["cells/value-match"], expect={"result": "pass"})
+        self.repo.add_case("change", PASS, targets=["changes/toy-1-2-feature"],
+                           expect={"result": "pass"}, since="1.2", before={"result": "fail"})
+        report = self.repo.verify()
+        self.assertIn("1.1", self.repo.executor.calls)
+        self.assertEqual(self.repo.executor.calls.count("1.2"), 2)  # 사례 cell-example과 change
+        self.assertIn("change 1.1: 기대: 실패, 실제: 통과", self.repo.item(report, "changes/toy-1-2-feature")["reasons"])
+
+    def test_introduced_version_outside_covered_range_is_run(self) -> None:
+        self.repo = ToyRepository(Path(self.temp.name), ["1.2", "1.3"])
+        self.repo.add_case("cell-example", {"*": [0, "", ""], "1.0": [1, "", "unknown"], "1.1": [1, "", "regressed"]},
+                           targets=["cells/value-match"], expect={"result": "pass"}, since="1.1", previous="1.0", before={"result": "fail"})
+        report = self.repo.verify()
+        self.assertEqual(sorted(self.repo.executor.calls), ["1.0", "1.1", "1.2", "1.3"])
+        self.assertIn("cell-example 1.1: 기대: 통과, 실제: 실패(종료 코드 1)", self.repo.item(report, "cells/value-match")["reasons"])
+
+    def test_failure_with_wrong_message_is_mismatch(self) -> None:
+        self.repo.add_case("change", {"*": [0, "", ""], "1.1": [1, "", "other error"]}, targets=["changes/toy-1-2-feature"],
+                           expect={"result": "pass"}, since="1.2", before={"result": "fail", "output": "unknown syntax"})
+        item = self.repo.item(self.repo.verify(), "changes/toy-1-2-feature")
+        self.assertEqual(item["status"], "unverified")
+        self.assertIn("기대한 오류 문구가 없음", item["reasons"][0])
+
+    def test_missing_runtime_is_unverified_with_reason_not_failure(self) -> None:
+        self.repo.cases.clear()
+        self.repo.add_case("cell-example", {"*": [0, "ok", ""], "missing": ["1.3"]}, targets=["cells/value-match"], expect={"result": "pass"})
+        report = self.repo.verify()
+        item = self.repo.item(report, "cells/value-match")
+        self.assertEqual(item["status"], "unverified")
+        self.assertEqual(item["reasons"], ["cell-example 1.3: toy 1.3 실행기 없음"])
+        self.assertEqual(item["outcome"], "not-run")
+        self.assertFalse(ve.has_failures(report))
+
+    def test_target_without_case_is_unverified(self) -> None:
+        item = self.repo.item(self.repo.verify(), "changes/toy-1-2-feature")
+        self.assertEqual(item["status"], "unverified")
+        self.assertEqual(item["reasons"], ["검증 사례 없음"])
+        self.assertEqual(item["outcome"], "no-case")
+
+    def test_output_mismatch_and_warning(self) -> None:
+        self.repo.cases.clear()
+        self.repo.add_case("cell-example", {"*": [0, "다른 값", ""]}, targets=["cells/value-match"], expect={"result": "pass", "stdout": "ok"})
+        self.repo.add_case("warn", {"*": [0, "", "Deprecated: old"]}, targets=["cells/value-match"], expect={"result": "warn", "output": "Deprecated"})
+        item = self.repo.item(self.repo.verify(), "cells/value-match")
+        self.assertEqual(item["status"], "unverified")
+        self.assertTrue(all("cell-example" in reason for reason in item["reasons"]))
+        self.assertIn("출력이 기대와 다름", item["reasons"][0])
+
+    def test_example_must_be_in_verification_file(self) -> None:
+        self.repo.cases.clear()
+        self.repo.add_case("cell-example", PASS, prefix="// 다른 코드\n", targets=["cells/value-match"], expect={"result": "pass"})
+        report = self.repo.verify()
+        item = self.repo.item(report, "cells/value-match")
+        self.assertEqual(item["status"], "unverified")
+        self.assertIn("자료의 예제가 검증 파일에 없음(예제와 검증 코드가 다름)", item["reasons"])
+        self.assertTrue(ve.has_failures(report))
+
+    def test_fact_status_follows_cases(self) -> None:
+        self.repo.add_case("fact-case", {"*": [1, "", "boom"]}, facts=["toy-fact"], expect={"result": "pass"})
+        fact = self.repo.verify()["facts"][0]
+        self.assertEqual(fact["status"], "unverified")
+        self.assertTrue(fact["reasons"])
+
+    def test_definition_errors(self) -> None:
+        self.repo.add_case("bad-target", PASS, targets=["cells/no-such-concept"], expect={"result": "pass"})
+        with self.assertRaises(ve.DefinitionError):
+            self.repo.verify()
+        self.repo.cases.pop()
+        self.repo.add_case("no-before", PASS, targets=["changes/toy-1-2-feature"], expect={"result": "pass"}, since="1.2")
+        with self.assertRaises(ve.DefinitionError):
+            self.repo.verify()
+
+    def test_write_then_check_detects_hand_edit(self) -> None:
+        library, report = ve.verify(self.repo.root, None, {"toy": FakeExecutor()}, jobs=1)
+        ve.write_results(library, report, "2026-12-05")
+        cell = self.repo.read("data/toy/cells.json")["cells"][0]
+        self.assertEqual(cell["verification"]["status"], "verified")
+        self.assertEqual(cell["verification"]["checked_on"], "2026-12-05")
+        self.assertEqual(self.repo.read("data/toy/changes.json")["changes"][0]["verification"], {"status": "unverified"})
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+
+        changes = self.repo.read("data/toy/changes.json")
+        changes["changes"][0]["verification"] = {"status": "verified", "verified_with": [{"runtime": "toy", "version": "1.2"}]}
+        self.repo.write("data/toy/changes.json", changes)
+        problems = ve.check_consistency(ve.load_library(self.repo.root))
+        self.assertEqual(problems, ["toy changes/toy-1-2-feature: 자료의 검증 상태가 마지막 실행 결과와 다릅니다"])
+
+
+class RepositoryVerificationTest(unittest.TestCase):
+    def test_repository_case_definitions_cover_every_target(self) -> None:
+        library = ve.load_library(REPO_ROOT)
+        cases = ve.load_cases(REPO_ROOT, library, ve.load_facts(REPO_ROOT))
+        for language in library.versions:
+            covered = {target for case in cases[language] for target in case.targets}
+            for target in library.targets(language):
+                with self.subTest(language=language, target=target):
+                    self.assertIn(target, covered)
+
+    def test_repository_data_matches_last_run(self) -> None:
+        """자료의 검증 상태가 verification/results.json의 마지막 실행 결과와 같다(REQ-008)."""
+        self.assertEqual(ve.check_consistency(ve.load_library(REPO_ROOT)), [])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(ve.main(["--root", str(REPO_ROOT), "--check"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

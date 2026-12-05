@@ -1,3 +1,129 @@
 {
-  "styles": []
+  "styles": [
+    {
+      "id": "php-elseif",
+      "rule": "else if 대신 한 단어 elseif를 씁니다.",
+      "example": "if ($score >= 90) {\n    $grade = 'A';\n} elseif ($score >= 80) {\n    $grade = 'B';\n} else {\n    $grade = 'C';\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "3.13.6"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/"
+        },
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/"
+        }
+      ]
+    },
+    {
+      "id": "php-closure-spacing",
+      "rule": "익명 함수는 function 뒤, use 앞뒤, 여는 중괄호 앞에 공백을 하나씩 둡니다.",
+      "example": "$withTax = function (int $price) use ($rate): int {\n    return $price + intdiv($price * $rate, 100);\n};",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "3.13.6"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/"
+        },
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/"
+        }
+      ]
+    },
+    {
+      "id": "php-control-braces",
+      "rule": "if·foreach 같은 제어 구조의 본문은 한 줄이어도 중괄호로 감쌉니다.",
+      "example": "if ($n < 0) {\n    echo '음수';\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "3.13.6"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/"
+        },
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/"
+        }
+      ]
+    },
+    {
+      "id": "php-lowercase-constants",
+      "rule": "true·false·null은 소문자로 씁니다.",
+      "example": "$found = false;\n$value = null;\nif ($found === true) {\n    echo $value;\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "3.13.6"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/"
+        },
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/"
+        }
+      ]
+    },
+    {
+      "id": "php-indent-spaces",
+      "rule": "들여쓰기는 탭이 아니라 공백 4칸입니다.",
+      "example": "function label(int $code): string\n{\n    return match ($code) {\n        200 => 'ok',\n        default => 'other',\n    };\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "3.13.6"
+          }
+        ],
+        "checked_on": "2026-12-05"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/"
+        },
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,76 @@
+{
+  "facts": [
+    {
+      "id": "php-match-strict",
+      "language": "php",
+      "statement": "match(8.0)는 값을 엄격 비교(===)로 견준다",
+      "origin": "issue"
+    },
+    {
+      "id": "php-match-no-destructuring",
+      "language": "php",
+      "statement": "match는 갈래에서 값을 분해해 이름에 담지 않고 값끼리만 비교한다",
+      "origin": "issue"
+    },
+    {
+      "id": "php-use-by-reference",
+      "language": "php",
+      "statement": "use (&$x)로 붙잡은 변수는 함수 안에서 바꾸면 바깥 변수도 바뀐다",
+      "origin": "issue"
+    },
+    {
+      "id": "php-arrow-fn-by-value",
+      "language": "php",
+      "statement": "fn 화살표 함수는 바깥 변수를 만들 때의 값으로 붙잡는다(이미 확인한 사실의 재검증)",
+      "origin": "confirmed"
+    },
+    {
+      "id": "python-match-structural",
+      "language": "python",
+      "statement": "match(3.10)는 구조 패턴 매칭으로 시퀀스·매핑·클래스의 모양을 풀어 이름에 담는다",
+      "origin": "issue"
+    },
+    {
+      "id": "python-late-binding",
+      "language": "python",
+      "statement": "클로저는 변수를 붙잡아 호출할 때의 값을 읽는다(늦은 바인딩, 이미 확인한 사실의 재검증)",
+      "origin": "confirmed"
+    },
+    {
+      "id": "rust-match-exhaustive",
+      "language": "rust",
+      "statement": "match에서 빠진 경우가 있으면 컴파일 오류가 난다",
+      "origin": "issue"
+    },
+    {
+      "id": "rust-closure-capture-modes",
+      "language": "rust",
+      "statement": "클로저는 기본으로 바깥 변수를 빌리고, move를 붙이면 값을 옮겨 담는다",
+      "origin": "issue"
+    },
+    {
+      "id": "rust-fn-traits",
+      "language": "rust",
+      "statement": "클로저는 하는 일에 따라 Fn·FnMut·FnOnce로 나뉘고, 받는 쪽이 고른 트레이트에 맞지 않으면 컴파일 오류가 난다",
+      "origin": "issue"
+    },
+    {
+      "id": "typescript-no-match-syntax",
+      "language": "typescript",
+      "statement": "값 분기 전용 문법(match)이 없고 switch와 타입 좁히기로 대신한다",
+      "origin": "issue"
+    },
+    {
+      "id": "typescript-closure-variable-reference",
+      "language": "typescript",
+      "statement": "클로저는 변수 자체를 붙잡아 호출할 때의 값을 읽는다",
+      "origin": "issue"
+    },
+    {
+      "id": "typescript-loop-let-binding",
+      "language": "typescript",
+      "statement": "for 반복의 let 변수는 반복마다 새로 만들어져 각 클로저가 그 반복의 값을 기억한다",
+      "origin": "issue"
+    }
+  ]
+}

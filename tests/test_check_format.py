@@ -134,17 +134,28 @@ class SampleTest(CheckFormatTestCase):
         self.assertIn("형식 검사 통과", result.stdout)
 
     def test_sample_scope(self) -> None:
-        """최소 표본: value-match의 네 언어 칸과 Laravel 항목 하나, 모두 미검증."""
+        """언어 시범 자료: 영역 6·10의 개념 10~15개, 네 언어 칸 모두, 언어마다 스타일 5개 안팎과 버전별 참고자료."""
         concepts = self.repo.read(CONCEPTS)["concepts"]
-        self.assertEqual([concept["id"] for concept in concepts], ["value-match"])
-        self.assertEqual(concepts[0]["area"], 6)
-        levels = {}
+        concept_ids = [concept["id"] for concept in concepts]
+        self.assertTrue(10 <= len(concept_ids) <= 15)
+        self.assertEqual({concept["area"] for concept in concepts}, {6, 10})
+        categories = self.repo.read(CATEGORIES)["categories"]
+        versions = {item["id"]: item["versions"] for category in categories for item in category["items"]}
+        levels = set()
         for language in ("php", "typescript", "rust", "python"):
             cells = self.repo.read(f"data/languages/{language}/cells.json")["cells"]
-            self.assertEqual([cell["concept"] for cell in cells], ["value-match"])
-            self.assertEqual(cells[0]["verification"]["status"], "unverified")
-            levels[language] = cells[0]["correspondence"]
-        self.assertEqual(set(levels.values()), {"same", "similar", "none"})
+            self.assertEqual(sorted(cell["concept"] for cell in cells), sorted(concept_ids))
+            levels.update(cell["correspondence"] for cell in cells)
+            changes = self.repo.read(f"data/languages/{language}/changes.json")["changes"]
+            self.assertTrue(changes)
+            self.assertTrue(all(change["concept"] in concept_ids for change in changes))
+            styles = self.repo.read(f"data/languages/{language}/styles.json")["styles"]
+            self.assertTrue(4 <= len(styles) <= 6)
+            references = self.repo.read(f"data/languages/{language}/references.json")["references"]
+            for version in versions[language]:
+                kinds = {ref["kind"] for ref in references if ref["version"] == version}
+                self.assertEqual(kinds, {"documentation", "changes"}, f"{language} {version}")
+        self.assertEqual(levels, {"same", "similar", "none"})
         requirements = self.repo.read(LARAVEL_REQUIREMENTS)["runtime_requirements"]
         self.assertEqual(len(requirements), 1)
         self.assertEqual(requirements[0]["verification"]["status"], "unverified")
@@ -215,11 +226,11 @@ class MissingFieldTest(CheckFormatTestCase):
 
 class DuplicateIdentifierTest(CheckFormatTestCase):
     def test_duplicate_concept(self) -> None:
-        self.repo.edit(CONCEPTS, lambda data: data["concepts"].append(dict(data["concepts"][0])))
+        self.repo.edit(CONCEPTS, lambda data: data["concepts"].insert(1, dict(data["concepts"][0])))
         self.assertViolation(f"{CONCEPTS}#/concepts/1/id", "식별자가 중복됩니다: value-match")
 
     def test_duplicate_cell_for_concept(self) -> None:
-        self.repo.edit(PHP_CELLS, lambda data: data["cells"].append(dict(data["cells"][0])))
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"].insert(1, dict(data["cells"][0])))
         self.assertViolation(f"{PHP_CELLS}#/cells/1/concept", "식별자가 중복됩니다: value-match")
 
     def test_duplicate_item_across_categories(self) -> None:

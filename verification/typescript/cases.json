@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "id": "value-match-example",
+      "file": "value-match-example.ts",
+      "targets": [
+        "cells/value-match"
+      ],
+      "facts": [
+        "typescript-no-match-syntax"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ok,ok,missing"
+      }
+    },
+    {
+      "id": "value-match-switch-semantics",
+      "file": "value-match-switch-semantics.ts",
+      "targets": [
+        "cells/value-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "default\n200,201"
+      }
+    },
+    {
+      "id": "value-match-no-match-expression",
+      "file": "value-match-no-match-expression.ts",
+      "targets": [
+        "cells/value-match"
+      ],
+      "facts": [
+        "typescript-no-match-syntax"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      }
+    },
+    {
+      "id": "structural-match-example",
+      "file": "structural-match-example.ts",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6\n3.14"
+      }
+    },
+    {
+      "id": "structural-match-needs-narrowing",
+      "file": "structural-match-needs-narrowing.ts",
+      "targets": [
+        "cells/structural-match"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2339"
+      }
+    },
+    {
+      "id": "match-guard-example",
+      "file": "match-guard-example.ts",
+      "targets": [
+        "cells/match-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "음수,영,양의 짝수,양의 홀수"
+      }
+    },
+    {
+      "id": "exhaustive-match-example",
+      "file": "exhaustive-match-example.ts",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "facts": [
+        "typescript-no-match-syntax"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "red"
+      }
+    },
+    {
+      "id": "exhaustive-match-missing-case",
+      "file": "exhaustive-match-missing-case.ts",
+      "targets": [
+        "cells/exhaustive-match"
+      ],
+      "facts": [
+        "typescript-no-match-syntax"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      }
+    },
+    {
+      "id": "single-pattern-check-example",
+      "file": "single-pattern-check-example.ts",
+      "targets": [
+        "cells/single-pattern-check"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "받은 값 42\n실패: 시간 초과"
+      }
+    },
+    {
+      "id": "single-pattern-check-needs-narrowing",
+      "file": "single-pattern-check-needs-narrowing.ts",
+      "targets": [
+        "cells/single-pattern-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2339"
+      }
+    },
+    {
+      "id": "anonymous-function-example",
+      "file": "anonymous-function-example.ts",
+      "targets": [
+        "cells/anonymous-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2,4,6"
+      }
+    },
+    {
+      "id": "capture-by-value-example",
+      "file": "capture-by-value-example.ts",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1100"
+      }
+    },
+    {
+      "id": "capture-by-value-direct",
+      "file": "capture-by-value-direct.ts",
+      "targets": [
+        "cells/capture-by-value"
+      ],
+      "facts": [
+        "typescript-closure-variable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1200"
+      }
+    },
+    {
+      "id": "capture-by-reference-example",
+      "file": "capture-by-reference-example.ts",
+      "targets": [
+        "cells/capture-by-reference"
+      ],
+      "facts": [
+        "typescript-closure-variable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "capture-in-loop-example",
+      "file": "capture-in-loop-example.ts",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "facts": [
+        "typescript-loop-let-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1,2,3"
+      }
+    },
+    {
+      "id": "capture-in-loop-var",
+      "file": "capture-in-loop-var.ts",
+      "targets": [
+        "cells/capture-in-loop"
+      ],
+      "facts": [
+        "typescript-loop-let-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4,4,4"
+      }
+    },
+    {
+      "id": "higher-order-function-example",
+      "file": "higher-order-function-example.ts",
+      "targets": [
+        "cells/higher-order-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      }
+    },
+    {
+      "id": "return-closure-example",
+      "file": "return-closure-example.ts",
+      "targets": [
+        "cells/return-closure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "15"
+      }
+    },
+    {
+      "id": "callable-reference-example",
+      "file": "callable-reference-example.ts",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1,2,3\n1,NaN,NaN"
+      }
+    },
+    {
+      "id": "callable-reference-lost-this",
+      "file": "callable-reference-lost-this.ts",
+      "targets": [
+        "cells/callable-reference"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError"
+      }
+    },
+    {
+      "id": "change-5-3-switch-true",
+      "file": "change-5-3-switch-true.ts",
+      "targets": [
+        "changes/typescript-5-3-switch-true-narrowing"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A 2.0"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "TS2339"
+      }
+    },
+    {
+      "id": "change-5-4-closure-narrowing",
+      "file": "change-5-4-closure-narrowing.ts",
+      "targets": [
+        "changes/typescript-5-4-closure-narrowing"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1.50"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "fail",
+        "output": "TS2339"
+      }
+    },
+    {
+      "id": "change-5-5-inferred-type-predicates",
+      "file": "change-5-5-inferred-type-predicates.ts",
+      "targets": [
+        "changes/typescript-5-5-inferred-type-predicates"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "fail",
+        "output": "TS18048|TS2532"
+      }
+    },
+    {
+      "id": "change-5-5-inferred-type-predicates-previous",
+      "file": "change-5-5-inferred-type-predicates-previous.ts",
+      "targets": [
+        "changes/typescript-5-5-inferred-type-predicates"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "style-ts-strict-no-implicit-any-good",
+      "file": "style-ts-strict-no-implicit-any-good.ts",
+      "targets": [
+        "styles/ts-strict-no-implicit-any"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-ts-strict-no-implicit-any-bad",
+      "file": "style-ts-strict-no-implicit-any-bad.ts",
+      "targets": [
+        "styles/ts-strict-no-implicit-any"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "fail",
+        "output": "TS7006"
+      }
+    },
+    {
+      "id": "style-ts-strict-null-checks-good",
+      "file": "style-ts-strict-null-checks-good.ts",
+      "targets": [
+        "styles/ts-strict-null-checks"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-ts-strict-null-checks-bad",
+      "file": "style-ts-strict-null-checks-bad.ts",
+      "targets": [
+        "styles/ts-strict-null-checks"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "fail",
+        "output": "TS18047|TS2531"
+      }
+    },
+    {
+      "id": "style-ts-unknown-in-catch-good",
+      "file": "style-ts-unknown-in-catch-good.ts",
+      "targets": [
+        "styles/ts-unknown-in-catch"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-ts-unknown-in-catch-bad",
+      "file": "style-ts-unknown-in-catch-bad.ts",
+      "targets": [
+        "styles/ts-unknown-in-catch"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict"
+        ]
+      },
+      "expect": {
+        "result": "fail",
+        "output": "TS18046|TS2571"
+      }
+    },
+    {
+      "id": "style-ts-no-fallthrough-good",
+      "file": "style-ts-no-fallthrough-good.ts",
+      "targets": [
+        "styles/ts-no-fallthrough"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--noFallthroughCasesInSwitch"
+        ]
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-ts-no-fallthrough-bad",
+      "file": "style-ts-no-fallthrough-bad.ts",
+      "targets": [
+        "styles/ts-no-fallthrough"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--noFallthroughCasesInSwitch"
+        ]
+      },
+      "expect": {
+        "result": "fail",
+        "output": "TS7029"
+      }
+    },
+    {
+      "id": "style-ts-no-implicit-returns-good",
+      "file": "style-ts-no-implicit-returns-good.ts",
+      "targets": [
+        "styles/ts-no-implicit-returns"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--noImplicitReturns"
+        ]
+      },
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-ts-no-implicit-returns-bad",
+      "file": "style-ts-no-implicit-returns-bad.ts",
+      "targets": [
+        "styles/ts-no-implicit-returns"
+      ],
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--noImplicitReturns"
+        ]
+      },
+      "expect": {
+        "result": "fail",
+        "output": "TS7030"
+      }
+    }
+  ]
+}
