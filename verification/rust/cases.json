@@ -5399,6 +5399,107 @@
         "result": "pass",
         "stdout": "2\n3\n4\n종료"
       }
+    },
+    {
+      "id": "define-named-function-example",
+      "file": "define_named_function_example.rs",
+      "targets": [
+        "cells/define-named-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6 10"
+      }
+    },
+    {
+      "id": "default-argument-example",
+      "file": "default_argument_example.rs",
+      "targets": [
+        "cells/default-argument"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Some(1) Some(1) None"
+      }
+    },
+    {
+      "id": "named-argument-example",
+      "file": "named_argument_example.rs",
+      "targets": [
+        "cells/named-argument"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "N3:1"
+      }
+    },
+    {
+      "id": "variadic-arguments-example",
+      "file": "variadic_arguments_example.rs",
+      "targets": [
+        "cells/variadic-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0 3 8"
+      }
+    },
+    {
+      "id": "unpack-call-arguments-example",
+      "file": "unpack_call_arguments_example.rs",
+      "targets": [
+        "cells/unpack-call-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "B-4"
+      }
+    },
+    {
+      "id": "argument-value-or-reference-example",
+      "file": "argument_value_or_reference_example.rs",
+      "targets": [
+        "cells/argument-value-or-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3:수정\n2:수정"
+      }
+    },
+    {
+      "id": "declare-function-types-example",
+      "file": "declare_function_types_example.rs",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "N4"
+      }
+    },
+    {
+      "id": "declare-function-types-argument-type",
+      "file": "declare_function_types_argument_type.rs",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "declare-function-types-return-type",
+      "file": "declare_function_types_return_type.rs",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile"
     }
   ]
 }

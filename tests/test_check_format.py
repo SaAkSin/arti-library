@@ -177,6 +177,15 @@ class SampleTest(CheckFormatTestCase):
                     "exit-nested-loop",
                     "define-iterator-protocol",
                 },
+                9: {
+                    "define-named-function",
+                    "default-argument",
+                    "named-argument",
+                    "variadic-arguments",
+                    "unpack-call-arguments",
+                    "argument-value-or-reference",
+                    "declare-function-types",
+                },
                 10: {
                     "anonymous-function",
                     "capture-by-value",

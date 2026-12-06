@@ -1704,7 +1704,7 @@
       "name": "기본값 null로 암시하던 nullable 매개변수 폐기",
       "version": "8.4",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "declare-function-types",
       "verification": {
         "status": "verified",
         "verified_with": [

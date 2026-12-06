@@ -2453,7 +2453,7 @@
       "name": "하향 변환된 async 함수의 기본 인자 예외도 Promise 거부",
       "version": "5.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "default-argument",
       "verification": {
         "status": "verified",
         "verified_with": [
