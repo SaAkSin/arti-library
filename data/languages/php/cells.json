@@ -628,8 +628,8 @@
           "url": "https://www.php.net/manual/en/language.variables.basics.php"
         },
         {
-          "title": "PHP 3 공식 문서 보관본",
-          "url": "https://www.php.net/manual/php3.php"
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
         }
       ]
     },
@@ -676,8 +676,8 @@
           "url": "https://www.php.net/manual/en/language.operators.assignment.php"
         },
         {
-          "title": "PHP 3 공식 문서 보관본",
-          "url": "https://www.php.net/manual/php3.php"
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
         }
       ]
     },
@@ -876,6 +876,430 @@
         {
           "title": "PHP 7.1 새 기능",
           "url": "https://www.php.net/manual/en/migration71.new-features.php"
+        }
+      ]
+    },
+    {
+      "concept": "arithmetic-expression",
+      "correspondence": "similar",
+      "syntax": "왼쪽 + 오른쪽; 왼쪽 - 오른쪽; 왼쪽 * 오른쪽; 왼쪽 / 오른쪽; (식);",
+      "example": "echo 3 + 2 * 5 - 1, ' ', (3 + 2) * 5 - 1, PHP_EOL;\nforeach ([9 / 4, 8 / 4] as $share) {\n    echo gettype($share), ':', $share, PHP_EOL;\n}",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "곱셈과 나눗셈을 덧셈과 뺄셈보다 먼저 계산합니다. 괄호로 원하는 순서를 지정할 수 있습니다.",
+        "정수끼리 나눠 나머지가 없으면 /의 결과가 정수입니다. 나머지가 있거나 피연산자에 부동소수점 수가 있으면 부동소수점 결과가 나옵니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 산술 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.arithmetic.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 연산자 우선순위",
+          "url": "https://www.php.net/manual/en/language.operators.precedence.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "remainder-sign",
+      "correspondence": "similar",
+      "syntax": "왼쪽 % 오른쪽;",
+      "example": "echo -11 % 4, ' ', 11 % -4, PHP_EOL;",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "%는 두 피연산자를 정수로 바꿔 나머지를 계산합니다. 0이 아닌 나머지의 부호는 나누어지는 수의 부호를 따릅니다."
+      ],
+      "notes": [
+        "부동소수점 나머지가 필요하면 fmod()의 규칙을 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 산술 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.arithmetic.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "compare-value-equality",
+      "correspondence": "similar",
+      "syntax": "왼쪽 == 오른쪽; 왼쪽 === 오른쪽;",
+      "example": "$stock = 6;\n$text = '6';\nvar_export($stock == $text);\necho ' ';\nvar_export($stock === $text);",
+      "introduced": "4.0",
+      "previous": {
+        "description": "PHP 3의 == 비교는 타입 변환을 피할 수 없으므로 타입도 같아야 하면 gettype()으로 먼저 비교합니다."
+      },
+      "differences": [
+        "==는 두 값의 타입에 따라 암묵 변환을 적용합니다. 예제에서 숫자 문자열과 정수는 같다고 판정합니다.",
+        "===는 타입과 값이 모두 맞아야 합니다. 객체를 ===로 비교하면 같은 인스턴스를 가리켜야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 비교 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.comparison.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        },
+        {
+          "title": "PHP 4.0.0 소스 보관본: Zend의 연산자 파서와 스캐너",
+          "url": "https://museum.php.net/php4/php-4.0.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "compare-order",
+      "correspondence": "similar",
+      "syntax": "왼쪽 < 오른쪽; 왼쪽 <= 오른쪽; 왼쪽 > 오른쪽; 왼쪽 >= 오른쪽;",
+      "example": "var_export(4 < '12');\necho ' ';\nvar_export('4' < '12');\necho ' ';\nvar_export('B' < 'a');",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "숫자와 숫자 문자열 또는 숫자 문자열끼리는 숫자로 바꿔 순서를 비교합니다. 일반 문자열끼리는 문자열 순서를 따릅니다.",
+        "타입 조합에 따라 비교 규칙이 달라집니다. 모든 값에 일관된 전체 순서를 가정할 수 없습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 비교 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.comparison.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "short-circuit-expression",
+      "correspondence": "similar",
+      "syntax": "왼쪽 && 오른쪽; 왼쪽 || 오른쪽;",
+      "example": "function scanLabel(): bool\n{\n    echo '스캔', PHP_EOL;\n    return true;\n}\n\n$available = false;\nvar_export($available && scanLabel());\necho PHP_EOL;\nvar_export(!$available || scanLabel());\necho PHP_EOL;\nvar_export($available || scanLabel());",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "&&는 왼쪽이 거짓일 때, ||는 왼쪽이 참일 때 오른쪽을 건너뜁니다. 피연산자를 참과 거짓으로 판정하고 결과는 bool입니다."
+      ],
+      "notes": [
+        "and와 or도 단락 평가하지만, 대입보다 우선순위가 낮습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 논리 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.logical.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 연산자 우선순위",
+          "url": "https://www.php.net/manual/en/language.operators.precedence.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "fallback-for-absent-value",
+      "correspondence": "similar",
+      "syntax": "값 ?? 대체_식;",
+      "example": "function reserveValue(): string\n{\n    echo '대체', PHP_EOL;\n    return '미정';\n}\n\n$entry = ['count' => 0, 'label' => '', 'ready' => false, 'date' => null];\nforeach (['count', 'label', 'ready', 'date', 'route'] as $key) {\n    var_export($entry[$key] ?? reserveValue());\n    echo PHP_EOL;\n}",
+      "introduced": "7.0",
+      "previous": {
+        "description": "isset()으로 값이 존재하고 null이 아님을 확인한 뒤 조건식으로 같은 값을 고릅니다.",
+        "example": "isset($entry[$key]) ? $entry[$key] : reserveValue();"
+      },
+      "differences": [
+        "왼쪽이 null이거나 변수가 정의되지 않았거나 배열 키가 없을 때만 오른쪽을 평가합니다.",
+        "0·빈 문자열·false는 그대로 두며, 키가 없을 때 발생할 경고를 내지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 비교 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.comparison.php"
+        },
+        {
+          "title": "PHP 매뉴얼: PHP 7.0의 새 기능",
+          "url": "https://www.php.net/manual/en/migration70.new-features.php"
+        },
+        {
+          "title": "PHP 매뉴얼: isset",
+          "url": "https://www.php.net/manual/en/function.isset.php"
+        }
+      ]
+    },
+    {
+      "concept": "conditional-value",
+      "correspondence": "similar",
+      "syntax": "조건 ? 참일_때_식 : 거짓일_때_식;",
+      "example": "function label(string $state): string\n{\n    echo $state, PHP_EOL;\n    return $state;\n}\n\n$available = true;\necho '[' . ($available ? label('준비') : label('대기')) . ']';",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "조건을 불리언으로 판정한 뒤 선택한 식만 평가하고 그 값을 돌려줍니다.",
+        "PHP 8.0부터 완전한 삼항식을 여러 개 중첩하는 경우 괄호로 묶는 순서를 명시해야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 비교 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.comparison.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 연산자 우선순위",
+          "url": "https://www.php.net/manual/en/language.operators.precedence.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "safe-member-access",
+      "correspondence": "similar",
+      "syntax": "값?->멤버?->멤버;",
+      "example": "function depotCode(?object $delivery): ?string\n{\n    return $delivery?->depot?->code;\n}\n\n$deliveries = [null, (object) ['depot' => null], (object) ['depot' => (object) ['code' => 'N3']]];\nforeach ($deliveries as $delivery) {\n    var_export(depotCode($delivery));\n    echo PHP_EOL;\n}",
+      "introduced": "8.0",
+      "previous": {
+        "description": "각 단계의 값이 null인지 먼저 확인합니다.",
+        "example": "$depot = $delivery === null ? null : $delivery->depot;\n$code = $depot === null ? null : $depot->code;"
+      },
+      "differences": [
+        "?->의 왼쪽 값이 null이면 이후 접근을 생략하고 null을 돌려줍니다.",
+        "객체는 있지만 프로퍼티가 없는 경우에는 일반 프로퍼티 읽기 규칙을 따릅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "7.4.33"
+          },
+          {
+            "runtime": "php",
+            "version": "8.0.30"
+          },
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: Nullsafe 메서드와 프로퍼티",
+          "url": "https://www.php.net/manual/en/language.oop5.basic.php#language.oop5.basic.nullsafe"
+        },
+        {
+          "title": "PHP RFC: Nullsafe operator",
+          "url": "https://wiki.php.net/rfc/nullsafe_operator"
         }
       ]
     }

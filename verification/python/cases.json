@@ -2192,6 +2192,116 @@
         "result": "fail",
         "output": "ValueError: too many values to unpack"
       }
+    },
+    {
+      "id": "arithmetic-expression-example",
+      "file": "arithmetic_expression_example.py",
+      "targets": [
+        "cells/arithmetic-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12 24\n-2.25 -3 2.0"
+      }
+    },
+    {
+      "id": "remainder-sign-example",
+      "file": "remainder_sign_example.py",
+      "targets": [
+        "cells/remainder-sign"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1 -1"
+      }
+    },
+    {
+      "id": "compare-value-equality-example",
+      "file": "compare_value_equality_example.py",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False True"
+      }
+    },
+    {
+      "id": "compare-order-example",
+      "file": "compare_order_example.py",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True False"
+      }
+    },
+    {
+      "id": "compare-order-incompatible-order",
+      "file": "compare_order_incompatible_order.py",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError: .*not supported between instances"
+      }
+    },
+    {
+      "id": "short-circuit-expression-example",
+      "file": "short_circuit_expression_example.py",
+      "targets": [
+        "cells/short-circuit-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False\nTrue\n스캔\n라벨"
+      }
+    },
+    {
+      "id": "fallback-for-absent-value-example",
+      "file": "fallback_for_absent_value_example.py",
+      "targets": [
+        "cells/fallback-for-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n''\nFalse\n대체\n'미정'"
+      }
+    },
+    {
+      "id": "conditional-value-example",
+      "file": "conditional_value_example.py",
+      "targets": [
+        "cells/conditional-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비\n[준비]"
+      }
+    },
+    {
+      "id": "safe-member-access-example",
+      "file": "safe_member_access_example.py",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "None None N3"
+      }
+    },
+    {
+      "id": "safe-member-access-missing-attribute",
+      "file": "safe_member_access_missing_attribute.py",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "AttributeError: .* has no attribute 'code'"
+      }
     }
   ]
 }

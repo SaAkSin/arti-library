@@ -2216,7 +2216,7 @@
       "name": "실수와 복소수 혼합 연산에서 실수에 허수부가 있는 것처럼 계산하지 않음",
       "version": "3.14",
       "kind": "changed",
-      "concept": null,
+      "concept": "arithmetic-expression",
       "verification": {
         "status": "verified",
         "verified_with": [

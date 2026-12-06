@@ -2819,6 +2819,118 @@
         "stdout": "empty",
         "output": "Undefined array key"
       }
+    },
+    {
+      "id": "arithmetic-expression-example",
+      "file": "arithmetic-expression-example.php",
+      "targets": [
+        "cells/arithmetic-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12 24\ndouble:2.25\ninteger:2"
+      }
+    },
+    {
+      "id": "remainder-sign-example",
+      "file": "remainder-sign-example.php",
+      "targets": [
+        "cells/remainder-sign"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-3 3"
+      }
+    },
+    {
+      "id": "compare-value-equality-example",
+      "file": "compare-value-equality-example.php",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false"
+      }
+    },
+    {
+      "id": "compare-order-example",
+      "file": "compare-order-example.php",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true true true"
+      }
+    },
+    {
+      "id": "short-circuit-expression-example",
+      "file": "short-circuit-expression-example.php",
+      "targets": [
+        "cells/short-circuit-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "false\ntrue\n스캔\ntrue"
+      }
+    },
+    {
+      "id": "fallback-for-absent-value-example",
+      "file": "fallback-for-absent-value-example.php",
+      "targets": [
+        "cells/fallback-for-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n''\nfalse\n대체\n'미정'\n대체\n'미정'"
+      }
+    },
+    {
+      "id": "conditional-value-example",
+      "file": "conditional-value-example.php",
+      "targets": [
+        "cells/conditional-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비\n[준비]"
+      }
+    },
+    {
+      "id": "safe-member-access-example",
+      "file": "safe-member-access-example.php",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "NULL\nNULL\n'N3'"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error: syntax error"
+      }
+    },
+    {
+      "id": "safe-member-access-missing-property",
+      "file": "safe-member-access-missing-property.php",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "warn",
+        "stdout": "NULL",
+        "output": "Undefined property"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error: syntax error"
+      }
     }
   ]
 }

@@ -107,6 +107,54 @@
       "name": "묶음에서 여러 이름에 한 번에 대입하기",
       "area": 2,
       "intent": "구조가 이미 정해진 값에서 원하는 부분을 여러 이름에 한 번에 담는다"
+    },
+    {
+      "id": "arithmetic-expression",
+      "name": "산술 계산과 우선순위 정하기",
+      "area": 4,
+      "intent": "사칙연산과 괄호로 계산하며 나눗셈 결과의 종류를 확인한다"
+    },
+    {
+      "id": "remainder-sign",
+      "name": "나머지 계산하고 부호 확인하기",
+      "area": 4,
+      "intent": "양수와 음수를 나눌 때 나머지의 값과 부호를 확인한다"
+    },
+    {
+      "id": "compare-value-equality",
+      "name": "값의 같음 비교하기",
+      "area": 4,
+      "intent": "같은 값인지 비교하면서 타입이 다른 값에 암묵 변환이 적용되는지 확인한다"
+    },
+    {
+      "id": "compare-order",
+      "name": "두 값의 순서 비교하기",
+      "area": 4,
+      "intent": "작거나 큰 값을 판별하며 비교할 수 없는 값이 있는지 확인한다"
+    },
+    {
+      "id": "short-circuit-expression",
+      "name": "조건이 정해지면 계산 건너뛰기",
+      "area": 4,
+      "intent": "앞 조건만으로 결과가 정해질 때 뒤 식의 실행을 피한다"
+    },
+    {
+      "id": "fallback-for-absent-value",
+      "name": "값이 없을 때 대체값 선택하기",
+      "area": 4,
+      "intent": "부재일 때만 다른 값을 사용하고 0·빈 문자열·거짓은 그대로 보존한다"
+    },
+    {
+      "id": "conditional-value",
+      "name": "조건에 따라 식의 값 고르기",
+      "area": 4,
+      "intent": "조건에 맞는 식 하나만 평가하고 그 값을 다른 식에 사용한다"
+    },
+    {
+      "id": "safe-member-access",
+      "name": "값이 있을 때 멤버 읽기",
+      "area": 4,
+      "intent": "중간 값이 없을 때도 오류 없이 멈추고 조회 결과를 부재로 다룬다"
     }
   ]
 }

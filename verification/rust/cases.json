@@ -5187,6 +5187,129 @@
         "result": "fail",
         "output": "destructuring assignments are unstable|invalid left-hand side of assignment"
       }
+    },
+    {
+      "id": "arithmetic-expression-example",
+      "file": "arithmetic_expression_example.rs",
+      "targets": [
+        "cells/arithmetic-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12 24\n-2 -2.25"
+      }
+    },
+    {
+      "id": "remainder-sign-example",
+      "file": "remainder_sign_example.rs",
+      "targets": [
+        "cells/remainder-sign"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-3 3"
+      }
+    },
+    {
+      "id": "compare-value-equality-example",
+      "file": "compare_value_equality_example.rs",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true"
+      }
+    },
+    {
+      "id": "compare-value-equality-different-integer-types",
+      "file": "compare_value_equality_different_integer_types.rs",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "compare-order-example",
+      "file": "compare_order_example.rs",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false false"
+      }
+    },
+    {
+      "id": "short-circuit-expression-example",
+      "file": "short_circuit_expression_example.rs",
+      "targets": [
+        "cells/short-circuit-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "false\ntrue\n스캔\ntrue"
+      }
+    },
+    {
+      "id": "fallback-for-absent-value-example",
+      "file": "fallback_for_absent_value_example.rs",
+      "targets": [
+        "cells/fallback-for-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n\"\"\nfalse\n대체\n\"미정\""
+      }
+    },
+    {
+      "id": "conditional-value-example",
+      "file": "conditional_value_example.rs",
+      "targets": [
+        "cells/conditional-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비\n[준비]"
+      }
+    },
+    {
+      "id": "conditional-value-incompatible-branches",
+      "file": "conditional_value_incompatible_branches.rs",
+      "targets": [
+        "cells/conditional-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "incompatible types"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "safe-member-access-example",
+      "file": "safe_member_access_example.rs",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "None None Some(\"N3\")"
+      }
+    },
+    {
+      "id": "compare-order-unordered",
+      "file": "compare_order_unordered.rs",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "None"
+      }
     }
   ]
 }

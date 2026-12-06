@@ -3302,7 +3302,7 @@
       "name": "return 삼항식의 각 분기를 선언한 반환 타입과 비교",
       "version": "5.8",
       "kind": "changed",
-      "concept": null,
+      "concept": "conditional-value",
       "verification": {
         "status": "verified",
         "verified_with": [

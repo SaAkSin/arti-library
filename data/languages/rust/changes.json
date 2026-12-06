@@ -9303,7 +9303,7 @@
       "name": "NaN 리터럴 상수와 직접 비교하는 식의 기본 경고",
       "version": "1.72",
       "kind": "changed",
-      "concept": null,
+      "concept": "compare-value-equality",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -14388,7 +14388,7 @@
       "name": "const fn에서 부동소수점의 기본 산술 연산 사용",
       "version": "1.82",
       "kind": "added",
-      "concept": null,
+      "concept": "arithmetic-expression",
       "verification": {
         "status": "verified",
         "verified_with": [
