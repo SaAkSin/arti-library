@@ -3317,6 +3317,210 @@
           "url": "https://www.php.net/manual/en/language.types.declarations.php"
         }
       ]
+    },
+    {
+      "concept": "enum-closed-cases",
+      "correspondence": "same",
+      "syntax": "enum Phase { case Queued; case Stored; }\n$phase = Phase::Queued;",
+      "example": "enum Phase\n{\n    case Queued;\n    case Stored;\n}\n\nfunction displayPhase(Phase $phase): string\n{\n    return $phase->name;\n}\n\necho displayPhase(Phase::Queued), ':', displayPhase(Phase::Stored);",
+      "introduced": "8.1",
+      "previous": {
+        "description": "클래스 상수에 이름을 붙이고, 정해진 값만 받아들이도록 호출 전 범위를 검사합니다."
+      },
+      "differences": [],
+      "notes": [
+        "각 case는 이 열거형 타입의 한 객체입니다. 문자열이 case의 이름과 같아도 열거형 타입 인자로 받아들이지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 열거형",
+          "url": "https://www.php.net/manual/en/language.types.enumerations.php"
+        },
+        {
+          "title": "PHP RFC: 열거형",
+          "url": "https://wiki.php.net/rfc/enumerations"
+        }
+      ]
+    },
+    {
+      "concept": "enum-explicit-value",
+      "correspondence": "similar",
+      "syntax": "enum ReceiptCode: string { case Desk = 'desk-v1'; }",
+      "example": "enum ReceiptCode: string\n{\n    case Desk = 'desk-v1';\n    case Locker = 'locker-v1';\n}\n\n$code = ReceiptCode::Desk;\necho $code->name, ':', $code->value, ':', ReceiptCode::Locker->value;",
+      "introduced": "8.1",
+      "previous": {
+        "description": "숫자나 문자열 상수에 이름을 붙이고, 인자 검증과 역방향 매핑을 별도로 작성합니다."
+      },
+      "differences": [
+        "한 열거형에는 int와 string 중 한 가지 저장값 타입만 쓰며 각 저장값은 고유해야 합니다. name이 경우 이름이고 value가 외부에 쓸 값입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 저장값이 있는 열거형",
+          "url": "https://www.php.net/manual/en/language.enumerations.backed.php"
+        },
+        {
+          "title": "PHP RFC: 열거형",
+          "url": "https://wiki.php.net/rfc/enumerations"
+        }
+      ]
+    },
+    {
+      "concept": "enum-variant-payload",
+      "correspondence": "none",
+      "alternative": {
+        "description": "경우별로 필요한 인스턴스 프로퍼티를 가진 클래스를 만들고, 합집합 타입에서 그중 하나를 받습니다.",
+        "example": "final class DeskReceipt\n{\n    public function __construct(public int $counter)\n    {\n    }\n}\n\nfinal class LockerReceipt\n{\n    public function __construct(public string $pin)\n    {\n    }\n}\n\nfunction describe(DeskReceipt|LockerReceipt $receipt): string\n{\n    if ($receipt instanceof DeskReceipt) {\n        return '창구 ' . $receipt->counter;\n    }\n\n    return '보관함 ' . $receipt->pin;\n}\n\necho describe(new DeskReceipt(4)), ':', describe(new LockerReceipt('L7'));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "열거형 case는 정해진 객체이고 개별 발생의 데이터를 담는 인스턴스 프로퍼티를 선언할 수 없습니다. 예제는 서로 다른 생성자와 instanceof 분기로 경우와 데이터를 함께 다룹니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체와 열거형의 차이",
+          "url": "https://www.php.net/manual/en/language.enumerations.object-differences.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        }
+      ]
+    },
+    {
+      "concept": "parse-external-enum-value",
+      "correspondence": "similar",
+      "syntax": "ReceiptCode::tryFrom($input)  // 일치하지 않으면 null",
+      "example": "declare(strict_types=1);\n\nenum ReceiptCode: string\n{\n    case Desk = 'desk-v1';\n    case Locker = 'locker-v1';\n}\n\nforeach (['desk-v1', 'Desk', 'unknown'] as $input) {\n    $code = ReceiptCode::tryFrom($input);\n    echo $code === null ? '알 수 없음;' : $code->name . ';';\n}\n\ntry {\n    ReceiptCode::from('unknown');\n} catch (ValueError $error) {\n    echo 'ValueError';\n}",
+      "introduced": "8.1",
+      "previous": {
+        "description": "외부 값과 상수를 연결한 배열이나 switch를 쓰고 미등록 값을 별도로 처리합니다."
+      },
+      "differences": [
+        "저장값을 찾아 일치하는 case를 돌려줍니다. tryFrom은 일치하지 않으면 null, from은 ValueError를 내며 이름과 저장값은 구분됩니다."
+      ],
+      "notes": [
+        "예제는 엄격 타입 모드에서 문자열을 받습니다. 입력 타입이 선언과 다르면 알 수 없는 문자열을 전달하는 경우와 다른 TypeError가 날 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 저장값이 있는 열거형",
+          "url": "https://www.php.net/manual/en/language.enumerations.backed.php"
+        },
+        {
+          "title": "PHP 매뉴얼: BackedEnum::tryFrom",
+          "url": "https://www.php.net/manual/en/backedenum.tryfrom.php"
+        },
+        {
+          "title": "PHP 매뉴얼: BackedEnum::from",
+          "url": "https://www.php.net/manual/en/backedenum.from.php"
+        }
+      ]
     }
   ]
 }

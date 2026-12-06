@@ -4342,6 +4342,85 @@
         "result": "pass",
         "stdout": "[창구][보관함]"
       }
+    },
+    {
+      "id": "enum-closed-cases-example",
+      "file": "enum-closed-cases-example.ts",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "QUEUED STORED"
+      }
+    },
+    {
+      "id": "enum-closed-cases-reject-raw-string",
+      "file": "enum-closed-cases-reject-raw-string.ts",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "enum-closed-cases-numeric-variable-at-runtime",
+      "file": "enum-closed-cases-numeric-variable-at-runtime.ts",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "90 undefined"
+      }
+    },
+    {
+      "id": "enum-explicit-value-example",
+      "file": "enum-explicit-value-example.ts",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3 3 Counter 9"
+      }
+    },
+    {
+      "id": "enum-variant-payload-example",
+      "file": "enum-variant-payload-example.ts",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 4 보관함 L7"
+      }
+    },
+    {
+      "id": "enum-variant-payload-missing-variant-data",
+      "file": "enum-variant-payload-missing-variant-data.ts",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "parse-external-enum-value-example",
+      "file": "parse-external-enum-value-example.ts",
+      "targets": [
+        "cells/parse-external-enum-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "desk-v1\n알 수 없음\n알 수 없음\n알 수 없음"
+      }
     }
   ]
 }

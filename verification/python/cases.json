@@ -2797,6 +2797,61 @@
         "result": "pass",
         "stdout": "[창구][보관함]"
       }
+    },
+    {
+      "id": "enum-closed-cases-example",
+      "file": "enum_closed_cases_example.py",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "QUEUED STORED\nTrue False"
+      }
+    },
+    {
+      "id": "enum-explicit-value-example",
+      "file": "enum_explicit_value_example.py",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "desk-v1 desk-v1\nTrue DESK\nDESK LOCKER"
+      }
+    },
+    {
+      "id": "enum-explicit-value-unique-rejects-duplicates",
+      "file": "enum_explicit_value_unique_rejects_duplicates.py",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "ValueError: duplicate values found"
+      }
+    },
+    {
+      "id": "enum-variant-payload-example",
+      "file": "enum_variant_payload_example.py",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 4 보관함 L7"
+      }
+    },
+    {
+      "id": "parse-external-enum-value-example",
+      "file": "parse_external_enum_value_example.py",
+      "targets": [
+        "cells/parse-external-enum-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "DESK 알 수 없음 알 수 없음\ndesk-v1 알 수 없음 알 수 없음"
+      }
     }
   ]
 }

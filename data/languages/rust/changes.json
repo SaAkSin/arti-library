@@ -6578,7 +6578,7 @@
       "name": "정수 repr의 데이터 보유 enum 갈래에 명시적 판별값 허용",
       "version": "1.66",
       "kind": "added",
-      "concept": null,
+      "concept": "enum-explicit-value",
       "verification": {
         "status": "verified",
         "verified_with": [

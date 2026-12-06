@@ -3258,6 +3258,220 @@
           "url": "https://peps.python.org/pep-0544/"
         }
       ]
+    },
+    {
+      "concept": "enum-closed-cases",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Python 3.4부터 제공하는 enum.Enum을 상속하고, 클래스에 미리 정한 멤버를 선언합니다.",
+        "example": "from enum import Enum\n\n\nclass Phase(Enum):\n    QUEUED = \"queued\"\n    STORED = \"stored\"\n\n\nprint(\" \".join(phase.name for phase in Phase))\nprint(isinstance(Phase.QUEUED, Phase), isinstance(\"queued\", Phase))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "일반 Enum에서 멤버와 원시 저장값은 다른 객체입니다. 저장값을 담은 문자열 자체는 Phase 인스턴스로 바뀌지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: enum",
+          "url": "https://docs.python.org/3/library/enum.html"
+        },
+        {
+          "title": "Python 공식 가이드: Enum HOWTO",
+          "url": "https://docs.python.org/3/howto/enum.html"
+        },
+        {
+          "title": "PEP 435: 열거형 추가",
+          "url": "https://peps.python.org/pep-0435/"
+        }
+      ]
+    },
+    {
+      "concept": "enum-explicit-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Enum 각 항목에 저장할 숫자나 문자열을 값으로 적고, 멤버의 name과 value를 구분해 읽습니다.",
+        "example": "from enum import Enum\n\n\nclass ReceiptCode(Enum):\n    DESK = \"desk-v1\"\n    COUNTER = \"desk-v1\"\n    LOCKER = \"locker-v1\"\n\n\nprint(ReceiptCode.DESK.value, ReceiptCode.COUNTER.value)\nprint(ReceiptCode.DESK is ReceiptCode.COUNTER, ReceiptCode.COUNTER.name)\nprint(\" \".join(code.name for code in ReceiptCode))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "같은 값을 가진 이름은 먼저 선언한 멤버의 별칭이 됩니다. 저장값으로 변환하면 그 멤버 하나만 얻습니다. @unique를 적용하면 중복 값을 선언할 수 없습니다."
+      ],
+      "notes": [
+        "일반 순회는 별칭을 건너뜁니다. 선언된 이름과 별칭 전체가 필요하면 __members__를 읽습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: enum",
+          "url": "https://docs.python.org/3/library/enum.html"
+        },
+        {
+          "title": "Python 공식 가이드: Enum HOWTO",
+          "url": "https://docs.python.org/3/howto/enum.html"
+        },
+        {
+          "title": "PEP 435: 열거형 추가",
+          "url": "https://peps.python.org/pep-0435/"
+        }
+      ]
+    },
+    {
+      "concept": "enum-variant-payload",
+      "correspondence": "none",
+      "alternative": {
+        "description": "경우마다 필요한 필드를 갖춘 데이터 클래스를 만들고 합집합 타입으로 묶습니다. 예제는 Python 3.10의 | 타입 표기를 씁니다.",
+        "example": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass DeskReceipt:\n    counter: int\n\n\n@dataclass(frozen=True)\nclass LockerReceipt:\n    pin: str\n\n\nReceipt = DeskReceipt | LockerReceipt\n\n\ndef describe(receipt: Receipt) -> str:\n    if isinstance(receipt, DeskReceipt):\n        return f\"창구 {receipt.counter}\"\n    return f\"보관함 {receipt.pin}\"\n\n\nprint(describe(DeskReceipt(4)), describe(LockerReceipt(\"L7\")))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Enum 멤버에는 고정 값을 붙일 수 있지만 같은 멤버에 호출마다 다른 값을 담는 변형 생성자가 생기지는 않습니다. 예제는 각 클래스의 인스턴스에 해당 경우의 데이터를 넣습니다."
+      ],
+      "notes": [
+        "타입 힌트는 호출 중 클래스와 필드 타입을 자동 검사하지 않습니다. 외부 입력은 별도로 검사합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: enum",
+          "url": "https://docs.python.org/3/library/enum.html"
+        },
+        {
+          "title": "Python 문서: dataclasses",
+          "url": "https://docs.python.org/3/library/dataclasses.html"
+        },
+        {
+          "title": "PEP 604: 타입 합집합",
+          "url": "https://peps.python.org/pep-0604/"
+        }
+      ]
+    },
+    {
+      "concept": "parse-external-enum-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "값으로 찾을 때는 EnumClass(raw), 이름으로 찾을 때는 EnumClass[raw]를 호출하고 해당 실패를 처리합니다.",
+        "example": "from enum import Enum\n\n\nclass ReceiptCode(Enum):\n    DESK = \"desk-v1\"\n    LOCKER = \"locker-v1\"\n\n\ndef by_value(raw):\n    try:\n        return ReceiptCode(raw).name\n    except ValueError:\n        return \"알 수 없음\"\n\n\ndef by_name(raw):\n    try:\n        return ReceiptCode[raw].value\n    except KeyError:\n        return \"알 수 없음\"\n\n\nprint(by_value(\"desk-v1\"), by_value(\"DESK\"), by_value(\"unknown\"))\nprint(by_name(\"DESK\"), by_name(\"desk-v1\"), by_name(\"UNKNOWN\"))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "값을 못 찾으면 ValueError, 이름을 못 찾으면 KeyError가 발생합니다. 예제는 문자열 입력의 조회 실패를 처리하고, 순방향 이름과 저장값을 따로 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: enum",
+          "url": "https://docs.python.org/3/library/enum.html"
+        },
+        {
+          "title": "Python 공식 가이드: Enum HOWTO",
+          "url": "https://docs.python.org/3/howto/enum.html"
+        }
+      ]
     }
   ]
 }

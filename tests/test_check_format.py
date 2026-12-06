@@ -211,6 +211,12 @@ class SampleTest(CheckFormatTestCase):
                     "chain-optional-steps",
                     "chain-result-steps",
                 },
+                14: {
+                    "enum-closed-cases",
+                    "enum-explicit-value",
+                    "enum-variant-payload",
+                    "parse-external-enum-value",
+                },
                 13: {
                     "declare-nominal-conformance",
                     "match-structural-contract",

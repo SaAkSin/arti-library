@@ -3557,6 +3557,72 @@
         "result": "fail",
         "output": "must be of type ReceiptLabel"
       }
+    },
+    {
+      "id": "enum-closed-cases-example",
+      "file": "enum-closed-cases-example.php",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Queued:Stored"
+      }
+    },
+    {
+      "id": "enum-closed-cases-reject-raw-name",
+      "file": "enum-closed-cases-reject-raw-name.php",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type Phase, string given"
+      }
+    },
+    {
+      "id": "enum-explicit-value-example",
+      "file": "enum-explicit-value-example.php",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Desk:desk-v1:locker-v1"
+      }
+    },
+    {
+      "id": "enum-explicit-value-reject-duplicate-value",
+      "file": "enum-explicit-value-reject-duplicate-value.php",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Duplicate value in enum"
+      }
+    },
+    {
+      "id": "enum-variant-payload-example",
+      "file": "enum-variant-payload-example.php",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 4:보관함 L7"
+      }
+    },
+    {
+      "id": "parse-external-enum-value-example",
+      "file": "parse-external-enum-value-example.php",
+      "targets": [
+        "cells/parse-external-enum-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Desk;알 수 없음;알 수 없음;ValueError"
+      }
     }
   ]
 }

@@ -157,7 +157,7 @@
       "name": "계산된 값의 enum도 멤버별 유니언으로 취급",
       "version": "5.0",
       "kind": "changed",
-      "concept": null,
+      "concept": "enum-closed-cases",
       "verification": {
         "status": "verified",
         "verified_with": [
