@@ -6264,6 +6264,88 @@
         "result": "pass",
         "stdout": "-12 -13\n127 0\n-56\ntrue false\n"
       }
+    },
+    {
+      "id": "interpolate-string-example",
+      "file": "interpolate_string_example.rs",
+      "targets": [
+        "cells/interpolate-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검수 라벨: 12 장\n"
+      },
+      "since": "1.58",
+      "before": {
+        "result": "fail",
+        "output": "there is no argument named .category."
+      }
+    },
+    {
+      "id": "interpolate-string-explicit-arguments",
+      "file": "interpolate_string_explicit_arguments.rs",
+      "targets": [
+        "cells/interpolate-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검수 라벨: 12 장\n"
+      }
+    },
+    {
+      "id": "multiline-string-example",
+      "file": "multiline_string_example.rs",
+      "targets": [
+        "cells/multiline-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"점검\\n  카메라\"\n\"점검완료\"\n"
+      }
+    },
+    {
+      "id": "raw-string-literal-example",
+      "file": "raw_string_literal_example.rs",
+      "targets": [
+        "cells/raw-string-literal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "C:\\new\\tests\\\"#draft\n"
+      }
+    },
+    {
+      "id": "escape-string-characters-example",
+      "file": "escape_string_characters_example.rs",
+      "targets": [
+        "cells/escape-string-characters"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"라벨 \\\"A\\\"\\n\\t완료\\\\\"\n"
+      }
+    },
+    {
+      "id": "measure-text-units-example",
+      "file": "measure_text_units_example.rs",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11 6 5\nSome(\"한\") None\n"
+      }
+    },
+    {
+      "id": "format-text-value-example",
+      "file": "format_text_value_example.rs",
+      "targets": [
+        "cells/format-text-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "속도 0007.50 / 회차 0009\n-007.50\n"
+      }
     }
   ]
 }

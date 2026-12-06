@@ -6982,6 +6982,513 @@
           "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
         }
       ]
+    },
+    {
+      "concept": "interpolate-string",
+      "correspondence": "same",
+      "syntax": "`설명 ${변수}: ${식}`",
+      "example": "var batchName = \"검수\";\nvar labelsPerBox = 4;\nvar notice = `${batchName} 라벨: ${3 * labelsPerBox} 장`;\nconsole.log(notice);",
+      "introduced": "1.4",
+      "previous": {
+        "description": "템플릿 문자열 이전에는 문자열과 식을 +로 이었습니다. 산술식은 먼저 계산하거나 괄호로 묶습니다."
+      },
+      "differences": [],
+      "notes": [
+        "중괄호 자리에 JavaScript 식을 넣으면 계산 결과가 문자열에 들어갑니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.4의 템플릿 문자열",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#template-strings"
+        },
+        {
+          "title": "ECMAScript의 템플릿 리터럴",
+          "url": "https://tc39.es/ecma262/#sec-template-literals"
+        }
+      ]
+    },
+    {
+      "concept": "multiline-string",
+      "correspondence": "similar",
+      "syntax": "`첫 줄\n  다음 줄`",
+      "example": "var notice = `점검\n  카메라`;\nconsole.log(JSON.stringify(notice));",
+      "introduced": "1.4",
+      "previous": {
+        "description": "홑따옴표 또는 큰따옴표 문자열을 쓰고 \\n으로 줄바꿈을 적습니다."
+      },
+      "differences": [
+        "백틱 안에 직접 쓴 줄바꿈과 들여쓰기가 값에 남습니다. 여는 백틱 직후나 닫는 백틱 직전에 적은 줄바꿈도 값에 들어갑니다."
+      ],
+      "notes": [
+        "ECMAScript는 템플릿 소스의 CR과 CRLF를 LF로 정규화합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.4의 템플릿 문자열",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#template-strings"
+        },
+        {
+          "title": "ECMAScript의 템플릿 리터럴 값",
+          "url": "https://tc39.es/ecma262/#sec-static-semantics-tv-and-trv"
+        }
+      ]
+    },
+    {
+      "concept": "raw-string-literal",
+      "correspondence": "none",
+      "alternative": {
+        "description": "템플릿 리터럴에 String.raw 태그를 붙여 리터럴 부분의 역슬래시를 그대로 사용합니다.",
+        "example": "var folder = String.raw`C:\\new\\tests\\draft`;\nvar fileName = \"camera\";\nvar joined = String.raw`C:\\new\\tests/${fileName}`;\nconsole.log(folder);\nconsole.log(joined);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "String.raw를 사용해도 ${식}은 평가돼 결과 문자열에 들어갑니다. 백틱 등 구분을 위한 템플릿 문법은 계속 적용됩니다."
+      ],
+      "notes": [
+        "태그 있는 템플릿은 TypeScript 1.4에서 ES6 대상으로 처음 지원됐고 1.5부터 ES3·ES5 대상으로도 출력할 수 있었습니다. String.raw 함수 자체는 ES2015 표준 API로, 실행 환경에 구현돼 있어야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 String.raw",
+          "url": "https://tc39.es/ecma262/#sec-string.raw"
+        },
+        {
+          "title": "TypeScript 1.5의 이전 대상으로 태그 있는 템플릿 출력",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#tagged-template-strings-in-es3es5"
+        }
+      ]
+    },
+    {
+      "concept": "escape-string-characters",
+      "correspondence": "same",
+      "syntax": "\"문자 \\\"인용\\\"\\n\\t\\\\\"",
+      "example": "var record = \"라벨 \\\"A\\\"\\n\\t완료\\\\\";\nconsole.log(JSON.stringify(record));",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "JSON으로 다시 표현하면 따옴표·개행·탭·역슬래시가 각각 값에 들어갔는지 대조할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 문자열 리터럴과 이스케이프",
+          "url": "https://tc39.es/ecma262/#sec-literals-string-literals"
+        },
+        {
+          "title": "TypeScript 1.0.1 컴파일러의 문자열 스캐너",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-1.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "concept": "measure-text-units",
+      "correspondence": "none",
+      "alternative": {
+        "description": "length로 UTF-16 코드 단위를 세고, 문자열 반복자로 코드 포인트를 셉니다. 예제는 TextEncoder와 Intl.Segmenter로 UTF-8 바이트와 자소 군집도 비교합니다.",
+        "example": "const text = \"A한😀e\\u0301\";\nconst bytes = new TextEncoder().encode(text).length;\nconst points = Array.from(text).length;\nconst clusters = Array.from(new Intl.Segmenter(\"ko\", { granularity: \"grapheme\" }).segment(text)).length;\n\nconsole.log(bytes, text.length, points, clusters);\nconsole.log(text.charCodeAt(2).toString(16), text.charCodeAt(3).toString(16));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "보충 평면의 이모지 한 개는 UTF-16 코드 단위 두 개입니다. 인덱스로 각 단위 하나를 읽으면 같은 이모지를 이루는 상위·하위 서로게이트가 각각 나옵니다.",
+        "문자열 반복자는 이 예제에서 결합 악센트를 별도로 세고, 자소 군집 분할은 앞 글자와 묶어 셉니다."
+      ],
+      "notes": [
+        "TextEncoder와 Intl.Segmenter가 있는 JavaScript 실행 환경이 필요합니다. TypeScript의 lib 설정은 타입 선언을 제공하며, 실행 환경에 없는 기능을 추가해 주지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 문자열 타입과 UTF-16 코드 단위",
+          "url": "https://tc39.es/ecma262/#sec-ecmascript-language-types-string-type"
+        },
+        {
+          "title": "ECMAScript의 문자열 반복자",
+          "url": "https://tc39.es/ecma262/#sec-string.prototype-@@iterator"
+        },
+        {
+          "title": "ECMAScript 국제화 표준의 Intl.Segmenter",
+          "url": "https://tc39.es/ecma402/#segmenter-objects"
+        },
+        {
+          "title": "WHATWG 인코딩 표준의 TextEncoder",
+          "url": "https://encoding.spec.whatwg.org/#interface-textencoder"
+        }
+      ]
+    },
+    {
+      "concept": "format-text-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "toFixed로 소수점 아래 자릿수를 고정하고, 문자열의 padStart에 최소 길이와 채울 문자를 넘깁니다.",
+        "example": "var speedText = (7.5).toFixed(2).padStart(7, \"0\");\nvar roundText = String(9).padStart(4, \"0\");\nconsole.log(speedText, roundText);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "padStart는 완성된 문자열 왼쪽을 채웁니다. 음수 기호 뒤에 0을 채우는 규칙이 필요하면 부호를 별도로 처리합니다."
+      ],
+      "notes": [
+        "padStart는 ES2017 표준 API입니다. toFixed의 결과는 문자열이며 원래 number 값은 바뀌지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Number.toFixed",
+          "url": "https://tc39.es/ecma262/#sec-number.prototype.tofixed"
+        },
+        {
+          "title": "ECMAScript의 String.padStart",
+          "url": "https://tc39.es/ecma262/#sec-string.prototype.padstart"
+        }
+      ]
     }
   ]
 }

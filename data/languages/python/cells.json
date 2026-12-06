@@ -4318,6 +4318,318 @@
           "url": "https://docs.python.org/3/library/struct.html#format-characters"
         }
       ]
+    },
+    {
+      "concept": "interpolate-string",
+      "correspondence": "same",
+      "syntax": "f\"설명 {변수}: {식}\"",
+      "example": "category = \"검수\"\nlabels_per_box = 4\nnotice = f\"{category} 라벨: {3 * labels_per_box} 장\"\nprint(notice)",
+      "introduced": "3.6",
+      "previous": {
+        "description": "Python 3.5까지는 str.format으로 값을 자리표시자에 넣거나 문자열을 연결합니다."
+      },
+      "differences": [],
+      "notes": [
+        "중괄호의 식은 실행 중 평가합니다. Python 3.12부터는 보간 식 안에서 바깥과 같은 따옴표나 역슬래시 등을 쓸 수 있게 제한이 완화됐습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.6의 f 문자열 PEP 498",
+          "url": "https://peps.python.org/pep-0498/"
+        },
+        {
+          "title": "Python 3.12의 f 문자열 문법 PEP 701",
+          "url": "https://peps.python.org/pep-0701/"
+        }
+      ]
+    },
+    {
+      "concept": "multiline-string",
+      "correspondence": "similar",
+      "syntax": "\"\"\"첫 줄\n  다음 줄\"\"\"",
+      "example": "notice = \"\"\"점검\n  카메라\"\"\"\nprint(repr(notice))",
+      "introduced": "1.1",
+      "previous": {
+        "description": "삼중 따옴표 이전에는 한 줄 문자열에서 \\n으로 새 줄을 넣습니다."
+      },
+      "differences": [
+        "일반 삼중 따옴표 문자열은 실제 줄바꿈과 공백을 값에 남깁니다. 여는 따옴표 바로 다음 줄부터 내용을 쓰면 첫 줄바꿈도 값에 들어갑니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 삼중 따옴표",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#triple-quoted-strings"
+        },
+        {
+          "title": "CPython 1.1 문자열 토크나이저",
+          "url": "https://github.com/python/cpython/blob/v1.1/Parser/tokenizer.c"
+        }
+      ]
+    },
+    {
+      "concept": "raw-string-literal",
+      "correspondence": "similar",
+      "syntax": "r\"C:\\new\\tests\\draft\"",
+      "example": "folder = r\"C:\\new\\tests\\draft\"\nprint(folder)",
+      "introduced": "1.5",
+      "previous": {
+        "description": "원시 문자열 이전에는 일반 리터럴에서 역슬래시를 두 번 적습니다."
+      },
+      "differences": [
+        "원시 문자열은 \\n 같은 조합을 문자 그대로 담습니다. 다만 닫는 따옴표 바로 앞에 홀수 개의 역슬래시를 둘 수 없습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 원시 문자열",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#raw-string-literals"
+        },
+        {
+          "title": "CPython 1.5의 원시 문자열 토크나이저",
+          "url": "https://github.com/python/cpython/blob/v1.5/Parser/tokenizer.c"
+        }
+      ]
+    },
+    {
+      "concept": "escape-string-characters",
+      "correspondence": "same",
+      "syntax": "\"문자 \\\"인용\\\"\\n\\t\\\\\"",
+      "example": "record = \"label \\\"A\\\"\\n\\tdone\\\\\"\nprint(repr(record))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "repr은 개행과 탭 등을 이스케이프 표기로 보여 줍니다. 인식되지 않는 이스케이프나 너무 큰 8진 이스케이프는 언어 버전에 따라 경고를 내므로 의도한 역슬래시는 \\로 이스케이프하거나 원시 문자열을 사용합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 이스케이프",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences"
+        },
+        {
+          "title": "CPython 1.0.1의 문자열 해석",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Python/compile.c"
+        }
+      ]
+    },
+    {
+      "concept": "measure-text-units",
+      "correspondence": "none",
+      "alternative": {
+        "description": "str에 len을 쓰면 코드 포인트를 세고, 인코딩 결과의 len을 쓰면 바이트를 셉니다. UTF-16 코드 단위는 BOM 없는 utf-16-le로 인코딩한 바이트 수를 2로 나눠 계산합니다.",
+        "example": "text = \"A한😀e\\u0301\"\nprint(len(text.encode(\"utf-8\")), len(text.encode(\"utf-16-le\")) // 2, len(text))\nprint(text[1], [hex(ord(point)) for point in text[-2:]])"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이모지는 Python str에서 한 코드 포인트이며 UTF-16에서는 코드 단위 두 개입니다. 결합 악센트는 str에서 앞 글자와 별개 코드 포인트입니다."
+      ],
+      "notes": [
+        "Python 3.15부터 unicodedata.iter_graphemes로 확장 자소 군집을 셀 수 있습니다. 이 입력은 확장 자소 군집 4개입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 str과 Unicode 코드 포인트",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        },
+        {
+          "title": "Python 내장 str.encode",
+          "url": "https://docs.python.org/3/library/stdtypes.html#str.encode"
+        },
+        {
+          "title": "Python 3.15의 unicodedata.iter_graphemes",
+          "url": "https://docs.python.org/3.15/library/unicodedata.html#unicodedata.iter_graphemes"
+        }
+      ]
+    },
+    {
+      "concept": "format-text-value",
+      "correspondence": "similar",
+      "syntax": "f\"{값:07.2f} / {정수:04d}\"",
+      "example": "speed = 7.5\niteration = 9\nsummary = f\"속도 {speed:07.2f} / 회차 {iteration:04d}\"\nprint(summary)\nprint(f\"{-speed:07.2f}\")",
+      "introduced": "3.6",
+      "previous": {
+        "description": "f 문자열 이전에는 str.format의 같은 형식 지정자를 사용합니다."
+      },
+      "differences": [
+        "폭은 최소값입니다. f는 소수 자릿수를 정하고 d는 정수의 10진수 표현을 고릅니다. 예제의 0 채움은 음수 부호 뒤에 적용됩니다."
+      ],
+      "notes": [
+        "Python 3.11부터는 음의 0을 양의 0으로 보여 주는 z를 쓸 수 있습니다. 3.14부터는 소수부에도 자릿수 구분 기호를 지정할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.6의 f 문자열 PEP 498",
+          "url": "https://peps.python.org/pep-0498/"
+        },
+        {
+          "title": "Python 형식 지정 미니 언어",
+          "url": "https://docs.python.org/3/library/string.html#format-specification-mini-language"
+        },
+        {
+          "title": "Python 3.11의 음의 0 형식 PEP 682",
+          "url": "https://peps.python.org/pep-0682/"
+        },
+        {
+          "title": "Python 3.14의 소수부 그룹화",
+          "url": "https://docs.python.org/3.14/whatsnew/3.14.html#built-ins"
+        }
+      ]
     }
   ]
 }

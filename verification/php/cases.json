@@ -3843,6 +3843,83 @@
         "result": "pass",
         "stdout": "-12 -13\naccepted\naccepted\nout-of-range\n"
       }
+    },
+    {
+      "id": "interpolate-string-example",
+      "file": "interpolate-string-example.php",
+      "targets": [
+        "cells/interpolate-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검수 라벨: 12 장\n"
+      }
+    },
+    {
+      "id": "multiline-string-example",
+      "file": "multiline-string-example.php",
+      "targets": [
+        "cells/multiline-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"점검\\n  카메라\"\n"
+      }
+    },
+    {
+      "id": "raw-string-literal-example",
+      "file": "raw-string-literal-example.php",
+      "targets": [
+        "cells/raw-string-literal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "C:\\new\\tests\\$draft\n"
+      }
+    },
+    {
+      "id": "escape-string-characters-example",
+      "file": "escape-string-characters-example.php",
+      "targets": [
+        "cells/escape-string-characters"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "라벨 \"A\"\n\t완료\\\n"
+      }
+    },
+    {
+      "id": "measure-text-units-example",
+      "file": "measure-text-units-example.php",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11 5 4\ned\n"
+      }
+    },
+    {
+      "id": "measure-text-units-reject-invalid-utf8",
+      "file": "measure-text-units-reject-invalid-utf8.php",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int(1)\nbool(false)\n"
+      }
+    },
+    {
+      "id": "format-text-value-example",
+      "file": "format-text-value-example.php",
+      "targets": [
+        "cells/format-text-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "속도 0007.50 / 회차 0009\ned\n"
+      }
     }
   ]
 }
