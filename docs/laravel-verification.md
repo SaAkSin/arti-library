@@ -68,6 +68,8 @@ PHP 버전 조건이 아닌 이유로 설치가 거부되면(예: 확장 모듈 
 | --- | --- |
 | `since` 없음 | 다루는 모든 Laravel 버전에서 `expect` |
 | `since` 있음 | 다루는 버전 중 `since`보다 앞선 버전과 **직전 버전**에서는 `before`, 나머지에서는 `expect`. 직전 버전이 다루는 범위 밖이면(예: 12의 직전 11) 그 버전도 따로 설치해 실행합니다 |
+| `mode: application` | 프레임워크에 더해 해당 버전의 공식 `laravel/laravel` 앱 스켈레톤을 설치합니다. 앱의 기본 설정을 읽어 Laravel에서 실행하고, `since`가 있으면 직전 앱 버전도 비교합니다 |
+| `releases` 있음 | `run` 사례에서 지정한 주 버전만 정확한 릴리스로 고정합니다. 나머지 주 버전은 평소처럼 최신 패치를 설치합니다 |
 | `mode: style` | Laravel Pint(`laravel/pint` 1.x)를 기본 프리셋으로 한 번 실행합니다(`pint --test`). 지킨 예제는 통과, 어긴 예제는 그 규칙 이름과 함께 실패해야 합니다 |
 
 새 작성법은 도입 버전에서 통과하고 직전 버전에서 실패하는지, 동작 변경은 두 버전의 실행 결과가 기대대로 다른지 확인합니다. 바뀐 이름처럼 옛 작성법이 새 버전에서 경고를 내면 `warn`으로 그 경고 문구를 확인합니다.
@@ -108,13 +110,14 @@ PHP 버전 조건이 아닌 이유로 설치가 거부되면(예: 확장 모듈 
 | `cases[].id` | 예 | 사례 식별자. `install-`로 시작하는 이름은 스크립트가 만드는 설치 사례가 씁니다 |
 | `cases[].file` | 예 | 검증 파일 이름. 같은 폴더에 둡니다 |
 | `cases[].targets` | 예 | 검증하는 자료. `changes/<식별자>`, `practices/<식별자>`. 필요한 PHP 버전은 적지 않습니다 |
-| `cases[].mode` | 아니요 | `run`(기본: Laravel 버전별 실행), `style`(Pint 검사) |
+| `cases[].mode` | 아니요 | `run`(기본: Laravel 버전별 실행), `application`(공식 앱 스켈레톤 설치 및 실행), `style`(Pint 검사) |
 | `cases[].expect` | 예 | 기대 결과. 모양은 [언어 검증의 `expect`](verification.md#검증-사례-적기)와 같습니다 |
 | `cases[].since` | 아니요 | 도입·변경 버전. 적으면 `before`가 필요합니다 |
 | `cases[].before` | `since`가 있을 때 | `since` 전 버전의 기대 결과 |
 | `cases[].previous` | 아니요 | 직전 Laravel 버전을 직접 지정합니다. `since`가 다루는 첫 버전이면 꼭 적습니다(예: `"11"`) |
+| `cases[].releases` | 아니요 | `run` 사례에서 역사적 변경을 재현할 때만 씁니다. 설치할 주 버전과 정식 릴리스를 연결합니다. 예: `{"12": "12.0.1"}` |
 
-검증 파일은 `<?php`로 시작하는 보통 PHP 파일입니다. 스크립트가 설치한 프로젝트의 `vendor/autoload.php`를 먼저 불러오므로(`auto_prepend_file`) 파일 안에서 `require`하지 않습니다. 애플리케이션 전체를 띄우지 않고 필요한 구성 요소만 직접 만들어 씁니다.
+검증 파일은 `<?php`로 시작하는 보통 PHP 파일입니다. 스크립트가 설치한 프로젝트의 `vendor/autoload.php`를 먼저 불러오므로(`auto_prepend_file`) 파일 안에서 `require`하지 않습니다. 애플리케이션 전체를 띄우지 않고 필요한 구성 요소만 직접 만들어 씁니다. `application` 사례에서는 설치한 스켈레톤의 경로를 `Composer\\InstalledVersions::getInstallPath('laravel/laravel')`로 찾습니다.
 
 ## 실행기 찾기
 
@@ -135,12 +138,12 @@ PHP는 `php.ini`를 읽지 않고(`-n`) 모든 경고를 표준 오류로 내보
 - `items[]`: 자료마다 상태, `verified_with` 또는 미검증 이유(`reasons`), 사례별로 기대대로 나온 실행(`matched`)과 기대와 다른 실행(`mismatched`)·실행하지 못한 실행(`missing`). 설치 사례는 `Laravel 13 · PHP 8.2:fail`처럼 Laravel·PHP 버전과 결과를 적습니다
 - `facts[]`: [미확인] 사실마다 상태와 대상, 미검증 이유
 
-`verified_with`에는 실제로 실행한 PHP(패치 버전까지), 설치된 Laravel(`laravel`)과 Pint(`pint`)의 버전을 적습니다. 필요한 PHP 버전은 설치가 거부된 바로 앞 PHP 버전도 함께 적습니다.
+`verified_with`에는 실제로 실행한 PHP(패치 버전까지), 설치된 Laravel(`laravel`), 앱 스켈레톤(`laravel-skeleton`), Pint(`pint`)의 버전을 적습니다. 필요한 PHP 버전은 설치가 거부된 바로 앞 PHP 버전도 함께 적습니다.
 
 `python3 tools/verify_laravel.py --check`와 테스트(`tests/test_verify_laravel.py`)가 자료와 이 파일이 맞는지 확인합니다.
 
 `--check`가 보는 것과 잡지 못하는 것은 [언어 검증의 실행하지 않고 확인하기](verification.md#실행하지-않고-확인하기)와 같습니다. Laravel에서는 여기에 더해 다음 변경도 잡습니다.
 
 - 필요한 PHP 버전의 `minimum`이나 `requirement_previous`를 바꿈(설치 사례가 달라집니다)
-- 사례 파일의 `php`를 바꿈
+- 사례 파일의 `php`, 실행에 사용할 앱 스켈레톤 여부 또는 `releases`의 릴리스를 바꿈
 - 버전별 변경의 이전 작성법 예제(`previous.example`)를 바꿈

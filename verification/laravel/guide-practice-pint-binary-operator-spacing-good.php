@@ -1,0 +1,3 @@
+<?php
+
+$amount = $price + $shipping;

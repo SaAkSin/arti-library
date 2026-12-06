@@ -4,7 +4,7 @@
   "framework": "laravel",
   "php": "8.3",
   "summary": {
-    "verified": 13,
+    "verified": 49,
     "unverified": 0,
     "failed": 0
   },
@@ -125,6 +125,171 @@
       ]
     },
     {
+      "target": "changes/laravel-12-framework-dependency",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-12-framework-dependency",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-concurrency-result-keys",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-12-concurrency-result-keys",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-container-constructor-default",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-12-container-constructor-default",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-schema-inspection-all",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-12-schema-inspection-all",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-12-duplicate-route-name-precedence",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "11.57.2"
+        },
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-12-duplicate-route-name-precedence",
+          "matched": [
+            "Laravel 11:pass",
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
       "target": "changes/laravel-13-prevent-request-forgery",
       "status": "verified",
       "outcome": "pass",
@@ -154,6 +319,13 @@
           "id": "prevent-request-forgery-previous",
           "matched": [
             "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        },
+        {
+          "id": "guide-change-13-request-forgery-configuration",
+          "matched": [
+            "Laravel 12:fail",
             "Laravel 13:pass"
           ]
         }
@@ -215,6 +387,378 @@
       "cases": [
         {
           "id": "container-call-nullable-default",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-framework-dependency",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-framework-dependency",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-cache-serializable-classes",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "laravel-skeleton",
+          "version": "12.12.2"
+        },
+        {
+          "runtime": "laravel-skeleton",
+          "version": "13.11.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-cache-serializable-classes",
+          "matched": [
+            "Laravel 12 앱 스켈레톤:pass",
+            "Laravel 13 앱 스켈레톤:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-upsert-unique-by",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-upsert-unique-by",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-mysql-joined-delete-order-limit",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-mysql-joined-delete-order-limit",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-domain-route-precedence",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-domain-route-precedence",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-nested-where-global-scopes",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-nested-where-global-scopes",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-manager-extension-binding",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-manager-extension-binding",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-bootstrap-pagination-view-names",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-bootstrap-pagination-view-names",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-morph-pivot-inferred-table",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-morph-pivot-inferred-table",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-queue-busy-connection-name",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-queue-busy-connection-name",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-str-factories-test-teardown",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-str-factories-test-teardown",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-polyfill-global-helper-conflicts",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.0.1"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-polyfill-global-helper-conflicts",
+          "matched": [
+            "Laravel 12.0.1:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "changes/laravel-13-collection-serialized-relations",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-change-13-collection-serialized-relations",
           "matched": [
             "Laravel 12:pass",
             "Laravel 13:pass"
@@ -360,6 +904,516 @@
           "id": "pint-concat-bad",
           "matched": [
             "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-single-quotes",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-single-quotes-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-single-quotes-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-short-array-syntax",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-short-array-syntax-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-short-array-syntax-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-multiline-trailing-comma",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-multiline-trailing-comma-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-multiline-trailing-comma-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-no-unused-imports",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-no-unused-imports-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-no-unused-imports-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-ordered-imports",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-ordered-imports-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-ordered-imports-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-pint-binary-operator-spacing",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        },
+        {
+          "runtime": "pint",
+          "version": "1.32.3"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-pint-binary-operator-spacing-good",
+          "matched": [
+            "도구:pass"
+          ]
+        },
+        {
+          "id": "guide-practice-pint-binary-operator-spacing-bad",
+          "matched": [
+            "도구:fail"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-group-route-prefixes",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-group-route-prefixes",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-named-route-urls",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-named-route-urls",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-single-action-controller",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-single-action-controller",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-controller-constructor-injection",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-controller-constructor-injection",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-form-request-rules",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-form-request-rules",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-safe-validated-subset",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-safe-validated-subset",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-fluent-enumerated-validation",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-fluent-enumerated-validation",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-model-fillable",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-model-fillable",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-model-attribute-accessor",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-model-attribute-accessor",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-model-has-many",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-model-has-many",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-read-config-with-default",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-read-config-with-default",
+          "matched": [
+            "Laravel 12:pass",
+            "Laravel 13:pass"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "practices/laravel-configure-request-forgery",
+      "status": "verified",
+      "outcome": "pass",
+      "verified_with": [
+        {
+          "runtime": "laravel",
+          "version": "12.75.0"
+        },
+        {
+          "runtime": "laravel",
+          "version": "13.45.0"
+        },
+        {
+          "runtime": "php",
+          "version": "8.3.36"
+        }
+      ],
+      "cases": [
+        {
+          "id": "guide-practice-configure-request-forgery",
+          "matched": [
+            "Laravel 12:fail",
+            "Laravel 13:pass"
           ]
         }
       ]

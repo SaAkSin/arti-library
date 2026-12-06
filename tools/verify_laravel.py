@@ -42,8 +42,8 @@ INSTALL_PROBE = "install-probe.php"
 
 # 검증 상태를 다는 프레임워크 자료 종류
 TARGET_KINDS = ("changes", "practices", "runtime_requirements")
-CASE_MODES = ("run", "style")
-CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "expect", "since", "previous", "before", "note"}
+CASE_MODES = ("run", "style", "application")
+CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "expect", "since", "previous", "before", "releases", "note"}
 FACT_FIELDS = {"id", "statement", "targets", "origin"}
 TOP_FIELDS = {"php", "requirement_previous", "facts", "cases", "note"}
 
@@ -54,7 +54,7 @@ COMPOSER_RESOLUTION_FAILED = 2
 
 INSTALL_TIMEOUT_SECONDS = 900
 # 설치한 패키지를 verified_with에 적을 때의 실행기 식별자
-PACKAGE_RUNTIMES = {"laravel/framework": "laravel", "laravel/pint": "pint"}
+PACKAGE_RUNTIMES = {"laravel/framework": "laravel", "laravel/pint": "pint", "laravel/laravel": "laravel-skeleton"}
 # php.ini와 추가 ini를 읽지 않는다(-n). PC마다 다른 확장 설정의 경고가 결과를 흔들지 않게 하려는 것으로, 언어 검증과 같다.
 PHP_FLAGS = ["-n", "-d", "error_reporting=-1", "-d", "display_errors=stderr", "-d", "zend.assertions=1", "-d", "assert.exception=1"]
 
@@ -108,13 +108,14 @@ class Case:
     file: Path
     targets: List[str]
     facts: List[str]
-    mode: str  # run(Laravel 버전별 실행) | style(Pint 검사) | install(설치 확인, 자료에서 만든 사례)
+    mode: str  # run·application(Laravel 실행) | style(Pint) | install(자료의 PHP 요건)
     expect: Dict[str, Any]
     since: Optional[str] = None
     previous: Optional[str] = None
     before: Optional[Dict[str, Any]] = None
     laravel: Optional[str] = None  # install 사례: 설치할 Laravel 버전
     php: Optional[str] = None  # install 사례: 설치에 쓸 PHP 버전
+    releases: Dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -212,11 +213,22 @@ def load_plan(root: Path, framework: Framework) -> Plan:
             base._check_expect(where + "/before", before)
         elif before is not None:
             raise DefinitionError(f"{where}: before는 since와 함께만 씁니다")
-        cases.append(Case(
+        case = Case(
             id=case_id, file=file, targets=list(entry["targets"]), facts=list(entry.get("facts", [])), mode=mode,
             expect=base._check_expect(where + "/expect", entry.get("expect")), since=since,
             previous=entry.get("previous"), before=before,
-        ))
+        )
+        releases = entry.get("releases", {})
+        if not isinstance(releases, dict) or ("releases" in entry and mode != "run"):
+            raise DefinitionError(f"{where}: releases는 run 사례에 설치할 프레임워크 버전을 적는 객체입니다")
+        if releases:
+            planned_versions = {run.version for run in plan_runs(case, framework.versions)}
+            for major, release in releases.items():
+                if (major not in planned_versions or not isinstance(release, str)
+                        or not re.fullmatch(rf"{re.escape(major)}\.[0-9]+\.[0-9]+", release)):
+                    raise DefinitionError(f"{where}: releases에는 실행할 주 버전과 같은 정식 릴리스를 적습니다: {major}")
+            case.releases = releases
+        cases.append(case)
     return Plan(php=php, facts=facts, cases=cases)
 
 
@@ -343,7 +355,7 @@ class ComposerEnvironment(Environment):
         folder = re.sub(r"[^A-Za-z0-9.-]", "", f"{package.replace('/', '-')}-{version}-php-{php}")
         project = self.workdir / folder / "app"
         project.mkdir(parents=True)
-        constraint = version if re.search(r"[\^~*<>|]", version) else f"^{version}.0"
+        constraint = f"^{version}.0" if version.isdecimal() else version
         # 보안 공지로 막힌 과거 릴리스도 설치 판정과 이전 동작 비교에 쓰므로 막지 않는다(검증용 임시 설치에만 적용).
         manifest = {"require": {package: constraint}, "config": {"audit": {"block-insecure": False}}}
         base.write_json(project / "composer.json", manifest)
@@ -370,6 +382,10 @@ class ComposerEnvironment(Environment):
         full = installed_version(project, package)
         if full:
             runtimes.append((PACKAGE_RUNTIMES.get(package, package.split("/")[-1]), full))
+        if package == "laravel/laravel":
+            framework = installed_version(project, "laravel/framework")
+            if framework:
+                runtimes.append(("laravel", framework))
         return Installation(Outcome(exit_code=0, runtimes=runtimes), project=project, runtimes=runtimes)
 
     # 실행 -----------------------------------------------------------------
@@ -424,7 +440,10 @@ class Run:
     def label(self) -> str:
         if self.case.mode == "install":
             return f"Laravel {self.case.laravel} · PHP {self.case.php}"
-        return f"Laravel {self.version}" if self.version else "도구"
+        if self.case.mode == "application":
+            return f"Laravel {self.version} 앱 스켈레톤"
+        release = self.case.releases.get(self.version or "", self.version)
+        return f"Laravel {release}" if release else "도구"
 
 
 def plan_runs(case: Case, covered: Sequence[str]) -> List[Run]:
@@ -468,7 +487,9 @@ def execute_runs(runs: List[Run], environment: Environment, php: str, jobs: int)
             installation = environment.install("laravel/pint", "^1.0", php)
             run_php = php
         else:
-            installation = environment.install("laravel/framework", run.version or "", php)
+            package = "laravel/laravel" if case.mode == "application" else "laravel/framework"
+            version = run.version or ""
+            installation = environment.install(package, case.releases.get(version, version), php)
             run_php = php
         if installation.project is None:
             run.outcome = installation.outcome

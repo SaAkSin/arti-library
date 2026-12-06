@@ -254,6 +254,594 @@
         "output": "concat_space"
       },
       "mode": "style"
+    },
+    {
+      "id": "guide-change-12-framework-dependency",
+      "file": "guide-change-12-framework-dependency.php",
+      "targets": [
+        "changes/laravel-12-framework-dependency"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "새 프레임워크 제약"
+      },
+      "since": "12",
+      "before": {
+        "result": "pass",
+        "stdout": "이전 프레임워크 제약"
+      },
+      "previous": "11"
+    },
+    {
+      "id": "guide-change-13-framework-dependency",
+      "file": "guide-change-13-framework-dependency.php",
+      "targets": [
+        "changes/laravel-13-framework-dependency"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "새 프레임워크 제약"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "이전 프레임워크 제약"
+      }
+    },
+    {
+      "id": "guide-change-12-concurrency-result-keys",
+      "file": "guide-change-12-concurrency-result-keys.php",
+      "targets": [
+        "changes/laravel-12-concurrency-result-keys"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "pages,drafts:12,3"
+      },
+      "since": "12",
+      "before": {
+        "result": "pass",
+        "stdout": "0,1:12,3"
+      },
+      "previous": "11"
+    },
+    {
+      "id": "guide-change-12-container-constructor-default",
+      "file": "guide-change-12-container-constructor-default.php",
+      "targets": [
+        "changes/laravel-12-container-constructor-default"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본값 null"
+      },
+      "since": "12",
+      "before": {
+        "result": "pass",
+        "stdout": "클래스 주입"
+      },
+      "previous": "11"
+    },
+    {
+      "id": "guide-change-12-schema-inspection-all",
+      "file": "guide-change-12-schema-inspection-all.php",
+      "targets": [
+        "changes/laravel-12-schema-inspection-all"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "archive.sales,main.inventory"
+      },
+      "since": "12",
+      "before": {
+        "result": "pass",
+        "stdout": "inventory"
+      },
+      "previous": "11"
+    },
+    {
+      "id": "guide-change-12-duplicate-route-name-precedence",
+      "file": "guide-change-12-duplicate-route-name-precedence.php",
+      "targets": [
+        "changes/laravel-12-duplicate-route-name-precedence"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "issues/open"
+      },
+      "since": "12",
+      "before": {
+        "result": "pass",
+        "stdout": "issues/archived"
+      },
+      "previous": "11"
+    },
+    {
+      "id": "guide-change-13-cache-serializable-classes",
+      "file": "guide-change-13-cache-serializable-classes.php",
+      "targets": [
+        "changes/laravel-13-cache-serializable-classes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본 제한 / 제한\n허용 명시 / 6"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "키 없음 / 6\n허용 명시 / 6"
+      },
+      "mode": "application"
+    },
+    {
+      "id": "guide-change-13-upsert-unique-by",
+      "file": "guide-change-13-upsert-unique-by.php",
+      "targets": [
+        "changes/laravel-13-upsert-unique-by"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "고유 기준 필요\n고유 기준 필요"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "1\n1"
+      }
+    },
+    {
+      "id": "guide-change-13-mysql-joined-delete-order-limit",
+      "file": "guide-change-13-mysql-joined-delete-order-limit.php",
+      "targets": [
+        "changes/laravel-13-mysql-joined-delete-order-limit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "정렬 및 건수 제한 포함"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "정렬 및 건수 제한 빠짐"
+      }
+    },
+    {
+      "id": "guide-change-13-domain-route-precedence",
+      "file": "guide-change-13-domain-route-precedence.php",
+      "targets": [
+        "changes/laravel-13-domain-route-precedence"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창고"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "전체"
+      }
+    },
+    {
+      "id": "guide-change-13-nested-where-global-scopes",
+      "file": "guide-change-13-nested-where-global-scopes.php",
+      "targets": [
+        "changes/laravel-13-nested-where-global-scopes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "스코프 제거"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "스코프 적용"
+      }
+    },
+    {
+      "id": "guide-change-13-manager-extension-binding",
+      "file": "guide-change-13-manager-extension-binding.php",
+      "targets": [
+        "changes/laravel-13-manager-extension-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "StorageMode"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "CatalogProvider"
+      }
+    },
+    {
+      "id": "guide-change-13-bootstrap-pagination-view-names",
+      "file": "guide-change-13-bootstrap-pagination-view-names.php",
+      "targets": [
+        "changes/laravel-13-bootstrap-pagination-view-names"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "pagination::bootstrap-3\npagination::simple-bootstrap-3"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "pagination::default\npagination::simple-default"
+      }
+    },
+    {
+      "id": "guide-change-13-morph-pivot-inferred-table",
+      "file": "guide-change-13-morph-pivot-inferred-table.php",
+      "targets": [
+        "changes/laravel-13-morph-pivot-inferred-table"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "tag_bindings"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "tag_binding"
+      }
+    },
+    {
+      "id": "guide-change-13-queue-busy-connection-name",
+      "file": "guide-change-13-queue-busy-connection-name.php",
+      "targets": [
+        "changes/laravel-13-queue-busy-connection-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "redis-catalog / 새 이름"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "redis-catalog / 이전 이름"
+      }
+    },
+    {
+      "id": "guide-change-13-str-factories-test-teardown",
+      "file": "guide-change-13-str-factories-test-teardown.php",
+      "targets": [
+        "changes/laravel-13-str-factories-test-teardown"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "팩터리 초기화"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "팩터리 유지"
+      }
+    },
+    {
+      "id": "guide-change-13-polyfill-global-helper-conflicts",
+      "file": "guide-change-13-polyfill-global-helper-conflicts.php",
+      "targets": [
+        "changes/laravel-13-polyfill-global-helper-conflicts"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프레임워크 직접 요구 / 6"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "프레임워크 직접 요구 없음 / 6"
+      },
+      "releases": {
+        "12": "12.0.1"
+      }
+    },
+    {
+      "id": "guide-change-13-collection-serialized-relations",
+      "file": "guide-change-13-collection-serialized-relations.php",
+      "targets": [
+        "changes/laravel-13-collection-serialized-relations"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "북쪽"
+      },
+      "since": "13",
+      "before": {
+        "result": "pass",
+        "stdout": "관계 미로드"
+      }
+    },
+    {
+      "id": "guide-practice-pint-single-quotes-good",
+      "file": "guide-practice-pint-single-quotes-good.php",
+      "targets": [
+        "practices/laravel-pint-single-quotes"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-single-quotes-bad",
+      "file": "guide-practice-pint-single-quotes-bad.php",
+      "targets": [
+        "practices/laravel-pint-single-quotes"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bsingle_quote\\b"
+      }
+    },
+    {
+      "id": "guide-practice-pint-short-array-syntax-good",
+      "file": "guide-practice-pint-short-array-syntax-good.php",
+      "targets": [
+        "practices/laravel-pint-short-array-syntax"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-short-array-syntax-bad",
+      "file": "guide-practice-pint-short-array-syntax-bad.php",
+      "targets": [
+        "practices/laravel-pint-short-array-syntax"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\barray_syntax\\b"
+      }
+    },
+    {
+      "id": "guide-practice-pint-multiline-trailing-comma-good",
+      "file": "guide-practice-pint-multiline-trailing-comma-good.php",
+      "targets": [
+        "practices/laravel-pint-multiline-trailing-comma"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-multiline-trailing-comma-bad",
+      "file": "guide-practice-pint-multiline-trailing-comma-bad.php",
+      "targets": [
+        "practices/laravel-pint-multiline-trailing-comma"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\btrailing_comma_in_multiline\\b"
+      }
+    },
+    {
+      "id": "guide-practice-pint-no-unused-imports-good",
+      "file": "guide-practice-pint-no-unused-imports-good.php",
+      "targets": [
+        "practices/laravel-pint-no-unused-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-no-unused-imports-bad",
+      "file": "guide-practice-pint-no-unused-imports-bad.php",
+      "targets": [
+        "practices/laravel-pint-no-unused-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bno_unused_imports\\b"
+      }
+    },
+    {
+      "id": "guide-practice-pint-ordered-imports-good",
+      "file": "guide-practice-pint-ordered-imports-good.php",
+      "targets": [
+        "practices/laravel-pint-ordered-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-ordered-imports-bad",
+      "file": "guide-practice-pint-ordered-imports-bad.php",
+      "targets": [
+        "practices/laravel-pint-ordered-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bordered_imports\\b"
+      }
+    },
+    {
+      "id": "guide-practice-pint-binary-operator-spacing-good",
+      "file": "guide-practice-pint-binary-operator-spacing-good.php",
+      "targets": [
+        "practices/laravel-pint-binary-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "guide-practice-pint-binary-operator-spacing-bad",
+      "file": "guide-practice-pint-binary-operator-spacing-bad.php",
+      "targets": [
+        "practices/laravel-pint-binary-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bbinary_operator_spaces\\b"
+      }
+    },
+    {
+      "id": "guide-practice-group-route-prefixes",
+      "file": "guide-practice-group-route-prefixes.php",
+      "targets": [
+        "practices/laravel-group-route-prefixes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "management/inventory / management.inventory"
+      }
+    },
+    {
+      "id": "guide-practice-named-route-urls",
+      "file": "guide-practice-named-route-urls.php",
+      "targets": [
+        "practices/laravel-named-route-urls"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "/catalog"
+      }
+    },
+    {
+      "id": "guide-practice-single-action-controller",
+      "file": "guide-practice-single-action-controller.php",
+      "targets": [
+        "practices/laravel-single-action-controller"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "내보냄"
+      }
+    },
+    {
+      "id": "guide-practice-controller-constructor-injection",
+      "file": "guide-practice-controller-constructor-injection.php",
+      "targets": [
+        "practices/laravel-controller-constructor-injection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "월간 보고"
+      }
+    },
+    {
+      "id": "guide-practice-form-request-rules",
+      "file": "guide-practice-form-request-rules.php",
+      "targets": [
+        "practices/laravel-form-request-rules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "{\"label\":\"대기\"}"
+      }
+    },
+    {
+      "id": "guide-practice-safe-validated-subset",
+      "file": "guide-practice-safe-validated-subset.php",
+      "targets": [
+        "practices/laravel-safe-validated-subset"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "title"
+      }
+    },
+    {
+      "id": "guide-practice-fluent-enumerated-validation",
+      "file": "guide-practice-fluent-enumerated-validation.php",
+      "targets": [
+        "practices/laravel-fluent-enumerated-validation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "초안 통과 / 미정 거부"
+      }
+    },
+    {
+      "id": "guide-practice-model-fillable",
+      "file": "guide-practice-model-fillable.php",
+      "targets": [
+        "practices/laravel-model-fillable"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "title"
+      }
+    },
+    {
+      "id": "guide-practice-model-attribute-accessor",
+      "file": "guide-practice-model-attribute-accessor.php",
+      "targets": [
+        "practices/laravel-model-attribute-accessor"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[2층]"
+      }
+    },
+    {
+      "id": "guide-practice-model-has-many",
+      "file": "guide-practice-model-has-many.php",
+      "targets": [
+        "practices/laravel-model-has-many"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "library_book_id"
+      }
+    },
+    {
+      "id": "guide-practice-read-config-with-default",
+      "file": "guide-practice-read-config-with-default.php",
+      "targets": [
+        "practices/laravel-read-config-with-default"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "catalog / standard"
+      }
+    },
+    {
+      "id": "guide-practice-configure-request-forgery",
+      "file": "guide-practice-configure-request-forgery.php",
+      "targets": [
+        "practices/laravel-configure-request-forgery"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "웹 그룹 보호"
+      },
+      "since": "13",
+      "before": {
+        "result": "fail",
+        "output": "Call to undefined method .*Middleware::preventRequestForgery"
+      }
+    },
+    {
+      "id": "guide-change-13-request-forgery-configuration",
+      "file": "guide-change-13-request-forgery-configuration.php",
+      "targets": [
+        "changes/laravel-13-prevent-request-forgery"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "except,originOnly,allowSameSite"
+      },
+      "since": "13",
+      "before": {
+        "result": "fail",
+        "output": "Method.*Middleware::preventRequestForgery\\(\\) does not exist"
+      }
     }
   ]
 }
