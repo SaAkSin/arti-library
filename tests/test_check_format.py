@@ -226,6 +226,15 @@ class SampleTest(CheckFormatTestCase):
                     "explicit-value-conversion",
                     "narrow-numeric-value",
                 },
+                8: {
+                    "ordered-collection",
+                    "keyed-collection",
+                    "unique-collection",
+                    "fixed-shape-tuple",
+                    "collection-comprehension",
+                    "spread-elements",
+                    "slice-collection",
+                },
                 5: {
                     "interpolate-string",
                     "multiline-string",

@@ -7489,6 +7489,611 @@
           "url": "https://tc39.es/ecma262/#sec-string.prototype.padstart"
         }
       ]
+    },
+    {
+      "concept": "ordered-collection",
+      "correspondence": "similar",
+      "syntax": "var 묶음: string[] = [값, 값]; 묶음[1];",
+      "example": "var auditSteps: string[] = [\"A\", \"B\", \"A\"];\nconsole.log(auditSteps.join(\",\"), auditSteps[1], auditSteps[8]);",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "일반 배열의 길이는 실행 중 변할 수 있고, 없는 인덱스를 읽으면 JavaScript에서 undefined가 나옵니다.",
+        "TypeScript의 noUncheckedIndexedAccess를 켜면 일반 배열 인덱스로 얻은 값이 undefined일 가능성을 정적으로 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 핸드북의 배열",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays"
+        },
+        {
+          "title": "TypeScript 1.0.1의 배열 표기를 처리하는 컴파일러",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-1.0.1.tgz"
+        },
+        {
+          "title": "TypeScript 4.1의 인덱스 접근 검사",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html#checked-indexed-accesses---nouncheckedindexedaccess"
+        }
+      ]
+    },
+    {
+      "concept": "keyed-collection",
+      "correspondence": "none",
+      "alternative": {
+        "description": "JavaScript의 Map으로 키와 값을 연결하고 get으로 값을 읽거나 has로 키 존재를 확인합니다.",
+        "example": "const routes = new Map<string | number, string | null>();\nroutes.set(\"pending\", null);\nroutes.set(7, \"number\");\nroutes.set(\"7\", \"string\");\nroutes.set(7, \"updated\");\n\nconsole.log(routes.get(7), routes.get(\"7\"));\nconsole.log(routes.has(\"pending\"), routes.get(\"pending\"));\nconsole.log(routes.has(\"unknown\"), routes.get(\"unknown\"));\nconsole.log(Array.from(routes.keys(), key => typeof key).join(\",\"));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Map은 숫자 7과 문자열 '7'을 다른 키로 취급하고, 기존 키의 값을 바꿔도 키의 삽입 순서를 유지합니다.",
+        "get은 없는 키에 undefined를 반환합니다. undefined를 값으로도 저장한다면 has로 키의 존재를 구분해야 합니다."
+      ],
+      "notes": [
+        "Map은 ES2015 표준 API라 대응하는 JavaScript 실행 환경이 필요합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Map과 키 순서",
+          "url": "https://tc39.es/ecma262/#sec-map-objects"
+        },
+        {
+          "title": "ECMAScript의 Map.prototype.get",
+          "url": "https://tc39.es/ecma262/#sec-map.prototype.get"
+        },
+        {
+          "title": "ECMAScript의 Map.prototype.has",
+          "url": "https://tc39.es/ecma262/#sec-map.prototype.has"
+        }
+      ]
+    },
+    {
+      "concept": "unique-collection",
+      "correspondence": "none",
+      "alternative": {
+        "description": "ES2015 표준 API인 Set으로 중복을 합치고 has로 포함 여부를 확인합니다.",
+        "example": "const codes = new Set([7, 7, NaN, NaN, 8]);\nconsole.log(codes.size, codes.has(NaN), codes.has(9));\nconsole.log(Array.from(codes).join(\",\"));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "집합은 삽입 순서로 순회합니다. SameValueZero에 따라 NaN은 자기 자신과 같은 값으로 취급되고, 객체는 내용이 같아도 서로 다른 객체이면 별개 원소입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Set과 삽입 순서",
+          "url": "https://tc39.es/ecma262/#sec-set-objects"
+        },
+        {
+          "title": "ECMAScript의 SameValueZero 비교",
+          "url": "https://tc39.es/ecma262/#sec-samevaluezero"
+        }
+      ]
+    },
+    {
+      "concept": "fixed-shape-tuple",
+      "correspondence": "similar",
+      "syntax": "var 묶음: readonly [string, number] = [문자열, 숫자];",
+      "example": "var reading: readonly [string, number] = [\"north\", 5];\nconsole.log(reading[0], reading[1], reading.length);\nconsole.log(Array.isArray(reading), Object.isFrozen(reading));",
+      "introduced": "3.4",
+      "previous": {
+        "description": "튜플 타입은 TypeScript 1.3부터 있었고 2.7부터 특정 길이의 대입을 구분합니다. 3.3까지는 일반 튜플로 타입을 표현합니다."
+      },
+      "differences": [
+        "정적 타입은 각 자리에 맞는 타입과 길이를 확인하고 readonly를 통해 이 관점에서 수정을 막습니다.",
+        "실행 중에는 일반 JavaScript 배열입니다. readonly 표기만으로 배열이 동결되지는 않습니다."
+      ],
+      "notes": [
+        "5.2부터 이름 있는 자리와 이름 없는 자리를 섞을 수 있습니다. 5.4부터 any 나머지 요소가 있는 튜플을 매핑할 때 앞자리의 타입이 보존됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 핸드북의 튜플 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types"
+        },
+        {
+          "title": "TypeScript 1.3의 튜플 타입 도입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html#tuple-types"
+        },
+        {
+          "title": "TypeScript 2.7의 튜플 길이 검사",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#fixed-length-tuples"
+        },
+        {
+          "title": "TypeScript 3.4의 readonly 튜플",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#readonly-tuples"
+        },
+        {
+          "title": "TypeScript 5.2의 튜플 자리 이름 규칙",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#named-and-anonymous-tuple-elements"
+        },
+        {
+          "title": "TypeScript 5.4의 매핑 타입에서 튜플 위치 보존",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#better-mapped-type-preservation-over-tuples-with-any-rest-elements"
+        }
+      ]
+    },
+    {
+      "concept": "collection-comprehension",
+      "correspondence": "none",
+      "alternative": {
+        "description": "배열의 filter로 조건을 통과한 원소를 선택한 다음 map으로 결과를 새 배열에 담습니다.",
+        "example": "const counts = [3, 8, 5, 12];\nconst selected = counts.filter(count => count >= 8).map(count => count * 2);\nconsole.log(selected.join(\",\"));\nconsole.log(counts.join(\",\"), JSON.stringify(counts.filter(count => count > 20)));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "filter와 map은 각각 새 배열을 만듭니다. TypeScript 5.2부터 서로 다른 배열 타입의 유니언에서 메서드 호출이 어려우면 공통 원소 유니언으로 메서드를 해석할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 배열 filter",
+          "url": "https://tc39.es/ecma262/#sec-array.prototype.filter"
+        },
+        {
+          "title": "ECMAScript의 배열 map",
+          "url": "https://tc39.es/ecma262/#sec-array.prototype.map"
+        },
+        {
+          "title": "TypeScript 5.2의 배열 유니언 메서드 호출",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#easier-method-usage-for-unions-of-arrays"
+        }
+      ]
+    },
+    {
+      "concept": "spread-elements",
+      "correspondence": "similar",
+      "syntax": "[...첫배열, ...둘째배열]; { ...기본객체, ...변경객체 };",
+      "example": "const first = [\"A\", \"B\"];\nconst next = [...first, ...[\"A\"]];\nconst baseSettings = { mode: \"draft\", limit: 3 };\nconst overrideSettings = { mode: \"ready\" };\nconst combinedSettings = { ...baseSettings, ...overrideSettings };\n\nconsole.log(next.join(\",\"));\nconsole.log(combinedSettings.mode, combinedSettings.limit, baseSettings.mode);",
+      "introduced": "2.1",
+      "previous": {
+        "description": "2.0까지는 배열을 concat으로 이어 붙일 수 있습니다. 객체는 속성을 명시해 새 객체에 복사하거나, 실행 환경에 있다면 Object.assign으로 합칩니다."
+      },
+      "differences": [
+        "배열 펼치기는 순서대로 원소를 넣어 중복을 유지합니다. 객체에서는 열거 가능한 자체 속성을 복사하고 같은 키의 값은 뒤에서 덮어씁니다.",
+        "새 배열이나 객체의 내부 객체까지 복제하지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.1의 객체 펼치기",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#object-spread-and-rest"
+        },
+        {
+          "title": "ECMAScript의 배열 초기화와 펼치기",
+          "url": "https://tc39.es/ecma262/#sec-array-initializer"
+        },
+        {
+          "title": "ECMAScript의 객체 초기화와 펼치기",
+          "url": "https://tc39.es/ecma262/#sec-object-initializer"
+        }
+      ]
+    },
+    {
+      "concept": "slice-collection",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Array의 slice에 포함할 시작 인덱스와 제외할 끝 인덱스를 넘겨 새 배열을 얻습니다.",
+        "example": "const queue = [{ count: 3 }, { count: 4 }, { count: 5 }];\nconst windowRows = queue.slice(1, 2);\nwindowRows[0].count = 6;\nwindowRows.push({ count: 7 });\nconsole.log(queue[1].count, queue.length, windowRows.length);\nconsole.log(JSON.stringify(queue.slice(20, 21)));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "원소로 들어 있던 객체는 공유됩니다. 예제처럼 새 배열에 원소를 추가해도 원본 길이는 그대로지만 공유 객체의 속성을 바꾸면 원본에서도 보입니다.",
+        "범위는 배열 길이에 맞춰 조정되며, 가져올 원소가 없으면 빈 배열을 반환합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Array.prototype.slice",
+          "url": "https://tc39.es/ecma262/#sec-array.prototype.slice"
+        }
+      ]
     }
   ]
 }

@@ -835,7 +835,7 @@
       "name": "리스트·집합·딕셔너리 컴프리헨션의 프레임과 함수 내부 locals() 변화",
       "version": "3.12",
       "kind": "changed",
-      "concept": null,
+      "concept": "collection-comprehension",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -881,7 +881,7 @@
       "name": "컴프리헨션의 속성·첨자 대상에서 참조만 하는 이름을 :=로 대입",
       "version": "3.12",
       "kind": "changed",
-      "concept": null,
+      "concept": "collection-comprehension",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1470,7 +1470,7 @@
       "name": "클래스·모듈 안 컴프리헨션의 locals()에서 바깥 이름을 제외",
       "version": "3.13",
       "kind": "changed",
-      "concept": null,
+      "concept": "collection-comprehension",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2602,7 +2602,7 @@
       "name": "생성 뒤 값을 수정할 수 없는 frozendict 타입",
       "version": "3.15",
       "kind": "added",
-      "concept": null,
+      "concept": "keyed-collection",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2694,7 +2694,7 @@
       "name": "리스트·집합·딕셔너리 컴프리헨션과 제너레이터 식의 언패킹",
       "version": "3.15",
       "kind": "added",
-      "concept": null,
+      "concept": "spread-elements",
       "verification": {
         "status": "verified",
         "verified_with": [

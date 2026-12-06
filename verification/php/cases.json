@@ -3920,6 +3920,88 @@
         "result": "pass",
         "stdout": "속도 0007.50 / 회차 0009\ned\n"
       }
+    },
+    {
+      "id": "ordered-collection-example",
+      "file": "ordered-collection-example.php",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A,B,A\nB\n0,2\n"
+      }
+    },
+    {
+      "id": "keyed-collection-example",
+      "file": "keyed-collection-example.php",
+      "targets": [
+        "cells/keyed-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ready\nstored\nnull-or-missing\nmissing\n"
+      }
+    },
+    {
+      "id": "unique-collection-example",
+      "file": "unique-collection-example.php",
+      "targets": [
+        "cells/unique-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int(3)\nbool(true)\nbool(false)\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-example",
+      "file": "fixed-shape-tuple-example.php",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "north 5\nbool(true)\nbool(false)\n"
+      }
+    },
+    {
+      "id": "collection-comprehension-example",
+      "file": "collection-comprehension-example.php",
+      "targets": [
+        "cells/collection-comprehension"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16,24\n3,8,5,12\n"
+      }
+    },
+    {
+      "id": "spread-elements-example",
+      "file": "spread-elements-example.php",
+      "targets": [
+        "cells/spread-elements"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "{\"0\":\"A\",\"mode\":\"ready\",\"1\":\"B\"}\ndraft\n"
+      },
+      "since": "8.1",
+      "before": {
+        "result": "fail",
+        "output": "Cannot unpack array with string keys"
+      }
+    },
+    {
+      "id": "slice-collection-example",
+      "file": "slice-collection-example.php",
+      "targets": [
+        "cells/slice-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6 3 2\n7\n0\n"
+      }
     }
   ]
 }

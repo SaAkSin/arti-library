@@ -3181,6 +3181,94 @@
         "result": "pass",
         "stdout": "속도 0007.50 / 회차 0009\n-007.50\n"
       }
+    },
+    {
+      "id": "ordered-collection-example",
+      "file": "ordered_collection_example.py",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A,B,A\nB\nout-of-range\n"
+      }
+    },
+    {
+      "id": "keyed-collection-example",
+      "file": "keyed_collection_example.py",
+      "targets": [
+        "cells/keyed-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ready\nTrue None\nFalse None\nmissing-key\n"
+      }
+    },
+    {
+      "id": "unique-collection-example",
+      "file": "unique_collection_example.py",
+      "targets": [
+        "cells/unique-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3 True True False\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-example",
+      "file": "fixed_shape_tuple_example.py",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "north 5 2\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-reject-tuple-slot-write",
+      "file": "fixed_shape_tuple_reject_tuple_slot_write.py",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError: 'tuple' object does not support item assignment"
+      }
+    },
+    {
+      "id": "collection-comprehension-example",
+      "file": "collection_comprehension_example.py",
+      "targets": [
+        "cells/collection-comprehension"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[16, 24] [3, 8, 5, 12]\n[]\n"
+      }
+    },
+    {
+      "id": "spread-elements-example",
+      "file": "spread_elements_example.py",
+      "targets": [
+        "cells/spread-elements"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['A', 'B', 'A']\nready 3 draft\n"
+      }
+    },
+    {
+      "id": "slice-collection-example",
+      "file": "slice_collection_example.py",
+      "targets": [
+        "cells/slice-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6 3 2\n[]\n"
+      }
     }
   ]
 }
