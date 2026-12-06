@@ -3521,6 +3521,277 @@
           "url": "https://www.php.net/manual/en/backedenum.from.php"
         }
       ]
+    },
+    {
+      "concept": "yield-and-resume-sequence",
+      "correspondence": "same",
+      "syntax": "function labels() { yield $first; yield $second; }",
+      "example": "function labels()\n{\n    $slot = 4;\n    yield 'D' . $slot;\n    $slot += 3;\n    yield 'D' . $slot;\n}\n\n$labels = labels();\necho $labels->current(), ':', $labels->current(), ':';\n$labels->next();\necho $labels->current(), ':';\n$labels->next();\necho $labels->valid() ? '열림' : '끝';",
+      "introduced": "5.5",
+      "previous": {
+        "description": "Iterator 구현에 현재 위치와 필요한 데이터를 저장하고 next에서 다음 상태로 옮깁니다."
+      },
+      "differences": [],
+      "notes": [
+        "첫 current()는 첫 yield까지 실행합니다. 같은 위치에서 current()를 다시 부르면 같은 값을 읽고 next()가 다음 yield로 진행합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 제너레이터 문법",
+          "url": "https://www.php.net/manual/en/language.generators.syntax.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::current",
+          "url": "https://www.php.net/manual/en/generator.current.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::next",
+          "url": "https://www.php.net/manual/en/generator.next.php"
+        }
+      ]
+    },
+    {
+      "concept": "send-value-to-suspended-code",
+      "correspondence": "same",
+      "syntax": "$input = yield $prompt;\n$receipt->send($count);",
+      "example": "function receiptTotal()\n{\n    $count = yield '수량?';\n    yield '합계=' . ($count * 3);\n}\n\n$receipt = receiptTotal();\necho $receipt->current(), ':', $receipt->send(4), ':';\n$receipt->next();\necho $receipt->valid() ? '열림' : '끝';\n\n$unstarted = receiptTotal();\necho ':', $unstarted->send(0);",
+      "introduced": "5.5",
+      "previous": {
+        "description": "먼저 낼 값과 다음에 받을 입력을 객체의 메서드와 필드로 구분해 상태를 직접 갱신합니다."
+      },
+      "differences": [],
+      "notes": [
+        "send()의 인자는 멈춰 있던 yield 식의 값이 됩니다. 아직 시작하지 않은 제너레이터에 send()하면 먼저 첫 yield까지 실행하고 그 지점에 인자를 전달합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 제너레이터 문법",
+          "url": "https://www.php.net/manual/en/language.generators.syntax.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::send",
+          "url": "https://www.php.net/manual/en/generator.send.php"
+        }
+      ]
+    },
+    {
+      "concept": "delegate-yields",
+      "correspondence": "same",
+      "syntax": "$result = yield from child();",
+      "example": "function deskSlots()\n{\n    yield 'D4';\n    yield 'D7';\n    return 2;\n}\n\nfunction shipmentSlots()\n{\n    $count = yield from deskSlots();\n    yield '창구 수=' . $count;\n    return '목록 완료';\n}\n\n$slots = shipmentSlots();\nforeach ($slots as $slot) {\n    echo $slot, ':';\n}\necho $slots->getReturn();",
+      "introduced": "7.0",
+      "previous": {
+        "description": "안쪽 반복자를 foreach로 읽어 각 값을 직접 yield하고, 완료 정보가 필요하면 별도 필드나 호출 규약으로 전달합니다."
+      },
+      "differences": [],
+      "notes": [
+        "yield from은 안쪽이 내놓은 값과 키를 전달합니다. 안쪽이 제너레이터면 안쪽 return의 값이 yield from 식의 값이 됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 제너레이터 문법",
+          "url": "https://www.php.net/manual/en/language.generators.syntax.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::getReturn",
+          "url": "https://www.php.net/manual/en/generator.getreturn.php"
+        },
+        {
+          "title": "PHP RFC: 제너레이터 위임",
+          "url": "https://wiki.php.net/rfc/generator-delegation"
+        }
+      ]
+    },
+    {
+      "concept": "resume-with-stack-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP 8.1의 Fiber 안에서 호출한 일반 함수도 Fiber::suspend()로 멈출 수 있습니다. 같은 Fiber에 resume()을 호출하면 멈춘 지점부터 이어집니다.",
+        "example": "function readArea(string $prefix): string\n{\n    $area = 'B';\n    $slot = Fiber::suspend($prefix . $area);\n    return $prefix . $area . $slot;\n}\n\n$fiber = new Fiber(static function (): string {\n    $prefix = 'D';\n    return readArea($prefix) . ':완료';\n});\n\necho $fiber->start(), ':', $fiber->isSuspended() ? '중단:' : '실행:';\n$fiber->resume('7');\necho $fiber->getReturn(), ':', $fiber->isTerminated() ? '종료' : '열림';"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Fiber는 별도 호출 스택과 지역 상태를 유지합니다. 값을 생성하는 제너레이터 대신 호출자가 중단·재개를 제어하는 실행 흐름이며, 자체적으로 작업을 예약하거나 기다리지 않습니다."
+      ],
+      "notes": [
+        "PHP 8.4부터 소멸자 실행 중에도 Fiber를 전환할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Fiber::suspend",
+          "url": "https://www.php.net/manual/en/fiber.suspend.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Fiber::getReturn",
+          "url": "https://www.php.net/manual/en/fiber.getreturn.php"
+        }
+      ]
+    },
+    {
+      "concept": "finish-or-close-generator",
+      "correspondence": "none",
+      "alternative": {
+        "description": "정상 종료하면 finally에서 정리하고 반환값을 읽습니다. 일찍 멈추려면 멈춘 제너레이터에 전용 종료 예외를 보내고 호출자에서 처리하는 규약을 정합니다.",
+        "example": "final class StopListing extends Exception\n{\n}\n\nfunction listing()\n{\n    try {\n        yield '첫째';\n        echo '본문:';\n        return '완료';\n    } finally {\n        echo '정리:';\n    }\n}\n\n$natural = listing();\necho $natural->current(), ':';\n$natural->next();\necho $natural->getReturn(), ':';\n\n$early = listing();\necho $early->current(), ':';\ntry {\n    $early->throw(new StopListing());\n} catch (StopListing $stop) {\n    echo '중단:';\n}\necho $early->valid() ? '열림' : '종료';"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Generator에 close() 메서드가 없습니다. 예제의 예외는 안쪽에서 잡지 않아 finally를 실행한 뒤 밖으로 나옵니다. 안쪽이 그 예외를 잡고 계속 실행하는지 여부는 정한 규약에 달려 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 제너레이터 문법",
+          "url": "https://www.php.net/manual/en/language.generators.syntax.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::throw",
+          "url": "https://www.php.net/manual/en/generator.throw.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Generator::getReturn",
+          "url": "https://www.php.net/manual/en/generator.getreturn.php"
+        },
+        {
+          "title": "PHP 언어 명세: try 문과 finally",
+          "url": "https://github.com/php/php-langspec/blob/master/spec/11-statements.md#user-content-the-try-statement"
+        }
+      ]
     }
   ]
 }

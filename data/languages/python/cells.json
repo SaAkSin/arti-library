@@ -3472,6 +3472,269 @@
           "url": "https://docs.python.org/3/howto/enum.html"
         }
       ]
+    },
+    {
+      "concept": "yield-and-resume-sequence",
+      "correspondence": "same",
+      "syntax": "def labels():\n    yield first\n    yield second",
+      "example": "def labels():\n    slot = 4\n    yield \"D%d\" % slot\n    slot += 3\n    yield \"D%d\" % slot\n\n\nrows = labels()\nprint(next(rows))\nprint(next(rows))\nprint(next(rows, \"끝\"))",
+      "introduced": "2.2",
+      "previous": {
+        "description": "위치와 상태를 인스턴스에 저장하고 다음 값을 만드는 메서드를 직접 작성합니다."
+      },
+      "differences": [],
+      "notes": [
+        "Python 2.2에서는 future import로 제너레이터를 켰습니다. 예제는 현대 Python의 next를 사용합니다. 각 next는 멈춰 있던 지점부터 다음 yield나 종료까지 실행합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Yield expressions",
+          "url": "https://docs.python.org/3/reference/expressions.html#yield-expressions"
+        },
+        {
+          "title": "Python 언어 참조: Generator-iterator methods",
+          "url": "https://docs.python.org/3.13/reference/expressions.html#generator-iterator-methods"
+        },
+        {
+          "title": "PEP 255: Simple Generators",
+          "url": "https://peps.python.org/pep-0255/"
+        }
+      ]
+    },
+    {
+      "concept": "send-value-to-suspended-code",
+      "correspondence": "same",
+      "syntax": "count = yield prompt\nreceipt.send(count)",
+      "example": "def receipt_total():\n    count = yield \"수량?\"\n    yield \"합계=%d\" % (count * 3)\n\n\nreceipt = receipt_total()\nprint(receipt.send(None))\nprint(receipt.send(4))\nprint(next(receipt, \"끝\"))",
+      "introduced": "2.5",
+      "previous": {
+        "description": "필요한 입력을 별도 객체의 상태에 저장하고 다음 값을 요청하는 메서드에서 그 입력을 읽습니다."
+      },
+      "differences": [],
+      "notes": [
+        "먼저 next() 또는 send(None)으로 첫 yield까지 진행합니다. 이후 send(4)는 방금 멈춘 yield 식에 4를 넣고 다음 yield까지 실행합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Generator-iterator methods",
+          "url": "https://docs.python.org/3.13/reference/expressions.html#generator-iterator-methods"
+        },
+        {
+          "title": "PEP 342: 제너레이터의 send와 close",
+          "url": "https://peps.python.org/pep-0342/"
+        }
+      ]
+    },
+    {
+      "concept": "delegate-yields",
+      "correspondence": "same",
+      "syntax": "count = yield from desk_slots()",
+      "example": "def desk_slots():\n    yield \"D4\"\n    yield \"D7\"\n    return 2\n\n\ndef shipment_slots():\n    count = yield from desk_slots()\n    yield \"창구 수=%d\" % count\n    return \"목록 완료\"\n\n\nslots = shipment_slots()\nprint(next(slots))\nprint(next(slots))\nprint(next(slots))\ntry:\n    next(slots)\nexcept StopIteration as end:\n    print(end.value)",
+      "introduced": "3.3",
+      "previous": {
+        "description": "for로 안쪽 제너레이터의 값을 읽어 각각 yield합니다. 입력, 종료 신호, 반환값까지 전달하려면 별도 위임 코드를 작성합니다."
+      },
+      "differences": [],
+      "notes": [
+        "안쪽이 끝날 때 StopIteration.value가 yield from 식의 값이 됩니다. 제너레이터 위임은 send나 close 호출도 상황에 맞게 안쪽으로 전달할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Yield expressions",
+          "url": "https://docs.python.org/3/reference/expressions.html#yield-expressions"
+        },
+        {
+          "title": "PEP 380: 제너레이터 위임",
+          "url": "https://peps.python.org/pep-0380/"
+        }
+      ]
+    },
+    {
+      "concept": "resume-with-stack-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "중단할 함수들을 제너레이터로 만들고 yield from으로 연결해 각 실행 프레임을 유지합니다.",
+        "example": "def read_area(prefix):\n    area = \"B\"\n    slot = yield prefix + area\n    return prefix + area + slot\n\n\ndef label_flow():\n    prefix = \"D\"\n    label = yield from read_area(prefix)\n    return label + \":완료\"\n\n\nflow = label_flow()\nprint(next(flow))\ntry:\n    flow.send(\"7\")\nexcept StopIteration as end:\n    print(end.value)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "제너레이터는 명시한 yield나 위임에서 멈춥니다. 일반 함수 깊이에서 전체 호출 스택을 저장하는 파이버 문법은 없습니다. async 함수는 코루틴에서 await 대기를 표현합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Yield expressions",
+          "url": "https://docs.python.org/3/reference/expressions.html#yield-expressions"
+        },
+        {
+          "title": "PEP 380: 제너레이터 위임",
+          "url": "https://peps.python.org/pep-0380/"
+        },
+        {
+          "title": "Python 언어 참조: Coroutine objects",
+          "url": "https://docs.python.org/3/reference/datamodel.html#coroutine-objects"
+        }
+      ]
+    },
+    {
+      "concept": "finish-or-close-generator",
+      "correspondence": "similar",
+      "syntax": "rows.close()  # 멈춘 yield에 GeneratorExit를 전달",
+      "example": "def listing():\n    try:\n        yield \"첫째\"\n        yield \"둘째\"\n    finally:\n        print(\"정리\")\n\n\nrows = listing()\nprint(next(rows))\nprint(rows.close())\nprint(next(rows, \"종료\"))",
+      "introduced": "2.5",
+      "previous": {
+        "description": "호출자가 일찍 그만둘 때는 제너레이터 종료 메서드에 기대지 않고, 자원 수명과 정리를 호출부에서 명시적으로 관리합니다."
+      },
+      "differences": [
+        "첫 yield까지 진행한 뒤 close()하면 finally에서 정리합니다. GeneratorExit를 처리하면서 값을 다시 yield하면 RuntimeError가 발생합니다."
+      ],
+      "notes": [
+        "반환값 없이 종료하면 close()는 None을 반환합니다. 3.13부터 GeneratorExit를 처리한 제너레이터가 return으로 낸 값은 close()가 호출자에게 전합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Generator-iterator methods",
+          "url": "https://docs.python.org/3.13/reference/expressions.html#generator-iterator-methods"
+        },
+        {
+          "title": "PEP 342: 제너레이터의 send와 close",
+          "url": "https://peps.python.org/pep-0342/"
+        },
+        {
+          "title": "Python 3.13 변경 사항: 제너레이터 close 반환값",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html"
+        }
+      ]
     }
   ]
 }

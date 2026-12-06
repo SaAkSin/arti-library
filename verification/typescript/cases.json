@@ -4421,6 +4421,96 @@
         "result": "pass",
         "stdout": "desk-v1\n알 수 없음\n알 수 없음\n알 수 없음"
       }
+    },
+    {
+      "id": "yield-and-resume-sequence-example",
+      "file": "yield-and-resume-sequence-example.ts",
+      "targets": [
+        "cells/yield-and-resume-sequence"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4 false\nD7 false\ntrue"
+      }
+    },
+    {
+      "id": "send-value-to-suspended-code-example",
+      "file": "send-value-to-suspended-code-example.ts",
+      "targets": [
+        "cells/send-value-to-suspended-code"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량? false\n합계=12 false\n추가=2 true"
+      }
+    },
+    {
+      "id": "send-value-to-suspended-code-wrong-resume-value",
+      "file": "send-value-to-suspended-code-wrong-resume-value.ts",
+      "targets": [
+        "cells/send-value-to-suspended-code"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "delegate-yields-example",
+      "file": "delegate-yields-example.ts",
+      "targets": [
+        "cells/delegate-yields"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4\nD7\n창구 수=2\n목록 완료 true"
+      }
+    },
+    {
+      "id": "resume-with-stack-state-example",
+      "file": "resume-with-stack-state-example.ts",
+      "targets": [
+        "cells/resume-with-stack-state"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "DB false\nDB7:완료 true"
+      }
+    },
+    {
+      "id": "resume-with-stack-state-yield-in-ordinary-call",
+      "file": "resume-with-stack-state-yield-in-ordinary-call.ts",
+      "targets": [
+        "cells/resume-with-stack-state"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS1163|yield.*only allowed in a generator body"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "finish-or-close-generator-example",
+      "file": "finish-or-close-generator-example.ts",
+      "targets": [
+        "cells/finish-or-close-generator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "첫째\n정리\n호출자 종료 true"
+      }
+    },
+    {
+      "id": "finish-or-close-generator-return-while-cleanup-yields",
+      "file": "finish-or-close-generator-return-while-cleanup-yields.ts",
+      "targets": [
+        "cells/finish-or-close-generator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "첫째\n정리 중 false\n중단 true"
+      }
     }
   ]
 }

@@ -2852,6 +2852,88 @@
         "result": "pass",
         "stdout": "DESK 알 수 없음 알 수 없음\ndesk-v1 알 수 없음 알 수 없음"
       }
+    },
+    {
+      "id": "yield-and-resume-sequence-example",
+      "file": "yield_and_resume_sequence_example.py",
+      "targets": [
+        "cells/yield-and-resume-sequence"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4\nD7\n끝"
+      }
+    },
+    {
+      "id": "send-value-to-suspended-code-example",
+      "file": "send_value_to_suspended_code_example.py",
+      "targets": [
+        "cells/send-value-to-suspended-code"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량?\n합계=12\n끝"
+      }
+    },
+    {
+      "id": "send-value-to-suspended-code-send-value-before-start",
+      "file": "send_value_to_suspended_code_send_value_before_start.py",
+      "targets": [
+        "cells/send-value-to-suspended-code"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError:.*non-None value.*just-started generator"
+      }
+    },
+    {
+      "id": "delegate-yields-example",
+      "file": "delegate_yields_example.py",
+      "targets": [
+        "cells/delegate-yields"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4\nD7\n창구 수=2\n목록 완료"
+      }
+    },
+    {
+      "id": "resume-with-stack-state-example",
+      "file": "resume_with_stack_state_example.py",
+      "targets": [
+        "cells/resume-with-stack-state"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "DB\nDB7:완료"
+      }
+    },
+    {
+      "id": "finish-or-close-generator-example",
+      "file": "finish_or_close_generator_example.py",
+      "targets": [
+        "cells/finish-or-close-generator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "첫째\n정리\nNone\n종료"
+      }
+    },
+    {
+      "id": "finish-or-close-generator-close-returns-handled-value",
+      "file": "finish_or_close_generator_close_returns_handled_value.py",
+      "targets": [
+        "cells/finish-or-close-generator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "첫째\n정리\n정리 확인"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "첫째\n정리\nNone"
+      }
     }
   ]
 }

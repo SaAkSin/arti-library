@@ -211,6 +211,13 @@ class SampleTest(CheckFormatTestCase):
                     "chain-optional-steps",
                     "chain-result-steps",
                 },
+                18: {
+                    "yield-and-resume-sequence",
+                    "send-value-to-suspended-code",
+                    "delegate-yields",
+                    "resume-with-stack-state",
+                    "finish-or-close-generator",
+                },
                 14: {
                     "enum-closed-cases",
                     "enum-explicit-value",

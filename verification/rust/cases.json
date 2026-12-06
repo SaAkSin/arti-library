@@ -5999,6 +5999,76 @@
         "result": "pass",
         "stdout": "Ok(Desk)\nOk(Locker)\nErr(90)"
       }
+    },
+    {
+      "id": "yield-and-resume-sequence-example",
+      "file": "yield_and_resume_sequence_example.rs",
+      "targets": [
+        "cells/yield-and-resume-sequence"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4\nD7\nNone"
+      }
+    },
+    {
+      "id": "yield-and-resume-sequence-stable-yield-unavailable",
+      "file": "yield_and_resume_sequence_stable_yield_unavailable.rs",
+      "targets": [
+        "cells/yield-and-resume-sequence"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0658|E0627|yield.*experimental"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "send-value-to-suspended-code-example",
+      "file": "send_value_to_suspended_code_example.rs",
+      "targets": [
+        "cells/send-value-to-suspended-code"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량?\n합계=12\nNone"
+      }
+    },
+    {
+      "id": "delegate-yields-example",
+      "file": "delegate_yields_example.rs",
+      "targets": [
+        "cells/delegate-yields"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "D4\nD7\n다음 구역\nNone"
+      }
+    },
+    {
+      "id": "resume-with-stack-state-example",
+      "file": "resume_with_stack_state_example.rs",
+      "targets": [
+        "cells/resume-with-stack-state"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Pending\nReady(\"DB:완료\")"
+      }
+    },
+    {
+      "id": "finish-or-close-generator-example",
+      "file": "finish_or_close_generator_example.rs",
+      "targets": [
+        "cells/finish-or-close-generator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "첫 값 1\n정리\n호출자 종료"
+      }
     }
   ]
 }
