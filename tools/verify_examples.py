@@ -7,7 +7,7 @@ verification/<언어>/cases.json에 적은 검증 사례를 언어 버전별 실
 사용법:
     python3 tools/verify_examples.py                 # 실행하고 결과만 보고한다
     python3 tools/verify_examples.py --write         # 실행 결과를 자료와 verification/results.json에 기록한다
-    python3 tools/verify_examples.py --check         # 실행하지 않고 자료의 검증 상태가 마지막 결과와 같은지 확인한다
+    python3 tools/verify_examples.py --check         # 실행하지 않고 자료가 마지막 결과와 같은지, 그 뒤에 예제·사례가 바뀌지 않았는지 확인한다
     python3 tools/verify_examples.py --language rust # 한 언어만 실행한다(여러 번 쓸 수 있음)
 
 종료 코드: 0 = 실패 없음(실행기가 없어 미실행인 칸은 실패가 아님), 1 = 기대와 다른 결과나 불일치, 2 = 사례 정의 오류.
@@ -593,6 +593,15 @@ class Run:
     verdict: str = ""  # match | mismatch | missing
     detail: str = ""
 
+    @property
+    def label(self) -> str:
+        return self.version or "도구"
+
+
+def run_record(run: Any) -> str:
+    """결과 파일의 matched에 적는 실행 한 건: '<버전>:<기대 결과>'."""
+    return f"{run.label}:{run.expect['result']}"
+
 
 def plan_runs(case: Case, covered: Sequence[str]) -> List[Run]:
     if case.mode == "style":
@@ -668,6 +677,26 @@ def _example_texts(kind: str, entry: Dict[str, Any]) -> List[str]:
     return []
 
 
+def example_in_files(text: str, related: Sequence[Any]) -> bool:
+    """자료의 예제가 그 자료의 검증 파일 중 하나에 그대로 들어 있는지 본다(줄마다 앞뒤 공백은 무시)."""
+    wanted = normalize_code(text)
+    return any(wanted in normalize_code(case.file.read_text(encoding="utf-8")) for case in related)
+
+
+def stale_reasons(examples: Sequence[str], related: Sequence[Any], planned: Dict[str, List[str]], item: Dict[str, Any]) -> List[str]:
+    """실행하지 않고 알 수 있는, 마지막 실행 뒤에 바뀐 점. 결과 파일에 검증됨으로 적힌 자료에 쓴다.
+
+    planned는 지금의 사례 정의와 다루는 버전으로 계산한 사례별 실행 목록이다(run_record의 모양).
+    """
+    reasons: List[str] = []
+    if any(text and not example_in_files(text, related) for text in examples):
+        reasons.append("자료의 예제가 검증 파일에 없습니다(마지막 실행 뒤에 예제나 검증 파일이 바뀜)")
+    recorded = {case["id"]: case.get("matched", []) for case in item.get("cases", [])}
+    if recorded != planned:
+        reasons.append("검증 사례나 실행할 버전이 마지막 실행과 다릅니다(사례 정의나 다루는 버전이 바뀜)")
+    return reasons
+
+
 def summarize(library: Library, cases: Dict[str, List[Case]], runs: List[Run], facts: List[Dict[str, Any]], languages: Iterable[str]) -> Dict[str, Any]:
     by_case: Dict[Tuple[str, str], List[Run]] = {}
     for run in runs:
@@ -677,17 +706,16 @@ def summarize(library: Library, cases: Dict[str, List[Case]], runs: List[Run], f
         """사례별 요약: 기대대로 나온 버전, 기대와 다른 버전, 실행하지 못한 버전."""
         report_item: Dict[str, Any] = {"id": case.id, "matched": [], "mismatched": [], "missing": []}
         for run in by_case.get((case.language, case.id), []):
-            label = run.version or "도구"
             if run.verdict == "match":
-                report_item["matched"].append(f"{label}:{run.expect['result']}")
+                report_item["matched"].append(run_record(run))
             else:
-                report_item["mismatched" if run.verdict == "mismatch" else "missing"].append({"version": label, "detail": run.detail})
+                report_item["mismatched" if run.verdict == "mismatch" else "missing"].append({"version": run.label, "detail": run.detail})
         return {key: value for key, value in report_item.items() if value or key == "matched"}
 
     def case_problems(case: Case) -> Tuple[List[str], List[str]]:
         failures, missing = [], []
         for run in by_case.get((case.language, case.id), []):
-            label = f"{case.id} {run.version or '도구'}"
+            label = f"{case.id} {run.label}"
             if run.verdict == "mismatch":
                 failures.append(f"{label}: {run.detail}")
             elif run.verdict == "missing":
@@ -715,7 +743,7 @@ def summarize(library: Library, cases: Dict[str, List[Case]], runs: List[Run], f
                         for runtime in run.outcome.runtimes:
                             runtimes[runtime] = None
             for text in _example_texts(kind, entry):
-                if text and related and not any(normalize_code(text) in normalize_code(case.file.read_text(encoding="utf-8")) for case in related):
+                if text and related and not example_in_files(text, related):
                     failures.append("자료의 예제가 검증 파일에 없음(예제와 검증 코드가 다름)")
             if failures:
                 status = "unverified"
@@ -792,12 +820,13 @@ def write_results(library: Library, report: Dict[str, Any], checked_on: str) -> 
 
 
 def check_consistency(library: Library) -> List[str]:
-    """자료의 검증 상태가 마지막 실행 결과(results.json)와 같은지 본다."""
+    """자료의 검증 상태가 마지막 실행 결과(results.json)와 같은지, 그 뒤에 예제나 사례가 바뀌지 않았는지 본다."""
     problems: List[str] = []
     results_path = library.root / RESULTS_FILE
     if not results_path.exists():
         return [f"{RESULTS_FILE}이 없습니다. --write로 한 번 실행하세요"]
     results = load_json(results_path)
+    cases = load_cases(library.root, library, load_facts(library.root))
     for language in library.versions:
         section = results.get("languages", {}).get(language)
         if section is None:
@@ -816,6 +845,11 @@ def check_consistency(library: Library) -> List[str]:
                 problems.append(f"{label}: 자료의 검증 상태가 마지막 실행 결과와 다릅니다")
             if item["status"] != "verified" and not item.get("reasons"):
                 problems.append(f"{label}: 미검증인데 이유가 없습니다")
+            if item["status"] == "verified":
+                related = [case for case in cases[language] if key in case.targets]
+                planned = {case.id: [run_record(run) for run in plan_runs(case, library.versions[language])] for case in related}
+                for reason in stale_reasons(_example_texts(key.split("/", 1)[0], entry), related, planned, item):
+                    problems.append(f"{label}: {reason}")
         for key in lookup:
             if key not in targets:
                 problems.append(f"{language} {key}: 자료에 없는 실행 결과입니다")
@@ -877,7 +911,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent, type=Path, help="저장소 루트")
     parser.add_argument("--language", action="append", help="이 언어만 실행(여러 번 지정 가능)")
     parser.add_argument("--write", action="store_true", help="결과를 자료와 verification/results.json에 기록")
-    parser.add_argument("--check", action="store_true", help="실행하지 않고 자료가 마지막 결과와 같은지 확인")
+    parser.add_argument("--check", action="store_true", help="실행하지 않고 자료가 마지막 결과와 같은지, 그 뒤에 예제·사례가 바뀌지 않았는지 확인")
     parser.add_argument("--offline", action="store_true", help="실행기를 내려받지 않음(npx·uv·docker pull 금지)")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="동시에 실행할 수")
     parser.add_argument("--json", action="store_true", help="보고를 JSON으로 출력")
@@ -890,6 +924,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             for problem in problems:
                 print(problem)
             if problems:
+                print("자료나 검증 사례를 바꿨다면 버전별 실행기로 다시 실행해 기록하세요: python3 tools/verify_examples.py --write")
                 return 1
             print("검증 상태 일치: 자료의 검증 상태가 마지막 실행 결과와 같습니다")
             return 0

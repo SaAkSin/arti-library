@@ -7,7 +7,7 @@ Laravel 버전별로 실행해 버전별 변경·권장 관례·필요한 PHP �
 사용법:
     python3 tools/verify_laravel.py            # 실행하고 결과만 보고한다
     python3 tools/verify_laravel.py --write    # 실행 결과를 자료와 verification/laravel/results.json에 기록한다
-    python3 tools/verify_laravel.py --check    # 실행하지 않고 자료의 검증 상태가 마지막 결과와 같은지 확인한다
+    python3 tools/verify_laravel.py --check    # 실행하지 않고 자료가 마지막 결과와 같은지, 그 뒤에 예제·사례가 바뀌지 않았는지 확인한다
 
 종료 코드: 0 = 실패 없음(실행기·네트워크가 없어 미실행인 항목은 실패가 아님), 1 = 기대와 다른 결과나 불일치, 2 = 사례 정의 오류.
 표준 라이브러리만 쓴다. PHP 실행기는 언어 검증(tools/verify_examples.py)과 같은 순서로 찾고,
@@ -504,7 +504,7 @@ def summarize(framework: Framework, plan: Plan, runs: List[Run]) -> Dict[str, An
         report_item: Dict[str, Any] = {"id": case.id, "matched": [], "mismatched": [], "missing": []}
         for run in by_case.get(case.id, []):
             if run.verdict == "match":
-                report_item["matched"].append(f"{run.label}:{run.expect['result']}")
+                report_item["matched"].append(base.run_record(run))
             else:
                 report_item["mismatched" if run.verdict == "mismatch" else "missing"].append({"version": run.label, "detail": run.detail})
         return {key: value for key, value in report_item.items() if value or key == "matched"}
@@ -539,7 +539,7 @@ def summarize(framework: Framework, plan: Plan, runs: List[Run]) -> Dict[str, An
                     for runtime in run.outcome.runtimes:
                         runtimes[runtime] = None
         for text in _example_texts(kind, entry):
-            if text and related and not any(base.normalize_code(text) in base.normalize_code(case.file.read_text(encoding="utf-8")) for case in related):
+            if text and related and not base.example_in_files(text, related):
                 failures.append("자료의 예제가 검증 파일에 없음(예제와 검증 코드가 다름)")
         if failures:
             status = "unverified"
@@ -603,12 +603,15 @@ def write_results(framework: Framework, report: Dict[str, Any], checked_on: str)
 
 
 def check_consistency(framework: Framework) -> List[str]:
-    """자료의 검증 상태가 마지막 실행 결과(results.json)와 같은지 본다."""
+    """자료의 검증 상태가 마지막 실행 결과(results.json)와 같은지, 그 뒤에 예제나 사례가 바뀌지 않았는지 본다."""
     path = framework.root / RESULTS_FILE
     if not path.exists():
         return [f"{RESULTS_FILE}이 없습니다. --write로 한 번 실행하세요"]
     results = base.load_json(path)
+    plan = load_plan(framework.root, framework)
     problems: List[str] = []
+    if results.get("php") != plan.php:
+        problems.append(f"{framework.id}: 사례를 실행할 PHP 버전({plan.php})이 마지막 실행({results.get('php')})과 다릅니다")
     lookup = {item["target"]: item for item in results.get("items", [])}
     targets = framework.targets()
     for key, entry in targets.items():
@@ -620,6 +623,11 @@ def check_consistency(framework: Framework) -> List[str]:
             problems.append(f"{framework.id} {key}: 자료의 검증 상태가 마지막 실행 결과와 다릅니다")
         if item["status"] != "verified" and not item.get("reasons"):
             problems.append(f"{framework.id} {key}: 미검증인데 이유가 없습니다")
+        if item["status"] == "verified":
+            related = [case for case in plan.cases if key in case.targets]
+            planned = {case.id: [base.run_record(run) for run in plan_runs(case, framework.versions)] for case in related}
+            for reason in base.stale_reasons(_example_texts(key.split("/", 1)[0], entry), related, planned, item):
+                problems.append(f"{framework.id} {key}: {reason}")
     for key in lookup:
         if key not in targets:
             problems.append(f"{framework.id} {key}: 자료에 없는 실행 결과입니다")
@@ -678,7 +686,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Laravel 자료를 실제 설치와 실행으로 검증합니다.")
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent, type=Path, help="저장소 루트")
     parser.add_argument("--write", action="store_true", help="결과를 자료와 verification/laravel/results.json에 기록")
-    parser.add_argument("--check", action="store_true", help="실행하지 않고 자료가 마지막 결과와 같은지 확인")
+    parser.add_argument("--check", action="store_true", help="실행하지 않고 자료가 마지막 결과와 같은지, 그 뒤에 예제·사례가 바뀌지 않았는지 확인")
     parser.add_argument("--offline", action="store_true", help="내려받지 않음(docker pull 금지, Composer는 캐시만 사용)")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="동시에 실행할 수")
     parser.add_argument("--json", action="store_true", help="보고를 JSON으로 출력")
@@ -691,6 +699,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             for problem in problems:
                 print(problem)
             if problems:
+                print("자료나 검증 사례를 바꿨다면 Laravel을 다시 설치·실행해 기록하세요: python3 tools/verify_laravel.py --write")
                 return 1
             print("검증 상태 일치: Laravel 자료의 검증 상태가 마지막 실행 결과와 같습니다")
             return 0
