@@ -4383,6 +4383,327 @@
           "url": "https://wiki.php.net/rfc/warnings-php-8-5#casting_out_of_range_floats_to_int"
         }
       ]
+    },
+    {
+      "concept": "interpolate-string",
+      "correspondence": "similar",
+      "syntax": "\"라벨: $합계 장\";",
+      "example": "$boxes = 3;\n$labelsPerBox = 4;\n$total = $boxes * $labelsPerBox;\necho \"검수 라벨: $total 장\\n\";",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "작은따옴표와 nowdoc 안에서는 변수를 보간하지 않습니다. 예제는 산술식을 먼저 계산한 뒤 결과 변수를 큰따옴표 안에 넣습니다."
+      ],
+      "notes": [
+        "변수 바로 뒤에 이름과 이어질 문자가 오면 {$변수}로 경계를 적을 수 있습니다. 달러 기호가 중괄호 밖에 오는 표기는 PHP 8.2부터 폐기 대상입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 문자열 보간",
+          "url": "https://www.php.net/manual/en/language.types.string.php#language.types.string.parsing"
+        },
+        {
+          "title": "PHP 3.0 문자열 스캐너의 원본 보관본",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        },
+        {
+          "title": "PHP 8.2 달러-중괄호 표기 폐기 RFC",
+          "url": "https://wiki.php.net/rfc/deprecate_dollar_brace_string_interpolation"
+        }
+      ]
+    },
+    {
+      "concept": "multiline-string",
+      "correspondence": "similar",
+      "syntax": "<<<이름\n    첫 줄\n      다음 줄\n    이름;",
+      "example": "$notice = <<<NOTICE\n    점검\n      카메라\n    NOTICE;\n\necho json_encode($notice, JSON_UNESCAPED_UNICODE), \"\\n\";",
+      "introduced": "7.3",
+      "previous": {
+        "description": "이전 heredoc에서는 닫는 식별자를 행의 맨 앞에 둡니다. 본문을 들여쓰면 그 공백을 포함합니다."
+      },
+      "differences": [
+        "닫는 식별자의 들여쓰기만큼 각 본문 줄의 첫 공백이 제거되며, 본문의 추가 들여쓰기는 남습니다."
+      ],
+      "notes": [
+        "예제처럼 닫는 식별자 바로 앞의 줄바꿈은 문자열 끝에 포함되지 않습니다. 본문에서는 보간과 이스케이프 해석이 적용됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 heredoc",
+          "url": "https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.heredoc"
+        },
+        {
+          "title": "PHP 7.3의 유연한 heredoc·nowdoc RFC",
+          "url": "https://wiki.php.net/rfc/flexible_heredoc_nowdoc_syntaxes"
+        }
+      ]
+    },
+    {
+      "concept": "raw-string-literal",
+      "correspondence": "same",
+      "syntax": "<<<'이름'\n역슬래시가 있는 내용\n이름;",
+      "example": "$folder = <<<'PATH'\nC:\\new\\tests\\$draft\nPATH;\n\necho $folder, \"\\n\";",
+      "introduced": "5.3",
+      "previous": {
+        "description": "PHP 5.2 이전에는 작은따옴표 문자열을 씁니다. 작은따옴표와 연속한 역슬래시의 이스케이프 규칙을 적용합니다."
+      },
+      "differences": [],
+      "notes": [
+        "nowdoc은 \\n이나 \\t를 문자 두 개로 남기고 달러 변수도 보간하지 않습니다. 경로를 파일 시스템에서 열거나 검증하지 않고 문자열만 만듭니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 nowdoc",
+          "url": "https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.nowdoc"
+        },
+        {
+          "title": "PHP 5.3 nowdoc 추가 기록",
+          "url": "https://www.php.net/ChangeLog-5.php#5.3.0"
+        }
+      ]
+    },
+    {
+      "concept": "escape-string-characters",
+      "correspondence": "similar",
+      "syntax": "\"문자 \\\"인용\\\"\\n\\t\\\\\";",
+      "example": "$record = \"라벨 \\\"A\\\"\\n\\t완료\\\\\";\necho $record, \"\\n\";",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [
+        "큰따옴표에서는 \\n, \\t, \\\", \\\\ 등으로 제어문자와 구분 기호 자체를 표현합니다. 작은따옴표에서는 \\n과 \\t가 문자 두 개씩 남습니다."
+      ],
+      "notes": [
+        "예제의 결과에는 큰따옴표, 실제 개행과 탭, 끝의 역슬래시가 들어갑니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 큰따옴표와 이스케이프",
+          "url": "https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.double"
+        },
+        {
+          "title": "PHP 3.0 문자열 스캐너의 원본 보관본",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "measure-text-units",
+      "correspondence": "none",
+      "alternative": {
+        "description": "strlen으로 바이트를 셉니다. 예제는 PCRE에서 UTF-8로 해석하며 점 패턴과 \\X 패턴으로 코드 포인트와 확장 자소 군집을 각각 셉니다.",
+        "example": "$text = \"A한😀e\\u{0301}\";\n$points = preg_match_all('/./us', $text);\n$clusters = preg_match_all('/\\X/u', $text);\nif ($points === false || $clusters === false) {\n    throw new RuntimeException('UTF-8 계산 실패');\n}\n\necho strlen($text), ' ', $points, ' ', $clusters, \"\\n\";\necho bin2hex(substr($text, 1, 1)), \"\\n\";"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "PHP 문자열은 바이트열이라 자체 인코딩을 보장하지 않습니다. UTF-8의 한글을 바이트 중간에서 자르면 유효한 글자가 되지 않습니다.",
+        "결합 악센트는 코드 포인트를 하나 더하지만 앞 글자와 한 자소 군집을 이룹니다. 자소 군집 수는 화면에 그려지는 폭과도 별개입니다."
+      ],
+      "notes": [
+        "u 플래그는 UTF-8, s 플래그는 줄바꿈도 점 패턴에 포함하도록 합니다. mb_strlen과 grapheme_strlen을 쓰려면 각각 mbstring과 Intl 확장이 필요합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 strlen과 바이트 길이",
+          "url": "https://www.php.net/manual/en/function.strlen.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 substr",
+          "url": "https://www.php.net/manual/en/function.substr.php"
+        },
+        {
+          "title": "PHP의 UTF-8 정규식 모드",
+          "url": "https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php"
+        },
+        {
+          "title": "PCRE의 확장 자소 군집",
+          "url": "https://www.php.net/manual/en/regexp.reference.unicode.php"
+        },
+        {
+          "title": "PHP mbstring 확장과 mb_strlen",
+          "url": "https://www.php.net/manual/en/function.mb-strlen.php"
+        },
+        {
+          "title": "PHP Intl 확장과 grapheme_strlen",
+          "url": "https://www.php.net/manual/en/function.grapheme-strlen.php"
+        }
+      ]
+    },
+    {
+      "concept": "format-text-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "sprintf의 형식 문자열로 최소 폭, 소수 자릿수, 채움 방법을 지정해 결과 문자열을 얻습니다.",
+        "example": "$summary = sprintf(\"속도 %07.2F / 회차 %04d\", 7.5, 9);\necho $summary, \"\\n\";\necho bin2hex(sprintf('%.1s', '한')), \"\\n\";"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "폭은 최소값이며, F는 로캘에 관계없이 소수점에 마침표를 씁니다. 소문자 f는 로캘의 영향을 받을 수 있습니다.",
+        "문자열의 정밀도는 바이트로 적용되므로 한글을 자소 경계에서 자르는 용도로 쓰지 않습니다. 예제는 잘린 바이트를 16진수로 보여 줍니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 sprintf 형식 지정자",
+          "url": "https://www.php.net/manual/en/function.sprintf.php"
+        }
+      ]
     }
   ]
 }

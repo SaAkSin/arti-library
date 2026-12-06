@@ -17945,6 +17945,1274 @@
           "url": "https://blog.rust-lang.org/2020/07/16/Rust-1.45.0/"
         }
       ]
+    },
+    {
+      "concept": "interpolate-string",
+      "correspondence": "none",
+      "alternative": {
+        "description": "format! 매크로 안에 형식 문자열과 인수를 주고 새 String을 얻습니다. 식은 인수로 적고, 단순한 변수 이름은 중괄호에서 캡처할 수 있습니다.",
+        "example": "fn main() {\n    let category = \"검수\";\n    let labels_per_box = 4;\n    let summary = format!(\"{category} 라벨: {} 장\", 3 * labels_per_box);\n    println!(\"{}\", summary);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "일반 문자열 리터럴에 중괄호만 쓰면 보간되지 않습니다. 주변 변수 이름을 캡처하는 문법은 format! 같은 형식 지정 매크로에서 동작합니다."
+      ],
+      "notes": [
+        "예제의 {category} 이름 캡처는 Rust 1.58부터 지원합니다. 앞선 버전에서는 자리표시자 뒤에 값을 별도 인수로 넘깁니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 format! 매크로",
+          "url": "https://doc.rust-lang.org/std/macro.format.html"
+        },
+        {
+          "title": "Rust 1.58의 주변 변수 이름 캡처",
+          "url": "https://blog.rust-lang.org/2022/01/13/Rust-1.58.0/#captured-identifiers-in-format-strings"
+        }
+      ]
+    },
+    {
+      "concept": "multiline-string",
+      "correspondence": "similar",
+      "syntax": "\"첫 줄\n  다음 줄\"",
+      "example": "fn main() {\n    let notice = \"점검\n  카메라\";\n    let continued = \"점검\\\n        완료\";\n    println!(\"{:?}\", notice);\n    println!(\"{:?}\", continued);\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "큰따옴표 안에 직접 적은 새 줄과 앞 공백은 남습니다. 역슬래시를 줄 끝에 두면 줄바꿈과 다음 부분의 선행 공백이 사라집니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 문자열 값과 줄 연결",
+          "url": "https://doc.rust-lang.org/reference/expressions/literal-expr.html#string-literal-expressions"
+        },
+        {
+          "title": "Rust 토큰의 문자열 리터럴",
+          "url": "https://doc.rust-lang.org/reference/tokens.html#string-literals"
+        }
+      ]
+    },
+    {
+      "concept": "raw-string-literal",
+      "correspondence": "same",
+      "syntax": "r#\"내용\"#; r##\"따옴표와 #\"##",
+      "example": "fn main() {\n    let path_label = r##\"C:\\new\\tests\\\"#draft\"##;\n    println!(\"{}\", path_label);\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "역슬래시는 값에 그대로 남습니다. 내용에 닫는 구분자와 같은 조합이 들어 있으면 양쪽 # 개수를 늘려 구분합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 원시 문자열",
+          "url": "https://doc.rust-lang.org/reference/tokens.html#raw-string-literals"
+        },
+        {
+          "title": "Rust 레퍼런스의 원시 문자열 값",
+          "url": "https://doc.rust-lang.org/reference/expressions/literal-expr.html#string-literal-expressions"
+        }
+      ]
+    },
+    {
+      "concept": "escape-string-characters",
+      "correspondence": "same",
+      "syntax": "\"문자 \\\"인용\\\"\\n\\t\\\\\"",
+      "example": "fn main() {\n    let record = \"라벨 \\\"A\\\"\\n\\t완료\\\\\";\n    println!(\"{:?}\", record);\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "디버그 출력 {:?}으로 값에 든 따옴표, 개행, 탭, 역슬래시를 구분해 볼 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 이스케이프 정의",
+          "url": "https://doc.rust-lang.org/reference/expressions/literal-expr.html#escapes"
+        },
+        {
+          "title": "Rust 레퍼런스의 문자열 리터럴",
+          "url": "https://doc.rust-lang.org/reference/expressions/literal-expr.html#string-literal-expressions"
+        }
+      ]
+    },
+    {
+      "concept": "measure-text-units",
+      "correspondence": "none",
+      "alternative": {
+        "description": "str::len으로 저장된 UTF-8 바이트를 세고, chars로 Unicode 스칼라 값을 셉니다. encode_utf16의 반복자는 UTF-16으로 바꿨을 때의 코드 단위를 돌려줍니다.",
+        "example": "fn main() {\n    let text = \"A한😀e\\u{0301}\";\n    println!(\"{} {} {}\", text.len(), text.encode_utf16().count(), text.chars().count());\n    println!(\"{:?} {:?}\", text.get(1..4), text.get(1..2));\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Rust의 char는 서로게이트를 제외한 Unicode 스칼라 값입니다. 앞 글자에 붙은 결합 악센트도 별개 char이므로 화면에서 한 글자로 보이는 단위와 다릅니다.",
+        "문자열 슬라이스의 범위는 바이트 오프셋입니다. get은 UTF-8 문자 중간을 가리키면 None을 돌려줍니다."
+      ],
+      "notes": [
+        "이 입력에는 확장 자소 군집이 4개 있습니다. 화면 문자 단위로 세려면 별도의 Unicode 자소 군집 분할 알고리즘이 필요합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 책의 UTF-8 바이트·스칼라 값·자소 군집",
+          "url": "https://doc.rust-lang.org/book/ch08-02-strings.html#bytes-scalar-values-and-grapheme-clusters"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 str::get",
+          "url": "https://doc.rust-lang.org/std/primitive.str.html#method.get"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 str::encode_utf16",
+          "url": "https://doc.rust-lang.org/std/primitive.str.html#method.encode_utf16"
+        },
+        {
+          "title": "Unicode 자소 군집 분할 표준",
+          "url": "https://unicode.org/reports/tr29/"
+        }
+      ]
+    },
+    {
+      "concept": "format-text-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "format! 자리표시자의 콜론 뒤에 폭, 채우기, 정밀도 등을 지정해 표시용 String을 만듭니다.",
+        "example": "fn main() {\n    let summary = format!(\"속도 {:07.2} / 회차 {:04}\", 7.5_f64, 9);\n    println!(\"{}\", summary);\n    println!(\"{:07.2}\", -7.5_f64);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "폭은 최소값입니다. 예제의 실수 정밀도 .2는 소수점 아래 두 자리이며, 수치용 0 플래그는 부호 뒤에 0을 채웁니다."
+      ],
+      "notes": [
+        "Rust 표준 형식 지정은 로캘에 따라 소수점이나 숫자 구분자를 바꾸지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 format! 매크로",
+          "url": "https://doc.rust-lang.org/std/macro.format.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 형식 지정 규칙",
+          "url": "https://doc.rust-lang.org/std/fmt/"
+        }
+      ]
     }
   ]
 }

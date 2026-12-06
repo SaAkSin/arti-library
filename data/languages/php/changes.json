@@ -456,7 +456,7 @@
       "name": "문자열의 달러-중괄호 보간 폐기",
       "version": "8.2",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "interpolate-string",
       "verification": {
         "status": "verified",
         "verified_with": [

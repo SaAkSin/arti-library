@@ -394,7 +394,7 @@
       "name": "형식 지정자 z로 반올림해 생긴 음의 0을 양의 0으로 표기",
       "version": "3.11",
       "kind": "added",
-      "concept": null,
+      "concept": "format-text-value",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -509,7 +509,7 @@
       "name": "문자열·바이트의 범위를 넘는 8진 이스케이프 폐기",
       "version": "3.11",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "escape-string-characters",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -743,7 +743,7 @@
       "name": "f 문자열 안에서 같은 따옴표·역슬래시·줄바꿈·주석 사용",
       "version": "3.12",
       "kind": "added",
-      "concept": null,
+      "concept": "interpolate-string",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -969,7 +969,7 @@
       "name": "인식되지 않는 문자열 이스케이프는 SyntaxWarning",
       "version": "3.12",
       "kind": "changed",
-      "concept": null,
+      "concept": "escape-string-characters",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1011,7 +1011,7 @@
       "name": "범위를 넘는 8진 이스케이프 경고가 SyntaxWarning으로 강화",
       "version": "3.12",
       "kind": "changed",
-      "concept": null,
+      "concept": "escape-string-characters",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2300,7 +2300,7 @@
       "name": "형식 지정자로 실수의 소수부 자릿수도 그룹화",
       "version": "3.14",
       "kind": "added",
-      "concept": null,
+      "concept": "format-text-value",
       "verification": {
         "status": "verified",
         "verified_with": [

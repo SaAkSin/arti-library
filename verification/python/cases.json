@@ -3088,6 +3088,99 @@
         "result": "pass",
         "stdout": "-12 -13 2\n-128\n127\nout-of-range\n"
       }
+    },
+    {
+      "id": "interpolate-string-example",
+      "file": "interpolate_string_example.py",
+      "targets": [
+        "cells/interpolate-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검수 라벨: 12 장\n"
+      }
+    },
+    {
+      "id": "multiline-string-example",
+      "file": "multiline_string_example.py",
+      "targets": [
+        "cells/multiline-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "'점검\\n  카메라'\n"
+      }
+    },
+    {
+      "id": "raw-string-literal-example",
+      "file": "raw_string_literal_example.py",
+      "targets": [
+        "cells/raw-string-literal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "C:\\new\\tests\\draft\n"
+      }
+    },
+    {
+      "id": "raw-string-literal-reject-odd-trailing-backslash",
+      "file": "raw_string_literal_reject_odd_trailing_backslash.py",
+      "targets": [
+        "cells/raw-string-literal"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "SyntaxError: unterminated string literal"
+      }
+    },
+    {
+      "id": "escape-string-characters-example",
+      "file": "escape_string_characters_example.py",
+      "targets": [
+        "cells/escape-string-characters"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "'label \"A\"\\n\\tdone\\\\'\n"
+      }
+    },
+    {
+      "id": "measure-text-units-example",
+      "file": "measure_text_units_example.py",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11 6 5\n한 ['0x65', '0x301']\n"
+      }
+    },
+    {
+      "id": "measure-text-units-grapheme-clusters",
+      "file": "measure_text_units_grapheme_clusters.py",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4\n"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "ImportError: cannot import name 'iter_graphemes'"
+      }
+    },
+    {
+      "id": "format-text-value-example",
+      "file": "format_text_value_example.py",
+      "targets": [
+        "cells/format-text-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "속도 0007.50 / 회차 0009\n-007.50\n"
+      }
     }
   ]
 }

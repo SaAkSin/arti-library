@@ -4715,6 +4715,79 @@
         "result": "pass",
         "stdout": "-12 -13 -12\n-128 127 undefined\n"
       }
+    },
+    {
+      "id": "interpolate-string-example",
+      "file": "interpolate-string-example.ts",
+      "targets": [
+        "cells/interpolate-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검수 라벨: 12 장\n"
+      }
+    },
+    {
+      "id": "multiline-string-example",
+      "file": "multiline-string-example.ts",
+      "targets": [
+        "cells/multiline-string"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"점검\\n  카메라\"\n"
+      }
+    },
+    {
+      "id": "raw-string-literal-example",
+      "file": "raw-string-literal-example.ts",
+      "targets": [
+        "cells/raw-string-literal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "C:\\new\\tests\\draft\nC:\\new\\tests/camera\n"
+      }
+    },
+    {
+      "id": "escape-string-characters-example",
+      "file": "escape-string-characters-example.ts",
+      "targets": [
+        "cells/escape-string-characters"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"라벨 \\\"A\\\"\\n\\t완료\\\\\"\n"
+      }
+    },
+    {
+      "id": "measure-text-units-example",
+      "file": "measure-text-units-example.ts",
+      "targets": [
+        "cells/measure-text-units"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "11 6 5 4\nd83d de00\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2022,dom"
+        ]
+      }
+    },
+    {
+      "id": "format-text-value-example",
+      "file": "format-text-value-example.ts",
+      "targets": [
+        "cells/format-text-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0007.50 0009\n"
+      }
     }
   ]
 }

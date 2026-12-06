@@ -226,6 +226,14 @@ class SampleTest(CheckFormatTestCase):
                     "explicit-value-conversion",
                     "narrow-numeric-value",
                 },
+                5: {
+                    "interpolate-string",
+                    "multiline-string",
+                    "raw-string-literal",
+                    "escape-string-characters",
+                    "measure-text-units",
+                    "format-text-value",
+                },
                 18: {
                     "yield-and-resume-sequence",
                     "send-value-to-suspended-code",
