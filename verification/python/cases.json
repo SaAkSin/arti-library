@@ -3269,6 +3269,83 @@
         "result": "pass",
         "stdout": "6 3 2\n[]\n"
       }
+    },
+    {
+      "id": "raise-and-catch-error-example",
+      "file": "raise_and_catch_error_example.py",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기 완료\n처리: 목록 없음\n"
+      }
+    },
+    {
+      "id": "raise-and-catch-error-unhandled-exception",
+      "file": "raise_and_catch_error_unhandled_exception.py",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "ValueError: manifest missing"
+      }
+    },
+    {
+      "id": "catch-selected-error-kind-example",
+      "file": "catch_selected_error_kind_example.py",
+      "targets": [
+        "cells/catch-selected-error-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입력 수정: 형식 오류\n바깥 처리: True\n"
+      }
+    },
+    {
+      "id": "cleanup-after-success-or-error-example",
+      "file": "cleanup_after_success_or_error_example.py",
+      "targets": [
+        "cells/cleanup-after-success-or-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "닫힘: True\n읽기 완료\n닫힘: True\n읽기 실패 None\n닫힘: True\n정리 실패 읽기 실패\n"
+      }
+    },
+    {
+      "id": "return-explicit-result-example",
+      "file": "return_explicit_result_example.py",
+      "targets": [
+        "cells/return-explicit-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "성공: 0\n실패: 예약 상한 초과\n"
+      }
+    },
+    {
+      "id": "define-domain-error-example",
+      "file": "define_domain_error_example.py",
+      "targets": [
+        "cells/define-domain-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 없음 S-42\n"
+      }
+    },
+    {
+      "id": "preserve-error-cause-example",
+      "file": "preserve_error_cause_example.py",
+      "targets": [
+        "cells/preserve-error-cause"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 읽기 실패\n장치 기록 없음\nTrue\n"
+      }
     }
   ]
 }

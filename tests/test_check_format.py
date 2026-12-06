@@ -226,6 +226,14 @@ class SampleTest(CheckFormatTestCase):
                     "explicit-value-conversion",
                     "narrow-numeric-value",
                 },
+                16: {
+                    "raise-and-catch-error",
+                    "catch-selected-error-kind",
+                    "cleanup-after-success-or-error",
+                    "return-explicit-result",
+                    "define-domain-error",
+                    "preserve-error-cause",
+                },
                 8: {
                     "ordered-collection",
                     "keyed-collection",

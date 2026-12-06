@@ -5025,6 +5025,349 @@
           "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
         }
       ]
+    },
+    {
+      "concept": "raise-and-catch-error",
+      "correspondence": "similar",
+      "syntax": "try: 호출()\nexcept ValueError: 처리()\n안쪽에서 raise ValueError(...)",
+      "example": "import sys\n\ndef read_manifest(available):\n    if not available:\n        raise ValueError(\"목록 없음\")\n    return \"읽기 완료\"\n\nfor available in (1, 0):\n    try:\n        print(read_manifest(available))\n    except ValueError:\n        print(\"처리: %s\" % sys.exc_info()[1])",
+      "introduced": "1.5",
+      "previous": {
+        "description": "try와 raise 문은 이전에도 있었습니다. 클래스 기반 예외 이전에는 예외 종류를 나타내는 이름과 실패 데이터를 별도로 전달했습니다."
+      },
+      "differences": [
+        "raise가 실행되면 일반 반환 경로를 벗어나 호출 스택의 일치하는 except까지 전달됩니다.",
+        "최상위까지 처리되지 않으면 기본 인터프리터는 오류와 traceback을 표시하고 종료합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼의 예외 처리",
+          "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+        },
+        {
+          "title": "Python 레퍼런스의 raise 문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement"
+        },
+        {
+          "title": "CPython 1.5의 클래스 기반 ValueError",
+          "url": "https://github.com/python/cpython/blob/v1.5/Lib/exceptions.py"
+        },
+        {
+          "title": "Python 1.5의 sys.exc_info 구현",
+          "url": "https://github.com/python/cpython/blob/v1.5/Python/sysmodule.c"
+        }
+      ]
+    },
+    {
+      "concept": "catch-selected-error-kind",
+      "correspondence": "similar",
+      "syntax": "except (오류유형A, 오류유형B) as 오류: 처리()",
+      "example": "def dispatch(problem):\n    try:\n        raise problem\n    except (ValueError, TypeError) as caught:\n        print(\"입력 수정:\", caught)\n\ndispatch(ValueError(\"형식 오류\"))\nunexpected = RuntimeError(\"연결 오류\")\ntry:\n    dispatch(unexpected)\nexcept RuntimeError as caught:\n    print(\"바깥 처리:\", caught is unexpected)",
+      "introduced": "2.6",
+      "previous": {
+        "description": "Python 2.5까지는 except (오류유형A, 오류유형B), 오류처럼 이름을 쉼표 뒤에 적습니다."
+      },
+      "differences": [
+        "예외가 지정한 유형 또는 그 하위 유형에 해당할 때 그 except를 실행합니다. 일치하지 않으면 같은 예외 객체가 바깥으로 전파됩니다."
+      ],
+      "notes": [
+        "Python 3.11부터는 except*로 예외 그룹에서 유형이 맞는 구성원을 골라 처리할 수 있습니다.",
+        "Python 3.14부터는 as로 예외에 이름을 붙이지 않을 때 여러 유형을 괄호 없이 쓸 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 try 문",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"
+        },
+        {
+          "title": "Python 2.6 및 3.0의 except as 규칙 PEP 3110",
+          "url": "https://peps.python.org/pep-3110/"
+        },
+        {
+          "title": "Python 3.11의 예외 그룹과 except* PEP 654",
+          "url": "https://peps.python.org/pep-0654/"
+        },
+        {
+          "title": "Python 3.14의 여러 예외 유형 표기 PEP 758",
+          "url": "https://peps.python.org/pep-0758/"
+        }
+      ]
+    },
+    {
+      "concept": "cleanup-after-success-or-error",
+      "correspondence": "similar",
+      "syntax": "try: 작업()\nfinally: 정리()\n정리 예외의 __context__로 이전 오류 확인",
+      "example": "from io import StringIO\n\ndef read_batch(read_fails, cleanup_fails):\n    handle = StringIO(\"읽기 완료\")\n    try:\n        if read_fails:\n            raise RuntimeError(\"읽기 실패\")\n        return handle.read()\n    finally:\n        handle.close()\n        print(\"닫힘:\", handle.closed)\n        if cleanup_fails:\n            raise RuntimeError(\"정리 실패\")\n\nfor read_fails, cleanup_fails in ((False, False), (True, False), (True, True)):\n    try:\n        print(read_batch(read_fails, cleanup_fails))\n    except RuntimeError as caught:\n        print(caught, caught.__context__)",
+      "introduced": "3.0",
+      "previous": {
+        "description": "이전에도 try/finally 자체를 쓸 수 있었습니다. 정리 실패와 이전 예외를 함께 보고할 때는 이전 예외의 정보를 별도로 남겨야 했습니다."
+      },
+      "differences": [
+        "finally는 정상 반환과 예외로 스택이 풀리는 경로에서 먼저 실행됩니다. 강제 종료에서도 실행된다는 보장은 없습니다.",
+        "정리 중 새 예외가 전파되면 이전 예외는 새 예외의 __context__에 들어갈 수 있습니다. 이 예제에서는 정리 예외와 원래 읽기 오류가 모두 확인됩니다."
+      ],
+      "notes": [
+        "정리 뒤 return·break·continue로 finally를 빠져나가면 기존 실패를 가릴 수 있습니다. CPython 3.14부터 이러한 제어문에 구문 경고를 냅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 try 문",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"
+        },
+        {
+          "title": "Python 3.0의 명시적·암묵적 예외 연결 PEP 3134",
+          "url": "https://peps.python.org/pep-3134/"
+        },
+        {
+          "title": "Python 2.5의 통합 try 문 PEP 341",
+          "url": "https://peps.python.org/pep-0341/"
+        },
+        {
+          "title": "Python io.StringIO",
+          "url": "https://docs.python.org/3/library/io.html#io.StringIO"
+        },
+        {
+          "title": "Python 3.14 finally 제어 흐름 경고 PEP 765",
+          "url": "https://peps.python.org/pep-0765/"
+        }
+      ]
+    },
+    {
+      "concept": "return-explicit-result",
+      "correspondence": "none",
+      "alternative": {
+        "description": "첫 자리에 성공·실패 구분을 두고 두 번째 자리에 값이나 오류 이유를 담은 튜플을 반환합니다.",
+        "example": "def remaining_slots(reserved):\n    if reserved > 4:\n        return (\"failed\", \"예약 상한 초과\")\n    return (\"ok\", 4 - reserved)\n\nfor reserved in (4, 5):\n    status, result = remaining_slots(reserved)\n    if status == \"ok\":\n        print(\"성공:\", result)\n    else:\n        print(\"실패:\", result)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "런타임이 이 반환 규약을 자동으로 강제하지는 않습니다. 호출자는 값의 참·거짓 대신 상태를 확인하므로 정상 반환한 0이 실패로 처리되지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 return",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"
+        },
+        {
+          "title": "Python 내장 튜플",
+          "url": "https://docs.python.org/3/library/stdtypes.html#tuples"
+        }
+      ]
+    },
+    {
+      "concept": "define-domain-error",
+      "correspondence": "same",
+      "syntax": "class 업무오류(Exception):\n    def __init__(self, 정보): super().__init__(설명)",
+      "example": "class MissingShippingLabel(Exception):\n    def __init__(self, shipment):\n        super().__init__(\"배송표 없음\")\n        self.shipment = shipment\n\ntry:\n    raise MissingShippingLabel(\"S-42\")\nexcept MissingShippingLabel as problem:\n    print(problem, problem.shipment)",
+      "introduced": "3.0",
+      "previous": {
+        "description": "Python 2에서 예외를 상속할 수 있으며, 예제처럼 인수 없는 super()를 쓰는 대신 부모 초기화 함수를 명시합니다."
+      },
+      "differences": [],
+      "notes": [
+        "업무 정보는 예외의 속성에 따로 저장합니다. 호출자는 지정한 예외 종류를 잡아 배송 번호를 읽고 복구 경로를 고를 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼의 사용자 정의 예외",
+          "url": "https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions"
+        },
+        {
+          "title": "Python 3.0 인수 없는 super PEP 3135",
+          "url": "https://peps.python.org/pep-3135/"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-error-cause",
+      "correspondence": "similar",
+      "syntax": "raise 새오류(설명) from 원인; 오류.__cause__",
+      "example": "original = ValueError(\"장치 기록 없음\")\n\ndef load_batch():\n    try:\n        raise original\n    except ValueError as source:\n        raise RuntimeError(\"묶음 읽기 실패\") from source\n\ntry:\n    load_batch()\nexcept RuntimeError as wrapped:\n    print(wrapped)\n    print(wrapped.__cause__)\n    print(wrapped.__cause__ is original)",
+      "introduced": "3.0",
+      "previous": {
+        "description": "이전에는 사용자 정의 예외 같은 객체 속성에 원인 객체를 수동으로 보관합니다."
+      },
+      "differences": [
+        "from으로 이전 객체를 명시하면 __cause__가 채워집니다. 명시적 원인과, 다른 예외를 처리하는 중 자동으로 기록되는 __context__는 구분됩니다."
+      ],
+      "notes": [
+        "Python 3.11의 add_note는 새 예외로 감싸지 않고 같은 예외에 설명을 덧붙입니다. 3.11부터 except에서 수정한 traceback은 인수 없이 raise할 때에도 반영됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.0의 명시적·암묵적 예외 연결 PEP 3134",
+          "url": "https://peps.python.org/pep-3134/"
+        },
+        {
+          "title": "Python 레퍼런스의 raise 문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement"
+        },
+        {
+          "title": "Python 3.11의 예외 메모 PEP 678",
+          "url": "https://peps.python.org/pep-0678/"
+        },
+        {
+          "title": "Python 3.11에서 편집한 traceback으로 다시 던지기",
+          "url": "https://docs.python.org/3.11/whatsnew/3.11.html#other-cpython-implementation-changes"
+        }
+      ]
     }
   ]
 }

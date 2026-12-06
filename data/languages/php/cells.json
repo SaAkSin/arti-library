@@ -5092,6 +5092,321 @@
           "url": "https://www.php.net/manual/en/language.oop5.references.php"
         }
       ]
+    },
+    {
+      "concept": "raise-and-catch-error",
+      "correspondence": "similar",
+      "syntax": "try { 호출(); } catch (Exception $오류) { 처리(); } 안쪽에서는 throw new Exception(...);",
+      "example": "function readManifest($available)\n{\n    if (!$available) {\n        throw new Exception('목록 없음');\n    }\n    return '읽기 완료';\n}\n\nforeach (array(true, false) as $available) {\n    try {\n        echo readManifest($available), \"\\n\";\n    } catch (Exception $problem) {\n        echo '처리: ', $problem->getMessage(), \"\\n\";\n    }\n}",
+      "introduced": "5.0",
+      "previous": {
+        "description": "예외 문법 이전에는 실패 표시를 반환하고 호출자가 그 값을 확인합니다."
+      },
+      "differences": [
+        "던진 예외는 일치하는 catch까지 호출 스택을 거슬러 올라가며, 처리되지 않으면 전역 예외 처리기 또는 런타임 종료로 이어집니다.",
+        "PHP의 경고나 알림이 모두 예외로 바뀌는 것은 아닙니다."
+      ],
+      "notes": [
+        "PHP 7부터 Error와 Exception은 모두 Throwable입니다. PHP 8.3부터 종료 함수에서 던져 처리되지 않은 예외도 등록된 전역 예외 처리기로 전달됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 예외 전파와 처리",
+          "url": "https://www.php.net/manual/en/control-structures.try-catch.php"
+        },
+        {
+          "title": "PHP 5.0의 try·catch·throw 문법",
+          "url": "https://github.com/php/php-src/blob/php-5.0.0/Zend/zend_language_parser.y"
+        },
+        {
+          "title": "PHP 8.3 변경과 종료 함수의 미처리 예외",
+          "url": "https://github.com/php/php-src/blob/php-8.3.0/UPGRADING"
+        }
+      ]
+    },
+    {
+      "concept": "catch-selected-error-kind",
+      "correspondence": "similar",
+      "syntax": "catch (오류유형A | 오류유형B $오류) { 처리(); }",
+      "example": "function dispatch($known)\n{\n    try {\n        if ($known) {\n            throw new InvalidArgumentException('형식 오류');\n        }\n        throw new RuntimeException('연결 오류');\n    } catch (InvalidArgumentException | UnexpectedValueException $problem) {\n        echo '입력 수정: ', $problem->getMessage(), \"\\n\";\n    }\n}\n\ndispatch(true);\ntry {\n    dispatch(false);\n} catch (RuntimeException $problem) {\n    echo '바깥 처리: ', $problem->getMessage(), \"\\n\";\n}",
+      "introduced": "7.1",
+      "previous": {
+        "description": "PHP 7.0까지는 유형마다 catch 절을 따로 쓰고 같은 처리 함수를 부릅니다."
+      },
+      "differences": [
+        "런타임에 던진 객체의 유형과 하위 유형을 비교합니다. 먼저 일치하는 catch가 실행되며, 일치하지 않는 예외는 바깥으로 계속 전달됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 예외 전파와 처리",
+          "url": "https://www.php.net/manual/en/control-structures.try-catch.php"
+        },
+        {
+          "title": "PHP 7.1의 여러 예외 유형을 받는 catch",
+          "url": "https://www.php.net/manual/en/migration71.new-features.php"
+        }
+      ]
+    },
+    {
+      "concept": "cleanup-after-success-or-error",
+      "correspondence": "similar",
+      "syntax": "try { 작업(); } finally { 정리(); }",
+      "example": "function readBatch($shouldFail)\n{\n    $stream = fopen('php://memory', 'w+');\n    if ($stream === false) {\n        throw new RuntimeException('열기 실패');\n    }\n    try {\n        if ($shouldFail) {\n            throw new RuntimeException('읽기 실패');\n        }\n        return '읽기 완료';\n    } finally {\n        fclose($stream);\n        echo is_resource($stream) ? \"열림\\n\" : \"닫음\\n\";\n    }\n}\n\nforeach (array(false, true) as $shouldFail) {\n    try {\n        echo readBatch($shouldFail), \"\\n\";\n    } catch (RuntimeException $problem) {\n        echo $problem->getMessage(), \"\\n\";\n    }\n}",
+      "introduced": "5.5",
+      "previous": {
+        "description": "이전에는 정리를 함수로 만들고 정상 경로와 catch 경로에서 각각 호출합니다."
+      },
+      "differences": [
+        "정상 반환이나 예외로 스택이 풀릴 때 finally가 먼저 실행됩니다. exit나 프로세스의 갑작스러운 종료에 의존해 정리를 보장할 수는 없습니다.",
+        "try와 finally가 모두 예외를 던지면 정리 예외가 전파되고 원래 예외는 getPrevious()로 찾을 수 있습니다."
+      ],
+      "notes": [
+        "finally 안의 return은 기존 반환이나 예외를 덮을 수 있습니다. PHP 8.6부터 이 반환 문법은 폐기 대상입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 finally와 정리 중 예외",
+          "url": "https://www.php.net/manual/en/control-structures.finally.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 fclose",
+          "url": "https://www.php.net/manual/en/function.fclose.php"
+        },
+        {
+          "title": "PHP 8.6 finally에서 반환하는 문법의 폐기",
+          "url": "https://wiki.php.net/rfc/deprecations_php_8_6#deprecate_returning_from_a_finally_block"
+        }
+      ]
+    },
+    {
+      "concept": "return-explicit-result",
+      "correspondence": "none",
+      "alternative": {
+        "description": "구분 키가 있는 배열을 반환합니다. 성공이면 결과 키를 넣고 실패이면 실패 이유 키를 넣습니다.",
+        "example": "function remainingSlots($reserved)\n{\n    if ($reserved > 4) {\n        return ['ok' => false, 'reason' => '예약 상한 초과'];\n    }\n    return ['ok' => true, 'remaining' => 4 - $reserved];\n}\n\nforeach ([4, 5] as $reserved) {\n    $result = remainingSlots($reserved);\n    echo $result['ok'] ? $result['remaining'] : $result['reason'], \"\\n\";\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이 예제에서 0은 정상 결과입니다. 성공을 값의 참·거짓 대신 별도 구분 키로 판정합니다. 각 분기의 배열 키 조합은 프로그램이 지키는 규약입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP의 return과 반환값",
+          "url": "https://www.php.net/manual/en/functions.returning-values.php"
+        },
+        {
+          "title": "PHP의 배열 값과 키",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        }
+      ]
+    },
+    {
+      "concept": "define-domain-error",
+      "correspondence": "same",
+      "syntax": "class 업무오류 extends Exception { ... }",
+      "example": "class MissingShippingLabel extends Exception\n{\n    private $shipment;\n\n    public function __construct($shipment)\n    {\n        parent::__construct('배송표 없음');\n        $this->shipment = $shipment;\n    }\n\n    public function shipment()\n    {\n        return $this->shipment;\n    }\n}\n\ntry {\n    throw new MissingShippingLabel('S-42');\n} catch (MissingShippingLabel $problem) {\n    echo $problem->getMessage(), ': ', $problem->shipment(), \"\\n\";\n}",
+      "introduced": "5.0",
+      "previous": {
+        "description": "이전에는 실패 값을 반환하고 유형과 업무 정보를 배열 등에 담습니다."
+      },
+      "differences": [],
+      "notes": [
+        "호출자는 메시지 문장을 해석하지 않고 오류의 클래스와 배송 번호를 읽어 재발급 같은 대응을 고를 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Exception 상속",
+          "url": "https://www.php.net/manual/en/class.throwable.php"
+        },
+        {
+          "title": "PHP 5.0의 try·catch·throw 문법",
+          "url": "https://github.com/php/php-src/blob/php-5.0.0/Zend/zend_language_parser.y"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-error-cause",
+      "correspondence": "similar",
+      "syntax": "throw new Exception($새설명, $코드, $원인); $오류->getPrevious();",
+      "example": "function loadBatch($original)\n{\n    try {\n        throw $original;\n    } catch (Exception $source) {\n        throw new Exception('묶음 읽기 실패', 0, $source);\n    }\n}\n\n$original = new Exception('장치 기록 없음');\ntry {\n    loadBatch($original);\n} catch (Exception $wrapped) {\n    echo $wrapped->getMessage(), \"\\n\";\n    echo $wrapped->getPrevious()->getMessage(), \"\\n\";\n    var_dump($wrapped->getPrevious() === $original);\n}",
+      "introduced": "5.3",
+      "previous": {
+        "description": "PHP 5.2까지는 예외 하위 클래스의 별도 프로퍼티에 이전 예외를 저장할 수 있습니다."
+      },
+      "differences": [
+        "새 예외의 메시지는 호출자가 수행하던 작업을 설명합니다. getPrevious()는 메시지 문자열이 아니라 실패 당시의 예외 객체를 돌려줍니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Exception::getPrevious",
+          "url": "https://www.php.net/manual/en/exception.getprevious.php"
+        },
+        {
+          "title": "PHP의 예외 생성자 previous 인수",
+          "url": "https://www.php.net/manual/en/exception.construct.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 예외 전파와 처리",
+          "url": "https://www.php.net/manual/en/control-structures.try-catch.php"
+        }
+      ]
     }
   ]
 }

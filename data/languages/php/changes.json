@@ -1218,7 +1218,7 @@
       "name": "종료 함수에서 던진 예외도 사용자 예외 처리기로 전달",
       "version": "8.3",
       "kind": "changed",
-      "concept": null,
+      "concept": "raise-and-catch-error",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3987,7 +3987,7 @@
       "name": "finally 블록에서 return 폐기",
       "version": "8.6",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "cleanup-after-success-or-error",
       "verification": {
         "status": "verified",
         "verified_with": [

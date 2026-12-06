@@ -56,7 +56,7 @@
       "name": "ExceptionGroup과 except*로 여러 예외를 유형별로 처리",
       "version": "3.11",
       "kind": "added",
-      "concept": null,
+      "concept": "catch-selected-error-kind",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -106,7 +106,7 @@
       "name": "예외에 부가 설명을 붙여 traceback에 함께 표시",
       "version": "3.11",
       "kind": "added",
-      "concept": null,
+      "concept": "preserve-error-cause",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -444,7 +444,7 @@
       "name": "인수 없는 raise가 except에서 편집한 traceback을 유지",
       "version": "3.11",
       "kind": "changed",
-      "concept": null,
+      "concept": "preserve-error-cause",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2124,7 +2124,7 @@
       "name": "as 없는 except·except*가 여러 예외 유형의 괄호 생략 허용",
       "version": "3.14",
       "kind": "added",
-      "concept": null,
+      "concept": "catch-selected-error-kind",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2170,7 +2170,7 @@
       "name": "finally를 벗어나는 return·break·continue에 SyntaxWarning",
       "version": "3.14",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "cleanup-after-success-or-error",
       "verification": {
         "status": "verified",
         "verified_with": [
