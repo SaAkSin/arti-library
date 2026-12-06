@@ -16,7 +16,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -24,7 +24,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -40,7 +40,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -56,15 +56,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -76,11 +76,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -88,7 +88,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -100,7 +100,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -112,7 +112,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -128,11 +128,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -156,7 +156,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -164,11 +164,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -176,26 +176,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -224,7 +224,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -232,7 +232,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -248,7 +248,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -264,15 +264,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -284,11 +284,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -296,7 +296,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -308,7 +308,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -320,7 +320,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -336,11 +336,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -364,7 +364,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -372,11 +372,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -384,26 +384,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -433,7 +433,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -441,7 +441,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -457,7 +457,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -473,15 +473,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -493,11 +493,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -505,7 +505,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -517,7 +517,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -529,7 +529,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -545,11 +545,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -573,7 +573,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -581,11 +581,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -593,26 +593,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -637,7 +637,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -645,7 +645,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -661,7 +661,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -677,15 +677,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -697,11 +697,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -709,7 +709,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -721,7 +721,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -733,7 +733,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -749,11 +749,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -777,7 +777,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -785,11 +785,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -797,26 +797,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -846,7 +846,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -854,7 +854,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -870,7 +870,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -886,15 +886,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -906,11 +906,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -918,7 +918,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -930,7 +930,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -942,7 +942,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -958,11 +958,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -986,7 +986,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -994,11 +994,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -1006,26 +1006,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -1054,7 +1054,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -1062,7 +1062,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -1078,7 +1078,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -1094,15 +1094,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -1114,11 +1114,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -1126,7 +1126,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -1138,7 +1138,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -1150,7 +1150,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -1166,11 +1166,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -1194,7 +1194,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -1202,11 +1202,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -1214,26 +1214,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -1261,7 +1261,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -1269,7 +1269,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -1285,7 +1285,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -1301,15 +1301,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -1321,11 +1321,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -1333,7 +1333,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -1345,7 +1345,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -1357,7 +1357,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -1373,11 +1373,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -1401,7 +1401,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -1409,11 +1409,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -1421,26 +1421,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -1475,7 +1475,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -1483,7 +1483,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -1499,7 +1499,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -1515,15 +1515,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -1535,11 +1535,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -1547,7 +1547,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -1559,7 +1559,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -1571,7 +1571,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -1587,11 +1587,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -1615,7 +1615,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -1623,11 +1623,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -1635,26 +1635,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -1683,7 +1683,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -1691,7 +1691,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -1707,7 +1707,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -1723,15 +1723,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -1743,11 +1743,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -1755,7 +1755,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -1767,7 +1767,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -1779,7 +1779,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -1795,11 +1795,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -1823,7 +1823,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -1831,11 +1831,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -1843,26 +1843,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -1890,7 +1890,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -1898,7 +1898,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -1914,7 +1914,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -1930,15 +1930,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -1950,11 +1950,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -1962,7 +1962,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -1974,7 +1974,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -1986,7 +1986,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -2002,11 +2002,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -2030,7 +2030,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -2038,11 +2038,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -2050,26 +2050,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -2101,7 +2101,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -2109,7 +2109,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -2125,7 +2125,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -2141,15 +2141,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -2161,11 +2161,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -2173,7 +2173,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -2185,7 +2185,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -2197,7 +2197,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -2213,11 +2213,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -2241,7 +2241,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -2249,11 +2249,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -2261,26 +2261,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -2306,7 +2306,7 @@
         "verified_with": [
           {
             "runtime": "rust",
-            "version": "1.56.1"
+            "version": "1.56.0"
           },
           {
             "runtime": "rust",
@@ -2314,7 +2314,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.58.1"
+            "version": "1.58.0"
           },
           {
             "runtime": "rust",
@@ -2330,7 +2330,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.62.1"
+            "version": "1.62.0"
           },
           {
             "runtime": "rust",
@@ -2346,15 +2346,15 @@
           },
           {
             "runtime": "rust",
-            "version": "1.66.1"
+            "version": "1.66.0"
           },
           {
             "runtime": "rust",
-            "version": "1.67.1"
+            "version": "1.67.0"
           },
           {
             "runtime": "rust",
-            "version": "1.68.2"
+            "version": "1.68.0"
           },
           {
             "runtime": "rust",
@@ -2366,11 +2366,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.71.1"
+            "version": "1.71.0"
           },
           {
             "runtime": "rust",
-            "version": "1.72.1"
+            "version": "1.72.0"
           },
           {
             "runtime": "rust",
@@ -2378,7 +2378,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.74.1"
+            "version": "1.74.0"
           },
           {
             "runtime": "rust",
@@ -2390,7 +2390,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.77.2"
+            "version": "1.77.0"
           },
           {
             "runtime": "rust",
@@ -2402,7 +2402,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.80.1"
+            "version": "1.80.0"
           },
           {
             "runtime": "rust",
@@ -2418,11 +2418,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.84.1"
+            "version": "1.84.0"
           },
           {
             "runtime": "rust",
-            "version": "1.85.1"
+            "version": "1.85.0"
           },
           {
             "runtime": "rust",
@@ -2446,7 +2446,7 @@
           },
           {
             "runtime": "rust",
-            "version": "1.91.1"
+            "version": "1.91.0"
           },
           {
             "runtime": "rust",
@@ -2454,11 +2454,11 @@
           },
           {
             "runtime": "rust",
-            "version": "1.93.1"
+            "version": "1.93.0"
           },
           {
             "runtime": "rust",
-            "version": "1.94.1"
+            "version": "1.94.0"
           },
           {
             "runtime": "rust",
@@ -2466,26 +2466,26 @@
           },
           {
             "runtime": "rust",
-            "version": "1.96.1"
+            "version": "1.96.0"
           },
           {
             "runtime": "rust",
-            "version": "1.97.1"
+            "version": "1.97.0"
           },
           {
             "runtime": "rust",
-            "version": "1.98.1"
+            "version": "1.98.0"
           },
           {
             "runtime": "rust",
-            "version": "1.99.1"
+            "version": "1.99.0"
           },
           {
             "runtime": "rust",
             "version": "1.100.1"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {

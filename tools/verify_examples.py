@@ -41,7 +41,7 @@ FACTS_FILE = "verification/facts.json"
 TARGET_KINDS = ("cells", "changes", "styles")
 CASE_MODES = ("run", "compile", "style", "unverified")
 EXPECT_RESULTS = ("pass", "fail", "warn")
-CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "options", "expect", "since", "previous", "before", "from", "note"}
+CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "options", "expect", "since", "previous", "before", "from", "through", "note"}
 EXPECT_FIELDS = {"result", "stdout", "output"}
 
 RUN_TIMEOUT_SECONDS = 120
@@ -361,7 +361,10 @@ class RustExecutor(Executor):
             runtime = self.runtime("style", "style")
             if not runtime.available:
                 return self.missing(runtime)
-            result = _run(runtime.command + ["--check", "--edition", edition, source.name], cwd=workdir)
+            command = runtime.command + ["--check", "--edition", edition]
+            if "style_edition" in options:
+                command += ["--style-edition", options["style_edition"]]
+            result = _run(command + [source.name], cwd=workdir)
             return self.completed(result, [("rustfmt", runtime.full_version)], merge_stdout_into_diagnostics=True)
         assert version is not None
         runtime = self.runtime("run", version)
@@ -369,10 +372,22 @@ class RustExecutor(Executor):
             return self.missing(runtime)
         binary = workdir / "example-bin"
         command = runtime.command + ["--edition", edition, "--crate-type", "bin", "--crate-name", "example", "-o", str(binary), source.name]
+        runtimes = [("rust", runtime.full_version)]
+        if "library" in options:
+            archive = workdir / "libfixture_aux.rlib"
+            library = runtime.command + [
+                "--edition", edition, "--crate-type", "rlib", "--crate-name", "fixture_aux",
+                "-o", str(archive), options["library"],
+            ]
+            auxiliary = _run(library, cwd=workdir)
+            if auxiliary.returncode != 0:
+                return Outcome(exit_code=None, missing_reason=f"Rust 보조 라이브러리 컴파일 실패: {options['library']}")
+            command += ["--extern", f"fixture_aux={archive}"]
+        if mode == "compile" and options.get("typecheck_only"):
+            command += ["--emit=metadata"]
         if options.get("deny_warnings"):
             command += ["-D", "warnings"]
         compiled = _run(command, cwd=workdir)
-        runtimes = [("rust", runtime.full_version)]
         if compiled.returncode != 0 or mode == "compile":
             return self.completed(compiled, runtimes)
         result = _run([str(binary)], cwd=workdir)
@@ -476,12 +491,13 @@ class Case:
     previous: Optional[str]
     before: Optional[Dict[str, Any]]
     first_version: Optional[str] = None
+    last_version: Optional[str] = None
     unverified_reason: Optional[str] = None
     support_files: Tuple[Path, ...] = ()
 
     def input_sha256(self) -> Optional[str]:
-        """여러 파일 또는 출력 검사가 있는 TypeScript 사례의 실행 입력 지문."""
-        if not self.support_files and "emit" not in self.options:
+        """프로젝트 입력 또는 edition 비교를 사용하는 사례의 실행 입력 지문."""
+        if not self.support_files and not {"emit", "before_edition"} & self.options.keys():
             return None
         files = [Path(self.file.name), *self.support_files]
         manifest = {
@@ -552,30 +568,35 @@ def _check_expect(where: str, expect: Any) -> Dict[str, Any]:
     return expect
 
 
-def typescript_support_files(where: str, file: Path, mode: str, options: Dict[str, Any]) -> Tuple[Path, ...]:
-    """프로젝트와 보조 파일이 사례 디렉터리 안의 입력만 가리키는지 확인한다."""
-    def relative_path(value: Any) -> Path:
-        if not isinstance(value, str) or not value:
-            raise DefinitionError(f"{where}: 파일 경로가 문자열이어야 합니다")
-        path = Path(value)
-        if path.is_absolute() or path == Path(".") or ".." in path.parts:
-            raise DefinitionError(f"{where}: 사례 내부의 상대 파일 경로가 필요합니다: {value!r}")
-        return path
+def relative_case_path(where: str, value: Any) -> Path:
+    if not isinstance(value, str) or not value:
+        raise DefinitionError(f"{where}: 파일 경로가 문자열이어야 합니다")
+    path = Path(value)
+    if path.is_absolute() or path == Path(".") or ".." in path.parts:
+        raise DefinitionError(f"{where}: 사례 내부의 상대 파일 경로가 필요합니다: {value!r}")
+    return path
 
-    files = options.get("files", [])
+
+def case_support_files(where: str, file: Path, files: Any) -> Tuple[Path, ...]:
+    """보조 파일이 사례 디렉터리 안의 입력만 가리키는지 확인한다."""
     if not isinstance(files, list):
         raise DefinitionError(f"{where}: files는 보조 파일 경로 목록이어야 합니다")
-    paths = tuple(relative_path(value) for value in files)
+    paths = tuple(relative_case_path(where, value) for value in files)
     if len(set(paths)) != len(paths) or Path(file.name) in paths:
         raise DefinitionError(f"{where}: 보조 파일 경로가 겹칩니다")
     base = file.parent.resolve()
     for path in paths:
         if not (base / path).is_file() or base not in (base / path).resolve().parents:
             raise DefinitionError(f"{where}: 사례 디렉터리에 보조 파일이 없습니다: {path}")
-    if "project" in options and relative_path(options["project"]) not in paths:
+    return paths
+
+
+def typescript_support_files(where: str, file: Path, mode: str, options: Dict[str, Any]) -> Tuple[Path, ...]:
+    paths = case_support_files(where, file, options.get("files", []))
+    if "project" in options and relative_case_path(where, options["project"]) not in paths:
         raise DefinitionError(f"{where}: project에 지정한 구성 파일을 files에 적어야 합니다")
     if "emit" in options:
-        relative_path(options["emit"])
+        relative_case_path(where, options["emit"])
         if mode != "run":
             raise DefinitionError(f"{where}: emit은 run 사례에서만 쓸 수 있습니다")
     return paths
@@ -618,12 +639,13 @@ def load_cases(root: Path, library: Library, facts: List[Dict[str, Any]]) -> Dic
             before = raw.get("before")
             previous = raw.get("previous")
             first_version = raw.get("from")
+            last_version = raw.get("through")
             unverified_reason = None
             if mode == "unverified":
                 unverified_reason = raw.get("note")
                 if not isinstance(unverified_reason, str) or not unverified_reason.strip():
                     raise DefinitionError(f"{where}: unverified 사례는 note에 미검증 이유가 필요합니다")
-                if set(raw) & {"since", "previous", "before", "from", "expect", "options", "facts"}:
+                if set(raw) & {"since", "previous", "before", "from", "through", "expect", "options", "facts"}:
                     raise DefinitionError(f"{where}: unverified 사례에는 실행 조건이나 facts를 쓰지 않습니다")
             if since is not None:
                 if mode == "style":
@@ -639,16 +661,30 @@ def load_cases(root: Path, library: Library, facts: List[Dict[str, Any]]) -> Dic
                         raise DefinitionError(f"{where}: from은 부 버전이어야 합니다")
                     if version_key(first_version) > version_key(preceding):
                         raise DefinitionError(f"{where}: from은 직전 버전 {preceding}보다 뒤일 수 없습니다")
-            elif before is not None or "from" in raw:
-                raise DefinitionError(f"{where}: before와 from은 since와 함께만 씁니다")
+                if "through" in raw:
+                    if not isinstance(last_version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+", last_version):
+                        raise DefinitionError(f"{where}: through는 부 버전이어야 합니다")
+                    if version_key(last_version) < version_key(since):
+                        raise DefinitionError(f"{where}: through는 도입 버전 {since}보다 앞일 수 없습니다")
+            elif before is not None or "from" in raw or "through" in raw:
+                raise DefinitionError(f"{where}: before, from, through는 since와 함께만 씁니다")
             options = dict(raw.get("options", {}))
+            if "before_edition" in options:
+                editions = ["2015", "2018", "2021", "2024"]
+                if language != "rust" or since is None or options.get("edition") not in editions:
+                    raise DefinitionError(f"{where}: before_edition은 edition과 since를 정한 Rust 사례에만 씁니다")
+                earlier = options["before_edition"]
+                if earlier not in editions or editions.index(earlier) >= editions.index(options["edition"]):
+                    raise DefinitionError(f"{where}: before_edition은 도입 판보다 앞선 Rust edition이어야 합니다")
             support_files = typescript_support_files(where, file, mode, options) if language == "typescript" else ()
+            if language == "rust" and "library" in options:
+                support_files = case_support_files(where, file, [options["library"]])
             cases[language].append(Case(
                 language=language, id=case_id, file=file, targets=list(raw.get("targets", [])),
                 facts=list(raw.get("facts", [])), mode=mode, options=options,
                 expect={} if mode == "unverified" else _check_expect(where + "/expect", raw.get("expect")),
                 since=since, previous=previous, before=before,
-                first_version=first_version, unverified_reason=unverified_reason,
+                first_version=first_version, last_version=last_version, unverified_reason=unverified_reason,
                 support_files=support_files,
             ))
     return cases
@@ -686,6 +722,8 @@ def plan_runs(case: Case, covered: Sequence[str]) -> List[Run]:
     runs: List[Run] = []
     for version in covered:
         if case.first_version is not None and version_key(version) < version_key(case.first_version):
+            continue
+        if case.last_version is not None and version_key(version) > version_key(case.last_version):
             continue
         if case.since is not None and version_key(version) < version_key(case.since):
             runs.append(Run(case, version, case.before or {}))
@@ -751,11 +789,20 @@ def execute_runs(runs: List[Run], executors: Dict[str, Executor], jobs: int) -> 
                     destination = workdir / path
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(run.case.file.parent / path, destination)
+                options = run.case.options
+                if "before_edition" in options and version_key(run.version) < version_key(run.case.since):
+                    options = {**options, "edition": options["before_edition"]}
                 try:
-                    run.outcome = executor.execute(run.case.mode, run.version, source, workdir, run.case.options)
+                    run.outcome = executor.execute(run.case.mode, run.version, source, workdir, options)
                 except subprocess.TimeoutExpired:
                     run.outcome = Outcome(exit_code=124, diagnostics="시간 초과")
         warning = executor.warning_pattern if executor else None
+        if run.case.language == "rust" and run.expect["result"] == "pass":
+            warning = next(
+                (re.compile(check["output"]) for check in (run.case.expect, run.case.before)
+                 if check is not None and check["result"] == "warn"),
+                warning,
+            )
         run.verdict, run.detail = judge(run, run.outcome, warning)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
@@ -956,7 +1003,7 @@ def check_consistency(library: Library) -> List[str]:
                 recorded_inputs = {case["id"]: case["input_sha256"] for case in item.get("cases", []) if "input_sha256" in case}
                 current_inputs = {case.id: digest for case in related if (digest := case.input_sha256()) is not None}
                 if recorded_inputs != current_inputs:
-                    problems.append(f"{label}: TypeScript 프로젝트·보조 파일 또는 출력 검사 입력이 마지막 실행과 다릅니다")
+                    problems.append(f"{label}: 프로젝트·보조 파일, 출력 검사 또는 Rust edition 비교 입력이 마지막 실행과 다릅니다")
         for key in lookup:
             if key not in targets:
                 problems.append(f"{language} {key}: 자료에 없는 실행 결과입니다")

@@ -168,6 +168,14 @@ class SampleTest(CheckFormatTestCase):
                 applicable = by_id["ts-constrain-secondary-argument-with-noinfer"]["versions"]
                 self.assertIn("5.4", applicable)
                 self.assertNotIn("5.3", applicable)
+            elif language == "rust":
+                self.assertTrue(all(change["concept"] is None or change["concept"] in concept_ids for change in changes))
+                self.assertLessEqual({change["version"] for change in changes}, set(versions[language]))
+                self.assertTrue(15 <= len(styles) <= 25)
+                by_id = {style["id"]: style for style in styles}
+                applicable = by_id["rust-style-edition-2024-raw-identifier-order"]["versions"]
+                self.assertIn("1.85", applicable)
+                self.assertNotIn("1.84", applicable)
             else:
                 self.assertTrue(all(change["concept"] in concept_ids for change in changes))
                 self.assertTrue(4 <= len(styles) <= 6)

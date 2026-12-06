@@ -235,6 +235,85 @@ class VerifyExamplesTest(unittest.TestCase):
         with self.assertRaisesRegex(ve.DefinitionError, "from은 직전 버전 1.1보다 뒤일 수 없습니다"):
             self.repo.verify()
 
+    def test_case_end_keeps_the_introduced_and_previous_versions(self) -> None:
+        self.repo.add_case(
+            "temporary-warning", {"*": [1, "", "이후 오류"], "1.1": [0, "", ""], "1.2": [0, "", "임시 경고"]},
+            targets=["changes/toy-1-2-feature"],
+            **{"from": "1.1", "since": "1.2", "through": "1.2"},
+            expect={"result": "warn", "output": "임시 경고"}, before={"result": "pass"},
+        )
+        report = self.repo.verify()
+        item = self.repo.item(report, "changes/toy-1-2-feature")
+        self.assertEqual(item["cases"][0]["matched"], ["1.1:pass", "1.2:warn"])
+
+        self.repo.cases[-1]["through"] = "1.1"
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        with self.assertRaisesRegex(ve.DefinitionError, "through는 도입 버전 1.2보다 앞일 수 없습니다"):
+            self.repo.verify()
+
+    def test_rust_edition_uses_the_older_edition_only_before_the_change(self) -> None:
+        source = self.repo.root / "example.rs"
+        source.write_text("fn main() {}\n", encoding="utf-8")
+        case = ve.Case(
+            language="rust", id="edition", file=source, targets=[], facts=[], mode="compile",
+            options={"edition": "2024", "before_edition": "2021"},
+            expect={"result": "pass"}, before={"result": "pass"}, since="1.85", previous=None,
+        )
+        seen = {}
+
+        def execute(_mode, version, _source, _workdir, options):
+            seen[version] = options["edition"]
+            return ve.Outcome(exit_code=0)
+
+        executor = ve.RustExecutor(offline=True)
+        with patch.object(executor, "execute", side_effect=execute):
+            ve.execute_runs(ve.plan_runs(case, ["1.84", "1.85", "1.86"]), {"rust": executor}, jobs=1)
+        self.assertEqual(seen, {"1.84": "2021", "1.85": "2024", "1.86": "2024"})
+
+    def test_rust_warning_cutover_requires_warning_absence_on_pass(self) -> None:
+        source = self.repo.root / "example.rs"
+        source.write_text("fn main() {}\n", encoding="utf-8")
+        case = ve.Case(
+            language="rust", id="warning", file=source, targets=[], facts=[], mode="compile", options={},
+            expect={"result": "warn", "output": "(?m)^warning: 변경된 lint$"},
+            before={"result": "pass"}, since="1.85", previous=None,
+        )
+        runs = ve.plan_runs(case, ["1.84", "1.85"])
+        executor = ve.RustExecutor(offline=True)
+        outcome = ve.Outcome(exit_code=0, diagnostics="warning: 변경된 lint\n")
+        with patch.object(executor, "execute", return_value=outcome):
+            ve.execute_runs(runs, {"rust": executor}, jobs=1)
+        self.assertEqual([run.verdict for run in runs], ["mismatch", "match"])
+
+    def test_rust_auxiliary_library_precedes_primary_compile(self) -> None:
+        root = self.repo.root
+        source = root / "primary.rs"
+        source.write_text("fn main() {}\n", encoding="utf-8")
+        auxiliary = root / "entry.rs"
+        auxiliary.write_text("pub struct Entry;\n", encoding="utf-8")
+        case = ve.Case(
+            language="rust", id="cross-crate", file=source, targets=[], facts=[], mode="compile",
+            options={"library": "entry.rs", "typecheck_only": True}, support_files=(Path("entry.rs"),),
+            expect={"result": "pass"}, before=None, since=None, previous=None,
+        )
+        calls = []
+        executor = ve.RustExecutor(offline=True)
+
+        def compile_fixture(command, cwd):
+            calls.append(command)
+            self.assertTrue((cwd / "entry.rs").is_file())
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        with patch.object(executor, "runtime", return_value=ve.Runtime("rust", "1.83", ["rustc"], "1.83.0")), \
+             patch.object(ve, "_run", side_effect=compile_fixture):
+            ve.execute_runs(ve.plan_runs(case, ["1.83"]), {"rust": executor}, jobs=1)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("rlib", calls[0])
+        self.assertEqual(calls[0][-1], "entry.rs")
+        self.assertIn("--extern", calls[1])
+        self.assertTrue(any(arg.endswith("/libfixture_aux.rlib") and arg.startswith("fixture_aux=") for arg in calls[1]))
+        self.assertIn("--emit=metadata", calls[1])
+
     def test_declared_unverified_case_keeps_reason_without_running(self) -> None:
         self.repo.add_case(
             "documented-change", PASS, targets=["changes/toy-1-2-feature"],
