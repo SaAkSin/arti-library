@@ -6168,6 +6168,102 @@
         "result": "pass",
         "stdout": "4"
       }
+    },
+    {
+      "id": "represent-basic-values-example",
+      "file": "represent_basic_values_example.rs",
+      "targets": [
+        "cells/represent-basic-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 0.75 true 07\n"
+      }
+    },
+    {
+      "id": "represent-absent-value-example",
+      "file": "represent_absent_value_example.rs",
+      "targets": [
+        "cells/represent-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false false false\n"
+      }
+    },
+    {
+      "id": "declare-value-type-example",
+      "file": "declare_value_type_example.rs",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "5\n"
+      }
+    },
+    {
+      "id": "declare-value-type-reject-inferred-type-mismatch",
+      "file": "declare_value_type_reject_inferred_type_mismatch.rs",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0308\\]: mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "inspect-value-kind-example",
+      "file": "inspect_value_kind_example.rs",
+      "targets": [
+        "cells/inspect-value-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false false\n"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-example",
+      "file": "explicit_value_conversion_example.rs",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "42\n0\ninvalid\ninvalid\ninvalid\n42\n"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-reject-string-as-integer",
+      "file": "explicit_value_conversion_reject_string_as_integer.rs",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0606\\]: casting .* as `i32` is invalid"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "narrow-numeric-value-example",
+      "file": "narrow_numeric_value_example.rs",
+      "targets": [
+        "cells/narrow-numeric-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-12 -13\n127 0\n-56\ntrue false\n"
+      }
     }
   ]
 }

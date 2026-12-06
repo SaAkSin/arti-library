@@ -1,0 +1,1 @@
+var readyLabel: string = null;

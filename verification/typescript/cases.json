@@ -4616,6 +4616,105 @@
         "result": "pass",
         "stdout": "4"
       }
+    },
+    {
+      "id": "represent-basic-values-example",
+      "file": "represent-basic-values-example.ts",
+      "targets": [
+        "cells/represent-basic-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "number number boolean string\n"
+      }
+    },
+    {
+      "id": "represent-absent-value-example",
+      "file": "represent-absent-value-example.ts",
+      "targets": [
+        "cells/represent-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "missing\nmissing\npresent\npresent\npresent\n"
+      }
+    },
+    {
+      "id": "represent-absent-value-strict-null-rejection",
+      "file": "represent-absent-value-strict-null-rejection.ts",
+      "targets": [
+        "cells/represent-absent-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2322: Type 'null' is not assignable to type 'string'"
+      }
+    },
+    {
+      "id": "declare-value-type-example",
+      "file": "declare-value-type-example.ts",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "5 0.75\n"
+      }
+    },
+    {
+      "id": "declare-value-type-reject-inferred-number-mismatch",
+      "file": "declare-value-type-reject-inferred-number-mismatch.ts",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2322: Type 'string' is not assignable to type 'number'"
+      }
+    },
+    {
+      "id": "inspect-value-kind-example",
+      "file": "inspect-value-kind-example.ts",
+      "targets": [
+        "cells/inspect-value-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "READY 7.0\n"
+      }
+    },
+    {
+      "id": "inspect-value-kind-reject-method-before-guard",
+      "file": "inspect-value-kind-reject-method-before-guard.ts",
+      "targets": [
+        "cells/inspect-value-kind"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2339: Property 'toUpperCase' does not exist on type"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-example",
+      "file": "explicit-value-conversion-example.ts",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "42 0\nundefined undefined\n42\n"
+      }
+    },
+    {
+      "id": "narrow-numeric-value-example",
+      "file": "narrow-numeric-value-example.ts",
+      "targets": [
+        "cells/narrow-numeric-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-12 -13 -12\n-128 127 undefined\n"
+      }
     }
   ]
 }
