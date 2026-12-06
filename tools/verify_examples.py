@@ -38,9 +38,9 @@ FACTS_FILE = "verification/facts.json"
 
 # 검증 상태를 다는 언어 자료 종류
 TARGET_KINDS = ("cells", "changes", "styles")
-CASE_MODES = ("run", "compile", "style")
+CASE_MODES = ("run", "compile", "style", "unverified")
 EXPECT_RESULTS = ("pass", "fail", "warn")
-CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "options", "expect", "since", "previous", "before", "note"}
+CASE_FIELDS = {"id", "file", "targets", "facts", "mode", "options", "expect", "since", "previous", "before", "from", "note"}
 EXPECT_FIELDS = {"result", "stdout", "output"}
 
 RUN_TIMEOUT_SECONDS = 120
@@ -465,6 +465,8 @@ class Case:
     since: Optional[str]
     previous: Optional[str]
     before: Optional[Dict[str, Any]]
+    first_version: Optional[str] = None
+    unverified_reason: Optional[str] = None
 
 
 @dataclass
@@ -560,21 +562,37 @@ def load_cases(root: Path, library: Library, facts: List[Dict[str, Any]]) -> Dic
                 raise DefinitionError(f"{where}: mode는 {', '.join(CASE_MODES)} 중 하나여야 합니다")
             since = raw.get("since")
             before = raw.get("before")
+            previous = raw.get("previous")
+            first_version = raw.get("from")
+            unverified_reason = None
+            if mode == "unverified":
+                unverified_reason = raw.get("note")
+                if not isinstance(unverified_reason, str) or not unverified_reason.strip():
+                    raise DefinitionError(f"{where}: unverified 사례는 note에 미검증 이유가 필요합니다")
+                if set(raw) & {"since", "previous", "before", "from", "expect", "options", "facts"}:
+                    raise DefinitionError(f"{where}: unverified 사례에는 실행 조건이나 facts를 쓰지 않습니다")
             if since is not None:
                 if mode == "style":
                     raise DefinitionError(f"{where}: style 사례에는 since를 쓰지 않습니다")
                 if before is None:
                     raise DefinitionError(f"{where}: since가 있으면 직전 버전의 기대 결과(before)가 필요합니다")
-                if raw.get("previous") is None and previous_version(since, library.versions[language]) is None:
+                preceding = previous or previous_version(since, library.versions[language])
+                if preceding is None:
                     raise DefinitionError(f"{where}: {since}의 직전 버전을 계산할 수 없어 previous가 필요합니다")
                 _check_expect(where + "/before", before)
-            elif before is not None:
-                raise DefinitionError(f"{where}: before는 since와 함께만 씁니다")
+                if "from" in raw:
+                    if not isinstance(first_version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+", first_version):
+                        raise DefinitionError(f"{where}: from은 부 버전이어야 합니다")
+                    if version_key(first_version) > version_key(preceding):
+                        raise DefinitionError(f"{where}: from은 직전 버전 {preceding}보다 뒤일 수 없습니다")
+            elif before is not None or "from" in raw:
+                raise DefinitionError(f"{where}: before와 from은 since와 함께만 씁니다")
             cases[language].append(Case(
                 language=language, id=case_id, file=file, targets=list(raw.get("targets", [])),
                 facts=list(raw.get("facts", [])), mode=mode, options=dict(raw.get("options", {})),
-                expect=_check_expect(where + "/expect", raw.get("expect")), since=since,
-                previous=raw.get("previous"), before=before,
+                expect={} if mode == "unverified" else _check_expect(where + "/expect", raw.get("expect")),
+                since=since, previous=previous, before=before,
+                first_version=first_version, unverified_reason=unverified_reason,
             ))
     return cases
 
@@ -606,8 +624,12 @@ def run_record(run: Any) -> str:
 def plan_runs(case: Case, covered: Sequence[str]) -> List[Run]:
     if case.mode == "style":
         return [Run(case, None, case.expect)]
+    if case.mode == "unverified":
+        return []
     runs: List[Run] = []
     for version in covered:
+        if case.first_version is not None and version_key(version) < version_key(case.first_version):
+            continue
         if case.since is not None and version_key(version) < version_key(case.since):
             runs.append(Run(case, version, case.before or {}))
         else:
@@ -714,6 +736,8 @@ def summarize(library: Library, cases: Dict[str, List[Case]], runs: List[Run], f
 
     def case_problems(case: Case) -> Tuple[List[str], List[str]]:
         failures, missing = [], []
+        if case.unverified_reason is not None:
+            missing.append(f"{case.id}: {case.unverified_reason}")
         for run in by_case.get((case.language, case.id), []):
             label = f"{case.id} {run.label}"
             if run.verdict == "mismatch":
@@ -845,8 +869,11 @@ def check_consistency(library: Library) -> List[str]:
                 problems.append(f"{label}: 자료의 검증 상태가 마지막 실행 결과와 다릅니다")
             if item["status"] != "verified" and not item.get("reasons"):
                 problems.append(f"{label}: 미검증인데 이유가 없습니다")
+            related = [case for case in cases[language] if key in case.targets]
+            declared_reasons = {f"{case.id}: {case.unverified_reason}" for case in related if case.unverified_reason is not None}
+            if not declared_reasons.issubset(item.get("reasons", [])):
+                problems.append(f"{label}: 선언한 미검증 이유가 마지막 실행 결과와 다릅니다")
             if item["status"] == "verified":
-                related = [case for case in cases[language] if key in case.targets]
                 planned = {case.id: [run_record(run) for run in plan_runs(case, library.versions[language])] for case in related}
                 for reason in stale_reasons(_example_texts(key.split("/", 1)[0], entry), related, planned, item):
                     problems.append(f"{label}: {reason}")

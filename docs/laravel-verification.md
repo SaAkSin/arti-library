@@ -60,6 +60,8 @@ PHP 버전 조건이 아닌 이유로 설치가 거부되면(예: 확장 모듈 
 
 ### 버전별 변경과 권장 관례
 
+언어 사례의 `from`과 `mode: unverified`는 [언어 실행 검증](verification.md#검증-사례-적기)에서 사용합니다. Laravel에는 아래의 사례 필드와 버전별 판정을 적용합니다.
+
 사례는 `verification/laravel/cases.json`의 `cases`에 적습니다. 사례 파일의 `php`에 적은 PHP 버전 하나로, 다루는 Laravel 버전마다 설치한 Laravel을 불러와 검증 파일을 실행합니다.
 
 | 사례 | 실행하는 버전과 기대 |

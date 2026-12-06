@@ -313,6 +313,11 @@
         "result": "warn",
         "output": "Deprecated: Use of \"self\" in callables is deprecated",
         "stdout": "hello"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass",
+        "stdout": "hello"
       }
     },
     {
@@ -377,7 +382,13 @@
       ],
       "mode": "style",
       "expect": {
-        "result": "fail"
+        "result": "fail",
+        "output": "Usage of ELSE IF is discouraged"
+      },
+      "options": {
+        "sniffs": [
+          "PSR2.ControlStructures.ElseIfDeclaration"
+        ]
       }
     },
     {
@@ -399,7 +410,13 @@
       ],
       "mode": "style",
       "expect": {
-        "result": "fail"
+        "result": "fail",
+        "output": "space after FUNCTION keyword"
+      },
+      "options": {
+        "sniffs": [
+          "Squiz.Functions.MultiLineFunctionDeclaration"
+        ]
       }
     },
     {
@@ -421,7 +438,13 @@
       ],
       "mode": "style",
       "expect": {
-        "result": "fail"
+        "result": "fail",
+        "output": "Inline control structures are not allowed"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.ControlStructures.InlineControlStructure"
+        ]
       }
     },
     {
@@ -443,7 +466,13 @@
       ],
       "mode": "style",
       "expect": {
-        "result": "fail"
+        "result": "fail",
+        "output": "TRUE, FALSE and NULL must be lowercase"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.PHP.LowerCaseConstant"
+        ]
       }
     },
     {
@@ -465,7 +494,2196 @@
       ],
       "mode": "style",
       "expect": {
-        "result": "fail"
+        "result": "fail",
+        "output": "tabs are not allowed"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.WhiteSpace.DisallowTabIndent"
+        ]
+      }
+    },
+    {
+      "id": "change-8-2-library-sensitive-parameter",
+      "file": "change-8-2-library-sensitive-parameter.php",
+      "targets": [
+        "changes/php-8-2-sensitive-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "가림"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass",
+        "stdout": "노출"
+      }
+    },
+    {
+      "id": "change-8-2-library-standalone-null-false",
+      "file": "change-8-2-library-standalone-null-false.php",
+      "targets": [
+        "changes/php-8-2-standalone-null-false"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "null"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Null can not be used as a standalone type"
+      }
+    },
+    {
+      "id": "change-8-2-library-standalone-null-false-2",
+      "file": "change-8-2-library-standalone-null-false-2.php",
+      "targets": [
+        "changes/php-8-2-standalone-null-false"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "false"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "False can not be used as a standalone type"
+      }
+    },
+    {
+      "id": "change-8-2-library-readonly-class",
+      "file": "change-8-2-library-readonly-class.php",
+      "targets": [
+        "changes/php-8-2-readonly-class"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-2-library-true-type",
+      "file": "change-8-2-library-true-type.php",
+      "targets": [
+        "changes/php-8-2-true-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "승인"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Cannot use 'true' as class name as it is reserved"
+      }
+    },
+    {
+      "id": "change-8-2-library-dnf-types",
+      "file": "change-8-2-library-dnf-types.php",
+      "targets": [
+        "changes/php-8-2-dnf-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1,4"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-2-library-enum-properties-in-constants",
+      "file": "change-8-2-library-enum-properties-in-constants.php",
+      "targets": [
+        "changes/php-8-2-enum-properties-in-constants"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "202"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "change-8-2-library-trait-constants",
+      "file": "change-8-2-library-trait-constants.php",
+      "targets": [
+        "changes/php-8-2-trait-constants"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "fail",
+        "output": "Traits cannot have constants"
+      }
+    },
+    {
+      "id": "change-8-2-library-dynamic-properties",
+      "file": "change-8-2-library-dynamic-properties.php",
+      "targets": [
+        "changes/php-8-2-dynamic-properties"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Creation of dynamic property Ticket::\\$priority is deprecated"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-2-library-dynamic-properties-2",
+      "file": "change-8-2-library-dynamic-properties-2.php",
+      "targets": [
+        "changes/php-8-2-dynamic-properties"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass",
+        "stdout": "3"
+      }
+    },
+    {
+      "id": "change-8-2-library-dollar-brace-interpolation",
+      "file": "change-8-2-library-dollar-brace-interpolation.php",
+      "targets": [
+        "changes/php-8-2-dollar-brace-interpolation"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Using \\$\\{var\\} in strings is deprecated",
+        "stdout": "연두"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass",
+        "stdout": "연두"
+      }
+    },
+    {
+      "id": "change-8-2-library-iterable-type-alias",
+      "file": "change-8-2-library-iterable-type-alias.php",
+      "targets": [
+        "changes/php-8-2-iterable-type-alias"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Traversable,array,int"
+      },
+      "since": "8.2",
+      "before": {
+        "result": "pass",
+        "stdout": "int,iterable"
+      }
+    },
+    {
+      "id": "change-8-3-library-trait-static-property-storage",
+      "file": "change-8-3-library-trait-static-property-storage.php",
+      "targets": [
+        "changes/php-8-3-trait-static-property-storage"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0,4"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "4,4"
+      }
+    },
+    {
+      "id": "change-8-3-library-negative-array-index",
+      "file": "change-8-3-library-negative-array-index.php",
+      "targets": [
+        "changes/php-8-3-negative-array-index"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-4,-3"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "-4,0"
+      }
+    },
+    {
+      "id": "change-8-3-library-interface-constant-visibility",
+      "file": "change-8-3-library-interface-constant-visibility.php",
+      "targets": [
+        "changes/php-8-3-interface-constant-visibility"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Access level to .+COLOR must be public"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-3-library-weakmap-cyclic-key",
+      "file": "change-8-3-library-weakmap-cyclic-key.php",
+      "targets": [
+        "changes/php-8-3-weakmap-cyclic-key"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "1"
+      }
+    },
+    {
+      "id": "change-8-3-library-readonly-anonymous-class",
+      "file": "change-8-3-library-readonly-anonymous-class.php",
+      "targets": [
+        "changes/php-8-3-readonly-anonymous-class"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "9"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-3-library-readonly-reinitialization-in-clone",
+      "file": "change-8-3-library-readonly-reinitialization-in-clone.php",
+      "targets": [
+        "changes/php-8-3-readonly-reinitialization-in-clone"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서로 다름"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Cannot modify readonly property"
+      }
+    },
+    {
+      "id": "change-8-3-library-typed-class-constants",
+      "file": "change-8-3-library-typed-class-constants.php",
+      "targets": [
+        "changes/php-8-3-typed-class-constants"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-3-library-magic-method-callable-named-arguments",
+      "file": "change-8-3-library-magic-method-callable-named-arguments.php",
+      "targets": [
+        "changes/php-8-3-magic-method-callable-named-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "요약"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "named parameter|Named parameter|named argument"
+      }
+    },
+    {
+      "id": "change-8-3-library-trait-final-alias",
+      "file": "change-8-3-library-trait-final-alias.php",
+      "targets": [
+        "changes/php-8-3-trait-final-alias"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "final"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Cannot use 'final' as method modifier"
+      }
+    },
+    {
+      "id": "change-8-3-library-override-method",
+      "file": "change-8-3-library-override-method.php",
+      "targets": [
+        "changes/php-8-3-override-method"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Override attribute|matching parent method"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-3-library-dynamic-class-constant-fetch",
+      "file": "change-8-3-library-dynamic-class-constant-fetch.php",
+      "targets": [
+        "changes/php-8-3-dynamic-class-constant-fetch"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "80"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-3-library-arbitrary-static-initializers",
+      "file": "change-8-3-library-arbitrary-static-initializers.php",
+      "targets": [
+        "changes/php-8-3-arbitrary-static-initializers"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "9,9"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "change-8-3-library-string-inc-dec",
+      "file": "change-8-3-library-string-inc-dec.php",
+      "targets": [
+        "changes/php-8-3-string-inc-dec"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Increment on non-(alphanumeric|numeric) string is deprecated|Increment on empty string is deprecated"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-3-library-string-inc-dec-2",
+      "file": "change-8-3-library-string-inc-dec-2.php",
+      "targets": [
+        "changes/php-8-3-string-inc-dec"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Decrement on non-numeric string has no effect and is deprecated"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-3-library-bool-null-inc-dec",
+      "file": "change-8-3-library-bool-null-inc-dec.php",
+      "targets": [
+        "changes/php-8-3-bool-null-inc-dec"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Increment on type bool has no effect"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-3-library-bool-null-inc-dec-2",
+      "file": "change-8-3-library-bool-null-inc-dec-2.php",
+      "targets": [
+        "changes/php-8-3-bool-null-inc-dec"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Decrement on type bool has no effect"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-3-library-bool-null-inc-dec-3",
+      "file": "change-8-3-library-bool-null-inc-dec-3.php",
+      "targets": [
+        "changes/php-8-3-bool-null-inc-dec"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Decrement on type null has no effect"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-3-library-shutdown-exception-handler",
+      "file": "change-8-3-library-shutdown-exception-handler.php",
+      "targets": [
+        "changes/php-8-3-shutdown-exception-handler"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "마감"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "fail",
+        "output": "Uncaught RuntimeException"
+      }
+    },
+    {
+      "id": "change-8-4-library-recursive-comparison-error",
+      "file": "change-8-4-library-recursive-comparison-error.php",
+      "targets": [
+        "changes/php-8-4-recursive-comparison-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "비교 오류"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Nesting level too deep|recursive dependency"
+      }
+    },
+    {
+      "id": "change-8-4-library-exit-die-callable",
+      "file": "change-8-4-library-exit-die-callable.php",
+      "targets": [
+        "changes/php-8-4-exit-die-callable"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "타입 오류"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": ""
+      }
+    },
+    {
+      "id": "change-8-4-library-exit-die-callable-2",
+      "file": "change-8-4-library-exit-die-callable-2.php",
+      "targets": [
+        "changes/php-8-4-exit-die-callable"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "마침"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-4-library-strict-error-level",
+      "file": "change-8-4-library-strict-error-level.php",
+      "targets": [
+        "changes/php-8-4-strict-error-level"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "빠짐"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "포함"
+      }
+    },
+    {
+      "id": "change-8-4-library-new-without-parentheses",
+      "file": "change-8-4-library-new-without-parentheses.php",
+      "targets": [
+        "changes/php-8-4-new-without-parentheses"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-4-library-deprecated-attribute",
+      "file": "change-8-4-library-deprecated-attribute.php",
+      "targets": [
+        "changes/php-8-4-deprecated-attribute"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Deprecated: Function legacyLabel\\(\\) is deprecated.*formatLabel",
+        "stdout": "이전"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "이전"
+      }
+    },
+    {
+      "id": "change-8-4-library-property-hooks",
+      "file": "change-8-4-library-property-hooks.php",
+      "targets": [
+        "changes/php-8-4-property-hooks"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "P17"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-4-library-namespace-symbol-reset",
+      "file": "change-8-4-library-namespace-symbol-reset.php",
+      "targets": [
+        "changes/php-8-4-namespace-symbol-reset"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "공지"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Cannot use function .+ because the name is already in use"
+      }
+    },
+    {
+      "id": "change-8-4-library-asymmetric-property-visibility",
+      "file": "change-8-4-library-asymmetric-property-visibility.php",
+      "targets": [
+        "changes/php-8-4-asymmetric-property-visibility"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "순환선"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Multiple access type modifiers are not allowed"
+      }
+    },
+    {
+      "id": "change-8-4-library-lazy-objects",
+      "file": "change-8-4-library-lazy-objects.php",
+      "targets": [
+        "changes/php-8-4-lazy-objects"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기,4"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Call to undefined method ReflectionClass::newLazyGhost"
+      }
+    },
+    {
+      "id": "change-8-4-library-implicitly-nullable-parameters",
+      "file": "change-8-4-library-implicitly-nullable-parameters.php",
+      "targets": [
+        "changes/php-8-4-implicitly-nullable-parameters"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Implicitly marking parameter \\$count as nullable",
+        "stdout": "0"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "0"
+      }
+    },
+    {
+      "id": "change-8-4-library-underscore-class-name",
+      "file": "change-8-4-library-underscore-class-name.php",
+      "targets": [
+        "changes/php-8-4-underscore-class-name"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "class.*\"_\" is deprecated|class name.*is deprecated",
+        "stdout": "선언됨"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-4-library-zero-negative-power",
+      "file": "change-8-4-library-zero-negative-power.php",
+      "targets": [
+        "changes/php-8-4-zero-negative-power"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Power of base 0 and negative exponent is deprecated",
+        "stdout": "INF"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "INF"
+      }
+    },
+    {
+      "id": "change-8-4-library-closure-diagnostic-name",
+      "file": "change-8-4-library-closure-diagnostic-name.php",
+      "targets": [
+        "changes/php-8-4-closure-diagnostic-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "함수 이름 포함"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "클로저 이름만"
+      }
+    },
+    {
+      "id": "change-8-4-library-fiber-switch-during-destructor",
+      "file": "change-8-4-library-fiber-switch-during-destructor.php",
+      "targets": [
+        "changes/php-8-4-fiber-switch-during-destructor"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Cannot switch fibers in current execution context"
+      }
+    },
+    {
+      "id": "change-8-5-library-uncomparable-object-boolean-equality",
+      "file": "change-8-5-library-uncomparable-object-boolean-equality.php",
+      "targets": [
+        "changes/php-8-5-uncomparable-object-boolean-equality"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "같음"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "다름"
+      }
+    },
+    {
+      "id": "change-8-5-library-final-class-static-return-variance",
+      "file": "change-8-5-library-final-class-static-return-variance.php",
+      "targets": [
+        "changes/php-8-5-final-class-static-return-variance"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ViewModel"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "must be compatible"
+      }
+    },
+    {
+      "id": "change-8-5-library-attribute-declaration-concrete-class",
+      "file": "change-8-5-library-attribute-declaration-concrete-class.php",
+      "targets": [
+        "changes/php-8-5-attribute-declaration-concrete-class"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Attribute.*abstract|Cannot apply.*Attribute"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-5-library-disable-classes",
+      "file": "change-8-5-library-disable-classes.php",
+      "targets": [
+        "changes/php-8-5-disable-classes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "없음"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "있음"
+      }
+    },
+    {
+      "id": "change-8-5-library-non-array-destructuring",
+      "file": "change-8-5-library-non-array-destructuring.php",
+      "targets": [
+        "changes/php-8-5-non-array-destructuring"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Cannot use int as array"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-5-library-overflowing-float-to-int",
+      "file": "change-8-5-library-overflowing-float-to-int.php",
+      "targets": [
+        "changes/php-8-5-overflowing-float-to-int"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "out of range|not representable|does not fit"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-5-library-nan-conversions",
+      "file": "change-8-5-library-nan-conversions.php",
+      "targets": [
+        "changes/php-8-5-nan-conversions"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "NaN|NAN"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-5-library-closure-is-callable-subtype",
+      "file": "change-8-5-library-closure-is-callable-subtype.php",
+      "targets": [
+        "changes/php-8-5-closure-is-callable-subtype"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "알림"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "must be compatible"
+      }
+    },
+    {
+      "id": "change-8-5-library-fatal-error-backtraces",
+      "file": "change-8-5-library-fatal-error-backtraces.php",
+      "targets": [
+        "changes/php-8-5-fatal-error-backtraces"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Maximum execution time[\\s\\S]+Stack trace:"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "(?s)^(?!.*Stack trace:).*Maximum execution time"
+      }
+    },
+    {
+      "id": "change-8-5-library-nodiscard-attribute",
+      "file": "change-8-5-library-nodiscard-attribute.php",
+      "targets": [
+        "changes/php-8-5-nodiscard-attribute"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "return value.*remainingSeats|remainingSeats.*discard"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-5-library-void-cast",
+      "file": "change-8-5-library-void-cast.php",
+      "targets": [
+        "changes/php-8-5-void-cast"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "갱신"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-5-library-static-asymmetric-visibility",
+      "file": "change-8-5-library-static-asymmetric-visibility.php",
+      "targets": [
+        "changes/php-8-5-static-asymmetric-visibility"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "10"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "asymmetric|Multiple access type modifiers"
+      }
+    },
+    {
+      "id": "change-8-5-library-constant-expression-casts",
+      "file": "change-8-5-library-constant-expression-casts.php",
+      "targets": [
+        "changes/php-8-5-constant-expression-casts"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "change-8-5-library-global-constant-attributes",
+      "file": "change-8-5-library-global-constant-attributes.php",
+      "targets": [
+        "changes/php-8-5-global-constant-attributes"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "unexpected|cannot be applied"
+      }
+    },
+    {
+      "id": "change-8-5-library-deprecated-global-constant-attribute",
+      "file": "change-8-5-library-deprecated-global-constant-attribute.php",
+      "targets": [
+        "changes/php-8-5-deprecated-global-constant-attribute"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Constant OLD_LIMIT is deprecated",
+        "stdout": "5"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "unexpected|cannot be applied"
+      }
+    },
+    {
+      "id": "change-8-5-library-pipe-operator",
+      "file": "change-8-5-library-pipe-operator.php",
+      "targets": [
+        "changes/php-8-5-pipe-operator"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "17원"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-5-library-final-promoted-property",
+      "file": "change-8-5-library-final-promoted-property.php",
+      "targets": [
+        "changes/php-8-5-final-promoted-property"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "9"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "final modifier|Cannot declare promoted|Parse error"
+      }
+    },
+    {
+      "id": "change-8-5-library-override-property",
+      "file": "change-8-5-library-override-property.php",
+      "targets": [
+        "changes/php-8-5-override-property"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "좁음"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Attribute \"Override\" cannot target property"
+      },
+      "from": "8.3"
+    },
+    {
+      "id": "change-8-5-library-delayed-attribute-target-validation",
+      "file": "change-8-5-library-delayed-attribute-target-validation.php",
+      "targets": [
+        "changes/php-8-5-delayed-attribute-target-validation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대상 오류"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "cannot target function|Cannot apply|Override"
+      },
+      "from": "8.3"
+    },
+    {
+      "id": "change-8-5-library-deprecated-trait-attribute",
+      "file": "change-8-5-library-deprecated-trait-attribute.php",
+      "targets": [
+        "changes/php-8-5-deprecated-trait-attribute"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Trait LegacyFormatter used by View is deprecated",
+        "stdout": "선언됨"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "cannot target trait|cannot target class"
+      },
+      "from": "8.4"
+    },
+    {
+      "id": "change-8-5-library-clone-with-properties",
+      "file": "change-8-5-library-clone-with-properties.php",
+      "targets": [
+        "changes/php-8-5-clone-with-properties"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-5-library-output-in-output-handler",
+      "file": "change-8-5-library-output-in-output-handler.php",
+      "targets": [
+        "changes/php-8-5-output-in-output-handler"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "output.*handler|handler.*output",
+        "stdout": "LOGS"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "LOGS"
+      }
+    },
+    {
+      "id": "change-8-5-library-noncanonical-casts",
+      "file": "change-8-5-library-noncanonical-casts.php",
+      "targets": [
+        "changes/php-8-5-noncanonical-casts"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "non-canonical|non-standard|\\(integer\\).*deprecated",
+        "stdout": "13"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "13"
+      }
+    },
+    {
+      "id": "change-8-5-library-switch-case-semicolon",
+      "file": "change-8-5-library-switch-case-semicolon.php",
+      "targets": [
+        "changes/php-8-5-switch-case-semicolon"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Case statements followed by a semicolon",
+        "stdout": "넷"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "넷"
+      }
+    },
+    {
+      "id": "change-8-5-library-backtick-shell-operator",
+      "file": "change-8-5-library-backtick-shell-operator.php",
+      "targets": [
+        "changes/php-8-5-backtick-shell-operator"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "backtick|Backtick",
+        "stdout": "준비"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "준비"
+      }
+    },
+    {
+      "id": "change-8-5-library-debug-info-null",
+      "file": "change-8-5-library-debug-info-null.php",
+      "targets": [
+        "changes/php-8-5-debug-info-null"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "__debugInfo.*null|null.*__debugInfo"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "change-8-5-library-constant-redeclaration",
+      "file": "change-8-5-library-constant-redeclaration.php",
+      "targets": [
+        "changes/php-8-5-constant-redeclaration"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Constant DAY already defined, this will be an error in PHP 9",
+        "stdout": "월"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "warn",
+        "output": "Constant DAY already defined in",
+        "stdout": "월"
+      }
+    },
+    {
+      "id": "change-8-5-library-alphanumeric-string-increment",
+      "file": "change-8-5-library-alphanumeric-string-increment.php",
+      "targets": [
+        "changes/php-8-5-alphanumeric-string-increment"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Increment on non-numeric string|non-numeric string increment",
+        "stdout": "K5"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "K5"
+      }
+    },
+    {
+      "id": "change-8-5-library-invalid-closure-binding",
+      "file": "change-8-5-library-invalid-closure-binding.php",
+      "targets": [
+        "changes/php-8-5-invalid-closure-binding"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Cannot bind an instance to a static closure, this will be an error in PHP 9"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "warn",
+        "output": "Cannot bind an instance to a static closure in"
+      }
+    },
+    {
+      "id": "change-8-5-library-null-array-offset",
+      "file": "change-8-5-library-null-array-offset.php",
+      "targets": [
+        "changes/php-8-5-null-array-offset"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Using null as an array offset",
+        "stdout": "미지정"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "미지정"
+      }
+    },
+    {
+      "id": "change-8-6-library-isset-materializes-magic-property",
+      "file": "change-8-6-library-isset-materializes-magic-property.php",
+      "targets": [
+        "changes/php-8-6-isset-materializes-magic-property"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "재호출,조회"
+      }
+    },
+    {
+      "id": "change-8-6-library-readonly-defaults",
+      "file": "change-8-6-library-readonly-defaults.php",
+      "targets": [
+        "changes/php-8-6-readonly-defaults"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "8"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Readonly property .* cannot have default value"
+      }
+    },
+    {
+      "id": "change-8-6-library-weakmap-direct-reference-assignment",
+      "file": "change-8-6-library-weakmap-direct-reference-assignment.php",
+      "targets": [
+        "changes/php-8-6-weakmap-direct-reference-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "not contained in WeakMap|not found"
+      }
+    },
+    {
+      "id": "change-8-6-library-enum-debug-info",
+      "file": "change-8-6-library-enum-debug-info.php",
+      "targets": [
+        "changes/php-8-6-enum-debug-info"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "표시"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Enum Direction cannot include magic method __debugInfo"
+      }
+    },
+    {
+      "id": "change-8-6-library-override-class-constants",
+      "file": "change-8-6-library-override-class-constants.php",
+      "targets": [
+        "changes/php-8-6-override-class-constants"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Attribute \"Override\" cannot target class constant"
+      },
+      "from": "8.3"
+    },
+    {
+      "id": "change-8-6-library-partial-function-application",
+      "file": "change-8-6-library-partial-function-application.php",
+      "targets": [
+        "changes/php-8-6-partial-function-application"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "할 일/회의,필수"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Parse error:"
+      }
+    },
+    {
+      "id": "change-8-6-library-constant-object-property-write",
+      "file": "change-8-6-library-constant-object-property-write.php",
+      "targets": [
+        "changes/php-8-6-constant-object-property-write"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Cannot use .* constant.* write context|Cannot use temporary expression in write context|unexpected token"
+      }
+    },
+    {
+      "id": "change-8-6-library-parameter-doc-comments",
+      "file": "change-8-6-library-parameter-doc-comments.php",
+      "targets": [
+        "changes/php-8-6-parameter-doc-comments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "주석 있음"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "undefined method ReflectionParameter::getDocComment"
+      }
+    },
+    {
+      "id": "change-8-6-library-namespace-constant-name",
+      "file": "change-8-6-library-namespace-constant-name.php",
+      "targets": [
+        "changes/php-8-6-namespace-constant-name"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "namespace.*deprecated|deprecated.*namespace",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-finally-return",
+      "file": "change-8-6-library-finally-return.php",
+      "targets": [
+        "changes/php-8-6-finally-return"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Returning from a finally block",
+        "stdout": "정리"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "정리"
+      }
+    },
+    {
+      "id": "change-8-6-library-debug-info-nullable-type",
+      "file": "change-8-6-library-debug-info-nullable-type.php",
+      "targets": [
+        "changes/php-8-6-debug-info-nullable-type"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "__debugInfo.*null|null.*__debugInfo",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-constructor-destructor-return-value",
+      "file": "change-8-6-library-constructor-destructor-return-value.php",
+      "targets": [
+        "changes/php-8-6-constructor-destructor-return-value"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Returning a value from a constructor",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-constructor-destructor-return-value-2",
+      "file": "change-8-6-library-constructor-destructor-return-value-2.php",
+      "targets": [
+        "changes/php-8-6-constructor-destructor-return-value"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "Returning a value from a destructor",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-constructor-destructor-generator",
+      "file": "change-8-6-library-constructor-destructor-generator.php",
+      "targets": [
+        "changes/php-8-6-constructor-destructor-generator"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "generator|Generator",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-constructor-destructor-generator-2",
+      "file": "change-8-6-library-constructor-destructor-generator-2.php",
+      "targets": [
+        "changes/php-8-6-constructor-destructor-generator"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "generator|Generator",
+        "stdout": "선언됨"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "선언됨"
+      }
+    },
+    {
+      "id": "change-8-6-library-readonly-function-name",
+      "file": "change-8-6-library-readonly-function-name.php",
+      "targets": [
+        "changes/php-8-6-readonly-function-name"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "readonly.*deprecated|deprecated.*readonly",
+        "stdout": "읽기"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "읽기"
+      }
+    },
+    {
+      "id": "change-8-6-library-let-is-identifiers",
+      "file": "change-8-6-library-let-is-identifiers.php",
+      "targets": [
+        "changes/php-8-6-let-is-identifiers"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "let.*deprecated|deprecated.*let",
+        "stdout": "3"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "3"
+      }
+    },
+    {
+      "id": "change-8-6-library-let-is-identifiers-2",
+      "file": "change-8-6-library-let-is-identifiers-2.php",
+      "targets": [
+        "changes/php-8-6-let-is-identifiers"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "is.*deprecated|deprecated.*is",
+        "stdout": "is"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "is"
+      }
+    },
+    {
+      "id": "change-8-6-library-underscore-constant-alias",
+      "file": "change-8-6-library-underscore-constant-alias.php",
+      "targets": [
+        "changes/php-8-6-underscore-constant-alias"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "deprecated",
+        "stdout": "북쪽"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "북쪽"
+      }
+    },
+    {
+      "id": "change-8-6-library-underscore-constant-alias-2",
+      "file": "change-8-6-library-underscore-constant-alias-2.php",
+      "targets": [
+        "changes/php-8-6-underscore-constant-alias"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "deprecated",
+        "stdout": "DateTimeImmutable"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "DateTimeImmutable"
+      }
+    },
+    {
+      "id": "style-php-no-close-tag-good",
+      "file": "style-php-no-close-tag-good.php",
+      "targets": [
+        "styles/php-no-close-tag"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-no-close-tag-bad",
+      "file": "style-php-no-close-tag-bad.php",
+      "targets": [
+        "styles/php-no-close-tag"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "closing tag|Closing tag"
+      },
+      "options": {
+        "sniffs": [
+          "PSR2.Files.ClosingTag"
+        ]
+      }
+    },
+    {
+      "id": "style-php-line-length-good",
+      "file": "style-php-line-length-good.php",
+      "targets": [
+        "styles/php-line-length"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-line-length-bad",
+      "file": "style-php-line-length-bad.php",
+      "targets": [
+        "styles/php-line-length"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Line exceeds 120 characters"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.Files.LineLength"
+        ]
+      }
+    },
+    {
+      "id": "style-php-one-statement-per-line-good",
+      "file": "style-php-one-statement-per-line-good.php",
+      "targets": [
+        "styles/php-one-statement-per-line"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-one-statement-per-line-bad",
+      "file": "style-php-one-statement-per-line-bad.php",
+      "targets": [
+        "styles/php-one-statement-per-line"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Each PHP statement must be on a line by itself"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.Formatting.DisallowMultipleStatements"
+        ]
+      }
+    },
+    {
+      "id": "style-php-header-block-spacing-good",
+      "file": "style-php-header-block-spacing-good.php",
+      "targets": [
+        "styles/php-header-block-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-header-block-spacing-bad",
+      "file": "style-php-header-block-spacing-bad.php",
+      "targets": [
+        "styles/php-header-block-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "blank line|new line"
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Files.FileHeader"
+        ]
+      }
+    },
+    {
+      "id": "style-php-declare-spacing-good",
+      "file": "style-php-declare-spacing-good.php",
+      "targets": [
+        "styles/php-declare-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-declare-spacing-bad",
+      "file": "style-php-declare-spacing-bad.php",
+      "targets": [
+        "styles/php-declare-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Expected no space between directive and the equals sign"
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Files.DeclareStatement"
+        ]
+      }
+    },
+    {
+      "id": "style-php-import-leading-slash-good",
+      "file": "style-php-import-leading-slash-good.php",
+      "targets": [
+        "styles/php-import-leading-slash"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-import-leading-slash-bad",
+      "file": "style-php-import-leading-slash-bad.php",
+      "targets": [
+        "styles/php-import-leading-slash"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "leading backslash|leading slash|start with"
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Files.ImportStatement"
+        ]
+      }
+    },
+    {
+      "id": "style-php-class-name-good",
+      "file": "style-php-class-name-good.php",
+      "targets": [
+        "styles/php-class-name"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-class-name-bad",
+      "file": "style-php-class-name-bad.php",
+      "targets": [
+        "styles/php-class-name"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "CamelCaps|PascalCase|camel caps"
+      },
+      "options": {
+        "sniffs": [
+          "Squiz.Classes.ValidClassName"
+        ]
+      }
+    },
+    {
+      "id": "style-php-method-name-good",
+      "file": "style-php-method-name-good.php",
+      "targets": [
+        "styles/php-method-name"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-method-name-bad",
+      "file": "style-php-method-name-bad.php",
+      "targets": [
+        "styles/php-method-name"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "camel caps|CamelCaps"
+      },
+      "options": {
+        "sniffs": [
+          "PSR1.Methods.CamelCapsMethodName"
+        ]
+      }
+    },
+    {
+      "id": "style-php-class-opening-brace-good",
+      "file": "style-php-class-opening-brace-good.php",
+      "targets": [
+        "styles/php-class-opening-brace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-class-opening-brace-bad",
+      "file": "style-php-class-opening-brace-bad.php",
+      "targets": [
+        "styles/php-class-opening-brace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Opening brace"
+      },
+      "options": {
+        "sniffs": [
+          "PSR2.Classes.ClassDeclaration"
+        ]
+      }
+    },
+    {
+      "id": "style-php-property-visibility-good",
+      "file": "style-php-property-visibility-good.php",
+      "targets": [
+        "styles/php-property-visibility"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-property-visibility-bad",
+      "file": "style-php-property-visibility-bad.php",
+      "targets": [
+        "styles/php-property-visibility"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "var keyword|use of the var|visibility"
+      },
+      "options": {
+        "sniffs": [
+          "PSR2.Classes.PropertyDeclaration"
+        ]
+      }
+    },
+    {
+      "id": "style-php-class-constant-visibility-good",
+      "file": "style-php-class-constant-visibility-good.php",
+      "targets": [
+        "styles/php-class-constant-visibility"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-class-constant-visibility-bad",
+      "file": "style-php-class-constant-visibility-bad.php",
+      "targets": [
+        "styles/php-class-constant-visibility"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Visibility must be declared"
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Properties.ConstantVisibility"
+        ]
+      }
+    },
+    {
+      "id": "style-php-method-opening-brace-good",
+      "file": "style-php-method-opening-brace-good.php",
+      "targets": [
+        "styles/php-method-opening-brace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-method-opening-brace-bad",
+      "file": "style-php-method-opening-brace-bad.php",
+      "targets": [
+        "styles/php-method-opening-brace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "opening brace|Opening brace"
+      },
+      "options": {
+        "sniffs": [
+          "Squiz.Functions.MultiLineFunctionDeclaration"
+        ]
+      }
+    },
+    {
+      "id": "style-php-return-type-spacing-good",
+      "file": "style-php-return-type-spacing-good.php",
+      "targets": [
+        "styles/php-return-type-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-return-type-spacing-bad",
+      "file": "style-php-return-type-spacing-bad.php",
+      "targets": [
+        "styles/php-return-type-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "space.*(?:colon|return type)|(?:colon|return type).*space"
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Functions.ReturnTypeDeclaration"
+        ]
+      }
+    },
+    {
+      "id": "style-php-call-argument-spacing-good",
+      "file": "style-php-call-argument-spacing-good.php",
+      "targets": [
+        "styles/php-call-argument-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-call-argument-spacing-bad",
+      "file": "style-php-call-argument-spacing-bad.php",
+      "targets": [
+        "styles/php-call-argument-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "No space found after comma in argument list"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.Functions.FunctionCallArgumentSpacing"
+        ]
+      }
+    },
+    {
+      "id": "style-php-binary-operator-spacing-good",
+      "file": "style-php-binary-operator-spacing-good.php",
+      "targets": [
+        "styles/php-binary-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-binary-operator-spacing-bad",
+      "file": "style-php-binary-operator-spacing-bad.php",
+      "targets": [
+        "styles/php-binary-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "space.*before \"\\+\"|space.*after \"\\+\""
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Operators.OperatorSpacing"
+        ]
+      }
+    },
+    {
+      "id": "style-php-match-keyword-spacing-good",
+      "file": "style-php-match-keyword-spacing-good.php",
+      "targets": [
+        "styles/php-match-keyword-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-match-keyword-spacing-bad",
+      "file": "style-php-match-keyword-spacing-bad.php",
+      "targets": [
+        "styles/php-match-keyword-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "space after MATCH keyword"
+      },
+      "options": {
+        "sniffs": [
+          "Squiz.ControlStructures.ControlSignature"
+        ]
+      }
+    },
+    {
+      "id": "style-php-enum-case-lines-good",
+      "file": "style-php-enum-case-lines-good.php",
+      "targets": [
+        "styles/php-enum-case-lines"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-enum-case-lines-bad",
+      "file": "style-php-enum-case-lines-bad.php",
+      "targets": [
+        "styles/php-enum-case-lines"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "Each PHP statement must be on a line by itself"
+      },
+      "options": {
+        "sniffs": [
+          "Generic.Formatting.DisallowMultipleStatements"
+        ]
+      }
+    },
+    {
+      "id": "style-php-property-hook-arrow-spacing-good",
+      "file": "style-php-property-hook-arrow-spacing-good.php",
+      "targets": [
+        "styles/php-property-hook-arrow-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "style-php-property-hook-arrow-spacing-bad",
+      "file": "style-php-property-hook-arrow-spacing-bad.php",
+      "targets": [
+        "styles/php-property-hook-arrow-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "space.*before \"=>\"|space.*after \"=>\""
+      },
+      "options": {
+        "sniffs": [
+          "PSR12.Operators.OperatorSpacing"
+        ]
+      }
+    },
+    {
+      "id": "change-8-5-library-sleep-wakeup-magic-methods",
+      "file": "change-8-5-library-sleep-wakeup-magic-methods.php",
+      "targets": [
+        "changes/php-8-5-sleep-wakeup-magic-methods"
+      ],
+      "mode": "unverified",
+      "note": "소프트 폐기라 실행기 동작과 진단이 8.4와 같고, RFC에서만 폐기 여부를 확인할 수 있습니다."
+    },
+    {
+      "id": "change-8-4-library-readonly-indirect-reference-in-clone",
+      "file": "change-8-4-library-readonly-indirect-reference-in-clone.php",
+      "targets": [
+        "changes/php-8-4-readonly-indirect-reference-in-clone"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot indirectly modify readonly property Sale::\\$score"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "pass",
+        "stdout": "9"
+      },
+      "from": "8.3"
+    },
+    {
+      "id": "change-8-5-library-ticks-through-shutdown",
+      "file": "change-8-5-library-ticks-through-shutdown.php",
+      "targets": [
+        "changes/php-8-5-ticks-through-shutdown"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "마감,tick"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "마감,"
+      }
+    },
+    {
+      "id": "change-8-5-library-traits-before-parent-binding",
+      "file": "change-8-5-library-traits-before-parent-binding.php",
+      "targets": [
+        "changes/php-8-5-traits-before-parent-binding"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Metric"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "BasePoint"
+      }
+    },
+    {
+      "id": "change-8-5-library-deferred-compilation-diagnostics",
+      "file": "change-8-5-library-deferred-compilation-diagnostics.php",
+      "targets": [
+        "changes/php-8-5-deferred-compilation-diagnostics"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "연결됨,완료"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "pass",
+        "stdout": "연결 전,완료"
+      }
+    },
+    {
+      "id": "change-8-5-library-recoverable-class-linking-handler-exceptions",
+      "file": "change-8-5-library-recoverable-class-linking-handler-exceptions.php",
+      "targets": [
+        "changes/php-8-5-recoverable-class-linking-handler-exceptions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "연결됨"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "During inheritance of IteratorAggregate: Uncaught LogicException"
+      }
+    },
+    {
+      "id": "change-8-6-library-foreach-reference-compaction",
+      "file": "change-8-6-library-foreach-reference-compaction.php",
+      "targets": [
+        "changes/php-8-6-foreach-reference-compaction"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "여름,겨울,새봄/next,last"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "여름,겨울/next,last"
+      },
+      "from": "8.5"
+    },
+    {
+      "id": "change-8-3-library-stack-overflow-error",
+      "file": "change-8-3-library-stack-overflow-error.php",
+      "targets": [
+        "changes/php-8-3-stack-overflow-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "스택 초과"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "1200"
+      }
+    },
+    {
+      "id": "change-8-6-library-stateless-closure-identity",
+      "file": "change-8-6-library-stateless-closure-identity.php",
+      "targets": [
+        "changes/php-8-6-stateless-closure-identity"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "같은 클로저"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "pass",
+        "stdout": "개별 클로저"
       }
     }
   ]
