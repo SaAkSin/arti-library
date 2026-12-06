@@ -4704,6 +4704,394 @@
           "url": "https://www.php.net/manual/en/function.sprintf.php"
         }
       ]
+    },
+    {
+      "concept": "ordered-collection",
+      "correspondence": "similar",
+      "syntax": "$묶음 = [값, 값]; $묶음[1];",
+      "example": "$schedule = ['A', 'B', 'A'];\necho implode(',', $schedule), \"\\n\";\necho $schedule[1], \"\\n\";\n\nunset($schedule[1]);\necho implode(',', array_keys($schedule)), \"\\n\";",
+      "introduced": "5.4",
+      "previous": {
+        "description": "PHP 5.3까지는 array(값, 값)으로 배열을 만듭니다."
+      },
+      "differences": [
+        "PHP의 array는 순서를 보존하는 키-값 맵입니다. 연속 키로 만든 배열도 원소를 지우면 키가 건너뛸 수 있습니다.",
+        "대괄호로 값을 읽을 때는 현재 순서에서의 위치가 아니라 실제 키를 찾습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 배열 순서와 키 변환",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "title": "PHP 5.4의 짧은 배열 표기",
+          "url": "https://www.php.net/ChangeLog-5.php#5.4.0"
+        }
+      ]
+    },
+    {
+      "concept": "keyed-collection",
+      "correspondence": "similar",
+      "syntax": "$묶음 = [키 => 값]; $묶음[키];",
+      "example": "$routes = ['7' => 'draft', 7 => 'ready', 'pending' => null];\necho $routes[7], \"\\n\";\necho array_key_exists('pending', $routes) ? \"stored\\n\" : \"missing\\n\";\necho isset($routes['pending']) ? \"non-null\\n\" : \"null-or-missing\\n\";\necho array_key_exists('unknown', $routes) ? \"stored\\n\" : \"missing\\n\";",
+      "introduced": "5.4",
+      "previous": {
+        "description": "PHP 5.3까지는 array(키 => 값)으로 키를 지정합니다."
+      },
+      "differences": [
+        "키가 정수 표기로 해석되는 문자열이면 정수 키로 바뀔 수 있습니다. 예제에서 문자열 '7'과 정수 7은 같은 키입니다.",
+        "array_key_exists는 저장된 값이 null이어도 키를 찾습니다. isset은 그 경우와 키 부재에 모두 false를 반환합니다."
+      ],
+      "notes": [
+        "비어 있는 배열의 첫 정수 키가 음수인 경우 다음 자동 키는 PHP 8.3부터 그 음수에 1을 더한 값입니다.",
+        "저장된 null 값과 별개로 null을 배열의 키로 사용하는 방식은 PHP 8.5부터 폐기 대상입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 배열 순서와 키 변환",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "title": "PHP 5.4의 짧은 배열 표기",
+          "url": "https://www.php.net/ChangeLog-5.php#5.4.0"
+        },
+        {
+          "title": "PHP 매뉴얼의 array_key_exists",
+          "url": "https://www.php.net/manual/en/function.array-key-exists.php"
+        },
+        {
+          "title": "PHP 8.3 음수 키에 뒤따르는 자동 키",
+          "url": "https://www.php.net/manual/en/migration83.incompatible.php"
+        },
+        {
+          "title": "PHP 8.5 변경의 null 배열 키 폐기",
+          "url": "https://www.php.net/manual/en/migration85.deprecated.php"
+        }
+      ]
+    },
+    {
+      "concept": "unique-collection",
+      "correspondence": "none",
+      "alternative": {
+        "description": "스칼라 식별자의 목록에서 in_array의 엄격 비교로 포함 여부를 검사하고 없는 값만 끝에 넣습니다.",
+        "example": "$seen = [];\nforeach ([7, '7', 7, 8] as $value) {\n    if (!in_array($value, $seen, true)) {\n        $seen[] = $value;\n    }\n}\n\nvar_dump(count($seen), in_array('7', $seen, true), in_array('8', $seen, true));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "PHP array는 중복을 자동으로 막지 않습니다. 이 예제의 규칙은 타입까지 비교해서 숫자 7과 문자열 '7'을 구분합니다."
+      ],
+      "notes": [
+        "마지막 인수 true를 빼면 in_array는 느슨한 비교를 사용합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 배열 순서와 키 변환",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 in_array와 엄격 비교",
+          "url": "https://www.php.net/manual/en/function.in-array.php"
+        }
+      ]
+    },
+    {
+      "concept": "fixed-shape-tuple",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP의 배열에서 각 위치의 역할을 정하고, 외부에서 받은 배열은 길이·키의 연속성·각 값의 타입을 실행 중 검사합니다.",
+        "example": "function hasReadingShape(array $entry): bool\n{\n    return array_is_list($entry) && count($entry) === 2\n        && is_string($entry[0]) && is_int($entry[1]);\n}\n\n$reading = ['north', 5];\necho $reading[0], ' ', $reading[1], \"\\n\";\nvar_dump(hasReadingShape($reading), hasReadingShape([5, 'north']));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "array 타입 선언 자체는 배열 원소 개수나 각 위치의 타입을 보장하지 않습니다. 예제에서는 순서가 뒤집힌 배열을 별도 검사로 거부합니다."
+      ],
+      "notes": [
+        "array_is_list는 PHP 8.1부터 사용할 수 있고 0부터 연속되는 정수 키를 검사합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 배열 순서와 키 변환",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "title": "PHP 8.1 배열이 리스트인지 검사하는 array_is_list",
+          "url": "https://www.php.net/manual/en/function.array-is-list.php"
+        },
+        {
+          "title": "PHP의 타입 선언 가능 위치",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        }
+      ]
+    },
+    {
+      "concept": "collection-comprehension",
+      "correspondence": "none",
+      "alternative": {
+        "description": "foreach의 본문에서 조건을 통과한 값만 계산하고 새 배열에 추가합니다.",
+        "example": "$counts = [3, 8, 5, 12];\n$selected = [];\nforeach ($counts as $count) {\n    if ($count >= 8) {\n        $selected[] = $count * 2;\n    }\n}\n\necho implode(',', $selected), \"\\n\";\necho implode(',', $counts), \"\\n\";"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 예에서는 입력 배열을 바꾸지 않고 통과한 값의 순서를 유지합니다. 배열에 넣을 값이 없으면 결과는 빈 배열입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 foreach 반복",
+          "url": "https://www.php.net/manual/en/control-structures.foreach.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 배열 순서와 키 변환",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        }
+      ]
+    },
+    {
+      "concept": "spread-elements",
+      "correspondence": "similar",
+      "syntax": "$합계 = [...$기본, ...$변경];",
+      "example": "$base = [7 => 'A', 'mode' => 'draft'];\n$override = [99 => 'B', 'mode' => 'ready'];\n$merged = [...$base, ...$override];\necho json_encode($merged), \"\\n\";\necho $base['mode'], \"\\n\";",
+      "introduced": "8.1",
+      "previous": {
+        "description": "PHP 7.4부터 정수 키 배열을 펼칠 수 있었습니다. PHP 8.0 이하에서 문자열 키를 포함해 같은 방식으로 합치려면 array_merge를 씁니다."
+      },
+      "differences": [
+        "나중 배열의 문자열 키 값이 앞 배열 값을 덮어쓰지만, 정수 키를 가진 원소는 새 0부터 순서대로 번호를 받습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.0.30"
+          },
+          {
+            "runtime": "php",
+            "version": "8.1.34"
+          },
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 배열의 펼치기 규칙",
+          "url": "https://www.php.net/manual/en/language.types.array.php#language.types.array.unpacking"
+        },
+        {
+          "title": "PHP 8.1 문자열 키 배열 펼치기 RFC",
+          "url": "https://wiki.php.net/rfc/array_unpacking_string_keys"
+        },
+        {
+          "title": "PHP 매뉴얼의 array_merge",
+          "url": "https://www.php.net/manual/en/function.array-merge.php"
+        }
+      ]
+    },
+    {
+      "concept": "slice-collection",
+      "correspondence": "none",
+      "alternative": {
+        "description": "array_slice에 순서상 시작 위치와 길이를 넘겨 새 배열을 받습니다.",
+        "example": "$queue = [3 => 'start', 7 => (object) ['count' => 4], 12 => 'end'];\n$window = array_slice($queue, 1, 1);\n$window[0]->count = 6;\n$window[] = 'next';\n\necho $queue[7]->count, ' ', count($queue), ' ', count($window), \"\\n\";\necho implode(',', array_keys(array_slice($queue, 1, 1, true))), \"\\n\";\necho count(array_slice($queue, 20)), \"\\n\";"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "시작 위치는 키가 아닙니다. 정수 키는 기본 설정으로 새 번호를 받고 네 번째 인수를 true로 주면 보존됩니다. 문자열 키는 항상 보존됩니다.",
+        "새 배열에 원소를 넣어도 원본 배열의 길이는 그대로지만 두 배열에 든 같은 객체의 속성은 공유합니다."
+      ],
+      "notes": [
+        "시작이 배열의 범위를 벗어나면 빈 배열을 반환합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 array_slice 위치와 키",
+          "url": "https://www.php.net/manual/en/function.array-slice.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 객체 식별자와 참조",
+          "url": "https://www.php.net/manual/en/language.oop5.references.php"
+        }
+      ]
     }
   ]
 }

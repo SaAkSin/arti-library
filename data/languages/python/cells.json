@@ -4630,6 +4630,401 @@
           "url": "https://docs.python.org/3.14/whatsnew/3.14.html#built-ins"
         }
       ]
+    },
+    {
+      "concept": "ordered-collection",
+      "correspondence": "same",
+      "syntax": "묶음 = [값, 값]; 묶음[1]",
+      "example": "steps = [\"A\", \"B\", \"A\"]\nprint(\",\".join(steps))\nprint(steps[1])\ntry:\n    print(steps[8])\nexcept IndexError:\n    print(\"out-of-range\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "인덱스는 0부터 시작하고 중복 원소도 그대로 저장합니다. 단일 인덱스가 범위를 벗어나면 IndexError가 발생합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 시퀀스의 순서와 인덱싱",
+          "url": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+        },
+        {
+          "title": "Python 레퍼런스의 리스트 리터럴",
+          "url": "https://docs.python.org/3/reference/expressions.html#list-displays"
+        },
+        {
+          "title": "CPython 1.0.1의 컬렉션 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "keyed-collection",
+      "correspondence": "similar",
+      "syntax": "묶음 = {키: 값}; 묶음[키]; 키 in 묶음",
+      "example": "routes = {\"pending\": None, 7: \"draft\", 7.0: \"ready\"}\nprint(routes[7])\nprint(\"pending\" in routes, routes.get(\"pending\"))\nprint(\"unknown\" in routes, routes.get(\"unknown\"))\ntry:\n    print(routes[\"unknown\"])\nexcept KeyError:\n    print(\"missing-key\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "키는 해시 가능해야 합니다. 수치가 같은 7과 7.0은 같은 딕셔너리 항목을 가리키므로 뒤의 값으로 교체됩니다.",
+        "get은 기본 설정에서 없는 키와 저장된 None 모두에 None을 반환합니다. in으로 키 존재를 구분하고, 대괄호로 없는 키를 읽으면 KeyError가 발생합니다."
+      ],
+      "notes": [
+        "언어가 dict의 키 삽입 순서를 보장하는 것은 Python 3.7부터입니다. Python 3.15의 frozendict는 생성한 뒤 항목을 교체할 수 없는 매핑입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 dict의 키와 삽입 순서",
+          "url": "https://docs.python.org/3/library/stdtypes.html#dict"
+        },
+        {
+          "title": "CPython 1.0.1의 컬렉션 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        },
+        {
+          "title": "Python 3.15의 불변 매핑 frozendict PEP 814",
+          "url": "https://peps.python.org/pep-0814/"
+        }
+      ]
+    },
+    {
+      "concept": "unique-collection",
+      "correspondence": "similar",
+      "syntax": "묶음 = {값1, 값2}; 값 in 묶음",
+      "example": "codes = {7, 7.0, \"7\", 8}\nprint(len(codes), 7.0 in codes, \"7\" in codes, \"8\" in codes)",
+      "introduced": "3.0",
+      "previous": {
+        "description": "집합 리터럴 이전의 Python 2.4 등에서는 set에 원소를 가진 리스트를 전달합니다."
+      },
+      "differences": [
+        "같은 수치인 7과 7.0은 같은 원소로 합쳐지지만 문자열 '7'은 별개입니다. 집합의 순회에 삽입 순서는 보장되지 않습니다."
+      ],
+      "notes": [
+        "빈 중괄호 {}는 빈 딕셔너리를 뜻하므로 빈 집합에는 set()을 사용합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 집합 타입",
+          "url": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"
+        },
+        {
+          "title": "Python 레퍼런스의 집합 리터럴",
+          "url": "https://docs.python.org/3/reference/expressions.html#set-displays"
+        },
+        {
+          "title": "CPython 3.0의 집합 문법",
+          "url": "https://github.com/python/cpython/blob/v3.0/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "fixed-shape-tuple",
+      "correspondence": "similar",
+      "syntax": "묶음 = (값1, 값2); 묶음[0]",
+      "example": "reading = (\"north\", 5)\nprint(reading[0], reading[1], len(reading))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "튜플은 생성 뒤 길이나 각 자리에 담긴 참조를 바꿀 수 없습니다. 어떤 자리에서 어떤 타입을 기대하는지는 프로그램이 정합니다.",
+        "튜플 안에 가변 객체가 들어 있으면 그 객체의 내부 상태까지 불변이 되는 것은 아닙니다."
+      ],
+      "notes": [
+        "원소가 하나인 튜플은 (값,)처럼 쉼표를 붙입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 튜플 타입",
+          "url": "https://docs.python.org/3/library/stdtypes.html#tuples"
+        },
+        {
+          "title": "Python 레퍼런스의 쉼표와 튜플",
+          "url": "https://docs.python.org/3/reference/expressions.html#expression-lists"
+        },
+        {
+          "title": "CPython 1.0.1의 컬렉션 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "collection-comprehension",
+      "correspondence": "similar",
+      "syntax": "[변환식 for 원소 in 묶음 if 조건식]",
+      "example": "counts = [3, 8, 5, 12]\nselected = [count * 2 for count in counts if count >= 8]\nprint(selected, counts)\nprint([count * 2 for count in counts if count > 20])",
+      "introduced": "2.0",
+      "previous": {
+        "description": "Python 1.x에서는 for와 if로 조건을 검사하고 새 리스트에 append합니다."
+      },
+      "differences": [
+        "예제에서는 조건을 통과한 값을 순서대로 계산해 새 리스트를 즉시 완성합니다. 통과한 값이 없으면 빈 리스트입니다."
+      ],
+      "notes": [
+        "Python 3.12에서 일반 컴프리헨션의 실행 프레임과 대입식 허용 범위가 바뀌었습니다. locals()에 보이는 이름은 함수와 모듈·클래스를 구분하며, 모듈·클래스에서는 3.13에 다시 변경됐습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 2.0 리스트 컴프리헨션 PEP 202",
+          "url": "https://peps.python.org/pep-0202/"
+        },
+        {
+          "title": "Python 레퍼런스의 컴프리헨션",
+          "url": "https://docs.python.org/3/reference/expressions.html#displays-for-lists-sets-and-dictionaries"
+        },
+        {
+          "title": "Python 3.12 컴프리헨션 인라이닝 PEP 709",
+          "url": "https://peps.python.org/pep-0709/"
+        },
+        {
+          "title": "Python 3.12의 대입식 대상 규칙",
+          "url": "https://docs.python.org/3.12/whatsnew/3.12.html#other-language-changes"
+        },
+        {
+          "title": "Python 3.13 모듈·클래스 locals 변화",
+          "url": "https://docs.python.org/3.13/whatsnew/3.13.html#pep667-porting-notes-py"
+        }
+      ]
+    },
+    {
+      "concept": "spread-elements",
+      "correspondence": "similar",
+      "syntax": "[*첫묶음, *둘째묶음]; {**기본, **변경}",
+      "example": "first = [\"A\", \"B\"]\nsteps = [*first, *[\"A\"]]\nbase = {\"mode\": \"draft\", \"limit\": 3}\noverride = {\"mode\": \"ready\"}\noptions = {**base, **override}\nprint(steps)\nprint(options[\"mode\"], options[\"limit\"], base[\"mode\"])",
+      "introduced": "3.5",
+      "previous": {
+        "description": "이전에는 리스트끼리 +로 이어 붙이거나 extend를 사용합니다. 딕셔너리는 하나를 복사하고 나중 값을 update로 반영합니다."
+      },
+      "differences": [
+        "리스트에 펼치면 순서대로 원소가 놓이고 중복도 남습니다. 딕셔너리에서는 같은 키가 나오면 나중 값이 앞의 값을 덮어씁니다.",
+        "묶음의 원소 자체를 깊은 복제로 만들지는 않습니다."
+      ],
+      "notes": [
+        "Python 3.15부터는 컴프리헨션이 만드는 원소 위치에서도 *와 ** 펼치기를 사용할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.5의 언패킹 일반화 PEP 448",
+          "url": "https://peps.python.org/pep-0448/"
+        },
+        {
+          "title": "Python 레퍼런스의 딕셔너리 리터럴",
+          "url": "https://docs.python.org/3/reference/expressions.html#dictionary-displays"
+        },
+        {
+          "title": "Python 3.15 컴프리헨션 안의 펼치기 PEP 798",
+          "url": "https://peps.python.org/pep-0798/"
+        }
+      ]
+    },
+    {
+      "concept": "slice-collection",
+      "correspondence": "similar",
+      "syntax": "일부 = 묶음[시작:끝]",
+      "example": "queue = [{\"count\": 3}, {\"count\": 4}, {\"count\": 5}]\nwindow = queue[1:2]\nwindow[0][\"count\"] = 6\nwindow.append({\"count\": 7})\nprint(queue[1][\"count\"], len(queue), len(window))\nprint(queue[20:21])",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "내장 리스트의 슬라이스는 시작을 포함하고 끝을 제외한 새 리스트입니다. 안에 든 객체는 공유하므로 그 객체를 변경하면 원본에서도 보입니다.",
+        "단일 인덱스의 범위 오류와 달리, 슬라이스 범위는 리스트 길이에 맞춰 조정되어 가져올 원소가 없으면 빈 리스트를 돌려줍니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 슬라이스 식",
+          "url": "https://docs.python.org/3/reference/expressions.html#slicings"
+        },
+        {
+          "title": "Python 내장 시퀀스의 슬라이스 경계",
+          "url": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+        },
+        {
+          "title": "Python 공식 자주 묻는 질문의 리스트 얕은 복사",
+          "url": "https://docs.python.org/3/faq/programming.html#how-do-i-copy-an-object-in-python"
+        },
+        {
+          "title": "CPython 1.0.1의 컬렉션 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
     }
   ]
 }

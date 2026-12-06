@@ -6346,6 +6346,113 @@
         "result": "pass",
         "stdout": "속도 0007.50 / 회차 0009\n-007.50\n"
       }
+    },
+    {
+      "id": "ordered-collection-example",
+      "file": "ordered_collection_example.rs",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[\"A\", \"B\", \"A\"] B\nNone\n"
+      }
+    },
+    {
+      "id": "ordered-collection-reject-wrong-array-length",
+      "file": "ordered_collection_reject_wrong_array_length.rs",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0308\\]: mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "keyed-collection-example",
+      "file": "keyed_collection_example.rs",
+      "targets": [
+        "cells/keyed-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[\"east\", \"west\"]\nSome(Some(8)) Some(None) None\n"
+      }
+    },
+    {
+      "id": "unique-collection-example",
+      "file": "unique_collection_example.rs",
+      "targets": [
+        "cells/unique-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false true\n2 true false\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-example",
+      "file": "fixed_shape_tuple_example.rs",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "north 5\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-reject-wrong-tuple-position-type",
+      "file": "fixed_shape_tuple_reject_wrong_tuple_position_type.rs",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0308\\]: mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "collection-comprehension-example",
+      "file": "collection_comprehension_example.rs",
+      "targets": [
+        "cells/collection-comprehension"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[16, 24] [3, 8, 5, 12]\n[]\n"
+      }
+    },
+    {
+      "id": "spread-elements-example",
+      "file": "spread_elements_example.rs",
+      "targets": [
+        "cells/spread-elements"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[\"A\", \"B\", \"A\"]\nready 3\n"
+      }
+    },
+    {
+      "id": "slice-collection-example",
+      "file": "slice_collection_example.rs",
+      "targets": [
+        "cells/slice-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[\"X\", \"C\"]\n[\"A\", \"X\", \"C\", \"D\"]\nSome([]) None\n"
+      }
     }
   ]
 }

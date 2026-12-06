@@ -4788,6 +4788,122 @@
         "result": "pass",
         "stdout": "0007.50 0009\n"
       }
+    },
+    {
+      "id": "ordered-collection-example",
+      "file": "ordered-collection-example.ts",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A,B,A B undefined\n"
+      }
+    },
+    {
+      "id": "ordered-collection-checked-index-read-rejects-unchecked-use",
+      "file": "ordered-collection-checked-index-read-rejects-unchecked-use.ts",
+      "targets": [
+        "cells/ordered-collection"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2322: Type 'string \\| undefined' is not assignable to type 'string'"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noUncheckedIndexedAccess"
+        ]
+      }
+    },
+    {
+      "id": "keyed-collection-example",
+      "file": "keyed-collection-example.ts",
+      "targets": [
+        "cells/keyed-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "updated string\ntrue null\nfalse undefined\nstring,number,string\n"
+      }
+    },
+    {
+      "id": "unique-collection-example",
+      "file": "unique-collection-example.ts",
+      "targets": [
+        "cells/unique-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3 true false\n7,NaN,8\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-example",
+      "file": "fixed-shape-tuple-example.ts",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "north 5 2\ntrue false\n"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-reject-extra-tuple-position",
+      "file": "fixed-shape-tuple-reject-extra-tuple-position.ts",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2322: Type .+ is not assignable to type .+"
+      }
+    },
+    {
+      "id": "fixed-shape-tuple-reject-readonly-tuple-write",
+      "file": "fixed-shape-tuple-reject-readonly-tuple-write.ts",
+      "targets": [
+        "cells/fixed-shape-tuple"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2540: Cannot assign to '1' because it is a read-only property"
+      }
+    },
+    {
+      "id": "collection-comprehension-example",
+      "file": "collection-comprehension-example.ts",
+      "targets": [
+        "cells/collection-comprehension"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16,24\n3,8,5,12 []\n"
+      }
+    },
+    {
+      "id": "spread-elements-example",
+      "file": "spread-elements-example.ts",
+      "targets": [
+        "cells/spread-elements"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "A,B,A\nready 3 draft\n"
+      }
+    },
+    {
+      "id": "slice-collection-example",
+      "file": "slice-collection-example.ts",
+      "targets": [
+        "cells/slice-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6 3 2\n[]\n"
+      }
     }
   ]
 }

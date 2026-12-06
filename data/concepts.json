@@ -551,6 +551,48 @@
       "name": "숫자나 값을 정해진 형식으로 적기",
       "area": 5,
       "intent": "자릿수·소수점·채우기처럼 출력 모양을 정해 문자열을 만든다"
+    },
+    {
+      "id": "ordered-collection",
+      "name": "순서 있는 묶음 사용하기",
+      "area": 8,
+      "intent": "값을 순서대로 보관하고 위치를 이용해 원하는 값을 읽는다"
+    },
+    {
+      "id": "keyed-collection",
+      "name": "키로 값 찾기",
+      "area": 8,
+      "intent": "이름이나 다른 키에 값을 연결하고 키가 없을 때의 결과를 구분한다"
+    },
+    {
+      "id": "unique-collection",
+      "name": "중복을 없애고 포함 여부 보기",
+      "area": 8,
+      "intent": "중복을 허용하지 않는 묶음을 만들고 같은 값이 있는지 확인한다"
+    },
+    {
+      "id": "fixed-shape-tuple",
+      "name": "자리마다 역할이 있는 값 묶기",
+      "area": 8,
+      "intent": "소수의 값을 순서와 역할이 정해진 한 덩어리로 전달한다"
+    },
+    {
+      "id": "collection-comprehension",
+      "name": "조건과 변환으로 새 묶음 만들기",
+      "area": 8,
+      "intent": "원래 묶음의 값마다 조건을 적용하고 바뀐 결과를 모은다"
+    },
+    {
+      "id": "spread-elements",
+      "name": "묶음의 원소를 펼쳐 합치기",
+      "area": 8,
+      "intent": "여러 묶음의 원소를 풀어서 새 묶음을 만들고 충돌 시 우선순위를 확인한다"
+    },
+    {
+      "id": "slice-collection",
+      "name": "묶음의 연속한 일부 가져오기",
+      "area": 8,
+      "intent": "연속된 범위만 꺼내고 원본과 데이터를 공유하는지 확인한다"
     }
   ]
 }

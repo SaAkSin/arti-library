@@ -640,7 +640,7 @@
       "name": "음수 배열 키를 지정한 뒤 자동 인덱스가 이어짐",
       "version": "8.3",
       "kind": "changed",
-      "concept": null,
+      "concept": "keyed-collection",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3478,7 +3478,7 @@
       "name": "배열 키로 null 사용 폐기",
       "version": "8.5",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "keyed-collection",
       "verification": {
         "status": "verified",
         "verified_with": [
