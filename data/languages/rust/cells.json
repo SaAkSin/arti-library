@@ -11222,6 +11222,1461 @@
           "url": "https://blog.rust-lang.org/2016/11/10/Rust-1.13/"
         }
       ]
+    },
+    {
+      "concept": "construct-object",
+      "correspondence": "none",
+      "alternative": {
+        "description": "연관 함수 new에서 인자를 받아 구조체 식으로 필수 필드를 모두 채운 값을 돌려줍니다.",
+        "example": "struct Rack {\n    code: String,\n    capacity: u32,\n}\n\nimpl Rack {\n    fn new(code: String, capacity: u32) -> Self {\n        Self { code, capacity }\n    }\n}\n\nfn main() {\n    let rack = Rack::new(String::from(\"서가 A\"), 12);\n    println!(\"{} {}\", rack.code, rack.capacity);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "new는 언어가 자동으로 호출하는 생성자가 아니라 이름 관례입니다. 구조체 식에서 필드를 빠뜨리면 컴파일 오류가 나며 공개 필드라면 직접 만들 수도 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Programming Language: Associated Functions",
+          "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html#associated-functions"
+        },
+        {
+          "title": "The Rust Reference: Struct expressions",
+          "url": "https://doc.rust-lang.org/reference/expressions/struct-expr.html"
+        }
+      ]
+    },
+    {
+      "concept": "restrict-member-access",
+      "correspondence": "similar",
+      "syntax": "pub struct Locker { contents: u32 }\nimpl Locker { pub fn stock(&self) -> u32 { ... } }",
+      "example": "mod storage {\n    pub struct Locker {\n        contents: u32,\n    }\n\n    impl Locker {\n        pub fn new(contents: u32) -> Self {\n            Locker { contents: contents }\n        }\n\n        pub fn stock(&self) -> u32 {\n            self.contents\n        }\n    }\n}\n\nfn main() {\n    let locker = storage::Locker::new(4);\n    println!(\"{}\", locker.stock());\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "구조체 필드는 기본 비공개이며 정의 모듈과 하위 모듈을 기준으로 접근을 검사합니다. pub 타입의 필드가 모두 공개로 바뀌지는 않습니다. 위반은 컴파일 중 발견됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Visibility and privacy",
+          "url": "https://doc.rust-lang.org/reference/visibility-and-privacy.html"
+        }
+      ]
+    },
+    {
+      "concept": "derive-and-override-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "트레이트의 기본 메서드를 공유하고, 구조체의 impl에서 바꾸려는 메서드를 정의합니다.",
+        "example": "trait Label {\n    fn heading(&self) -> &'static str {\n        \"수납\"\n    }\n\n    fn caption(&self) -> &'static str {\n        \"일반\"\n    }\n}\n\nstruct PriorityLabel;\n\nimpl Label for PriorityLabel {\n    fn caption(&self) -> &'static str {\n        \"우선\"\n    }\n}\n\nfn main() {\n    let label = PriorityLabel;\n    println!(\"{} {}\", label.heading(), label.caption());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "구조체가 다른 구조체의 데이터나 구현을 상속하는 클래스 문법은 없습니다. 기본 구현을 바꾸는 메서드에서 상위 구현을 super로 부를 수 없고, 같은 구현 로직을 공유할 경우 별도 함수나 구성 요소로 뺍니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Traits",
+          "url": "https://doc.rust-lang.org/reference/items/traits.html"
+        },
+        {
+          "title": "The Rust Programming Language: Default Implementations",
+          "url": "https://doc.rust-lang.org/book/ch10-02-traits.html#default-implementations"
+        }
+      ]
+    },
+    {
+      "concept": "declare-abstract-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "트레이트에서 본문 없는 필수 메서드를 선언하고, 각 타입의 impl에서 동작을 채웁니다.",
+        "example": "trait Shipment {\n    fn destination(&self) -> &'static str;\n\n    fn label(&self) -> String {\n        format!(\"행선지: {}\", self.destination())\n    }\n}\n\nstruct PickupShipment;\n\nimpl Shipment for PickupShipment {\n    fn destination(&self) -> &'static str {\n        \"서쪽 창고\"\n    }\n}\n\nfn main() {\n    println!(\"{}\", PickupShipment.label());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "추상 클래스의 상태를 물려받는 방식과 달리 트레이트는 인스턴스 필드를 정의하지 않습니다. 필수 메서드 구현 누락은 컴파일 중에 검사합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Traits",
+          "url": "https://doc.rust-lang.org/reference/items/traits.html"
+        }
+      ]
+    },
+    {
+      "concept": "readonly-object-member",
+      "correspondence": "none",
+      "alternative": {
+        "description": "필드를 정의 모듈 안에 두고 바깥에는 값을 읽는 공유 참조만 반환합니다. 외부에 필드 재대입이나 &mut 참조를 제공하지 않습니다.",
+        "example": "mod shipping {\n    use std::cell::Cell;\n\n    pub struct Bin {\n        pub stock: Cell<u32>,\n    }\n\n    pub struct Parcel {\n        bin: Bin,\n    }\n\n    impl Parcel {\n        pub fn new(stock: u32) -> Self {\n            Self { bin: Bin { stock: Cell::new(stock) } }\n        }\n\n        pub fn bin(&self) -> &Bin {\n            &self.bin\n        }\n    }\n}\n\nfn main() {\n    let parcel = shipping::Parcel::new(2);\n    let bin = parcel.bin();\n    bin.stock.set(bin.stock.get() + 1);\n    println!(\"{}\", bin.stock.get());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "하나의 공개 필드에 readonly를 적용하는 문법은 없습니다. 공유 참조로는 값을 교체할 수 없지만, Cell 같은 내부 가변성이 있으면 그 안의 값은 바뀔 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Visibility and privacy",
+          "url": "https://doc.rust-lang.org/reference/visibility-and-privacy.html"
+        },
+        {
+          "title": "The Rust Programming Language: References and Borrowing",
+          "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: std::cell",
+          "url": "https://doc.rust-lang.org/std/cell/index.html"
+        }
+      ]
+    },
+    {
+      "concept": "custom-special-member",
+      "correspondence": "none",
+      "alternative": {
+        "description": "문자열 표시는 Display, 값의 동등 비교는 PartialEq처럼 호출 상황에 대응하는 트레이트를 구현합니다.",
+        "example": "use std::fmt;\n\nstruct ShelfTag(&'static str);\n\nimpl fmt::Display for ShelfTag {\n    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(formatter, \"[{}]\", self.0)\n    }\n}\n\nfn main() {\n    let tag = ShelfTag(\"저온\");\n    println!(\"{}\", tag);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이름만 같은 메서드를 두는 관례로 연결되지 않습니다. {}는 Display, {:?}는 Debug를 사용하므로 Debug의 결과까지 자동으로 바뀌지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리: fmt::Display",
+          "url": "https://doc.rust-lang.org/std/fmt/trait.Display.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: cmp::PartialEq",
+          "url": "https://doc.rust-lang.org/std/cmp/trait.PartialEq.html"
+        }
+      ]
+    },
+    {
+      "concept": "custom-arithmetic-operation",
+      "correspondence": "similar",
+      "syntax": "left + right  // impl Add for Weight에 연결",
+      "example": "use std::ops::Add;\n\nstruct Weight(u32);\n\nimpl Weight {\n    fn plus(self, other: Weight) -> Weight {\n        Weight(self.0 + other.0)\n    }\n}\n\nimpl Add for Weight {\n    type Output = Weight;\n\n    fn add(self, other: Weight) -> Self::Output {\n        self.plus(other)\n    }\n}\n\nfn main() {\n    let via_operator = Weight(250) + Weight(90);\n    let via_method = Weight(250).plus(Weight(90));\n    println!(\"{} {}\", via_operator.0, via_method.0);\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "기존 연산자의 우선순위는 그대로이며 Add의 연관 타입 Output이 결과 타입을 정합니다. 예제는 두 값을 소비하므로 원본을 계속 써야 할 때는 참조를 받는 구현이나 메서드를 정합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Reference: Arithmetic and logical binary operators",
+          "url": "https://doc.rust-lang.org/reference/expressions/operator-expr.html#arithmetic-and-logical-binary-operators"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Add",
+          "url": "https://doc.rust-lang.org/std/ops/trait.Add.html"
+        }
+      ]
     }
   ]
 }

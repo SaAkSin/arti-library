@@ -323,6 +323,48 @@
       "name": "실패하지 않았을 때만 다음 계산 이어 가기",
       "area": 11,
       "intent": "성공 값은 다음 함수로 넘기고 첫 실패는 뒤 단계까지 전달한다"
+    },
+    {
+      "id": "construct-object",
+      "name": "객체를 만들면서 필요한 값 채우기",
+      "area": 12,
+      "intent": "객체를 만든 직후 사용할 수 있도록 필수 초기 상태를 정한다"
+    },
+    {
+      "id": "restrict-member-access",
+      "name": "객체 내부 속성의 접근 제한하기",
+      "area": 12,
+      "intent": "바깥에서 읽거나 수정할 수 있는 멤버를 정한다"
+    },
+    {
+      "id": "derive-and-override-behavior",
+      "name": "공통 동작을 물려받아 일부 바꾸기",
+      "area": 12,
+      "intent": "기존 타입의 공통 동작을 사용하면서 특정 동작을 새로 정의한다"
+    },
+    {
+      "id": "declare-abstract-behavior",
+      "name": "하위 타입이 구현해야 할 동작 남기기",
+      "area": 12,
+      "intent": "기본 타입에는 필요한 동작을 선언해 두고 실제 동작은 구체 타입에서 채운다"
+    },
+    {
+      "id": "readonly-object-member",
+      "name": "초기화 뒤 속성에 새 값 넣지 못하게 하기",
+      "area": 12,
+      "intent": "객체의 특정 속성을 읽을 수 있게 두되 초기화 뒤 재대입을 제한한다"
+    },
+    {
+      "id": "custom-special-member",
+      "name": "값을 출력하거나 비교할 때의 기본 동작 바꾸기",
+      "area": 12,
+      "intent": "객체가 출력·비교 등에서 호출할 특별한 동작을 정의한다"
+    },
+    {
+      "id": "custom-arithmetic-operation",
+      "name": "연산자로 사용자 정의 타입 계산하기",
+      "area": 12,
+      "intent": "새 타입에 산술 연산자를 적용할 때의 동작을 직접 정하고 동일 목적의 메서드 방식과 비교한다"
     }
   ]
 }

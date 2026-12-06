@@ -3338,6 +3338,137 @@
         "result": "pass",
         "stdout": "라벨,묶음 2;재고 부족;주문 없음;"
       }
+    },
+    {
+      "id": "construct-object-example",
+      "file": "construct-object-example.php",
+      "targets": [
+        "cells/construct-object"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서가 A:12"
+      }
+    },
+    {
+      "id": "restrict-member-access-example",
+      "file": "restrict-member-access-example.php",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "restrict-member-access-private-read",
+      "file": "restrict-member-access-private-read.php",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot access private property"
+      }
+    },
+    {
+      "id": "restrict-member-access-asymmetric-set",
+      "file": "restrict-member-access-asymmetric-set.php",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3:외부 쓰기 거부"
+      },
+      "since": "8.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error|Multiple access type modifiers"
+      }
+    },
+    {
+      "id": "derive-and-override-behavior-example",
+      "file": "derive-and-override-behavior-example.php",
+      "targets": [
+        "cells/derive-and-override-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수납:일반 / 우선"
+      }
+    },
+    {
+      "id": "derive-and-override-behavior-misnamed-override",
+      "file": "derive-and-override-behavior-misnamed-override.php",
+      "targets": [
+        "cells/derive-and-override-behavior"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "no matching parent method exists"
+      },
+      "since": "8.3",
+      "before": {
+        "result": "pass",
+        "stdout": "공통"
+      }
+    },
+    {
+      "id": "declare-abstract-behavior-example",
+      "file": "declare-abstract-behavior-example.php",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "행선지: 서쪽 창고"
+      }
+    },
+    {
+      "id": "declare-abstract-behavior-missing-implementation",
+      "file": "declare-abstract-behavior-missing-implementation.php",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must therefore be declared abstract or implement"
+      }
+    },
+    {
+      "id": "readonly-object-member-example",
+      "file": "readonly-object-member-example.php",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3:재대입 거부"
+      }
+    },
+    {
+      "id": "custom-special-member-example",
+      "file": "custom-special-member-example.php",
+      "targets": [
+        "cells/custom-special-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "표시=[저온]"
+      }
+    },
+    {
+      "id": "custom-arithmetic-operation-example",
+      "file": "custom-arithmetic-operation-example.php",
+      "targets": [
+        "cells/custom-arithmetic-operation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "340:250:연산자 거부"
+      }
     }
   ]
 }

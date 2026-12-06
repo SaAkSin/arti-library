@@ -4104,6 +4104,165 @@
         "result": "pass",
         "stdout": "묶음 2 1\n재고 부족 1\n주문 없음 1"
       }
+    },
+    {
+      "id": "construct-object-example",
+      "file": "construct-object-example.ts",
+      "targets": [
+        "cells/construct-object"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서가 A 12"
+      }
+    },
+    {
+      "id": "restrict-member-access-example",
+      "file": "restrict-member-access-example.ts",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "restrict-member-access-private-read-static",
+      "file": "restrict-member-access-private-read-static.ts",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2341"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "restrict-member-access-hash-private-runtime",
+      "file": "restrict-member-access-hash-private-runtime.ts",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4 undefined"
+      }
+    },
+    {
+      "id": "derive-and-override-behavior-example",
+      "file": "derive-and-override-behavior-example.ts",
+      "targets": [
+        "cells/derive-and-override-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수납 일반 / 우선"
+      }
+    },
+    {
+      "id": "derive-and-override-behavior-override-missing-parent",
+      "file": "derive-and-override-behavior-override-missing-parent.ts",
+      "targets": [
+        "cells/derive-and-override-behavior"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS4117|TS4113"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "declare-abstract-behavior-example",
+      "file": "declare-abstract-behavior-example.ts",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "행선지: 서쪽 창고"
+      }
+    },
+    {
+      "id": "declare-abstract-behavior-missing-implementation",
+      "file": "declare-abstract-behavior-missing-implementation.ts",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS(?:2515|18052): Non-abstract class .* does not implement"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "readonly-object-member-example",
+      "file": "readonly-object-member-example.ts",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3"
+      }
+    },
+    {
+      "id": "readonly-object-member-readonly-assignment-static",
+      "file": "readonly-object-member-readonly-assignment-static.ts",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2540"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "readonly-object-member-readonly-erased-at-runtime",
+      "file": "readonly-object-member-readonly-erased-at-runtime.ts",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true 7"
+      }
+    },
+    {
+      "id": "custom-special-member-example",
+      "file": "custom-special-member-example.ts",
+      "targets": [
+        "cells/custom-special-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[저온]"
+      }
+    },
+    {
+      "id": "custom-arithmetic-operation-example",
+      "file": "custom-arithmetic-operation-example.ts",
+      "targets": [
+        "cells/custom-arithmetic-operation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "340 250"
+      }
+    },
+    {
+      "id": "custom-arithmetic-operation-custom-plus-static",
+      "file": "custom-arithmetic-operation-custom-plus-static.ts",
+      "targets": [
+        "cells/custom-arithmetic-operation"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2365"
+      },
+      "mode": "compile"
     }
   ]
 }

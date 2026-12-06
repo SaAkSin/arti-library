@@ -812,7 +812,7 @@
       "name": "__clone()에서 readonly 프로퍼티 다시 초기화",
       "version": "8.3",
       "kind": "added",
-      "concept": null,
+      "concept": "readonly-object-member",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -988,7 +988,7 @@
       "name": "부모·인터페이스 메서드 구현을 확인하는 #[\\Override]",
       "version": "8.3",
       "kind": "added",
-      "concept": null,
+      "concept": "derive-and-override-behavior",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1302,7 +1302,7 @@
       "name": "__clone()에서 readonly 프로퍼티의 참조를 통한 수정 금지",
       "version": "8.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "readonly-object-member",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1612,7 +1612,7 @@
       "name": "인스턴스 프로퍼티 읽기·쓰기 가시성 분리",
       "version": "8.4",
       "kind": "added",
-      "concept": null,
+      "concept": "restrict-member-access",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3623,7 +3623,7 @@
       "name": "readonly 프로퍼티 선언에서 기본값 지정",
       "version": "8.6",
       "kind": "added",
-      "concept": null,
+      "concept": "readonly-object-member",
       "verification": {
         "status": "verified",
         "verified_with": [
