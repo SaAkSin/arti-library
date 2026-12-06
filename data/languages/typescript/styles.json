@@ -56,7 +56,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -125,7 +125,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -194,7 +194,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -263,7 +263,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -332,7 +332,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -343,6 +343,808 @@
           "title": "TSConfig Reference: strict",
           "url": "https://www.typescriptlang.org/tsconfig/#strict"
         }
+      ]
+    },
+    {
+      "id": "ts-primitive-types",
+      "rule": "문자열·숫자·불리언은 래퍼 객체 타입 대신 기본 타입으로 선언합니다.",
+      "example": "const label: string = \"상자\";\nconst shown: string = label;",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#number-string-boolean-symbol-and-object"
+        }
+      ]
+    },
+    {
+      "id": "ts-unknown-at-untyped-boundaries",
+      "rule": "형태를 모르는 입력은 unknown으로 받고, 검사해 타입을 좁힌 뒤 사용합니다.",
+      "example": "function outline(payload: unknown) {\n    return typeof payload === \"string\" ? payload.toUpperCase() : \"\";\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#any"
+        }
+      ]
+    },
+    {
+      "id": "ts-avoid-explicit-any",
+      "rule": "단계적인 JavaScript 마이그레이션을 제외하면 명시적 any를 피합니다.",
+      "example": "function size(payload: unknown) { return typeof payload === \"string\" ? payload.length : 0; }",
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#any"
+        }
+      ]
+    },
+    {
+      "id": "ts-use-generic-parameters",
+      "rule": "선언한 타입 매개변수를 실제 입력이나 결과 타입에 사용합니다.",
+      "example": "interface Bundle<Item> { records: Item[] }",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#generics"
+        }
+      ]
+    },
+    {
+      "id": "ts-ignored-callback-return-void",
+      "rule": "호출자가 반환값을 쓰지 않는 콜백은 반환 타입을 void로 선언합니다.",
+      "example": "type Monitor = (event: { round: number }) => void;",
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#return-types-of-callbacks"
+        }
+      ]
+    },
+    {
+      "id": "ts-callback-parameter-optionality",
+      "rule": "호출자가 항상 넘기는 콜백 매개변수는 선택으로 표시하지 않습니다.",
+      "example": "function dispatch(observer: (label: string, index: number) => void) { observer(\"서가\", 2); }\ndispatch((label, index) => console.log(label, index.toFixed()));",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters-in-callbacks"
+        }
+      ]
+    },
+    {
+      "id": "ts-prefer-union-over-overloads",
+      "rule": "한 인자의 타입만 다른 동일한 반환 타입의 오버로드는 유니언 매개변수를 사용합니다.",
+      "example": "declare function adjust(distance: string | number): number;\ndeclare const input: string | number;\nadjust(input);",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#use-union-types"
+        }
+      ]
+    },
+    {
+      "id": "ts-prefer-optional-trailing-parameters",
+      "rule": "반환 타입이 같고 마지막 인수의 유무만 다른 시그니처는 선택 매개변수로 표현합니다.",
+      "example": "declare function transport(path: string, retries?: number): boolean;\ntransport(\"/rooms\", undefined);",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#use-optional-parameters"
+        }
+      ]
+    },
+    {
+      "id": "ts-specific-overload-first",
+      "rule": "구체적인 시그니처가 먼저 선택되도록 넓은 오버로드는 뒤에 둡니다.",
+      "example": "declare function locate(value: { label: string }): number;\ndeclare function locate(value: object): number | string;\nconst slot: number = locate({ label: \"front\" });",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html#ordering"
+        }
+      ]
+    },
+    {
+      "id": "ts-exhaustive-union-with-never",
+      "rule": "구분 유니언 분기를 전부 처리해야 하는 곳에는 남은 값을 never로 검사합니다.",
+      "example": "type Visit = { kind: \"entry\"; seat: number } | { kind: \"left\" };\nfunction visitStatus(visit: Visit): number {\n    switch (visit.kind) {\n        case \"entry\": return visit.seat;\n        case \"left\": return 0;\n        default: { const missing: never = visit; return missing; }\n    }\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking"
+        }
+      ]
+    },
+    {
+      "id": "ts-exact-optional-properties",
+      "rule": "정확한 선택 속성 검사에서 속성 생략과 undefined 대입을 구분합니다.",
+      "example": "interface Marker { label?: string }\nconst wait: Marker = {};",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes"
+        }
+      ]
+    },
+    {
+      "id": "ts-check-indexed-values",
+      "rule": "인덱스 키가 없을 수 있으므로 noUncheckedIndexedAccess로 누락 값을 확인합니다.",
+      "example": "function price(prices: Record<string, number>, item: string) { return prices[item] ?? 0; }",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess"
+        }
+      ]
+    },
+    {
+      "id": "ts-explicit-overrides",
+      "rule": "부모 클래스 메서드를 재정의할 때 override로 의도를 명시합니다.",
+      "example": "class Loader { open() {} }\nclass Catalog extends Loader { override open() {} }",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/tsconfig/#noImplicitOverride"
+        }
+      ]
+    },
+    {
+      "id": "ts-constrain-secondary-argument-with-noinfer",
+      "rule": "한 인자에서 허용 리터럴을 정하고 다른 인자가 범위를 넓히지 않게 NoInfer를 씁니다.",
+      "example": "declare function register<Key extends string>(known: Key[], selected: NoInfer<Key>): Key;\nconst board: \"west\" = register([\"west\"], \"west\");",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 공식 작성 지침",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#noinfertype"
+        }
+      ],
+      "versions": [
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8",
+        "5.9",
+        "6.0",
+        "7.0"
       ]
     }
   ]

@@ -1,0 +1,1 @@
+const badGroup = /table)/;
