@@ -3068,7 +3068,7 @@
       "name": "계산된 이름의 override와 누락된 재정의 검사",
       "version": "5.6",
       "kind": "changed",
-      "concept": null,
+      "concept": "derive-and-override-behavior",
       "verification": {
         "status": "verified",
         "verified_with": [

@@ -2718,6 +2718,350 @@
           "url": "https://www.php.net/manual/en/functions.anonymous.php"
         }
       ]
+    },
+    {
+      "concept": "construct-object",
+      "correspondence": "same",
+      "syntax": "class Rack { function __construct(public string $code, public int $capacity) {} }\n$rack = new Rack($code, $capacity);",
+      "example": "final class Rack\n{\n    public function __construct(public string $code, public int $capacity)\n    {\n    }\n}\n\n$rack = new Rack('서가 A', 12);\necho $rack->code, ':', $rack->capacity;",
+      "introduced": "8.0",
+      "previous": {
+        "description": "프로퍼티를 클래스에 따로 선언하고 __construct() 본문에서 각 인자를 $this의 프로퍼티에 대입합니다."
+      },
+      "differences": [],
+      "notes": [
+        "예제에서 매개변수 앞 public은 프로퍼티 선언과 초기 대입을 함께 만듭니다. 생성자 본문 시작 전에 초기 대입이 끝납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 생성자",
+          "url": "https://www.php.net/manual/en/language.oop5.decon.php"
+        },
+        {
+          "title": "PHP RFC: 생성자 프로퍼티 승격",
+          "url": "https://wiki.php.net/rfc/constructor_promotion"
+        }
+      ]
+    },
+    {
+      "concept": "restrict-member-access",
+      "correspondence": "same",
+      "syntax": "class Locker { private $contents; public function stock() { ... } }",
+      "example": "class Locker\n{\n    private $contents = 4;\n\n    public function stock()\n    {\n        return $this->contents;\n    }\n}\n\n$locker = new Locker();\necho $locker->stock();",
+      "introduced": "5.0",
+      "previous": {
+        "description": "공개 프로퍼티를 직접 쓰지 않고 접근 메서드를 이용하는 관례를 정합니다."
+      },
+      "differences": [],
+      "notes": [
+        "private 멤버를 클래스 밖에서 직접 읽으면 실행 중 오류가 납니다. protected는 상속 관계 안에서 접근을 허용합니다.",
+        "8.4부터 public private(set)처럼 프로퍼티의 외부 읽기를 허용하면서 쓰기 범위를 더 좁힐 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 가시성",
+          "url": "https://www.php.net/manual/en/language.oop5.visibility.php"
+        },
+        {
+          "title": "PHP RFC: 프로퍼티 읽기·쓰기 가시성 분리",
+          "url": "https://wiki.php.net/rfc/asymmetric-visibility-v2"
+        }
+      ]
+    },
+    {
+      "concept": "derive-and-override-behavior",
+      "correspondence": "similar",
+      "syntax": "class Derived extends Base { #[\\Override] public function method() { return parent::method(); } }",
+      "example": "class Label\n{\n    public function heading()\n    {\n        return '수납';\n    }\n\n    public function caption()\n    {\n        return '일반';\n    }\n}\n\nclass PriorityLabel extends Label\n{\n    #[\\Override]\n    public function caption()\n    {\n        return parent::caption() . ' / 우선';\n    }\n}\n\n$label = new PriorityLabel();\necho $label->heading(), ':', $label->caption();",
+      "introduced": "8.3",
+      "previous": {
+        "description": "extends와 같은 이름의 메서드로 재정의합니다. 8.3 전에는 #[\\Override]의 부모 메서드 검사에 의존할 수 없습니다."
+      },
+      "differences": [
+        "부모를 하나만 상속하고 private 메서드는 재정의 계약에 참여하지 않습니다. #[\\Override]는 대응하는 부모·인터페이스 메서드를 컴파일 단계에서 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체 상속",
+          "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+        },
+        {
+          "title": "PHP 매뉴얼: Override 속성",
+          "url": "https://www.php.net/manual/en/class.override.php"
+        }
+      ]
+    },
+    {
+      "concept": "declare-abstract-behavior",
+      "correspondence": "same",
+      "syntax": "abstract class Base { abstract protected function action(); }",
+      "example": "abstract class Shipment\n{\n    abstract protected function destination();\n\n    public function label()\n    {\n        return '행선지: ' . $this->destination();\n    }\n}\n\nclass PickupShipment extends Shipment\n{\n    protected function destination()\n    {\n        return '서쪽 창고';\n    }\n}\n\n$shipment = new PickupShipment();\necho $shipment->label();",
+      "introduced": "5.0",
+      "previous": {
+        "description": "기본 메서드에서 빠진 구현을 실행 중에 드러내도록 오류를 내고, 구체 클래스가 메서드를 덮어쓰는 규약을 정합니다."
+      },
+      "differences": [],
+      "notes": [
+        "추상 타입은 직접 생성할 수 없습니다. 구체 클래스는 누락한 추상 메서드가 있으면 클래스 선언을 처리할 때 오류가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 클래스 추상화",
+          "url": "https://www.php.net/manual/en/language.oop5.abstract.php"
+        }
+      ]
+    },
+    {
+      "concept": "readonly-object-member",
+      "correspondence": "similar",
+      "syntax": "public readonly object $bin;",
+      "example": "final class Parcel\n{\n    public readonly object $bin;\n\n    public function __construct(object $bin)\n    {\n        $this->bin = $bin;\n    }\n}\n\n$parcel = new Parcel((object) ['stock' => 2]);\n++$parcel->bin->stock;\necho $parcel->bin->stock, ':';\ntry {\n    $parcel->bin = (object) ['stock' => 0];\n} catch (Error $error) {\n    echo '재대입 거부';\n}",
+      "introduced": "8.1",
+      "previous": {
+        "description": "프로퍼티를 private으로 두고 초기화 뒤 공개 읽기 메서드만 제공해 외부 쓰기 경로를 제한합니다."
+      },
+      "differences": [
+        "일반 재대입은 실행 중 오류가 나지만 프로퍼티가 가리키는 객체 내용은 여전히 바꿀 수 있습니다."
+      ],
+      "notes": [
+        "8.3부터 __clone()에서 직접 다시 초기화할 수 있습니다. 8.4부터 복제 도중에도 참조를 통한 간접 수정은 금지합니다.",
+        "8.6부터 선언에 기본값을 지정할 수 있습니다. 초기화 출발점이 늘어나는 변경이며 초기화 뒤 일반 재대입을 허용하는 변경은 아닙니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 프로퍼티와 readonly",
+          "url": "https://www.php.net/manual/en/language.oop5.properties.php#language.oop5.properties.readonly-properties"
+        },
+        {
+          "title": "PHP RFC: readonly 프로퍼티 기본값",
+          "url": "https://wiki.php.net/rfc/readonly_property_defaults"
+        }
+      ]
+    },
+    {
+      "concept": "custom-special-member",
+      "correspondence": "same",
+      "syntax": "public function __toString() { return $text; }",
+      "example": "class ShelfTag\n{\n    private $label;\n\n    public function __construct($label)\n    {\n        $this->label = $label;\n    }\n\n    public function __toString()\n    {\n        return '[' . $this->label . ']';\n    }\n}\n\n$tag = new ShelfTag('저온');\necho '표시=', $tag;",
+      "introduced": "5.0",
+      "previous": {
+        "description": "문자열을 반환하는 이름 있는 메서드를 정의하고 출력할 때 직접 호출합니다."
+      },
+      "differences": [],
+      "notes": [
+        "문자열이 필요한 문맥에서 __toString()이 호출됩니다. 이 메서드가 객체 비교 연산의 동작까지 정하지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 매직 메서드 __toString",
+          "url": "https://www.php.net/manual/en/language.oop5.magic.php#object.tostring"
+        }
+      ]
+    },
+    {
+      "concept": "custom-arithmetic-operation",
+      "correspondence": "none",
+      "alternative": {
+        "description": "사용자 클래스의 두 값은 plus 같은 메서드로 받아 계산하고 새 인스턴스를 반환합니다.",
+        "example": "final class Weight\n{\n    private int $grams;\n\n    public function __construct(int $grams)\n    {\n        $this->grams = $grams;\n    }\n\n    public function plus(Weight $other): Weight\n    {\n        return new Weight($this->grams + $other->grams);\n    }\n\n    public function grams(): int\n    {\n        return $this->grams;\n    }\n}\n\n$left = new Weight(250);\n$right = new Weight(90);\necho $left->plus($right)->grams(), ':', $left->grams(), ':';\ntry {\n    $left + $right;\n} catch (TypeError $error) {\n    echo '연산자 거부';\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "사용자 클래스가 +에 호출할 메서드를 선언하는 문법은 없습니다. 예제의 두 객체에 +를 직접 적용하면 실행 중 TypeError가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 산술 연산자",
+          "url": "https://www.php.net/manual/en/language.operators.arithmetic.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 매직 메서드 목록",
+          "url": "https://www.php.net/manual/en/language.oop5.magic.php"
+        }
+      ]
     }
   ]
 }

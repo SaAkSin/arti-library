@@ -5669,6 +5669,128 @@
         "result": "pass",
         "stdout": "Ok(\"묶음 2\") 1\nErr(\"재고 부족\") 1\nErr(\"주문 없음\") 1"
       }
+    },
+    {
+      "id": "construct-object-example",
+      "file": "construct_object_example.rs",
+      "targets": [
+        "cells/construct-object"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서가 A 12"
+      }
+    },
+    {
+      "id": "restrict-member-access-example",
+      "file": "restrict_member_access_example.rs",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "restrict-member-access-private-read-static",
+      "file": "restrict_member_access_private_read_static.rs",
+      "targets": [
+        "cells/restrict-member-access"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0616"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "derive-and-override-behavior-example",
+      "file": "derive_and_override_behavior_example.rs",
+      "targets": [
+        "cells/derive-and-override-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수납 우선"
+      }
+    },
+    {
+      "id": "declare-abstract-behavior-example",
+      "file": "declare_abstract_behavior_example.rs",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "행선지: 서쪽 창고"
+      }
+    },
+    {
+      "id": "declare-abstract-behavior-missing-implementation",
+      "file": "declare_abstract_behavior_missing_implementation.rs",
+      "targets": [
+        "cells/declare-abstract-behavior"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0046"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "readonly-object-member-example",
+      "file": "readonly_object_member_example.rs",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3"
+      }
+    },
+    {
+      "id": "readonly-object-member-assign-through-shared-reference",
+      "file": "readonly_object_member_assign_through_shared_reference.rs",
+      "targets": [
+        "cells/readonly-object-member"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0594"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "custom-special-member-example",
+      "file": "custom_special_member_example.rs",
+      "targets": [
+        "cells/custom-special-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[저온]"
+      }
+    },
+    {
+      "id": "custom-arithmetic-operation-example",
+      "file": "custom_arithmetic_operation_example.rs",
+      "targets": [
+        "cells/custom-arithmetic-operation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "340 340"
+      }
     }
   ]
 }

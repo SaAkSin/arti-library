@@ -2658,6 +2658,354 @@
           "url": "https://docs.python.org/3/library/functions.html#isinstance"
         }
       ]
+    },
+    {
+      "concept": "construct-object",
+      "correspondence": "similar",
+      "syntax": "class Rack:\n    def __init__(self, code, capacity): ...\nrack = Rack(code, capacity)",
+      "example": "class Rack:\n    def __init__(self, code, capacity):\n        self.code = code\n        self.capacity = capacity\n\n\nrack = Rack(\"서가 A\", 12)\nprint(\"%s %d\" % (rack.code, rack.capacity))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "현대 Python에서 __new__가 인스턴스를 만들고 __init__은 이미 만들어진 인스턴스를 초기화합니다. 필수 인자가 빠지면 호출 중 TypeError가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 자습서: 클래스",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "title": "Python 언어 참조: object.__init__",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__init__"
+        },
+        {
+          "title": "Python 1.0.1 원본: 클래스 인스턴스 생성과 연산",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Objects/classobject.c"
+        }
+      ]
+    },
+    {
+      "concept": "restrict-member-access",
+      "correspondence": "none",
+      "alternative": {
+        "description": "밑줄 하나는 비공개 API라는 관례입니다. 밑줄 두 개 이상으로 시작하고 끝에는 밑줄이 두 개 이상 붙지 않은 이름은 클래스 이름이 덧붙습니다. 하위 클래스의 이름 충돌을 피할 수 있습니다.",
+        "example": "class Locker:\n    def __init__(self, contents):\n        self.__contents = contents\n\n    def stock(self):\n        return self.__contents\n\n\nlocker = Locker(4)\nprint(locker.stock())\ntry:\n    print(locker.__contents)\nexcept AttributeError:\n    print(\"원래 이름으로 읽기 불가\")\nprint(locker._Locker__contents)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이름 변경은 접근 권한을 강제하지 않습니다. 직접 __contents를 찾으면 AttributeError가 나지만 변환된 이름을 아는 코드는 외부에서도 읽을 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 자습서: Private Variables",
+          "url": "https://docs.python.org/3/tutorial/classes.html#private-variables"
+        },
+        {
+          "title": "Python 언어 참조: Private name mangling",
+          "url": "https://docs.python.org/3/reference/expressions.html#private-name-mangling"
+        }
+      ]
+    },
+    {
+      "concept": "derive-and-override-behavior",
+      "correspondence": "similar",
+      "syntax": "class Derived(Base):\n    def method(self):\n        return super().method()",
+      "example": "class Label:\n    def heading(self):\n        return \"수납\"\n\n    def caption(self):\n        return \"일반\"\n\n\nclass PriorityLabel(Label):\n    def caption(self):\n        return super().caption() + \" / 우선\"\n\n\nlabel = PriorityLabel()\nprint(label.heading(), label.caption())",
+      "introduced": "3.0",
+      "previous": {
+        "description": "2.2부터 새 스타일 클래스의 메서드에 super(Derived, self)를 쓸 수 있습니다. 단일 상속에서는 Base.method(self)를 명시적으로 호출할 수도 있습니다."
+      },
+      "differences": [
+        "메서드 검색과 재정의는 실행 중 일어납니다. super()는 메서드 검색 순서에 따라 다음 구현을 찾으므로 다중 상속에서는 고정된 부모 이름과 같은 뜻이 아닙니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 자습서: 클래스",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "title": "PEP 3135: 인자 없는 super()",
+          "url": "https://peps.python.org/pep-3135/"
+        },
+        {
+          "title": "Python 문서: super",
+          "url": "https://docs.python.org/3/library/functions.html#super"
+        }
+      ]
+    },
+    {
+      "concept": "declare-abstract-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "표준 라이브러리의 ABC를 상속하고 abstractmethod로 하위 클래스에 남길 동작을 표시합니다.",
+        "example": "from abc import ABC, abstractmethod\n\n\nclass Shipment(ABC):\n    @abstractmethod\n    def destination(self):\n        raise NotImplementedError\n\n    def label(self):\n        return \"행선지: \" + self.destination()\n\n\nclass PickupShipment(Shipment):\n    def destination(self):\n        return \"서쪽 창고\"\n\n\nprint(PickupShipment().label())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "미구현 타입의 인스턴스 생성을 막는 것은 ABCMeta의 실행 중 검사입니다. 같은 이름을 구현했을 때 매개변수·반환 타입까지 실행 중 검사하지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: ABC와 abstractmethod",
+          "url": "https://docs.python.org/3/library/abc.html#abc.abstractmethod"
+        }
+      ]
+    },
+    {
+      "concept": "readonly-object-member",
+      "correspondence": "none",
+      "alternative": {
+        "description": "setter를 두지 않은 property를 공개하고, 초기값은 내부 저장 이름에 둡니다.",
+        "example": "class Parcel:\n    def __init__(self):\n        self._bin = {\"stock\": 2}\n\n    @property\n    def bin(self):\n        return self._bin\n\n\nparcel = Parcel()\nparcel.bin[\"stock\"] += 1\nprint(parcel.bin[\"stock\"])\ntry:\n    parcel.bin = {\"stock\": 0}\nexcept AttributeError:\n    print(\"재대입 거부\")"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "property에 직접 대입하면 실행 중 AttributeError가 납니다. 반환된 딕셔너리 내용과 내부 저장 이름 자체를 바꾸는 코드까지 통제하지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: property",
+          "url": "https://docs.python.org/3/library/functions.html#property"
+        },
+        {
+          "title": "Python 공식 가이드: Descriptor HOWTO",
+          "url": "https://docs.python.org/3/howto/descriptor.html#properties"
+        }
+      ]
+    },
+    {
+      "concept": "custom-special-member",
+      "correspondence": "similar",
+      "syntax": "class ShelfTag:\n    def __repr__(self):\n        return text",
+      "example": "class ShelfTag:\n    def __init__(self, label):\n        self.label = label\n\n    def __repr__(self):\n        return \"ShelfTag(\" + repr(self.label) + \")\"\n\n\nprint(repr(ShelfTag(\"저온\")))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "repr은 디버깅에 쓸 문자열을 고르는 별도 동작입니다. str이나 비교를 바꾸려면 각각 __str__이나 __eq__를 정의할 수 있습니다."
+      ],
+      "notes": [
+        "특별 메서드는 객체가 속한 타입에 정의합니다. 인스턴스에 같은 이름을 추가해도 암묵 호출은 일반 속성 조회와 같은 방식으로 대체되지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: object.__repr__",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__repr__"
+        },
+        {
+          "title": "Python 언어 참조: 특별 메서드 조회",
+          "url": "https://docs.python.org/3/reference/datamodel.html#special-method-lookup"
+        },
+        {
+          "title": "Python 1.0.1 원본: 클래스 인스턴스 생성과 연산",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Objects/classobject.c"
+        }
+      ]
+    },
+    {
+      "concept": "custom-arithmetic-operation",
+      "correspondence": "similar",
+      "syntax": "def __add__(self, other): ...\nleft + right",
+      "example": "class Weight:\n    def __init__(self, grams):\n        self.grams = grams\n\n    def plus(self, other):\n        return Weight(self.grams + other.grams)\n\n    def __add__(self, other):\n        return self.plus(other)\n\n\nleft = Weight(250)\nright = Weight(90)\nprint(\"%d %d %d\" % ((left + right).grams, left.plus(right).grams, left.grams))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "기존 +의 우선순위는 고정입니다. 서로 다른 타입을 다룰 때는 지원하지 않는 조합에 NotImplemented를 돌려줘 반대쪽의 __radd__ 등으로 처리할 기회를 줄 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 숫자 타입 흉내 내기",
+          "url": "https://docs.python.org/3/reference/datamodel.html#emulating-numeric-types"
+        },
+        {
+          "title": "Python 1.0.1 원본: 클래스 인스턴스 생성과 연산",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Objects/classobject.c"
+        }
+      ]
     }
   ]
 }

@@ -211,6 +211,15 @@ class SampleTest(CheckFormatTestCase):
                     "chain-optional-steps",
                     "chain-result-steps",
                 },
+                12: {
+                    "construct-object",
+                    "restrict-member-access",
+                    "derive-and-override-behavior",
+                    "declare-abstract-behavior",
+                    "readonly-object-member",
+                    "custom-special-member",
+                    "custom-arithmetic-operation",
+                },
             },
         )
         categories = self.repo.read(CATEGORIES)["categories"]
