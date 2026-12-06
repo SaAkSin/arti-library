@@ -168,6 +168,15 @@ class SampleTest(CheckFormatTestCase):
                     "exhaustive-match",
                     "single-pattern-check",
                 },
+                7: {
+                    "iterate-numeric-range",
+                    "iterate-collection",
+                    "iterate-index-and-value",
+                    "repeat-while-condition",
+                    "skip-or-stop-loop",
+                    "exit-nested-loop",
+                    "define-iterator-protocol",
+                },
                 10: {
                     "anonymous-function",
                     "capture-by-value",

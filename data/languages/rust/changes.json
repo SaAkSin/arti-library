@@ -216,7 +216,7 @@
       "name": "2021판에서 배열 into_iter 메서드 호출이 값을 소비",
       "version": "1.56",
       "kind": "changed",
-      "concept": null,
+      "concept": "iterate-collection",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -7076,7 +7076,7 @@
       "name": "Option과 Result를 for로 순회하면 기본 경고",
       "version": "1.66",
       "kind": "changed",
-      "concept": null,
+      "concept": "iterate-collection",
       "verification": {
         "status": "verified",
         "verified_with": [

@@ -3726,6 +3726,95 @@
         "result": "pass",
         "stdout": "undefined undefined N3"
       }
+    },
+    {
+      "id": "iterate-numeric-range-example",
+      "file": "iterate-numeric-range-example.ts",
+      "targets": [
+        "cells/iterate-numeric-range"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "끝 제외\n2\n3\n4\n끝 포함\n2\n3\n4\n5"
+      }
+    },
+    {
+      "id": "iterate-collection-example",
+      "file": "iterate-collection-example.ts",
+      "targets": [
+        "cells/iterate-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "봉투\n끈"
+      }
+    },
+    {
+      "id": "iterate-collection-non-iterable-object",
+      "file": "iterate-collection-non-iterable-object.ts",
+      "targets": [
+        "cells/iterate-collection"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must have a .*Symbol\\.iterator.*method"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "iterate-index-and-value-example",
+      "file": "iterate-index-and-value-example.ts",
+      "targets": [
+        "cells/iterate-index-and-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0:봉투\n1:끈"
+      }
+    },
+    {
+      "id": "repeat-while-condition-example",
+      "file": "repeat-while-condition-example.ts",
+      "targets": [
+        "cells/repeat-while-condition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3\n1\n남은 수량: 0"
+      }
+    },
+    {
+      "id": "skip-or-stop-loop-example",
+      "file": "skip-or-stop-loop-example.ts",
+      "targets": [
+        "cells/skip-or-stop-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1\n3\n반복 끝"
+      }
+    },
+    {
+      "id": "exit-nested-loop-example",
+      "file": "exit-nested-loop-example.ts",
+      "targets": [
+        "cells/exit-nested-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1:1\n1:2\n반복 다음"
+      }
+    },
+    {
+      "id": "define-iterator-protocol-example",
+      "file": "define-iterator-protocol-example.ts",
+      "targets": [
+        "cells/define-iterator-protocol"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2\n3\n4\n종료"
+      }
     }
   ]
 }
