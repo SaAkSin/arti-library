@@ -628,8 +628,8 @@
           "url": "https://www.php.net/manual/en/language.variables.basics.php"
         },
         {
-          "title": "PHP 3.0 소스 보관본: language-parser.y",
-          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+          "title": "PHP 3 공식 문서 보관본",
+          "url": "https://www.php.net/manual/php3.php"
         }
       ]
     },
@@ -676,8 +676,8 @@
           "url": "https://www.php.net/manual/en/language.operators.assignment.php"
         },
         {
-          "title": "PHP 3.0 소스 보관본: language-parser.y",
-          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+          "title": "PHP 3 공식 문서 보관본",
+          "url": "https://www.php.net/manual/php3.php"
         }
       ]
     },
