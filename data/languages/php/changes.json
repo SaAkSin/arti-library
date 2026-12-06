@@ -946,7 +946,7 @@
       "name": "트레이트 메서드를 가져오면서 final 적용",
       "version": "8.3",
       "kind": "added",
-      "concept": null,
+      "concept": "mix-implementation-into-types",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2146,7 +2146,7 @@
       "name": "부모 상속을 처리하기 전에 트레이트의 멤버를 결합",
       "version": "8.5",
       "kind": "changed",
-      "concept": null,
+      "concept": "mix-implementation-into-types",
       "verification": {
         "status": "verified",
         "verified_with": [

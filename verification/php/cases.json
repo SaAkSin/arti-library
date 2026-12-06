@@ -3469,6 +3469,94 @@
         "result": "pass",
         "stdout": "340:250:연산자 거부"
       }
+    },
+    {
+      "id": "declare-nominal-conformance-example",
+      "file": "declare-nominal-conformance-example.php",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 영수증:계약 충족"
+      }
+    },
+    {
+      "id": "declare-nominal-conformance-missing-interface-member",
+      "file": "declare-nominal-conformance-missing-interface-member.php",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must therefore be declared abstract or implement"
+      }
+    },
+    {
+      "id": "match-structural-contract-example",
+      "file": "match-structural-contract-example.php",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구;문자열 필요;멤버 없음;"
+      }
+    },
+    {
+      "id": "provide-default-contract-behavior-example",
+      "file": "provide-default-contract-behavior-example.php",
+      "targets": [
+        "cells/provide-default-contract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수령: 창구:비대면: 보관함"
+      }
+    },
+    {
+      "id": "mix-implementation-into-types-example",
+      "file": "mix-implementation-into-types-example.php",
+      "targets": [
+        "cells/mix-implementation-into-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "보관 [D4]:보관 [L7]"
+      }
+    },
+    {
+      "id": "mix-implementation-into-types-ambiguous-trait-method",
+      "file": "mix-implementation-into-types-ambiguous-trait-method.php",
+      "targets": [
+        "cells/mix-implementation-into-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "collision|collides"
+      }
+    },
+    {
+      "id": "consume-by-contract-example",
+      "file": "consume-by-contract-example.php",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구][보관함]"
+      }
+    },
+    {
+      "id": "consume-by-contract-lookalike-argument",
+      "file": "consume-by-contract-lookalike-argument.php",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type ReceiptLabel"
+      }
     }
   ]
 }

@@ -211,6 +211,13 @@ class SampleTest(CheckFormatTestCase):
                     "chain-optional-steps",
                     "chain-result-steps",
                 },
+                13: {
+                    "declare-nominal-conformance",
+                    "match-structural-contract",
+                    "provide-default-contract-behavior",
+                    "mix-implementation-into-types",
+                    "consume-by-contract",
+                },
                 12: {
                     "construct-object",
                     "restrict-member-access",

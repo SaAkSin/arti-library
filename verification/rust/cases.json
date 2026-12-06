@@ -5791,6 +5791,108 @@
         "result": "pass",
         "stdout": "340 340"
       }
+    },
+    {
+      "id": "declare-nominal-conformance-example",
+      "file": "declare_nominal_conformance_example.rs",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 영수증"
+      }
+    },
+    {
+      "id": "declare-nominal-conformance-missing-trait-member",
+      "file": "declare_nominal_conformance_missing_trait_member.rs",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0046"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "match-structural-contract-example",
+      "file": "match_structural_contract_example.rs",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구]"
+      }
+    },
+    {
+      "id": "match-structural-contract-same-method-without-impl",
+      "file": "match_structural_contract_same_method_without_impl.rs",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0277"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "provide-default-contract-behavior-example",
+      "file": "provide_default_contract_behavior_example.rs",
+      "targets": [
+        "cells/provide-default-contract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수령: 창구 비대면: 보관함"
+      }
+    },
+    {
+      "id": "mix-implementation-into-types-example",
+      "file": "mix_implementation_into_types_example.rs",
+      "targets": [
+        "cells/mix-implementation-into-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "보관 [D4] 보관 [L7]"
+      }
+    },
+    {
+      "id": "consume-by-contract-example",
+      "file": "consume_by_contract_example.rs",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구][보관함]"
+      }
+    },
+    {
+      "id": "consume-by-contract-upcast-to-parent-contract",
+      "file": "consume_by_contract_upcast_to_parent_contract.rs",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[보관함] 7"
+      },
+      "since": "1.86",
+      "from": "1.85",
+      "before": {
+        "result": "fail",
+        "output": "trait upcasting coercion is experimental"
+      }
     }
   ]
 }

@@ -17305,7 +17305,7 @@
       "name": "하위 트레이트 객체를 상위 트레이트 객체로 변환",
       "version": "1.86",
       "kind": "added",
-      "concept": null,
+      "concept": "consume-by-contract",
       "verification": {
         "status": "verified",
         "verified_with": [

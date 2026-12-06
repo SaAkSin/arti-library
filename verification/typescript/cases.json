@@ -4263,6 +4263,85 @@
         "output": "TS2365"
       },
       "mode": "compile"
+    },
+    {
+      "id": "declare-nominal-conformance-example",
+      "file": "declare-nominal-conformance-example.ts",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 영수증"
+      }
+    },
+    {
+      "id": "declare-nominal-conformance-missing-interface-member",
+      "file": "declare-nominal-conformance-missing-interface-member.ts",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2420"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "match-structural-contract-example",
+      "file": "match-structural-contract-example.ts",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구]"
+      }
+    },
+    {
+      "id": "match-structural-contract-wrong-return-type",
+      "file": "match-structural-contract-wrong-return-type.ts",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "provide-default-contract-behavior-example",
+      "file": "provide-default-contract-behavior-example.ts",
+      "targets": [
+        "cells/provide-default-contract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수령: 창구 비대면: 보관함"
+      }
+    },
+    {
+      "id": "mix-implementation-into-types-example",
+      "file": "mix-implementation-into-types-example.ts",
+      "targets": [
+        "cells/mix-implementation-into-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "보관 [D4] 보관 [L7]"
+      }
+    },
+    {
+      "id": "consume-by-contract-example",
+      "file": "consume-by-contract-example.ts",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구][보관함]"
+      }
     }
   ]
 }

@@ -3006,6 +3006,258 @@
           "url": "https://github.com/python/cpython/blob/v1.0.1/Objects/classobject.c"
         }
       ]
+    },
+    {
+      "concept": "declare-nominal-conformance",
+      "correspondence": "none",
+      "alternative": {
+        "description": "ABC를 상속한다고 선언하고, abstractmethod로 지정된 계약 메서드를 채웁니다.",
+        "example": "from abc import ABC, abstractmethod\n\n\nclass ReceiptSource(ABC):\n    @abstractmethod\n    def receipt(self) -> str:\n        raise NotImplementedError\n\n\nclass CounterSource(ReceiptSource):\n    def receipt(self) -> str:\n        return \"창구 영수증\"\n\n\nclass AnotherSource:\n    def receipt(self) -> str:\n        return \"다른 영수증\"\n\n\ncounter = CounterSource()\nprint(counter.receipt(), isinstance(counter, ReceiptSource))\nprint(isinstance(AnotherSource(), ReceiptSource))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "예제의 ABC는 명시적 하위 타입과 같은 메서드만 가진 일반 클래스를 구분합니다. ABC의 register와 __subclasshook__을 사용하면 별도 참여 규칙도 정의할 수 있습니다."
+      ],
+      "notes": [
+        "추상 메서드 구현을 빠뜨리면 인스턴스를 만들 때 오류가 납니다. 메서드 인자와 반환 타입은 그때 검사하지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: abc.ABC와 ABCMeta",
+          "url": "https://docs.python.org/3/library/abc.html"
+        }
+      ]
+    },
+    {
+      "concept": "match-structural-contract",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Python 3.8부터 typing.Protocol에 필요한 멤버와 타입을 선언하고 정적 검사기로 구조적 호환성을 확인합니다.",
+        "example": "from typing import Protocol, runtime_checkable\n\n\n@runtime_checkable\nclass ReceiptLabel(Protocol):\n    def label(self) -> str:\n        ...\n\n\nclass CounterTag:\n    def label(self) -> str:\n        return \"창구\"\n\n\nclass NumericTag:\n    def label(self) -> int:\n        return 42\n\n\ndef display_tag(tag: ReceiptLabel) -> str:\n    return \"[\" + tag.label() + \"]\"\n\n\nprint(display_tag(CounterTag()))\nprint(isinstance(CounterTag(), ReceiptLabel))\nprint(isinstance(NumericTag(), ReceiptLabel))\nprint(isinstance(object(), ReceiptLabel))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "정적 검사기는 같은 이름의 멤버라도 타입이 맞아야 받아들입니다. @runtime_checkable의 isinstance는 멤버 존재만 확인하므로 예제의 숫자 반환 메서드도 통과합니다."
+      ],
+      "notes": [
+        "예제의 출력은 Python 실행 검증으로 확인하며, 잘못된 반환 타입과 누락 멤버를 진단하는 정적 검사는 별도로 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: typing.Protocol",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+        },
+        {
+          "title": "PEP 544: 프로토콜의 구조적 서브타이핑",
+          "url": "https://peps.python.org/pep-0544/"
+        },
+        {
+          "title": "Python 문서: runtime_checkable",
+          "url": "https://docs.python.org/3/library/typing.html#typing.runtime_checkable"
+        }
+      ]
+    },
+    {
+      "concept": "provide-default-contract-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Protocol 클래스를 명시적으로 상속하는 명세에서 기본 메서드의 본문을 공유합니다. 각 하위 클래스는 기본값을 쓰거나 재정의합니다.",
+        "example": "from typing import Protocol\n\n\nclass ReceiptLabel(Protocol):\n    def location(self) -> str:\n        ...\n\n    def label(self) -> str:\n        return \"수령: \" + self.location()\n\n\nclass DeskLabel(ReceiptLabel):\n    def location(self) -> str:\n        return \"창구\"\n\n\nclass LockerLabel(ReceiptLabel):\n    def location(self) -> str:\n        return \"보관함\"\n\n    def label(self) -> str:\n        return \"비대면: \" + self.location()\n\n\nprint(DeskLabel().label(), LockerLabel().label())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "모양으로만 맞춘 타입에는 Protocol의 본문이 자동으로 전달되지 않습니다. 같은 계약을 구조로 만족하려면 그 타입도 필요한 동작을 자체적으로 갖춰야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: typing.Protocol",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+        },
+        {
+          "title": "PEP 544: 프로토콜의 구조적 서브타이핑",
+          "url": "https://peps.python.org/pep-0544/"
+        }
+      ]
+    },
+    {
+      "concept": "mix-implementation-into-types",
+      "correspondence": "similar",
+      "syntax": "class TaggedDesk(Tagged, Desk): ...",
+      "example": "class Tagged:\n    def tag(self):\n        return \"[\" + self.code() + \"]\"\n\n    def file_label(self):\n        return \"보관 \" + self.tag()\n\n\nclass Desk:\n    def code(self):\n        return \"D4\"\n\n\nclass Locker:\n    def code(self):\n        return \"L7\"\n\n\nclass TaggedDesk(Tagged, Desk):\n    pass\n\n\nclass TaggedLocker(Tagged, Locker):\n    pass\n\n\nprint(TaggedDesk().file_label() + \" \" + TaggedLocker().file_label())",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "믹스인은 역할을 좁게 잡은 일반 클래스 관례입니다. 메서드 이름이 겹치면 메서드 탐색 순서에 따라 구현을 고르므로 기반 클래스 순서와 상속 관계가 결과에 영향을 줍니다."
+      ],
+      "notes": [
+        "예제의 믹스인은 code()를 제공할 클래스를 필요로 합니다. 이 요구 사항을 별도 정적 타입 규약으로 작성할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 자습서: 다중 상속",
+          "url": "https://docs.python.org/3/tutorial/classes.html#multiple-inheritance"
+        },
+        {
+          "title": "Python 1.0.1 원본: 다중 상속이 포함된 클래스 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "consume-by-contract",
+      "correspondence": "none",
+      "alternative": {
+        "description": "함수 인자에 Protocol 타입을 적고, 본문은 그 약속의 label()만 이용합니다.",
+        "example": "from typing import Protocol\n\n\nclass ReceiptLabel(Protocol):\n    def label(self) -> str:\n        ...\n\n\nclass DeskLabel:\n    def label(self) -> str:\n        return \"창구\"\n\n\nclass LockerLabel:\n    def label(self) -> str:\n        return \"보관함\"\n\n\ndef display_tag(tag: ReceiptLabel) -> str:\n    return \"[\" + tag.label() + \"]\"\n\n\nprint(display_tag(DeskLabel()) + display_tag(LockerLabel()))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "정적 검사기는 넘긴 값의 멤버 타입을 확인합니다. Python 실행은 타입 힌트를 강제하지 않으며, 실제 메서드 호출이 맞지 않으면 호출 중 예외가 날 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: typing.Protocol",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+        },
+        {
+          "title": "PEP 544: 프로토콜의 구조적 서브타이핑",
+          "url": "https://peps.python.org/pep-0544/"
+        }
+      ]
     }
   ]
 }

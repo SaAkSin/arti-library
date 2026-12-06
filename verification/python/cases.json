@@ -2731,6 +2731,72 @@
         "result": "pass",
         "stdout": "340 340 250"
       }
+    },
+    {
+      "id": "declare-nominal-conformance-example",
+      "file": "declare_nominal_conformance_example.py",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 영수증 True\nFalse"
+      }
+    },
+    {
+      "id": "declare-nominal-conformance-missing-abc-member",
+      "file": "declare_nominal_conformance_missing_abc_member.py",
+      "targets": [
+        "cells/declare-nominal-conformance"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError:.*abstract (class|method)"
+      }
+    },
+    {
+      "id": "match-structural-contract-example",
+      "file": "match_structural_contract_example.py",
+      "targets": [
+        "cells/match-structural-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구]\nTrue\nTrue\nFalse"
+      }
+    },
+    {
+      "id": "provide-default-contract-behavior-example",
+      "file": "provide_default_contract_behavior_example.py",
+      "targets": [
+        "cells/provide-default-contract-behavior"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수령: 창구 비대면: 보관함"
+      }
+    },
+    {
+      "id": "mix-implementation-into-types-example",
+      "file": "mix_implementation_into_types_example.py",
+      "targets": [
+        "cells/mix-implementation-into-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "보관 [D4] 보관 [L7]"
+      }
+    },
+    {
+      "id": "consume-by-contract-example",
+      "file": "consume_by_contract_example.py",
+      "targets": [
+        "cells/consume-by-contract"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[창구][보관함]"
+      }
     }
   ]
 }
