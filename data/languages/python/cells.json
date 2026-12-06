@@ -1615,6 +1615,361 @@
           "url": "https://peps.python.org/pep-3114/"
         }
       ]
+    },
+    {
+      "concept": "define-named-function",
+      "correspondence": "same",
+      "syntax": "def 이름(매개변수):\n    return 결과",
+      "example": "def labels_for(boxes):\n    return boxes * 2\n\n\nprint(\"%d %d\" % (labels_for(3), labels_for(5)))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "def가 실행되면 함수 이름이 생깁니다. return으로 값을 돌려주면 호출식에서 그 값을 받습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼: 함수 정의",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "default-argument",
+      "correspondence": "similar",
+      "syntax": "def 이름(매개변수=기본_식): ...",
+      "example": "def add_mark(marks=[]):\n    if marks is None:\n        return \"없음\"\n    marks.append(\"표시\")\n    return len(marks)\n\n\nprint(\"%d %d %s %d %d\" % (add_mark(), add_mark(), add_mark(None), add_mark([]), add_mark()))",
+      "introduced": "1.1",
+      "previous": {
+        "description": "기본 인자 문법 없이 두 가지 호출 방법을 함수로 나누고, 인자가 없는 쪽에서 기본값을 넘깁니다."
+      },
+      "differences": [
+        "기본식은 함수 정의가 실행될 때 한 번 평가합니다. 호출에서 인자를 생략할 때마다 같은 기본 리스트를 사용하므로 안에서 수정한 내용이 누적됩니다.",
+        "명시적으로 None이나 새 리스트를 넘기면 기본 리스트를 사용하지 않습니다."
+      ],
+      "notes": [
+        "호출마다 새 리스트가 필요하면 호출할 때 리스트를 넘기거나, None을 기본값으로 두고 본문에서 새 리스트를 만듭니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼: 함수 정의의 여러 가지 형태",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        },
+        {
+          "title": "CPython 1.1 문법 원본: 기본 인자",
+          "url": "https://github.com/python/cpython/blob/v1.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "named-argument",
+      "correspondence": "similar",
+      "syntax": "def 함수(*, 이름, 기본_있음=값): ...\n함수(이름=값)",
+      "example": "def shipping_label(*, code, copies=1, mode=\"일반\"):\n    return \"{}:{}:{}\".format(code, copies, mode)\n\n\nprint(shipping_label(mode=\"긴급\", code=\"N3\"))",
+      "introduced": "3.0",
+      "previous": {
+        "description": "Python 1.3부터 함수 호출에 이름을 지정할 수 있습니다. Python 2에서는 단독 *로 키워드 전용 매개변수를 선언할 수 없었습니다."
+      },
+      "differences": [
+        "이름으로 매개변수를 지정하므로 호출에 적는 순서를 바꿀 수 있습니다. 단독 * 뒤에 선언한 매개변수는 이름을 지정해서만 전달합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼: 함수 정의의 여러 가지 형태",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        },
+        {
+          "title": "CPython 1.3 문법 원본: 키워드 인자",
+          "url": "https://github.com/python/cpython/blob/v1.3/Grammar/Grammar"
+        },
+        {
+          "title": "PEP 3102: 키워드 전용 매개변수",
+          "url": "https://peps.python.org/pep-3102/"
+        }
+      ]
+    },
+    {
+      "concept": "variadic-arguments",
+      "correspondence": "same",
+      "syntax": "def 이름(*묶음): ...",
+      "example": "def count_tickets(*groups):\n    total = 0\n    for count in groups:\n        total += count\n    return total\n\n\nprint(\"%d %d %d\" % (count_tickets(), count_tickets(3), count_tickets(3, 5)))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "남은 위치 인자는 튜플로 받습니다. 받은 위치 인자가 없으면 빈 튜플입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼: 함수 정의의 여러 가지 형태",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "unpack-call-arguments",
+      "correspondence": "similar",
+      "syntax": "함수(*첫_묶음, *둘째_묶음)",
+      "example": "def seat_label(row, seat, mode):\n    return \"{}-{}:{}\".format(row, seat, mode)\n\n\nrow = (\"B\",)\nseat_and_mode = (4, \"긴급\")\nprint(seat_label(*row, *seat_and_mode))",
+      "introduced": "3.5",
+      "previous": {
+        "description": "위치 인자 묶음을 하나로 합친 뒤 한 번만 펼칩니다.",
+        "example": "seat_label(*(row + seat_and_mode))"
+      },
+      "differences": [
+        "각 반복 가능한 묶음을 순서대로 펼쳐 위치 인자로 전달합니다. 여러 위치 인자 묶음을 한 호출에서 펼치는 문법은 Python 3.5부터 지원합니다."
+      ],
+      "notes": [
+        "매핑을 **로 펼치면 키가 인자 이름이 됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 튜토리얼: 함수 정의의 여러 가지 형태",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        },
+        {
+          "title": "PEP 448: 인자 펼치기 일반화",
+          "url": "https://peps.python.org/pep-0448/"
+        }
+      ]
+    },
+    {
+      "concept": "argument-value-or-reference",
+      "correspondence": "similar",
+      "syntax": "def 함수(값, 객체): ...\n함수(값, 객체)",
+      "example": "def revise_label(copies, label):\n    copies += 1\n    label[\"code\"] = \"수정\"\n    label = {\"code\": \"지역\"}\n    print(\"%d:%s\" % (copies, label[\"code\"]))\n\n\ncopies = 2\nlabel = {\"code\": \"원본\"}\nrevise_label(copies, label)\nprint(\"%d:%s\" % (copies, label[\"code\"]))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "매개변수 이름은 호출할 때 전달한 객체에 붙습니다. 본문에서 매개변수 이름을 다른 객체에 붙여도 호출자 이름은 바뀌지 않습니다.",
+        "딕셔너리처럼 같은 가변 객체의 내용을 고치면 호출자도 그 변경을 볼 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 프로그래밍 FAQ: 인자 전달",
+          "url": "https://docs.python.org/3/faq/programming.html#how-do-i-write-a-function-with-output-parameters-call-by-reference"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "declare-function-types",
+      "correspondence": "similar",
+      "syntax": "def 이름(매개변수: 타입) -> 반환타입: ...",
+      "example": "def seat_code(number: int) -> str:\n    return \"N{}\".format(number)\n\n\nprint(seat_code(4))",
+      "introduced": "3.0",
+      "previous": {
+        "description": "함수 시그니처에 타입을 표기할 수 없었습니다. 문서 문자열로 인자와 반환값의 타입을 설명합니다."
+      },
+      "differences": [
+        "함수 애너테이션은 타입 검사기가 읽을 수 있습니다. Python 실행기는 애너테이션을 근거로 인자나 반환값의 타입을 자동 검사하지 않습니다."
+      ],
+      "notes": [
+        "표준 타입 힌트 의미는 PEP 484에서 정리됐습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 3107: 함수 애너테이션",
+          "url": "https://peps.python.org/pep-3107/"
+        },
+        {
+          "title": "PEP 484: 타입 힌트",
+          "url": "https://peps.python.org/pep-0484/"
+        }
+      ]
     }
   ]
 }

@@ -1651,6 +1651,386 @@
           "url": "https://www.php.net/manual/en/control-structures.foreach.php"
         }
       ]
+    },
+    {
+      "concept": "define-named-function",
+      "correspondence": "same",
+      "syntax": "function 이름($매개변수) { return 결과; } 이름(인자);",
+      "example": "function labelsFor($boxes)\n{\n    return $boxes * 2;\n}\n\necho labelsFor(3), ' ', labelsFor(5);",
+      "introduced": "3.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "function으로 같은 이름을 다시 호출할 수 있는 동작을 정합니다. return의 값을 호출식에서 받습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 사용자 정의 함수",
+          "url": "https://www.php.net/manual/en/functions.user-defined.php"
+        },
+        {
+          "title": "PHP 3.0 소스 보관본: language-parser.y",
+          "url": "https://museum.php.net/php3/php-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "concept": "default-argument",
+      "correspondence": "similar",
+      "syntax": "function 이름(?타입 $매개변수 = new 타입()) { ... }",
+      "example": "function addMark(?stdClass $batch = new stdClass())\n{\n    if ($batch === null) {\n        return '없음';\n    }\n    $batch->marks = ($batch->marks ?? 0) + 1;\n    return $batch->marks;\n}\n\necho addMark(), ' ', addMark(), ' ', addMark(null);",
+      "introduced": "8.1",
+      "previous": {
+        "description": "기본값을 null로 두고 본문에서 객체를 만듭니다. 명시적 null과 생략을 구분해야 하면 호출에서 받은 인자 수를 확인합니다."
+      },
+      "differences": [
+        "기본 인자를 생략한 호출마다 new 식을 평가해 새 객체를 만듭니다. 명시적 null은 기본 객체로 바뀌지 않습니다."
+      ],
+      "notes": [
+        "일반적인 상수 기본값도 지원합니다. 함수 호출처럼 일반 실행 식을 모두 기본값으로 사용할 수 있는 것은 아닙니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.0.30"
+          },
+          {
+            "runtime": "php",
+            "version": "8.1.34"
+          },
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 함수의 매개변수와 인자",
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "title": "PHP RFC: 초기화 식의 new",
+          "url": "https://wiki.php.net/rfc/new_in_initializers"
+        }
+      ]
+    },
+    {
+      "concept": "named-argument",
+      "correspondence": "same",
+      "syntax": "함수(매개변수_이름: 값, 다른_이름: 값);",
+      "example": "function shippingLabel($code, $copies = 1, $mode = '일반')\n{\n    return $code . ':' . $copies . ':' . $mode;\n}\n\necho shippingLabel(mode: '긴급', code: 'N3');",
+      "introduced": "8.0",
+      "previous": {
+        "description": "인자 이름을 쓸 수 없으므로 선언 순서대로 값을 넘기고, 앞에서 건너뛸 인자에는 기본값을 직접 적습니다.",
+        "example": "shippingLabel('N3', 1, '긴급');"
+      },
+      "differences": [],
+      "notes": [
+        "부르는 쪽에서 적은 순서와 무관하게 매개변수 이름으로 찾습니다. 필수가 아닌 매개변수는 생략할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "7.4.33"
+          },
+          {
+            "runtime": "php",
+            "version": "8.0.30"
+          },
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 함수의 매개변수와 인자",
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "title": "PHP RFC: 이름 있는 인자",
+          "url": "https://wiki.php.net/rfc/named_params"
+        }
+      ]
+    },
+    {
+      "concept": "variadic-arguments",
+      "correspondence": "same",
+      "syntax": "function 이름(...$묶음) { ... }",
+      "example": "function countTickets(...$groups)\n{\n    $total = 0;\n    foreach ($groups as $count) {\n        $total += $count;\n    }\n    return $total;\n}\n\necho countTickets(), ' ', countTickets(3), ' ', countTickets(3, 5);",
+      "introduced": "5.6",
+      "previous": {
+        "description": "함수 본문에서 func_get_args()를 호출해 전달된 인자 목록을 읽습니다."
+      },
+      "differences": [],
+      "notes": [
+        "...로 표시한 마지막 매개변수는 남은 인자를 배열로 받습니다. 전달된 인자가 없으면 빈 배열입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 함수의 매개변수와 인자",
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "title": "PHP 5.6 이전 안내: 가변 인자와 펼치기",
+          "url": "https://www.php.net/manual/en/migration56.new-features.php"
+        }
+      ]
+    },
+    {
+      "concept": "unpack-call-arguments",
+      "correspondence": "similar",
+      "syntax": "함수(...$묶음);",
+      "example": "function seatLabel($row, $seat)\n{\n    return $row . '-' . $seat;\n}\n\n$position = ['B', 4];\necho seatLabel(...$position);",
+      "introduced": "5.6",
+      "previous": {
+        "description": "인자 배열과 호출할 함수 이름을 call_user_func_array()에 넘깁니다.",
+        "example": "call_user_func_array('seatLabel', $position);"
+      },
+      "differences": [
+        "숫자 키의 배열은 순회 순서대로 위치 인자가 됩니다. PHP 8.0부터 문자열 키는 매개변수 이름으로 해석합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "7.4.33"
+          },
+          {
+            "runtime": "php",
+            "version": "8.0.30"
+          },
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 함수의 매개변수와 인자",
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "title": "PHP 5.6 이전 안내: 가변 인자와 펼치기",
+          "url": "https://www.php.net/manual/en/migration56.new-features.php"
+        },
+        {
+          "title": "PHP RFC: 이름 있는 인자",
+          "url": "https://wiki.php.net/rfc/named_params"
+        }
+      ]
+    },
+    {
+      "concept": "argument-value-or-reference",
+      "correspondence": "similar",
+      "syntax": "function 함수($값, $객체) { ... } function 다른_함수(&$값) { ... }",
+      "example": "function reviseLabel($copies, $label)\n{\n    $copies++;\n    $label->code = '수정';\n    $label = (object) array('code' => '지역');\n    echo $copies, ':', $label->code, PHP_EOL;\n}\n\nfunction replaceCount(&$copies)\n{\n    $copies = 9;\n}\n\n$copies = 2;\n$label = (object) array('code' => '원본');\nreviseLabel($copies, $label);\necho $copies, ':', $label->code, PHP_EOL;\nreplaceCount($copies);\necho $copies;",
+      "introduced": "5.0",
+      "previous": {
+        "description": "PHP 4에서는 기본 객체 전달이 객체 복사 방식이었습니다. 호출한 쪽의 변수에 연결하려면 참조 전달을 사용합니다."
+      },
+      "differences": [
+        "일반 인자는 값으로 전달하므로 함수 안의 매개변수 재대입은 호출자 변수에 전달되지 않습니다.",
+        "객체를 넘기면 같은 객체를 가리키는 식별자를 복사합니다. 기존 객체의 프로퍼티 수정은 호출자가 볼 수 있습니다.",
+        "매개변수 앞에 &를 쓰면 호출자 변수와 연결되므로 매개변수에 새 값을 대입하면 호출자도 새 값을 봅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 함수의 매개변수와 인자",
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 객체와 참조",
+          "url": "https://www.php.net/manual/en/language.oop5.references.php"
+        }
+      ]
+    },
+    {
+      "concept": "declare-function-types",
+      "correspondence": "similar",
+      "syntax": "declare(strict_types=1); function 이름(int $값): string { ... }",
+      "example": "declare(strict_types=1);\n\nfunction seatCode(int $number): string\n{\n    return 'N' . $number;\n}\n\necho seatCode(4);",
+      "introduced": "7.0",
+      "previous": {
+        "description": "스칼라 인자와 반환 타입을 선언하는 문법이 없었습니다. 필요한 값의 타입을 검사하는 조건을 본문에 작성합니다."
+      },
+      "differences": [
+        "내장 타입 선언은 런타임에 인자와 반환값을 검사합니다.",
+        "호출 파일에서 strict_types를 사용하면 예제 같은 숫자 문자열을 int 인자로 암묵 변환하지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHP 7.0 이전 안내: 스칼라 인자와 반환 타입",
+          "url": "https://www.php.net/manual/en/migration70.new-features.php"
+        }
+      ]
     }
   ]
 }

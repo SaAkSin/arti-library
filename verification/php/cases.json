@@ -3008,6 +3008,150 @@
         "result": "pass",
         "stdout": "2\n3\n4\n종료"
       }
+    },
+    {
+      "id": "define-named-function-example",
+      "file": "define-named-function-example.php",
+      "targets": [
+        "cells/define-named-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "6 10"
+      }
+    },
+    {
+      "id": "default-argument-example",
+      "file": "default-argument-example.php",
+      "targets": [
+        "cells/default-argument"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1 1 없음"
+      },
+      "since": "8.1",
+      "before": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "named-argument-example",
+      "file": "named-argument-example.php",
+      "targets": [
+        "cells/named-argument"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "N3:1:긴급"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error: syntax error"
+      }
+    },
+    {
+      "id": "named-argument-unknown-name",
+      "file": "named-argument-unknown-name.php",
+      "targets": [
+        "cells/named-argument"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Unknown named parameter \\$extra"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "Parse error: syntax error"
+      }
+    },
+    {
+      "id": "variadic-arguments-example",
+      "file": "variadic-arguments-example.php",
+      "targets": [
+        "cells/variadic-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0 3 8"
+      }
+    },
+    {
+      "id": "unpack-call-arguments-example",
+      "file": "unpack-call-arguments-example.php",
+      "targets": [
+        "cells/unpack-call-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "B-4"
+      }
+    },
+    {
+      "id": "unpack-call-arguments-string-keys",
+      "file": "unpack-call-arguments-string-keys.php",
+      "targets": [
+        "cells/unpack-call-arguments"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "B-4"
+      },
+      "since": "8.0",
+      "previous": "7.4",
+      "before": {
+        "result": "fail",
+        "output": "Cannot unpack array with string keys"
+      }
+    },
+    {
+      "id": "argument-value-or-reference-example",
+      "file": "argument-value-or-reference-example.php",
+      "targets": [
+        "cells/argument-value-or-reference"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3:지역\n2:수정\n9"
+      }
+    },
+    {
+      "id": "declare-function-types-example",
+      "file": "declare-function-types-example.php",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "N4"
+      }
+    },
+    {
+      "id": "declare-function-types-strict-argument-type",
+      "file": "declare-function-types-strict-argument-type.php",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type int, string given"
+      }
+    },
+    {
+      "id": "declare-function-types-strict-return-type",
+      "file": "declare-function-types-strict-return-type.php",
+      "targets": [
+        "cells/declare-function-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Return value must be of type string, int returned"
+      }
     }
   ]
 }

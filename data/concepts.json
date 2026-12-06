@@ -197,6 +197,48 @@
       "name": "직접 만든 값을 반복 가능하게 하기",
       "area": 7,
       "intent": "직접 만든 타입이 다음 값과 끝났음을 반복문에 알려 주게 한다"
+    },
+    {
+      "id": "define-named-function",
+      "name": "이름 있는 함수 정의하고 호출하기",
+      "area": 9,
+      "intent": "반복해서 쓸 동작에 이름을 붙이고 인자를 받아 결과를 반환한다"
+    },
+    {
+      "id": "default-argument",
+      "name": "인자를 빼면 기본값 쓰기",
+      "area": 9,
+      "intent": "생략한 인자에 기본값을 적용하고 기본값을 언제 만드는지 확인한다"
+    },
+    {
+      "id": "named-argument",
+      "name": "이름을 지정하여 인자 넘기기",
+      "area": 9,
+      "intent": "인자의 위치 대신 어떤 매개변수에 값을 줄지 이름으로 지정한다"
+    },
+    {
+      "id": "variadic-arguments",
+      "name": "가변 개수의 인자 받기",
+      "area": 9,
+      "intent": "호출마다 다른 수의 인자를 모아 함수 본문에서 처리한다"
+    },
+    {
+      "id": "unpack-call-arguments",
+      "name": "묶음을 호출 인자로 펼치기",
+      "area": 9,
+      "intent": "모아 둔 값들을 함수 호출의 서로 다른 인자로 전달한다"
+    },
+    {
+      "id": "argument-value-or-reference",
+      "name": "인자 전달 뒤 바깥 값의 변화 보기",
+      "area": 9,
+      "intent": "함수 안에서 인자를 다시 지정하거나 내용을 바꿨을 때 호출한 쪽이 관찰하는 결과를 확인한다"
+    },
+    {
+      "id": "declare-function-types",
+      "name": "인자와 반환 타입 적기",
+      "area": 9,
+      "intent": "함수가 받는 값과 돌려주는 값의 타입을 적고 어느 단계에서 검사하는지 확인한다"
     }
   ]
 }

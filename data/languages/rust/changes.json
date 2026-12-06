@@ -13037,7 +13037,7 @@
       "name": "함수 타입의 반환 타입이 유효한지 검사",
       "version": "1.79",
       "kind": "changed",
-      "concept": null,
+      "concept": "declare-function-types",
       "verification": {
         "status": "unverified"
       },
