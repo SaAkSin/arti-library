@@ -5096,8 +5096,8 @@
     },
     "python": {
       "summary": {
-        "verified": 18,
-        "unverified": 0,
+        "verified": 101,
+        "unverified": 7,
         "failed": 0
       },
       "items": [
@@ -5764,6 +5764,2865 @@
           ]
         },
         {
+          "target": "changes/python-3-11-exception-groups",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-exception-groups",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-11-exception-groups-2",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-exception-notes",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-exception-notes",
+              "matched": [
+                "3.10:fail",
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-expression-traceback-positions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-expression-traceback-positions",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-starred-type-subscript",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-starred-type-subscript",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-nested-async-comprehensions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-nested-async-comprehensions",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-missing-context-protocol-typeerror",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-missing-context-protocol-typeerror",
+              "matched": [
+                "3.10:pass",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-11-missing-context-protocol-typeerror-2",
+              "matched": [
+                "3.10:pass",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-object-default-state",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-object-default-state",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-format-negative-zero",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-format-negative-zero",
+              "matched": [
+                "3.10:fail",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-reraise-updated-traceback",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-reraise-updated-traceback",
+              "matched": [
+                "3.10:pass",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-chained-classmethod",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-3-11-chained-classmethod: 3.11 문서에서 폐기 예고를 확인했습니다. 이 폐기 자체의 런타임 경고는 없고 3.13의 제거는 별도 사례로 실행합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-chained-classmethod",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-out-of-range-octal-escape",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-out-of-range-octal-escape",
+              "matched": [
+                "3.10:pass",
+                "3.11:warn",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-numeric-byte-protocol-methods",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-numeric-byte-protocol-methods",
+              "matched": [
+                "3.10:pass",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-11-null-source-syntax-error",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.10.20"
+            },
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-11-null-source-syntax-error",
+              "matched": [
+                "3.10:pass",
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-type-parameter-list",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-type-parameter-list",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-type-statement",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-type-statement",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-formal-f-string-grammar",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-formal-f-string-grammar",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-12-formal-f-string-grammar-2",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-12-formal-f-string-grammar-3",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-python-buffer-protocol",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-python-buffer-protocol",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-comprehension-scope-reflection",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-comprehension-scope-reflection",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-12-comprehension-scope-reflection-2",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-comprehension-walrus-attribute-target",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-comprehension-walrus-attribute-target",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-descriptor-set-name-exception",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-descriptor-set-name-exception",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-invalid-escape-syntax-warning",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-invalid-escape-syntax-warning",
+              "matched": [
+                "3.11:warn",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-octal-escape-syntax-warning",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-octal-escape-syntax-warning",
+              "matched": [
+                "3.11:warn",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-hashable-slices",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-hashable-slices",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-bool-bitwise-invert",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-bool-bitwise-invert",
+              "matched": [
+                "3.11:pass",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-generator-throw-three-arguments",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-generator-throw-three-arguments",
+              "matched": [
+                "3.11:pass",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-legacy-import-finder",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-legacy-import-finder",
+              "matched": [
+                "3.11:warn",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-import-package-metadata",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-import-package-metadata",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-line-table-warning",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-line-table-warning",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-12-module-loader-metadata-deprecation",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-3-12-module-loader-metadata-deprecation: 3.12 데이터 모델에서 폐기 예고를 확인했습니다. __loader__ 대입은 직전과 도입 버전에서 같은 결과를 내며 대입 자체에 경고가 없습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-12-module-loader-metadata-deprecation",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-type-parameter-defaults",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-type-parameter-defaults",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-optimized-locals-snapshots",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-optimized-locals-snapshots",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-13-optimized-locals-snapshots-2",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-frame-locals-write-through",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-frame-locals-write-through",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-comprehension-class-module-locals",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-comprehension-class-module-locals",
+              "matched": [
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-dedented-docstrings",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-dedented-docstrings",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-class-annotation-scope-expressions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-class-annotation-scope-expressions",
+              "matched": [
+                "3.12:fail",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-relative-future-import",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-relative-future-import",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-global-in-except-used-in-else",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-global-in-except-used-in-else",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-class-field-metadata",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-class-field-metadata",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-suspended-frame-clear",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-suspended-frame-clear",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-chained-classmethod-removal",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-chained-classmethod-removal",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-function-code-kind-deprecation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-function-code-kind-deprecation",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-property-name-metadata",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-property-name-metadata",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-module-cache-metadata-deprecation",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-3-13-module-cache-metadata-deprecation: 3.12 변경 문서가 예고했고 3.13 데이터 모델에 폐기 버전이 명시되었습니다. 대입 자체의 경고가 없고 3.15의 import 동작 변경은 별도로 실행합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-module-cache-metadata-deprecation",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-13-generator-close-result",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-13-generator-close-result",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-deferred-annotations",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-deferred-annotations",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-instance-class-annotations",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-instance-class-annotations",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-future-annotations-deprecated",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-3-14-future-annotations-deprecated: 공식 문서는 지시어의 폐기를 예고하지만 3.14와 현재 3.15는 이 구문의 동작과 런타임 진단을 유지합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-future-annotations-deprecated",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-template-string-literals",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-template-string-literals",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-unparenthesized-except-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-unparenthesized-except-types",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-14-unparenthesized-except-types-2",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-finally-control-flow-warning",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-finally-control-flow-warning",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:warn",
+                "3.15:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-real-complex-mixed-arithmetic",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-real-complex-mixed-arithmetic",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-optimized-syntax-validation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-optimized-syntax-validation",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-fractional-format-grouping",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-fractional-format-grouping",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-notimplemented-truth-error",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-notimplemented-truth-error",
+              "matched": [
+                "3.11:warn",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:fail",
+                "3.15:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-unified-union-runtime-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-unified-union-runtime-type",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-super-object-state-protocol",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-super-object-state-protocol",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-14-generic-memoryview",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-14-generic-memoryview",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-explicit-lazy-import",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-explicit-lazy-import",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-15-explicit-lazy-import-2",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-lazy-import-module-declarations",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-lazy-import-module-declarations",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-frozendict-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-frozendict-type",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-sentinel-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-sentinel-type",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-unpacking-comprehensions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-unpacking-comprehensions",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "new-change-3-15-unpacking-comprehensions-2",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-default-utf8-mode",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-default-utf8-mode",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-module-import-error-repr",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-module-import-error-repr",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-shared-layout-descriptors",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-shared-layout-descriptors",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-slots-dict-and-weakref",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-slots-dict-and-weakref",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-tuple-subclass-slots",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-tuple-subclass-slots",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-generic-slice",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-generic-slice",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-unary-plus-literal-pattern",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-unary-plus-literal-pattern",
+              "matched": [
+                "3.11:fail",
+                "3.12:fail",
+                "3.13:fail",
+                "3.14:fail",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-module-cached-metadata-removed",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-module-cached-metadata-removed",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-legacy-loader-removal",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-legacy-loader-removal",
+              "matched": [
+                "3.11:warn",
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-line-table-removed",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-line-table-removed",
+              "matched": [
+                "3.12:warn",
+                "3.13:warn",
+                "3.14:warn",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/python-3-15-hierarchical-module-import-locks",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-3-15-hierarchical-module-import-locks: 잠금 획득 순서와 패치별 동시 초기화 차이는 공식 원문에 있습니다. 이 간단한 사례로는 직전 버전에서 드문 모듈 초기화 경합을 결정적으로 재현할 수 없습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-3-15-hierarchical-module-import-locks",
+              "matched": []
+            }
+          ]
+        },
+        {
           "target": "styles/python-no-lambda-assignment",
           "status": "verified",
           "outcome": "pass",
@@ -5887,9 +8746,412 @@
               ]
             }
           ]
+        },
+        {
+          "target": "styles/python-maximum-line-length",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-maximum-line-length-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-maximum-line-length-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-continuation-indent",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-continuation-indent-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-continuation-indent-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-final-newline",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-final-newline-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-final-newline-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-separate-imports",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-separate-imports-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-separate-imports-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-imports-before-code",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-imports-before-code-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-imports-before-code-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-bracket-whitespace",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-bracket-whitespace-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-bracket-whitespace-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-spaces-after-commas",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-spaces-after-commas-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-spaces-after-commas-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-comparison-operator-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-comparison-operator-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-comparison-operator-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-unannotated-keyword-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-unannotated-keyword-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-unannotated-keyword-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-annotated-default-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-annotated-default-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-annotated-default-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-inline-comment-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-inline-comment-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-inline-comment-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-simple-boolean-check",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-simple-boolean-check-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-simple-boolean-check-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-specific-except",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-specific-except-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-specific-except-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-separate-control-suite",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-separate-control-suite-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-separate-control-suite-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/python-function-names",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-style-function-names-example: pycodestyle은 함수 이름의 단어 구분이나 대소문자 관례를 판정하지 않습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-style-function-names-example",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "styles/python-class-names",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-style-class-names-example: pycodestyle은 클래스 이름의 CapWords 관례를 판정하지 않습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-style-class-names-example",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "styles/python-type-alias-statement-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "pycodestyle",
+              "version": "2.15.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-type-alias-statement-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "new-style-type-alias-statement-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
         }
       ],
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-06"
     },
     "rust": {
       "summary": {

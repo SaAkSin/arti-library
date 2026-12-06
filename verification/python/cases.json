@@ -415,6 +415,1662 @@
         "result": "fail",
         "output": "E111"
       }
+    },
+    {
+      "id": "new-change-3-11-exception-groups",
+      "file": "new_change_3_11_exception_groups.py",
+      "targets": [
+        "changes/python-3-11-exception-groups"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "범위\n항목"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-11-exception-groups-2",
+      "file": "new_change_3_11_exception_groups_2.py",
+      "targets": [
+        "changes/python-3-11-exception-groups"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대체 예외"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-11-exception-notes",
+      "file": "new_change_3_11_exception_notes.py",
+      "targets": [
+        "changes/python-3-11-exception-notes"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "ValueError: 범위 초과[\\s\\S]*분류표의 허용 범위를 확인합니다"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "has no attribute 'add_note'"
+      }
+    },
+    {
+      "id": "new-change-3-11-expression-traceback-positions",
+      "file": "new_change_3_11_expression_traceback_positions.py",
+      "targets": [
+        "changes/python-3-11-expression-traceback-positions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "has no attribute 'co_positions'"
+      }
+    },
+    {
+      "id": "new-change-3-11-starred-type-subscript",
+      "file": "new_change_3_11_starred_type_subscript.py",
+      "targets": [
+        "changes/python-3-11-starred-type-subscript"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "tuple[str, int, bytes]"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-11-nested-async-comprehensions",
+      "file": "new_change_3_11_nested_async_comprehensions.py",
+      "targets": [
+        "changes/python-3-11-nested-async-comprehensions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[[6], [8]]"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-11-missing-context-protocol-typeerror",
+      "file": "new_change_3_11_missing_context_protocol_typeerror.py",
+      "targets": [
+        "changes/python-3-11-missing-context-protocol-typeerror"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "TypeError"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "AttributeError"
+      }
+    },
+    {
+      "id": "new-change-3-11-missing-context-protocol-typeerror-2",
+      "file": "new_change_3_11_missing_context_protocol_typeerror_2.py",
+      "targets": [
+        "changes/python-3-11-missing-context-protocol-typeerror"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "TypeError"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "AttributeError"
+      }
+    },
+    {
+      "id": "new-change-3-11-object-default-state",
+      "file": "new_change_3_11_object_default_state.py",
+      "targets": [
+        "changes/python-3-11-object-default-state"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "(None, {'length': 11})"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "has no attribute '__getstate__'"
+      }
+    },
+    {
+      "id": "new-change-3-11-format-negative-zero",
+      "file": "new_change_3_11_format_negative_zero.py",
+      "targets": [
+        "changes/python-3-11-format-negative-zero"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0.0"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "fail",
+        "output": "ValueError:.*format specifier"
+      }
+    },
+    {
+      "id": "new-change-3-11-reraise-updated-traceback",
+      "file": "new_change_3_11_reraise_updated_traceback.py",
+      "targets": [
+        "changes/python-3-11-reraise-updated-traceback"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "지워짐"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "기존 기록"
+      }
+    },
+    {
+      "id": "new-change-3-11-chained-classmethod",
+      "file": "new_change_3_11_chained_classmethod.py",
+      "targets": [
+        "changes/python-3-11-chained-classmethod"
+      ],
+      "mode": "unverified",
+      "note": "3.11 문서에서 폐기 예고를 확인했습니다. 이 폐기 자체의 런타임 경고는 없고 3.13의 제거는 별도 사례로 실행합니다."
+    },
+    {
+      "id": "new-change-3-11-out-of-range-octal-escape",
+      "file": "new_change_3_11_out_of_range_octal_escape.py",
+      "targets": [
+        "changes/python-3-11-out-of-range-octal-escape"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "(DeprecationWarning|SyntaxWarning):.*invalid octal escape sequence",
+        "stdout": "328"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "328"
+      }
+    },
+    {
+      "id": "new-change-3-11-numeric-byte-protocol-methods",
+      "file": "new_change_3_11_numeric_byte_protocol_methods.py",
+      "targets": [
+        "changes/python-3-11-numeric-byte-protocol-methods"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True True"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "False False"
+      }
+    },
+    {
+      "id": "new-change-3-11-null-source-syntax-error",
+      "file": "new_change_3_11_null_source_syntax_error.py",
+      "targets": [
+        "changes/python-3-11-null-source-syntax-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "SyntaxError"
+      },
+      "since": "3.11",
+      "before": {
+        "result": "pass",
+        "stdout": "ValueError"
+      }
+    },
+    {
+      "id": "new-change-3-12-type-parameter-list",
+      "file": "new_change_3_12_type_parameter_list.py",
+      "targets": [
+        "changes/python-3-12-type-parameter-list"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Entry Value\n첫 항목 False"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-type-statement",
+      "file": "new_change_3_12_type_statement.py",
+      "targets": [
+        "changes/python-3-12-type-statement"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Receipt Ledger Ledger"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-formal-f-string-grammar",
+      "file": "new_change_3_12_formal_f_string_grammar.py",
+      "targets": [
+        "changes/python-3-12-formal-f-string-grammar"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "책장"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-formal-f-string-grammar-2",
+      "file": "new_change_3_12_formal_f_string_grammar_2.py",
+      "targets": [
+        "changes/python-3-12-formal-f-string-grammar"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "알파\n베타"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-formal-f-string-grammar-3",
+      "file": "new_change_3_12_formal_f_string_grammar_3.py",
+      "targets": [
+        "changes/python-3-12-formal-f-string-grammar"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "10"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-python-buffer-protocol",
+      "file": "new_change_3_12_python_buffer_protocol.py",
+      "targets": [
+        "changes/python-3-12-python-buffer-protocol"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "b'catalog'"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "TypeError: memoryview: a bytes-like object is required"
+      }
+    },
+    {
+      "id": "new-change-3-12-comprehension-scope-reflection",
+      "file": "new_change_3_12_comprehension_scope_reflection.py",
+      "targets": [
+        "changes/python-3-12-comprehension-scope-reflection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "False"
+      }
+    },
+    {
+      "id": "new-change-3-12-comprehension-scope-reflection-2",
+      "file": "new_change_3_12_comprehension_scope_reflection_2.py",
+      "targets": [
+        "changes/python-3-12-comprehension-scope-reflection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "summarize"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "<listcomp>"
+      }
+    },
+    {
+      "id": "new-change-3-12-comprehension-walrus-attribute-target",
+      "file": "new_change_3_12_comprehension_walrus_attribute_target.py",
+      "targets": [
+        "changes/python-3-12-comprehension-walrus-attribute-target"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[0]"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-12-descriptor-set-name-exception",
+      "file": "new_change_3_12_descriptor_set_name_exception.py",
+      "targets": [
+        "changes/python-3-12-descriptor-set-name-exception"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "ValueError True"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "RuntimeError False"
+      }
+    },
+    {
+      "id": "new-change-3-12-invalid-escape-syntax-warning",
+      "file": "new_change_3_12_invalid_escape_syntax_warning.py",
+      "targets": [
+        "changes/python-3-12-invalid-escape-syntax-warning"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "SyntaxWarning:.*invalid escape sequence",
+        "stdout": "'\\\\q'"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "warn",
+        "output": "DeprecationWarning: invalid escape sequence",
+        "stdout": "'\\\\q'"
+      }
+    },
+    {
+      "id": "new-change-3-12-octal-escape-syntax-warning",
+      "file": "new_change_3_12_octal_escape_syntax_warning.py",
+      "targets": [
+        "changes/python-3-12-octal-escape-syntax-warning"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "SyntaxWarning:.*invalid octal escape sequence",
+        "stdout": "343"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "warn",
+        "output": "DeprecationWarning: invalid octal escape sequence",
+        "stdout": "343"
+      }
+    },
+    {
+      "id": "new-change-3-12-hashable-slices",
+      "file": "new_change_3_12_hashable_slices.py",
+      "targets": [
+        "changes/python-3-12-hashable-slices"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "격주"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "unhashable type: 'slice'"
+      }
+    },
+    {
+      "id": "new-change-3-12-bool-bitwise-invert",
+      "file": "new_change_3_12_bool_bitwise_invert.py",
+      "targets": [
+        "changes/python-3-12-bool-bitwise-invert"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "DeprecationWarning:.*bitwise inversion",
+        "stdout": "-2"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "-2"
+      }
+    },
+    {
+      "id": "new-change-3-12-generator-throw-three-arguments",
+      "file": "new_change_3_12_generator_throw_three_arguments.py",
+      "targets": [
+        "changes/python-3-12-generator-throw-three-arguments"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "DeprecationWarning:.*(throw|type, exc, tb)",
+        "stdout": "입력 오류"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "입력 오류"
+      }
+    },
+    {
+      "id": "new-change-3-12-legacy-import-finder",
+      "file": "new_change_3_12_legacy_import_finder.py",
+      "targets": [
+        "changes/python-3-12-legacy-import-finder"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "검색 종료"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "warn",
+        "output": "ImportWarning|DeprecationWarning",
+        "stdout": "옛 탐색기 호출\n검색 종료"
+      }
+    },
+    {
+      "id": "new-change-3-12-import-package-metadata",
+      "file": "new_change_3_12_import_package_metadata.py",
+      "targets": [
+        "changes/python-3-12-import-package-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['DeprecationWarning']"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "['ImportWarning']"
+      }
+    },
+    {
+      "id": "new-change-3-12-line-table-warning",
+      "file": "new_change_3_12_line_table_warning.py",
+      "targets": [
+        "changes/python-3-12-line-table-warning"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대체 필요"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "pass",
+        "stdout": "이전"
+      }
+    },
+    {
+      "id": "new-change-3-12-module-loader-metadata-deprecation",
+      "file": "new_change_3_12_module_loader_metadata_deprecation.py",
+      "targets": [
+        "changes/python-3-12-module-loader-metadata-deprecation"
+      ],
+      "mode": "unverified",
+      "note": "3.12 데이터 모델에서 폐기 예고를 확인했습니다. __loader__ 대입은 직전과 도입 버전에서 같은 결과를 내며 대입 자체에 경고가 없습니다."
+    },
+    {
+      "id": "new-change-3-13-type-parameter-defaults",
+      "file": "new_change_3_13_type_parameter_defaults.py",
+      "targets": [
+        "changes/python-3-13-type-parameter-defaults"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "str"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-13-optimized-locals-snapshots",
+      "file": "new_change_3_13_optimized_locals_snapshots.py",
+      "targets": [
+        "changes/python-3-13-optimized-locals-snapshots"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False 1 4"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "True 4 4"
+      }
+    },
+    {
+      "id": "new-change-3-13-optimized-locals-snapshots-2",
+      "file": "new_change_3_13_optimized_locals_snapshots_2.py",
+      "targets": [
+        "changes/python-3-13-optimized-locals-snapshots"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "None"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "5"
+      }
+    },
+    {
+      "id": "new-change-3-13-frame-locals-write-through",
+      "file": "new_change_3_13_frame_locals_write_through.py",
+      "targets": [
+        "changes/python-3-13-frame-locals-write-through"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "18"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "12"
+      }
+    },
+    {
+      "id": "new-change-3-13-comprehension-class-module-locals",
+      "file": "new_change_3_13_comprehension_class_module_locals.py",
+      "targets": [
+        "changes/python-3-13-comprehension-class-module-locals"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[False] [False]"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "[True] [True]"
+      },
+      "from": "3.12"
+    },
+    {
+      "id": "new-change-3-13-dedented-docstrings",
+      "file": "new_change_3_13_dedented_docstrings.py",
+      "targets": [
+        "changes/python-3-13-dedented-docstrings"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[0, 2]"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "[8, 10]"
+      }
+    },
+    {
+      "id": "new-change-3-13-class-annotation-scope-expressions",
+      "file": "new_change_3_13_class_annotation_scope_expressions.py",
+      "targets": [
+        "changes/python-3-13-class-annotation-scope-expressions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Entry\n['Entry', 'Entry']"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      },
+      "from": "3.12"
+    },
+    {
+      "id": "new-change-3-13-relative-future-import",
+      "file": "new_change_3_13_relative_future_import.py",
+      "targets": [
+        "changes/python-3-13-relative-future-import"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "True"
+      }
+    },
+    {
+      "id": "new-change-3-13-global-in-except-used-in-else",
+      "file": "new_change_3_13_global_in_except_used_in_else.py",
+      "targets": [
+        "changes/python-3-13-global-in-except-used-in-else"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "9"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-13-class-field-metadata",
+      "file": "new_change_3_13_class_field_metadata.py",
+      "targets": [
+        "changes/python-3-13-class-field-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True True"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "fail",
+        "output": "has no attribute '__static_attributes__'"
+      }
+    },
+    {
+      "id": "new-change-3-13-suspended-frame-clear",
+      "file": "new_change_3_13_suspended_frame_clear.py",
+      "targets": [
+        "changes/python-3-13-suspended-frame-clear"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프레임 보호"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "프레임 정리"
+      }
+    },
+    {
+      "id": "new-change-3-13-chained-classmethod-removal",
+      "file": "new_change_3_13_chained_classmethod_removal.py",
+      "targets": [
+        "changes/python-3-13-chained-classmethod-removal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "method"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "int"
+      }
+    },
+    {
+      "id": "new-change-3-13-function-code-kind-deprecation",
+      "file": "new_change_3_13_function_code_kind_deprecation.py",
+      "targets": [
+        "changes/python-3-13-function-code-kind-deprecation"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "DeprecationWarning:.*(__code__|code object)",
+        "stdout": "8"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "8"
+      }
+    },
+    {
+      "id": "new-change-3-13-property-name-metadata",
+      "file": "new_change_3_13_property_name_metadata.py",
+      "targets": [
+        "changes/python-3-13-property-name-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "reading"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "fail",
+        "output": "AttributeError:.*__name__"
+      }
+    },
+    {
+      "id": "new-change-3-13-module-cache-metadata-deprecation",
+      "file": "new_change_3_13_module_cache_metadata_deprecation.py",
+      "targets": [
+        "changes/python-3-13-module-cache-metadata-deprecation"
+      ],
+      "mode": "unverified",
+      "note": "3.12 변경 문서가 예고했고 3.13 데이터 모델에 폐기 버전이 명시되었습니다. 대입 자체의 경고가 없고 3.15의 import 동작 변경은 별도로 실행합니다."
+    },
+    {
+      "id": "new-change-3-13-generator-close-result",
+      "file": "new_change_3_13_generator_close_result.py",
+      "targets": [
+        "changes/python-3-13-generator-close-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기록 종료"
+      },
+      "since": "3.13",
+      "before": {
+        "result": "pass",
+        "stdout": "None"
+      }
+    },
+    {
+      "id": "new-change-3-14-deferred-annotations",
+      "file": "new_change_3_14_deferred_annotations.py",
+      "targets": [
+        "changes/python-3-14-deferred-annotations"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Envelope True"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "NameError: name 'Envelope' is not defined"
+      }
+    },
+    {
+      "id": "new-change-3-14-instance-class-annotations",
+      "file": "new_change_3_14_instance_class_annotations.py",
+      "targets": [
+        "changes/python-3-14-instance-class-annotations"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False True"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "True True"
+      }
+    },
+    {
+      "id": "new-change-3-14-future-annotations-deprecated",
+      "file": "new_change_3_14_future_annotations_deprecated.py",
+      "targets": [
+        "changes/python-3-14-future-annotations-deprecated"
+      ],
+      "mode": "unverified",
+      "note": "공식 문서는 지시어의 폐기를 예고하지만 3.14와 현재 3.15는 이 구문의 동작과 런타임 진단을 유지합니다."
+    },
+    {
+      "id": "new-change-3-14-template-string-literals",
+      "file": "new_change_3_14_template_string_literals.py",
+      "targets": [
+        "changes/python-3-14-template-string-literals"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "('합계 ', '건') 17 04d"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-14-unparenthesized-except-types",
+      "file": "new_change_3_14_unparenthesized_except_types.py",
+      "targets": [
+        "changes/python-3-14-unparenthesized-except-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "예외 처리"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-14-unparenthesized-except-types-2",
+      "file": "new_change_3_14_unparenthesized_except_types_2.py",
+      "targets": [
+        "changes/python-3-14-unparenthesized-except-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 처리"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-14-finally-control-flow-warning",
+      "file": "new_change_3_14_finally_control_flow_warning.py",
+      "targets": [
+        "changes/python-3-14-finally-control-flow-warning"
+      ],
+      "expect": {
+        "result": "warn",
+        "output": "SyntaxWarning:.*return.*finally",
+        "stdout": "정리"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "정리"
+      }
+    },
+    {
+      "id": "new-change-3-14-real-complex-mixed-arithmetic",
+      "file": "new_change_3_14_real_complex_mixed_arithmetic.py",
+      "targets": [
+        "changes/python-3-14-real-complex-mixed-arithmetic"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "8.0"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "nan"
+      }
+    },
+    {
+      "id": "new-change-3-14-optimized-syntax-validation",
+      "file": "new_change_3_14_optimized_syntax_validation.py",
+      "targets": [
+        "changes/python-3-14-optimized-syntax-validation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "구문 오류\n구문 오류"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "검사 생략\n검사 생략"
+      }
+    },
+    {
+      "id": "new-change-3-14-fractional-format-grouping",
+      "file": "new_change_3_14_fractional_format_grouping.py",
+      "targets": [
+        "changes/python-3-14-fractional-format-grouping"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4.123_456"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "ValueError:.*(Format specifier|format specifier|Invalid)"
+      }
+    },
+    {
+      "id": "new-change-3-14-notimplemented-truth-error",
+      "file": "new_change_3_14_notimplemented_truth_error.py",
+      "targets": [
+        "changes/python-3-14-notimplemented-truth-error"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError: NotImplemented should not be used in a boolean context"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "warn",
+        "output": "DeprecationWarning: NotImplemented should not be used in a boolean context",
+        "stdout": "참"
+      }
+    },
+    {
+      "id": "new-change-3-14-unified-union-runtime-type",
+      "file": "new_change_3_14_unified_union_runtime_type.py",
+      "targets": [
+        "changes/python-3-14-unified-union-runtime-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True bytes | int"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "False typing.Union[bytes, int]"
+      }
+    },
+    {
+      "id": "new-change-3-14-super-object-state-protocol",
+      "file": "new_change_3_14_super_object_state_protocol.py",
+      "targets": [
+        "changes/python-3-14-super-object-state-protocol"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기반\n기반"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "pass",
+        "stdout": "super 아님\n지원 안 함"
+      }
+    },
+    {
+      "id": "new-change-3-14-generic-memoryview",
+      "file": "new_change_3_14_generic_memoryview.py",
+      "targets": [
+        "changes/python-3-14-generic-memoryview"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "memoryview int"
+      },
+      "since": "3.14",
+      "before": {
+        "result": "fail",
+        "output": "TypeError:.*memoryview.*not subscriptable"
+      }
+    },
+    {
+      "id": "new-change-3-15-explicit-lazy-import",
+      "file": "new_change_3_15_explicit_lazy_import.py",
+      "targets": [
+        "changes/python-3-15-explicit-lazy-import"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False\n3/7\nTrue"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-15-explicit-lazy-import-2",
+      "file": "new_change_3_15_explicit_lazy_import_2.py",
+      "targets": [
+        "changes/python-3-15-explicit-lazy-import"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "선언 완료\n첫 사용에서 오류"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-15-lazy-import-module-declarations",
+      "file": "new_change_3_15_lazy_import_module_declarations.py",
+      "targets": [
+        "changes/python-3-15-lazy-import-module-declarations"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False\n2/3"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "pass",
+        "stdout": "True\n2/3"
+      }
+    },
+    {
+      "id": "new-change-3-15-frozendict-type",
+      "file": "new_change_3_15_frozendict_type.py",
+      "targets": [
+        "changes/python-3-15-frozendict-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "테마\n수정 금지"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "NameError: name 'frozendict' is not defined"
+      }
+    },
+    {
+      "id": "new-change-3-15-sentinel-type",
+      "file": "new_change_3_15_sentinel_type.py",
+      "targets": [
+        "changes/python-3-15-sentinel-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "NOT_SPECIFIED True\nNOT_SPECIFIED | str"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "NameError: name 'sentinel' is not defined"
+      }
+    },
+    {
+      "id": "new-change-3-15-unpacking-comprehensions",
+      "file": "new_change_3_15_unpacking_comprehensions.py",
+      "targets": [
+        "changes/python-3-15-unpacking-comprehensions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['우편', '택배', '직접']\n['우편', '직접', '택배']\n('우편', '택배', '직접')"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-15-unpacking-comprehensions-2",
+      "file": "new_change_3_15_unpacking_comprehensions_2.py",
+      "targets": [
+        "changes/python-3-15-unpacking-comprehensions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "{'depth': 5, 'label': '완료'}"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-15-default-utf8-mode",
+      "file": "new_change_3_15_default_utf8_mode.py",
+      "targets": [
+        "changes/python-3-15-default-utf8-mode"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "pass",
+        "stdout": "0"
+      }
+    },
+    {
+      "id": "new-change-3-15-module-import-error-repr",
+      "file": "new_change_3_15_module_import_error_repr.py",
+      "targets": [
+        "changes/python-3-15-module-import-error-repr"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True True\nTrue True"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "pass",
+        "stdout": "False False\nFalse False"
+      }
+    },
+    {
+      "id": "new-change-3-15-shared-layout-descriptors",
+      "file": "new_change_3_15_shared_layout_descriptors.py",
+      "targets": [
+        "changes/python-3-15-shared-layout-descriptors"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True\nTrue"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "pass",
+        "stdout": "False\nFalse"
+      }
+    },
+    {
+      "id": "new-change-3-15-slots-dict-and-weakref",
+      "file": "new_change_3_15_slots_dict_and_weakref.py",
+      "targets": [
+        "changes/python-3-15-slots-dict-and-weakref"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "TypeError:.*__slots__"
+      }
+    },
+    {
+      "id": "new-change-3-15-tuple-subclass-slots",
+      "file": "new_change_3_15_tuple_subclass_slots.py",
+      "targets": [
+        "changes/python-3-15-tuple-subclass-slots"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4 색인"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "TypeError:.*__slots__"
+      }
+    },
+    {
+      "id": "new-change-3-15-generic-slice",
+      "file": "new_change_3_15_generic_slice.py",
+      "targets": [
+        "changes/python-3-15-generic-slice"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "slice 3"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "TypeError: type 'slice' is not subscriptable"
+      }
+    },
+    {
+      "id": "new-change-3-15-unary-plus-literal-pattern",
+      "file": "new_change_3_15_unary_plus_literal_pattern.py",
+      "targets": [
+        "changes/python-3-15-unary-plus-literal-pattern"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "일곱"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError:"
+      }
+    },
+    {
+      "id": "new-change-3-15-module-cached-metadata-removed",
+      "file": "new_change_3_15_module_cached_metadata_removed.py",
+      "targets": [
+        "changes/python-3-15-module-cached-metadata-removed"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "False True"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "pass",
+        "stdout": "True True"
+      }
+    },
+    {
+      "id": "new-change-3-15-legacy-loader-removal",
+      "file": "new_change_3_15_legacy_loader_removal.py",
+      "targets": [
+        "changes/python-3-15-legacy-loader-removal"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "AttributeError"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "warn",
+        "output": "ImportWarning:.*(exec_module|load_module)",
+        "stdout": "이전 로더"
+      }
+    },
+    {
+      "id": "new-change-3-15-line-table-removed",
+      "file": "new_change_3_15_line_table_removed.py",
+      "targets": [
+        "changes/python-3-15-line-table-removed"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "제거"
+      },
+      "since": "3.15",
+      "before": {
+        "result": "warn",
+        "output": "DeprecationWarning:.*co_lnotab",
+        "stdout": "있음"
+      },
+      "from": "3.12"
+    },
+    {
+      "id": "new-change-3-15-hierarchical-module-import-locks",
+      "file": "new_change_3_15_hierarchical_module_import_locks.py",
+      "targets": [
+        "changes/python-3-15-hierarchical-module-import-locks"
+      ],
+      "mode": "unverified",
+      "note": "잠금 획득 순서와 패치별 동시 초기화 차이는 공식 원문에 있습니다. 이 간단한 사례로는 직전 버전에서 드문 모듈 초기화 경합을 결정적으로 재현할 수 없습니다."
+    },
+    {
+      "id": "new-style-maximum-line-length-good",
+      "file": "new_style_maximum_line_length_good.py",
+      "targets": [
+        "styles/python-maximum-line-length"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-maximum-line-length-bad",
+      "file": "new_style_maximum_line_length_bad.py",
+      "targets": [
+        "styles/python-maximum-line-length"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE501\\b"
+      }
+    },
+    {
+      "id": "new-style-continuation-indent-good",
+      "file": "new_style_continuation_indent_good.py",
+      "targets": [
+        "styles/python-continuation-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-continuation-indent-bad",
+      "file": "new_style_continuation_indent_bad.py",
+      "targets": [
+        "styles/python-continuation-indent"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE128\\b"
+      }
+    },
+    {
+      "id": "new-style-final-newline-good",
+      "file": "new_style_final_newline_good.py",
+      "targets": [
+        "styles/python-final-newline"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-final-newline-bad",
+      "file": "new_style_final_newline_bad.py",
+      "targets": [
+        "styles/python-final-newline"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bW292\\b"
+      }
+    },
+    {
+      "id": "new-style-separate-imports-good",
+      "file": "new_style_separate_imports_good.py",
+      "targets": [
+        "styles/python-separate-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-separate-imports-bad",
+      "file": "new_style_separate_imports_bad.py",
+      "targets": [
+        "styles/python-separate-imports"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE401\\b"
+      }
+    },
+    {
+      "id": "new-style-imports-before-code-good",
+      "file": "new_style_imports_before_code_good.py",
+      "targets": [
+        "styles/python-imports-before-code"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-imports-before-code-bad",
+      "file": "new_style_imports_before_code_bad.py",
+      "targets": [
+        "styles/python-imports-before-code"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE402\\b"
+      }
+    },
+    {
+      "id": "new-style-bracket-whitespace-good",
+      "file": "new_style_bracket_whitespace_good.py",
+      "targets": [
+        "styles/python-bracket-whitespace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-bracket-whitespace-bad",
+      "file": "new_style_bracket_whitespace_bad.py",
+      "targets": [
+        "styles/python-bracket-whitespace"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE201\\b"
+      }
+    },
+    {
+      "id": "new-style-spaces-after-commas-good",
+      "file": "new_style_spaces_after_commas_good.py",
+      "targets": [
+        "styles/python-spaces-after-commas"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-spaces-after-commas-bad",
+      "file": "new_style_spaces_after_commas_bad.py",
+      "targets": [
+        "styles/python-spaces-after-commas"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE231\\b"
+      }
+    },
+    {
+      "id": "new-style-comparison-operator-spacing-good",
+      "file": "new_style_comparison_operator_spacing_good.py",
+      "targets": [
+        "styles/python-comparison-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-comparison-operator-spacing-bad",
+      "file": "new_style_comparison_operator_spacing_bad.py",
+      "targets": [
+        "styles/python-comparison-operator-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE225\\b"
+      }
+    },
+    {
+      "id": "new-style-unannotated-keyword-spacing-good",
+      "file": "new_style_unannotated_keyword_spacing_good.py",
+      "targets": [
+        "styles/python-unannotated-keyword-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-unannotated-keyword-spacing-bad",
+      "file": "new_style_unannotated_keyword_spacing_bad.py",
+      "targets": [
+        "styles/python-unannotated-keyword-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE251\\b"
+      }
+    },
+    {
+      "id": "new-style-annotated-default-spacing-good",
+      "file": "new_style_annotated_default_spacing_good.py",
+      "targets": [
+        "styles/python-annotated-default-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-annotated-default-spacing-bad",
+      "file": "new_style_annotated_default_spacing_bad.py",
+      "targets": [
+        "styles/python-annotated-default-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE252\\b"
+      }
+    },
+    {
+      "id": "new-style-inline-comment-spacing-good",
+      "file": "new_style_inline_comment_spacing_good.py",
+      "targets": [
+        "styles/python-inline-comment-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-inline-comment-spacing-bad",
+      "file": "new_style_inline_comment_spacing_bad.py",
+      "targets": [
+        "styles/python-inline-comment-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE261\\b"
+      }
+    },
+    {
+      "id": "new-style-simple-boolean-check-good",
+      "file": "new_style_simple_boolean_check_good.py",
+      "targets": [
+        "styles/python-simple-boolean-check"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-simple-boolean-check-bad",
+      "file": "new_style_simple_boolean_check_bad.py",
+      "targets": [
+        "styles/python-simple-boolean-check"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE712\\b"
+      }
+    },
+    {
+      "id": "new-style-specific-except-good",
+      "file": "new_style_specific_except_good.py",
+      "targets": [
+        "styles/python-specific-except"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-specific-except-bad",
+      "file": "new_style_specific_except_bad.py",
+      "targets": [
+        "styles/python-specific-except"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE722\\b"
+      }
+    },
+    {
+      "id": "new-style-separate-control-suite-good",
+      "file": "new_style_separate_control_suite_good.py",
+      "targets": [
+        "styles/python-separate-control-suite"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-separate-control-suite-bad",
+      "file": "new_style_separate_control_suite_bad.py",
+      "targets": [
+        "styles/python-separate-control-suite"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE701\\b"
+      }
+    },
+    {
+      "id": "new-style-function-names-example",
+      "file": "new_style_function_names_example.py",
+      "targets": [
+        "styles/python-function-names"
+      ],
+      "mode": "unverified",
+      "note": "pycodestyle은 함수 이름의 단어 구분이나 대소문자 관례를 판정하지 않습니다."
+    },
+    {
+      "id": "new-style-class-names-example",
+      "file": "new_style_class_names_example.py",
+      "targets": [
+        "styles/python-class-names"
+      ],
+      "mode": "unverified",
+      "note": "pycodestyle은 클래스 이름의 CapWords 관례를 판정하지 않습니다."
+    },
+    {
+      "id": "new-style-type-alias-statement-spacing-good",
+      "file": "new_style_type_alias_statement_spacing_good.py",
+      "targets": [
+        "styles/python-type-alias-statement-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "pass"
+      }
+    },
+    {
+      "id": "new-style-type-alias-statement-spacing-bad",
+      "file": "new_style_type_alias_statement_spacing_bad.py",
+      "targets": [
+        "styles/python-type-alias-statement-spacing"
+      ],
+      "mode": "style",
+      "expect": {
+        "result": "fail",
+        "output": "\\bE225\\b"
+      }
     }
   ]
 }
