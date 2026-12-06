@@ -1,0 +1,2 @@
+#![cfg(any())]
+fn main() {}

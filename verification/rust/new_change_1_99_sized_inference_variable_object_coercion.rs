@@ -1,0 +1,2 @@
+trait Tag {}
+fn main() {}
