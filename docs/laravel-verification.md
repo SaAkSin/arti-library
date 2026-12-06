@@ -1,6 +1,6 @@
 # Laravel 실행 검증
 
-Laravel 자료(버전별 변경, 권장 관례, 필요한 PHP 버전)의 검증 상태는 검증 스크립트의 실행 결과로만 정합니다. 사람이나 에이전트가 손으로 `verified`를 적지 않습니다. 이 문서는 Laravel 검증을 실행하는 방법과 검증 사례를 적는 방법을 설명합니다. 언어 자료의 검증은 [실행 검증](verification.md)에 있습니다.
+Laravel 자료(버전별 변경, 권장 관례, 필요한 PHP 버전)의 검증 상태는 검증 스크립트의 실행 결과로만 정합니다. 사람이나 에이전트가 손으로 `verified`를 적지 않습니다. 이 문서는 Laravel 검증을 실행하는 방법과 검증 사례를 적는 방법을 설명합니다. 언어 자료는 [실행 검증](verification.md), `tsconfig.json`과 보조 입력이 필요한 사례는 [TypeScript 프로젝트 사례](verification.md#typescript-프로젝트-사례)를 따릅니다.
 
 ## 한 번에 실행하기
 

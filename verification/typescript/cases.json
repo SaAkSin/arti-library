@@ -475,6 +475,3031 @@
         "result": "fail",
         "output": "TS7030"
       }
+    },
+    {
+      "id": "new-change-5-0-standard-decorators",
+      "file": "new-change-5-0-standard-decorators.ts",
+      "targets": [
+        "changes/typescript-release-5-0-standard-decorators"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "status:준비"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "fail",
+        "output": "TS2304|TS1219"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-const-type-parameters",
+      "file": "new-change-5-0-const-type-parameters.ts",
+      "targets": [
+        "changes/typescript-release-5-0-const-type-parameters"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "fail",
+        "output": "TS1139"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-computed-enum-members",
+      "file": "new-change-5-0-computed-enum-members.ts",
+      "targets": [
+        "changes/typescript-release-5-0-computed-enum-members"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-computed-enum-members-2",
+      "file": "new-change-5-0-computed-enum-members-2.ts",
+      "targets": [
+        "changes/typescript-release-5-0-computed-enum-members"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-type-only-star-exports",
+      "file": "new-change-5-0-type-only-star-exports/new-change-5-0-type-only-star-exports.ts",
+      "targets": [
+        "changes/typescript-release-5-0-type-only-star-exports"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "fail",
+        "output": "TS1383|TS1005"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "files": [
+          "shelf.ts"
+        ],
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-jsdoc-satisfies",
+      "file": "new-change-5-0-jsdoc-satisfies.js",
+      "targets": [
+        "changes/typescript-release-5-0-jsdoc-satisfies"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322|TS1360"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-jsdoc-overload",
+      "file": "new-change-5-0-jsdoc-overload.js",
+      "targets": [
+        "changes/typescript-release-5-0-jsdoc-overload"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-relational-implicit-coercion",
+      "file": "new-change-5-0-relational-implicit-coercion.ts",
+      "targets": [
+        "changes/typescript-release-5-0-relational-implicit-coercion"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2365"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-legacy-constructor-parameter-decorator",
+      "file": "new-change-5-0-legacy-constructor-parameter-decorator.ts",
+      "targets": [
+        "changes/typescript-release-5-0-legacy-constructor-parameter-decorator"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1239"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--experimentalDecorators",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-0-consistent-file-casing-default",
+      "file": "new-change-5-0-consistent-file-casing-default/new-change-5-0-consistent-file-casing-default.ts",
+      "targets": [
+        "changes/typescript-release-5-0-consistent-file-casing-default"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1149|TS1261"
+      },
+      "since": "5.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "4.9",
+      "previous": "4.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "Shelf.ts",
+          "tsconfig.json"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-1-implicit-undefined-return",
+      "file": "new-change-5-1-implicit-undefined-return.ts",
+      "targets": [
+        "changes/typescript-release-5-1-implicit-undefined-return"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.1",
+      "before": {
+        "result": "fail",
+        "output": "TS2355|TS2345"
+      },
+      "from": "5.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-1-unrelated-accessor-types",
+      "file": "new-change-5-1-unrelated-accessor-types.ts",
+      "targets": [
+        "changes/typescript-release-5-1-unrelated-accessor-types"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.1",
+      "before": {
+        "result": "fail",
+        "output": "TS2380"
+      },
+      "from": "5.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-1-jsx-element-type",
+      "file": "new-change-5-1-jsx-element-type.tsx",
+      "targets": [
+        "changes/typescript-release-5-1-jsx-element-type"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.1",
+      "before": {
+        "result": "fail",
+        "output": "TS2786"
+      },
+      "from": "5.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--jsx",
+          "preserve",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-1-jsx-namespaced-attributes",
+      "file": "new-change-5-1-jsx-namespaced-attributes.tsx",
+      "targets": [
+        "changes/typescript-release-5-1-jsx-namespaced-attributes"
+      ],
+      "mode": "unverified",
+      "note": "5.1 릴리스 노트에 JSX 네임스페이스 표기가 있습니다. 5.0.4와 5.1.6이 모두 올바른 네임스페이스 예제를 받고 잘못된 속성 타입도 같은 TS2322로 진단합니다."
+    },
+    {
+      "id": "new-change-5-1-type-roots-module-fallback",
+      "file": "new-change-5-1-type-roots-module-fallback/new-change-5-1-type-roots-module-fallback.ts",
+      "targets": [
+        "changes/typescript-release-5-1-type-roots-module-fallback"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.1",
+      "before": {
+        "result": "fail",
+        "output": "TS2307|TS2688|TS2792"
+      },
+      "from": "5.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--typeRoots",
+          "./typings",
+          "--types",
+          "empty-fixture",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "typings/locker-fixture/index.d.ts",
+          "typings/empty-fixture/index.d.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-1-explicit-type-roots-limit-discovery",
+      "file": "new-change-5-1-explicit-type-roots-limit-discovery/new-change-5-1-explicit-type-roots-limit-discovery.ts",
+      "targets": [
+        "changes/typescript-release-5-1-explicit-type-roots-limit-discovery"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2688|TS2304"
+      },
+      "since": "5.1",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.0",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json",
+          "node_modules/@types/catalog-fixture/index.d.ts",
+          "types/local/unused.d.ts"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-using-declarations",
+      "file": "new-change-5-2-using-declarations.ts",
+      "targets": [
+        "changes/typescript-release-5-2-using-declarations"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "조회\n잠금 해제"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS1434|TS6046"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2020,dom,esnext.disposable",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-using-declarations-2",
+      "file": "new-change-5-2-using-declarations-2.ts",
+      "targets": [
+        "changes/typescript-release-5-2-using-declarations"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "쓰기\n마감"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS1434|TS6046"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2020,dom,esnext.disposable",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-decorator-metadata",
+      "file": "new-change-5-2-decorator-metadata.ts",
+      "targets": [
+        "changes/typescript-release-5-2-decorator-metadata"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "자동"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS2550|TS2339|TS6046"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2020,dom,esnext.decorators",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-mixed-tuple-labels",
+      "file": "new-change-5-2-mixed-tuple-labels.ts",
+      "targets": [
+        "changes/typescript-release-5-2-mixed-tuple-labels"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS5084"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-mixed-tuple-labels-2",
+      "file": "new-change-5-2-mixed-tuple-labels-2.ts",
+      "targets": [
+        "changes/typescript-release-5-2-mixed-tuple-labels"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS5084"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-union-array-methods",
+      "file": "new-change-5-2-union-array-methods.ts",
+      "targets": [
+        "changes/typescript-release-5-2-union-array-methods"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS2349"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-type-only-implementation-extensions",
+      "file": "new-change-5-2-type-only-implementation-extensions/new-change-5-2-type-only-implementation-extensions.ts",
+      "targets": [
+        "changes/typescript-release-5-2-type-only-implementation-extensions"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS5097|TS2691"
+      },
+      "from": "5.1",
+      "options": {
+        "files": [
+          "chart.ts"
+        ],
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-2-ambient-merged-symbol-export-check",
+      "file": "new-change-5-2-ambient-merged-symbol-export-check.ts",
+      "targets": [
+        "changes/typescript-release-5-2-ambient-merged-symbol-export-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2395"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.1",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-import-attributes",
+      "file": "new-change-5-3-import-attributes/new-change-5-3-import-attributes.ts",
+      "targets": [
+        "changes/typescript-release-5-3-import-attributes"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "palette.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-import-attributes-2",
+      "file": "new-change-5-3-import-attributes-2/new-change-5-3-import-attributes-2.ts",
+      "targets": [
+        "changes/typescript-release-5-3-import-attributes"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "TS2353|TS2345|TS2322|TS2769|TS2554"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "palette.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-type-import-resolution-mode",
+      "file": "new-change-5-3-type-import-resolution-mode/new-change-5-3-type-import-resolution-mode.ts",
+      "targets": [
+        "changes/typescript-release-5-3-type-import-resolution-mode"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "node16",
+          "--moduleResolution",
+          "node16",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "drawer.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-resolution-mode-all-resolvers",
+      "file": "new-change-5-3-resolution-mode-all-resolvers/new-change-5-3-resolution-mode-all-resolvers.ts",
+      "targets": [
+        "changes/typescript-release-5-3-resolution-mode-all-resolvers"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "node_modules/@types/store-fixture/index.d.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-boolean-comparison-narrowing",
+      "file": "new-change-5-3-boolean-comparison-narrowing.ts",
+      "targets": [
+        "changes/typescript-release-5-3-boolean-comparison-narrowing"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "TS2339"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-has-instance-predicate",
+      "file": "new-change-5-3-has-instance-predicate.ts",
+      "targets": [
+        "changes/typescript-release-5-3-has-instance-predicate"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "fail",
+        "output": "TS2339"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-3-super-instance-fields",
+      "file": "new-change-5-3-super-instance-fields.ts",
+      "targets": [
+        "changes/typescript-release-5-3-super-instance-fields"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2855"
+      },
+      "since": "5.3",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.2",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-noinfer-intrinsic",
+      "file": "new-change-5-4-noinfer-intrinsic.ts",
+      "targets": [
+        "changes/typescript-release-5-4-noinfer-intrinsic"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-noinfer-intrinsic-2",
+      "file": "new-change-5-4-noinfer-intrinsic-2.ts",
+      "targets": [
+        "changes/typescript-release-5-4-noinfer-intrinsic"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-checked-import-attributes",
+      "file": "new-change-5-4-checked-import-attributes/new-change-5-4-checked-import-attributes.ts",
+      "targets": [
+        "changes/typescript-release-5-4-checked-import-attributes"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322|TS2823"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "sheet.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-conditional-type-constraints",
+      "file": "new-change-5-4-conditional-type-constraints.ts",
+      "targets": [
+        "changes/typescript-release-5-4-conditional-type-constraints"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-primitive-intersection-reduction",
+      "file": "new-change-5-4-primitive-intersection-reduction.ts",
+      "targets": [
+        "changes/typescript-release-5-4-primitive-intersection-reduction"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "export declare function expand<T extends \"front\" | \"back\">(position: T, offset: number): never;"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass",
+        "stdout": "export declare function expand<T extends \"front\" | \"back\">(position: T, offset: number): T & number;"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--declaration",
+          "--emitDeclarationOnly",
+          "--skipLibCheck"
+        ],
+        "emit": "example.d.ts"
+      }
+    },
+    {
+      "id": "new-change-5-4-template-placeholder-assignability",
+      "file": "new-change-5-4-template-placeholder-assignability.ts",
+      "targets": [
+        "changes/typescript-release-5-4-template-placeholder-assignability"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-type-import-local-value-conflict",
+      "file": "new-change-5-4-type-import-local-value-conflict/new-change-5-4-type-import-local-value-conflict.ts",
+      "targets": [
+        "changes/typescript-release-5-4-type-import-local-value-conflict"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2440|TS2865|TS2866"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--isolatedModules",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "contracts.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-enum-assignability-known-values",
+      "file": "new-change-5-4-enum-assignability-known-values.ts",
+      "targets": [
+        "changes/typescript-release-5-4-enum-assignability-known-values"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-invalid-enum-member-names",
+      "file": "new-change-5-4-invalid-enum-member-names.ts",
+      "targets": [
+        "changes/typescript-release-5-4-invalid-enum-member-names"
+      ],
+      "mode": "unverified",
+      "note": "5.4 릴리스 노트에 이 이름들을 제한한다고 적혀 있으나 5.3.3과 5.4.5에서 따옴표를 붙인 형태와 식별자 형태가 모두 통과하여 도입점 진단을 확인하지 못했습니다."
+    },
+    {
+      "id": "new-change-5-4-mapped-tuple-any-rest",
+      "file": "new-change-5-4-mapped-tuple-any-rest.ts",
+      "targets": [
+        "changes/typescript-release-5-4-mapped-tuple-any-rest"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-4-async-downlevel-parameter-initializers",
+      "file": "new-change-5-4-async-downlevel-parameter-initializers.ts",
+      "targets": [
+        "changes/typescript-release-5-4-async-downlevel-parameter-initializers"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "비동기 거부"
+      },
+      "since": "5.4",
+      "before": {
+        "result": "pass",
+        "stdout": "동기 예외"
+      },
+      "from": "5.3",
+      "options": {
+        "flags": [
+          "--strict",
+          "--target",
+          "es2015",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-constant-indexed-access-narrowing",
+      "file": "new-change-5-5-constant-indexed-access-narrowing.ts",
+      "targets": [
+        "changes/typescript-release-5-5-constant-indexed-access-narrowing"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "fail",
+        "output": "TS2571|TS18046"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-jsdoc-import",
+      "file": "new-change-5-5-jsdoc-import/new-change-5-5-jsdoc-import.js",
+      "targets": [
+        "changes/typescript-release-5-5-jsdoc-import"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "cargo.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-regexp-syntax-check",
+      "file": "new-change-5-5-regexp-syntax-check.ts",
+      "targets": [
+        "changes/typescript-release-5-5-regexp-syntax-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1532|TS1536|TS1514"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-regexp-syntax-check-2",
+      "file": "new-change-5-5-regexp-syntax-check-2.ts",
+      "targets": [
+        "changes/typescript-release-5-5-regexp-syntax-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1508"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-decorator-grammar",
+      "file": "new-change-5-5-decorator-grammar.ts",
+      "targets": [
+        "changes/typescript-release-5-5-decorator-grammar"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1497|TS1240|TS1241"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-undefined-type-name",
+      "file": "new-change-5-5-undefined-type-name.ts",
+      "targets": [
+        "changes/typescript-release-5-5-undefined-type-name"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2457"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-5-reference-directive-declaration-emit",
+      "file": "new-change-5-5-reference-directive-declaration-emit/new-change-5-5-reference-directive-declaration-emit.ts",
+      "targets": [
+        "changes/typescript-release-5-5-reference-directive-declaration-emit"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "export declare const code: TicketCode;"
+      },
+      "since": "5.5",
+      "before": {
+        "result": "pass",
+        "stdout": "/// <reference types=\"shelf-ticket\" />\nexport declare const code: TicketCode;"
+      },
+      "from": "5.4",
+      "options": {
+        "flags": [
+          "--strict",
+          "--declaration",
+          "--emitDeclarationOnly",
+          "--skipLibCheck"
+        ],
+        "emit": "new-change-5-5-reference-directive-declaration-emit.d.ts",
+        "files": [
+          "node_modules/@types/shelf-ticket/index.d.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-disallowed-truthy-nullish",
+      "file": "new-change-5-6-disallowed-truthy-nullish.ts",
+      "targets": [
+        "changes/typescript-release-5-6-disallowed-truthy-nullish"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2872"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-disallowed-truthy-nullish-2",
+      "file": "new-change-5-6-disallowed-truthy-nullish-2.ts",
+      "targets": [
+        "changes/typescript-release-5-6-disallowed-truthy-nullish"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2869"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-arbitrary-module-identifiers",
+      "file": "new-change-5-6-arbitrary-module-identifiers.ts",
+      "targets": [
+        "changes/typescript-release-5-6-arbitrary-module-identifiers"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "fail",
+        "output": "TS18057|TS1003|TS1005"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-module-format-in-node-modules",
+      "file": "new-change-5-6-module-format-in-node-modules/new-change-5-6-module-format-in-node-modules.ts",
+      "targets": [
+        "changes/typescript-release-5-6-module-format-in-node-modules"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1192|TS1259"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "node_modules/dispatch-fixture/package.json",
+          "node_modules/dispatch-fixture/index.d.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-computed-override-check",
+      "file": "new-change-5-6-computed-override-check.ts",
+      "targets": [
+        "changes/typescript-release-5-6-computed-override-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS4113"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-6-computed-override-check-2",
+      "file": "new-change-5-6-computed-override-check-2.ts",
+      "targets": [
+        "changes/typescript-release-5-6-computed-override-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS4114"
+      },
+      "since": "5.6",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.5",
+      "options": {
+        "flags": [
+          "--strict",
+          "--noImplicitOverride",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-7-never-initialized-variable",
+      "file": "new-change-5-7-never-initialized-variable.ts",
+      "targets": [
+        "changes/typescript-release-5-7-never-initialized-variable"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2454"
+      },
+      "since": "5.7",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.6",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-7-nodenext-json-import-checks",
+      "file": "new-change-5-7-nodenext-json-import-checks/new-change-5-7-nodenext-json-import-checks.mts",
+      "targets": [
+        "changes/typescript-release-5-7-nodenext-json-import-checks"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1543"
+      },
+      "since": "5.7",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.6",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "nodenext",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "palette.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-7-nodenext-json-import-checks-2",
+      "file": "new-change-5-7-nodenext-json-import-checks-2/new-change-5-7-nodenext-json-import-checks-2.mts",
+      "targets": [
+        "changes/typescript-release-5-7-nodenext-json-import-checks"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1544|TS2305|TS2614"
+      },
+      "since": "5.7",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.6",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "nodenext",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "palette.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-7-class-index-from-computed-method",
+      "file": "new-change-5-7-class-index-from-computed-method.ts",
+      "targets": [
+        "changes/typescript-release-5-7-class-index-from-computed-method"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.7",
+      "before": {
+        "result": "fail",
+        "output": "TS7053"
+      },
+      "from": "5.6",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-7-implicit-any-null-return",
+      "file": "new-change-5-7-implicit-any-null-return.ts",
+      "targets": [
+        "changes/typescript-release-5-7-implicit-any-null-return"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS7011"
+      },
+      "since": "5.7",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.6",
+      "options": {
+        "flags": [
+          "--noImplicitAny",
+          "--strictNullChecks",
+          "false",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-8-return-branch-check",
+      "file": "new-change-5-8-return-branch-check.ts",
+      "targets": [
+        "changes/typescript-release-5-8-return-branch-check"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "since": "5.8",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.7",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-8-nodenext-require-esm",
+      "file": "new-change-5-8-nodenext-require-esm/new-change-5-8-nodenext-require-esm.cts",
+      "targets": [
+        "changes/typescript-release-5-8-nodenext-require-esm"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.8",
+      "before": {
+        "result": "fail",
+        "output": "TS1479|TS1471"
+      },
+      "from": "5.7",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "nodenext",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "routes.mts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-8-computed-declaration-property",
+      "file": "new-change-5-8-computed-declaration-property.ts",
+      "targets": [
+        "changes/typescript-release-5-8-computed-declaration-property"
+      ],
+      "mode": "run",
+      "expect": {
+        "result": "pass",
+        "stdout": "export declare let key: string;\nexport declare class Receipt {\n    [key]: number;\n}"
+      },
+      "since": "5.8",
+      "before": {
+        "result": "fail",
+        "output": "TS1166"
+      },
+      "from": "5.7",
+      "options": {
+        "flags": [
+          "--strict",
+          "--declaration",
+          "--emitDeclarationOnly",
+          "--skipLibCheck"
+        ],
+        "emit": "example.d.ts"
+      }
+    },
+    {
+      "id": "new-change-5-8-nodenext-import-assertions",
+      "file": "new-change-5-8-nodenext-import-assertions/new-change-5-8-nodenext-import-assertions.mts",
+      "targets": [
+        "changes/typescript-release-5-8-nodenext-import-assertions"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2880|TS1543"
+      },
+      "since": "5.8",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.7",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "nodenext",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "palette.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-9-deferred-module-evaluation",
+      "file": "new-change-5-9-deferred-module-evaluation/new-change-5-9-deferred-module-evaluation.ts",
+      "targets": [
+        "changes/typescript-release-5-9-deferred-module-evaluation"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "5.9",
+      "before": {
+        "result": "fail",
+        "output": "TS1005|TS1128"
+      },
+      "from": "5.8",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "ledger.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-5-9-generic-inference-outer-parameter-leaks",
+      "file": "new-change-5-9-generic-inference-outer-parameter-leaks.ts",
+      "targets": [
+        "changes/typescript-release-5-9-generic-inference-outer-parameter-leaks"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322: Type 'unknown' is not assignable to type 'number'"
+      },
+      "since": "5.9",
+      "before": {
+        "result": "fail",
+        "output": "Type 'Input' is not assignable to type 'number'|Argument of type 'number' is not assignable to parameter of type 'Input'"
+      },
+      "from": "5.8",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-thisless-function-inference",
+      "file": "new-change-6-0-thisless-function-inference.ts",
+      "targets": [
+        "changes/typescript-release-6-0-thisless-function-inference"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "fail",
+        "output": "TS18046|TS2339"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-hash-slash-subpath-imports",
+      "file": "new-change-6-0-hash-slash-subpath-imports/new-change-6-0-hash-slash-subpath-imports.mts",
+      "targets": [
+        "changes/typescript-release-6-0-hash-slash-subpath-imports"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "fail",
+        "output": "TS2307"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "nodenext",
+          "--rootDir",
+          ".",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "package.json",
+          "room.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-bundler-resolution-commonjs",
+      "file": "new-change-6-0-bundler-resolution-commonjs/new-change-6-0-bundler-resolution-commonjs.ts",
+      "targets": [
+        "changes/typescript-release-6-0-bundler-resolution-commonjs"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "fail",
+        "output": "TS5095"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs",
+          "--moduleResolution",
+          "bundler",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "ledger.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-strict-default",
+      "file": "new-change-6-0-strict-default/new-change-6-0-strict-default.ts",
+      "targets": [
+        "changes/typescript-release-6-0-strict-default"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS7006"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-esnext-default-module",
+      "file": "new-change-6-0-esnext-default-module/new-change-6-0-esnext-default-module.ts",
+      "targets": [
+        "changes/typescript-release-6-0-esnext-default-module"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS1203|TS1202"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-side-effect-import-check-default",
+      "file": "new-change-6-0-side-effect-import-check-default/new-change-6-0-side-effect-import-check-default.ts",
+      "targets": [
+        "changes/typescript-release-6-0-side-effect-import-check-default"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2882|TS2307"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-lib-replacement-default",
+      "file": "new-change-6-0-lib-replacement-default/new-change-6-0-lib-replacement-default.ts",
+      "targets": [
+        "changes/typescript-release-6-0-lib-replacement-default"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json",
+          "node_modules/@typescript/lib-dom/package.json",
+          "node_modules/@typescript/lib-dom/index.d.ts"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-rootdir-default-project-folder",
+      "file": "new-change-6-0-rootdir-default-project-folder/new-change-6-0-rootdir-default-project-folder.ts",
+      "targets": [
+        "changes/typescript-release-6-0-rootdir-default-project-folder"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS6059"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "front/tsconfig.json",
+        "files": [
+          "front/tsconfig.json",
+          "front/entry.ts"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-ambient-types-default-empty",
+      "file": "new-change-6-0-ambient-types-default-empty/new-change-6-0-ambient-types-default-empty.ts",
+      "targets": [
+        "changes/typescript-release-6-0-ambient-types-default-empty"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "project": "tsconfig.json",
+        "files": [
+          "tsconfig.json",
+          "node_modules/@types/shelf-fixture/index.d.ts"
+        ],
+        "flags": [
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-module-keyword-namespace",
+      "file": "new-change-6-0-module-keyword-namespace.ts",
+      "targets": [
+        "changes/typescript-release-6-0-module-keyword-namespace"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-assert-import-deprecation",
+      "file": "new-change-6-0-assert-import-deprecation/new-change-6-0-assert-import-deprecation.ts",
+      "targets": [
+        "changes/typescript-release-6-0-assert-import-deprecation"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2880|TS2823"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "menu.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-no-default-lib-reference",
+      "file": "new-change-6-0-no-default-lib-reference/new-change-6-0-no-default-lib-reference.ts",
+      "targets": [
+        "changes/typescript-release-6-0-no-default-lib-reference"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2304"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipDefaultLibCheck"
+        ],
+        "files": [
+          "env.d.ts"
+        ]
+      }
+    },
+    {
+      "id": "new-change-6-0-explicit-cli-files-with-config",
+      "file": "new-change-6-0-explicit-cli-files-with-config/new-change-6-0-explicit-cli-files-with-config.ts",
+      "targets": [
+        "changes/typescript-release-6-0-explicit-cli-files-with-config"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS5112"
+      },
+      "since": "6.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "5.9",
+      "options": {
+        "files": [
+          "tsconfig.json"
+        ],
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-unicode-template-code-point",
+      "file": "new-change-7-0-unicode-template-code-point.ts",
+      "targets": [
+        "changes/typescript-release-7-0-unicode-template-code-point"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-required-arguments-without-strict",
+      "file": "new-change-7-0-required-arguments-without-strict.js",
+      "targets": [
+        "changes/typescript-release-7-0-required-arguments-without-strict"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2554"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "false",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-explicit-typeof",
+      "file": "new-change-7-0-jsdoc-explicit-typeof.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-explicit-typeof"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2749|TS2304"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-closure-types",
+      "file": "new-change-7-0-jsdoc-closure-types.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-closure-types"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-closure-types-2",
+      "file": "new-change-7-0-jsdoc-closure-types-2.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-closure-types"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-enum-special-tag",
+      "file": "new-change-7-0-jsdoc-enum-special-tag.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-enum-special-tag"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2749|TS2304"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-identifier-named-typedef",
+      "file": "new-change-7-0-jsdoc-identifier-named-typedef.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-identifier-named-typedef"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-constructor-expandos",
+      "file": "new-change-7-0-jsdoc-constructor-expandos.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-constructor-expandos"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-constructor-expandos-2",
+      "file": "new-change-7-0-jsdoc-constructor-expandos-2.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-constructor-expandos"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-js-arguments-rest-inference",
+      "file": "new-change-7-0-js-arguments-rest-inference.js",
+      "targets": [
+        "changes/typescript-release-7-0-js-arguments-rest-inference"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2554"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-variadic-param-type",
+      "file": "new-change-7-0-jsdoc-variadic-param-type.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-variadic-param-type"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2345|TS2554"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-js-this-alias-expandos",
+      "file": "new-change-7-0-js-this-alias-expandos.js",
+      "targets": [
+        "changes/typescript-release-7-0-js-this-alias-expandos"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2339"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-constructor-property-expression",
+      "file": "new-change-7-0-jsdoc-constructor-property-expression.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-constructor-property-expression"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2339"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-type-assertion-narrowing",
+      "file": "new-change-7-0-jsdoc-type-assertion-narrowing.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-type-assertion-narrowing"
+      ],
+      "mode": "unverified",
+      "note": "7.0 안정판의 변경 문서에 JSDoc 단언 뒤 좁히기 제한이 있습니다. 현재 사례는 6.0.3에서도 undefined 가능성을 진단하므로 컷오버를 분리하지 못합니다."
+    },
+    {
+      "id": "new-change-7-0-legacy-assert-import-removal",
+      "file": "new-change-7-0-legacy-assert-import-removal/new-change-7-0-legacy-assert-import-removal.ts",
+      "targets": [
+        "changes/typescript-release-7-0-legacy-assert-import-removal"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--ignoreDeprecations",
+          "6.0",
+          "--module",
+          "esnext",
+          "--moduleResolution",
+          "bundler",
+          "--resolveJsonModule",
+          "--skipLibCheck"
+        ],
+        "files": [
+          "aisle.json"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-postfix-type-markers",
+      "file": "new-change-7-0-jsdoc-postfix-type-markers.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-postfix-type-markers"
+      ],
+      "mode": "unverified",
+      "note": "7.0 발표는 접미 느낌표를 지원하지 않는 것으로 안내하지만, 이 JavaScript 주석은 6.0.3과 7.0.2에서 모두 오류 없이 통과합니다. 두 안정판에서 달라지는 판정으로 확인되지 않았습니다."
+    },
+    {
+      "id": "new-change-7-0-jsdoc-inline-arrow-assertion",
+      "file": "new-change-7-0-jsdoc-inline-arrow-assertion.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-inline-arrow-assertion"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2775|TS18047|TS2322"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-param-single-function",
+      "file": "new-change-7-0-jsdoc-param-single-function.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-param-single-function"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS7006"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-overload-function-expressions",
+      "file": "new-change-7-0-jsdoc-overload-function-expressions.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-overload-function-expressions"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322|TS7006"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-jsdoc-class-typedef-hoisting",
+      "file": "new-change-7-0-jsdoc-class-typedef-hoisting.js",
+      "targets": [
+        "changes/typescript-release-7-0-jsdoc-class-typedef-hoisting"
+      ],
+      "mode": "unverified",
+      "note": "안정판 변경 문서에 클래스 주석의 타입 별칭을 바깥에 선언하는 동작이 적혀 있습니다. 이 예제의 외부 타입 참조는 6.0.3과 7.0.2에서 모두 받아들여져 도입점을 입증할 수 없습니다."
+    },
+    {
+      "id": "new-change-7-0-js-top-level-this-expando",
+      "file": "new-change-7-0-js-top-level-this-expando.js",
+      "targets": [
+        "changes/typescript-release-7-0-js-top-level-this-expando"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-js-void-expando",
+      "file": "new-change-7-0-js-void-expando.js",
+      "targets": [
+        "changes/typescript-release-7-0-js-void-expando"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS7008: Member 'mode' implicitly has an 'any' type"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "fail",
+        "output": "TS2339: Property 'mode' does not exist"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-commonjs-expando-aliases",
+      "file": "new-change-7-0-commonjs-expando-aliases.js",
+      "targets": [
+        "changes/typescript-release-7-0-commonjs-expando-aliases"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2339"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-commonjs-expando-aliases-2",
+      "file": "new-change-7-0-commonjs-expando-aliases-2.js",
+      "targets": [
+        "changes/typescript-release-7-0-commonjs-nested-expando"
+      ],
+      "mode": "unverified",
+      "note": "공식 변경 문서의 중간 객체를 생략한 예제 범위입니다. 6.0.3과 7.0.2가 모두 만들지 않은 중간 속성을 진단하여 이 예제로 컷오버를 확인하지 못했습니다."
+    },
+    {
+      "id": "new-change-7-0-commonjs-module-export-mixing",
+      "file": "new-change-7-0-commonjs-module-export-mixing.js",
+      "targets": [
+        "changes/typescript-release-7-0-commonjs-module-export-mixing"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "error TS"
+      },
+      "since": "7.0",
+      "before": {
+        "result": "pass"
+      },
+      "from": "6.0",
+      "options": {
+        "flags": [
+          "--strict",
+          "--allowJs",
+          "--checkJs",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-change-7-0-commonjs-conditional-export-union",
+      "file": "new-change-7-0-commonjs-conditional-export-union.js",
+      "targets": [
+        "changes/typescript-release-7-0-commonjs-conditional-export-union"
+      ],
+      "mode": "unverified",
+      "note": "공식 변경 문서가 분기별 내보내기 타입의 유니언을 설명합니다. 이 예제의 소비 표현식은 6.0.3과 7.0.2 모두 유니언으로 검사하여 도입 시점을 분리하지 못합니다."
+    },
+    {
+      "id": "new-style-primitive-types-good",
+      "file": "new-style-primitive-types-good.ts",
+      "targets": [
+        "styles/ts-primitive-types"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-primitive-types-bad",
+      "file": "new-style-primitive-types-bad.ts",
+      "targets": [
+        "styles/ts-primitive-types"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-unknown-at-untyped-boundaries-good",
+      "file": "new-style-unknown-at-untyped-boundaries-good.ts",
+      "targets": [
+        "styles/ts-unknown-at-untyped-boundaries"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-unknown-at-untyped-boundaries-bad",
+      "file": "new-style-unknown-at-untyped-boundaries-bad.ts",
+      "targets": [
+        "styles/ts-unknown-at-untyped-boundaries"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS18046|TS2571"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-avoid-explicit-any-example",
+      "file": "new-style-avoid-explicit-any-example.ts",
+      "targets": [
+        "styles/ts-avoid-explicit-any"
+      ],
+      "mode": "unverified",
+      "note": "tsc는 명시적인 any를 허용합니다. noImplicitAny는 명시적 any 규칙을 판정하지 않습니다."
+    },
+    {
+      "id": "new-style-use-generic-parameters-good",
+      "file": "new-style-use-generic-parameters-good.ts",
+      "targets": [
+        "styles/ts-use-generic-parameters"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noUnusedParameters",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-use-generic-parameters-bad",
+      "file": "new-style-use-generic-parameters-bad.ts",
+      "targets": [
+        "styles/ts-use-generic-parameters"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS6133|TS6196"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noUnusedParameters",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-ignored-callback-return-void-example",
+      "file": "new-style-ignored-callback-return-void-example.ts",
+      "targets": [
+        "styles/ts-ignored-callback-return-void"
+      ],
+      "mode": "unverified",
+      "note": "같은 호출 방식에서 any 반환 타입도 컴파일됩니다. tsc는 반환을 의도적으로 무시하는 관례를 판정하지 않습니다."
+    },
+    {
+      "id": "new-style-callback-parameter-optionality-good",
+      "file": "new-style-callback-parameter-optionality-good.ts",
+      "targets": [
+        "styles/ts-callback-parameter-optionality"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-callback-parameter-optionality-bad",
+      "file": "new-style-callback-parameter-optionality-bad.ts",
+      "targets": [
+        "styles/ts-callback-parameter-optionality"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS18048|TS2532"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-prefer-union-over-overloads-good",
+      "file": "new-style-prefer-union-over-overloads-good.ts",
+      "targets": [
+        "styles/ts-prefer-union-over-overloads"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-prefer-union-over-overloads-bad",
+      "file": "new-style-prefer-union-over-overloads-bad.ts",
+      "targets": [
+        "styles/ts-prefer-union-over-overloads"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2769"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-prefer-optional-trailing-parameters-good",
+      "file": "new-style-prefer-optional-trailing-parameters-good.ts",
+      "targets": [
+        "styles/ts-prefer-optional-trailing-parameters"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-prefer-optional-trailing-parameters-bad",
+      "file": "new-style-prefer-optional-trailing-parameters-bad.ts",
+      "targets": [
+        "styles/ts-prefer-optional-trailing-parameters"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2345"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-specific-overload-first-good",
+      "file": "new-style-specific-overload-first-good.ts",
+      "targets": [
+        "styles/ts-specific-overload-first"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-specific-overload-first-bad",
+      "file": "new-style-specific-overload-first-bad.ts",
+      "targets": [
+        "styles/ts-specific-overload-first"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-exhaustive-union-with-never-good",
+      "file": "new-style-exhaustive-union-with-never-good.ts",
+      "targets": [
+        "styles/ts-exhaustive-union-with-never"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-exhaustive-union-with-never-bad",
+      "file": "new-style-exhaustive-union-with-never-bad.ts",
+      "targets": [
+        "styles/ts-exhaustive-union-with-never"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-exact-optional-properties-good",
+      "file": "new-style-exact-optional-properties-good.ts",
+      "targets": [
+        "styles/ts-exact-optional-properties"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--exactOptionalPropertyTypes",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-exact-optional-properties-bad",
+      "file": "new-style-exact-optional-properties-bad.ts",
+      "targets": [
+        "styles/ts-exact-optional-properties"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2375|TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--exactOptionalPropertyTypes",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-check-indexed-values-good",
+      "file": "new-style-check-indexed-values-good.ts",
+      "targets": [
+        "styles/ts-check-indexed-values"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noUncheckedIndexedAccess",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-check-indexed-values-bad",
+      "file": "new-style-check-indexed-values-bad.ts",
+      "targets": [
+        "styles/ts-check-indexed-values"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noUncheckedIndexedAccess",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-explicit-overrides-good",
+      "file": "new-style-explicit-overrides-good.ts",
+      "targets": [
+        "styles/ts-explicit-overrides"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noImplicitOverride",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-explicit-overrides-bad",
+      "file": "new-style-explicit-overrides-bad.ts",
+      "targets": [
+        "styles/ts-explicit-overrides"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS4114"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--noImplicitOverride",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-constrain-secondary-argument-with-noinfer-good",
+      "file": "new-style-constrain-secondary-argument-with-noinfer-good.ts",
+      "targets": [
+        "styles/ts-constrain-secondary-argument-with-noinfer"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "pass"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "new-style-constrain-secondary-argument-with-noinfer-bad",
+      "file": "new-style-constrain-secondary-argument-with-noinfer-bad.ts",
+      "targets": [
+        "styles/ts-constrain-secondary-argument-with-noinfer"
+      ],
+      "mode": "compile",
+      "expect": {
+        "result": "fail",
+        "output": "TS2322"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--skipLibCheck"
+        ]
+      }
     }
   ]
 }

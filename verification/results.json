@@ -15738,8 +15738,8 @@
     },
     "typescript": {
       "summary": {
-        "verified": 20,
-        "unverified": 0,
+        "verified": 119,
+        "unverified": 9,
         "failed": 0
       },
       "items": [
@@ -15750,7 +15750,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -15862,7 +15862,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -15957,7 +15957,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16035,7 +16035,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16130,7 +16130,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16225,7 +16225,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16303,7 +16303,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16398,7 +16398,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16476,7 +16476,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16571,7 +16571,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16649,7 +16649,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16727,7 +16727,7 @@
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16816,13 +16816,1589 @@
           ]
         },
         {
+          "target": "changes/typescript-release-5-0-standard-decorators",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-standard-decorators",
+              "matched": [
+                "4.9:fail",
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-const-type-parameters",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-const-type-parameters",
+              "matched": [
+                "4.9:fail",
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-computed-enum-members",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-computed-enum-members",
+              "matched": [
+                "4.9:fail",
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-change-5-0-computed-enum-members-2",
+              "matched": [
+                "4.9:pass",
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-type-only-star-exports",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-type-only-star-exports",
+              "matched": [
+                "4.9:fail",
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "54c8b4da153484cbfe5edf7cf12ade28d267510a521d971e84fe3d67cefbd00f"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-jsdoc-satisfies",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-jsdoc-satisfies",
+              "matched": [
+                "4.9:pass",
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-jsdoc-overload",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-jsdoc-overload",
+              "matched": [
+                "4.9:fail",
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-relational-implicit-coercion",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-relational-implicit-coercion",
+              "matched": [
+                "4.9:pass",
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-legacy-constructor-parameter-decorator",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-legacy-constructor-parameter-decorator",
+              "matched": [
+                "4.9:pass",
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-0-consistent-file-casing-default",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "4.9.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-0-consistent-file-casing-default",
+              "matched": [
+                "4.9:pass",
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "1c2054f716d3c2243695b3e7381a557b4f07f8ce9236d8326f7a1e038f45518b"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-implicit-undefined-return",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-implicit-undefined-return",
+              "matched": [
+                "5.0:fail",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-unrelated-accessor-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-unrelated-accessor-types",
+              "matched": [
+                "5.0:fail",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-jsx-element-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-jsx-element-type",
+              "matched": [
+                "5.0:fail",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-jsx-namespaced-attributes",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-5-1-jsx-namespaced-attributes: 5.1 릴리스 노트에 JSX 네임스페이스 표기가 있습니다. 5.0.4와 5.1.6이 모두 올바른 네임스페이스 예제를 받고 잘못된 속성 타입도 같은 TS2322로 진단합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-jsx-namespaced-attributes",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-type-roots-module-fallback",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-type-roots-module-fallback",
+              "matched": [
+                "5.0:fail",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "3896a9d6ec46ae1ff9dbb12577452ff96e28eb8e0ce18281aa2b3617f1e0c9e5"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-1-explicit-type-roots-limit-discovery",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-1-explicit-type-roots-limit-discovery",
+              "matched": [
+                "5.0:pass",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "a9e9b321a4e896655344f6a29b83b7981605b78d69f76562d063f698ef98abfb"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-using-declarations",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-using-declarations",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-change-5-2-using-declarations-2",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-decorator-metadata",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-decorator-metadata",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-mixed-tuple-labels",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-mixed-tuple-labels",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-change-5-2-mixed-tuple-labels-2",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-union-array-methods",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-union-array-methods",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-type-only-implementation-extensions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-type-only-implementation-extensions",
+              "matched": [
+                "5.1:fail",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "9a2fa07541d716d5d2861d84b0f86241865610ccac4309929ffe9937324d3086"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-2-ambient-merged-symbol-export-check",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-2-ambient-merged-symbol-export-check",
+              "matched": [
+                "5.1:pass",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/typescript-5-3-switch-true-narrowing",
           "status": "verified",
           "outcome": "pass",
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16894,13 +18470,416 @@
           ]
         },
         {
+          "target": "changes/typescript-release-5-3-import-attributes",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-import-attributes",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "0c7061ddfcd384a9812c5d6ea163852182c69ac6345397bfb5eab0e4ae6fecca"
+            },
+            {
+              "id": "new-change-5-3-import-attributes-2",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "8f9017c1ec26fb145331d7f999344f5b1233e4cbf0d23e9353e3a0ec578a9e2d"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-3-type-import-resolution-mode",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-type-import-resolution-mode",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "c395f65cf978658975f5a62c162ed03447af1a25b2166ef992e8a2dccbdc1a31"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-3-resolution-mode-all-resolvers",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-resolution-mode-all-resolvers",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "da713a5480bf221fff56e4d470a179547468beadcdf9e9a5bd43b500d21a180d"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-3-boolean-comparison-narrowing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-boolean-comparison-narrowing",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-3-has-instance-predicate",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-has-instance-predicate",
+              "matched": [
+                "5.2:fail",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-3-super-instance-fields",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-3-super-instance-fields",
+              "matched": [
+                "5.2:pass",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/typescript-5-4-closure-narrowing",
           "status": "verified",
           "outcome": "pass",
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -16972,13 +18951,579 @@
           ]
         },
         {
+          "target": "changes/typescript-release-5-4-noinfer-intrinsic",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-noinfer-intrinsic",
+              "matched": [
+                "5.3:fail",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-change-5-4-noinfer-intrinsic-2",
+              "matched": [
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-checked-import-attributes",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-checked-import-attributes",
+              "matched": [
+                "5.3:pass",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "de84f4d41c7a10059e5b111ce288635ab9ee0ed0bc810f6267c1953c3272b08a"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-conditional-type-constraints",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-conditional-type-constraints",
+              "matched": [
+                "5.3:pass",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-primitive-intersection-reduction",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-primitive-intersection-reduction",
+              "matched": [
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "ee6b7c754ca7b14f6df2c73b3824f2a33c107d17efadb6230c73d78eaffe33f2"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-template-placeholder-assignability",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-template-placeholder-assignability",
+              "matched": [
+                "5.3:fail",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-type-import-local-value-conflict",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-type-import-local-value-conflict",
+              "matched": [
+                "5.3:pass",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "6c145485708953e28878d6e0b431ab6649a669eec5bef17a0839767c0e3b1a56"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-enum-assignability-known-values",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-enum-assignability-known-values",
+              "matched": [
+                "5.3:pass",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-invalid-enum-member-names",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-5-4-invalid-enum-member-names: 5.4 릴리스 노트에 이 이름들을 제한한다고 적혀 있으나 5.3.3과 5.4.5에서 따옴표를 붙인 형태와 식별자 형태가 모두 통과하여 도입점 진단을 확인하지 못했습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-invalid-enum-member-names",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-mapped-tuple-any-rest",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-mapped-tuple-any-rest",
+              "matched": [
+                "5.3:pass",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-4-async-downlevel-parameter-initializers",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-4-async-downlevel-parameter-initializers",
+              "matched": [
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/typescript-5-5-inferred-type-predicates",
           "status": "verified",
           "outcome": "pass",
           "verified_with": [
             {
               "runtime": "node",
-              "version": "22.14.0"
+              "version": "26.13.1"
             },
             {
               "runtime": "typescript",
@@ -17063,6 +19608,1912 @@
                 "6.0:pass",
                 "7.0:pass"
               ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-constant-indexed-access-narrowing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-constant-indexed-access-narrowing",
+              "matched": [
+                "5.4:fail",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-jsdoc-import",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-jsdoc-import",
+              "matched": [
+                "5.4:fail",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "7eda697a9a66a44a8788d4d11e8a62e30220b2d2f0d4eb1875e484649108a125"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-regexp-syntax-check",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-regexp-syntax-check",
+              "matched": [
+                "5.4:pass",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "new-change-5-5-regexp-syntax-check-2",
+              "matched": [
+                "5.4:pass",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-decorator-grammar",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-decorator-grammar",
+              "matched": [
+                "5.4:pass",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-undefined-type-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-undefined-type-name",
+              "matched": [
+                "5.4:pass",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-5-reference-directive-declaration-emit",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-5-reference-directive-declaration-emit",
+              "matched": [
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "8ea681ef6f7ba5ed7f429cc9c9a132050111350f5ace75c9df1609710653bb56"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-6-disallowed-truthy-nullish",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-6-disallowed-truthy-nullish",
+              "matched": [
+                "5.5:pass",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "new-change-5-6-disallowed-truthy-nullish-2",
+              "matched": [
+                "5.5:pass",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-6-arbitrary-module-identifiers",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-6-arbitrary-module-identifiers",
+              "matched": [
+                "5.5:fail",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-6-module-format-in-node-modules",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-6-module-format-in-node-modules",
+              "matched": [
+                "5.5:pass",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "9e0a57f6ef25fb41f107ebd09f024d798f3aeff9cce59b2bad4c371b063da75f"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-6-computed-override-check",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-6-computed-override-check",
+              "matched": [
+                "5.5:pass",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "new-change-5-6-computed-override-check-2",
+              "matched": [
+                "5.5:pass",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-7-never-initialized-variable",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-7-never-initialized-variable",
+              "matched": [
+                "5.6:pass",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-7-nodenext-json-import-checks",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-7-nodenext-json-import-checks",
+              "matched": [
+                "5.6:pass",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "4461a47043b88271c1eff8f6f027e2f76ce94c38ce925da500841b649b74195b"
+            },
+            {
+              "id": "new-change-5-7-nodenext-json-import-checks-2",
+              "matched": [
+                "5.6:pass",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "af52ed6c3895d3d25de562eb068fb82a5860b3c0fb9d17f5532bd2ebd6aa065f"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-7-class-index-from-computed-method",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-7-class-index-from-computed-method",
+              "matched": [
+                "5.6:fail",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-7-implicit-any-null-return",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-7-implicit-any-null-return",
+              "matched": [
+                "5.6:pass",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-8-return-branch-check",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-8-return-branch-check",
+              "matched": [
+                "5.7:pass",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-8-nodenext-require-esm",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-8-nodenext-require-esm",
+              "matched": [
+                "5.7:fail",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "2965e5d285ad536b2f5fd3425ad2d43201e859be904aa679562352272b5d1485"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-8-computed-declaration-property",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-8-computed-declaration-property",
+              "matched": [
+                "5.7:fail",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "596bb6a38d40f447061d6232e3d35428a77afbabf23e9e41a84452534a77a9b4"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-8-nodenext-import-assertions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-8-nodenext-import-assertions",
+              "matched": [
+                "5.7:pass",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "9ee1d3e1f7d71d8d06a780ca157c71f83b9cf8cf65dadc821d48796b73596a3c"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-9-deferred-module-evaluation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-9-deferred-module-evaluation",
+              "matched": [
+                "5.8:fail",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "3bba06c7a40c55521de6d6e9cbf4b4990d270c7a2b0f4b2a025478e768a0b972"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-5-9-generic-inference-outer-parameter-leaks",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-5-9-generic-inference-outer-parameter-leaks",
+              "matched": [
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-thisless-function-inference",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-thisless-function-inference",
+              "matched": [
+                "5.9:fail",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-hash-slash-subpath-imports",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-hash-slash-subpath-imports",
+              "matched": [
+                "5.9:fail",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "468170525c714f7358f05ce0141df4ec3acc2d3bed165fb3660683462a1734ce"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-bundler-resolution-commonjs",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-bundler-resolution-commonjs",
+              "matched": [
+                "5.9:fail",
+                "6.0:pass",
+                "7.0:pass"
+              ],
+              "input_sha256": "38afc9440b6ccf85ba0610bf607476bd4c6cebb4425d96f1dcede2dad3f1ab69"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-strict-default",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-strict-default",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "a3f076e8f7c60be94060d623e4c9bdff2cc977af9b5655289f813a4b2157a7eb"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-esnext-default-module",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-esnext-default-module",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "a0f8a6341146e4a7855f8938c2d87e52d76a9b07cb324cfbe00af204716f34b0"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-side-effect-import-check-default",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-side-effect-import-check-default",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "f07bda2026282c40f3dc1927c49ce7d9bf34efac132c79ae74333e2e7130fc94"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-lib-replacement-default",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-lib-replacement-default",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "98afca1183ae26f67084a8db9517e4018e260a4df697df24467dd43e47f2ecf8"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-rootdir-default-project-folder",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-rootdir-default-project-folder",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "ff54f1d254f00e838f10c588f33a9a3293605a4b1bda4a212e01f72c44b6680d"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-ambient-types-default-empty",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-ambient-types-default-empty",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "250e8d4c66cfafa4877170563c741d0f0519117db924e247eacc497c464219f7"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-module-keyword-namespace",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-module-keyword-namespace",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-assert-import-deprecation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-assert-import-deprecation",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "ece7aead80e8e50c8de5462e75c4da65384637969c3235e03ab082dded560255"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-no-default-lib-reference",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-no-default-lib-reference",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "50ae96008c0cff0d5cef1090edab241fd01752db037794af14cfa60a6c34fb77"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-6-0-explicit-cli-files-with-config",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-6-0-explicit-cli-files-with-config",
+              "matched": [
+                "5.9:pass",
+                "6.0:fail",
+                "7.0:fail"
+              ],
+              "input_sha256": "c89460d6040ed9f9cb4ebae054b10eca669154e3c807e11b052f197e463f5136"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-unicode-template-code-point",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-unicode-template-code-point",
+              "matched": [
+                "6.0:fail",
+                "7.0:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-required-arguments-without-strict",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-required-arguments-without-strict",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-explicit-typeof",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-explicit-typeof",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-closure-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-closure-types",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "new-change-7-0-jsdoc-closure-types-2",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-enum-special-tag",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-enum-special-tag",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-identifier-named-typedef",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-identifier-named-typedef",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-constructor-expandos",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-constructor-expandos",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "new-change-7-0-jsdoc-constructor-expandos-2",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-js-arguments-rest-inference",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-js-arguments-rest-inference",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-variadic-param-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-variadic-param-type",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-js-this-alias-expandos",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-js-this-alias-expandos",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-constructor-property-expression",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-constructor-property-expression",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-type-assertion-narrowing",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-7-0-jsdoc-type-assertion-narrowing: 7.0 안정판의 변경 문서에 JSDoc 단언 뒤 좁히기 제한이 있습니다. 현재 사례는 6.0.3에서도 undefined 가능성을 진단하므로 컷오버를 분리하지 못합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-type-assertion-narrowing",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-legacy-assert-import-removal",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-legacy-assert-import-removal",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ],
+              "input_sha256": "5ef8464920b477884761eac8139b5f5c8e2a4f33e0b2359169cc9055557fb100"
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-postfix-type-markers",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-7-0-jsdoc-postfix-type-markers: 7.0 발표는 접미 느낌표를 지원하지 않는 것으로 안내하지만, 이 JavaScript 주석은 6.0.3과 7.0.2에서 모두 오류 없이 통과합니다. 두 안정판에서 달라지는 판정으로 확인되지 않았습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-postfix-type-markers",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-inline-arrow-assertion",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-inline-arrow-assertion",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-param-single-function",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-param-single-function",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-overload-function-expressions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-overload-function-expressions",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-jsdoc-class-typedef-hoisting",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-7-0-jsdoc-class-typedef-hoisting: 안정판 변경 문서에 클래스 주석의 타입 별칭을 바깥에 선언하는 동작이 적혀 있습니다. 이 예제의 외부 타입 참조는 6.0.3과 7.0.2에서 모두 받아들여져 도입점을 입증할 수 없습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-jsdoc-class-typedef-hoisting",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-js-top-level-this-expando",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-js-top-level-this-expando",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-js-void-expando",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-js-void-expando",
+              "matched": [
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-commonjs-expando-aliases",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-commonjs-expando-aliases",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-commonjs-nested-expando",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-7-0-commonjs-expando-aliases-2: 공식 변경 문서의 중간 객체를 생략한 예제 범위입니다. 6.0.3과 7.0.2가 모두 만들지 않은 중간 속성을 진단하여 이 예제로 컷오버를 확인하지 못했습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-commonjs-expando-aliases-2",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-commonjs-module-export-mixing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-commonjs-module-export-mixing",
+              "matched": [
+                "6.0:pass",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/typescript-release-7-0-commonjs-conditional-export-union",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-change-7-0-commonjs-conditional-export-union: 공식 변경 문서가 분기별 내보내기 타입의 유니언을 설명합니다. 이 예제의 소비 표현식은 6.0.3과 7.0.2 모두 유니언으로 검사하여 도입 시점을 분리하지 못합니다."
+          ],
+          "cases": [
+            {
+              "id": "new-change-7-0-commonjs-conditional-export-union",
+              "matched": []
             }
           ]
         },
@@ -17520,9 +21971,1105 @@
               ]
             }
           ]
+        },
+        {
+          "target": "styles/ts-primitive-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-primitive-types-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-primitive-types-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-unknown-at-untyped-boundaries",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-unknown-at-untyped-boundaries-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-unknown-at-untyped-boundaries-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-avoid-explicit-any",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-style-avoid-explicit-any-example: tsc는 명시적인 any를 허용합니다. noImplicitAny는 명시적 any 규칙을 판정하지 않습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-style-avoid-explicit-any-example",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-use-generic-parameters",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-use-generic-parameters-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-use-generic-parameters-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-ignored-callback-return-void",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "new-style-ignored-callback-return-void-example: 같은 호출 방식에서 any 반환 타입도 컴파일됩니다. tsc는 반환을 의도적으로 무시하는 관례를 판정하지 않습니다."
+          ],
+          "cases": [
+            {
+              "id": "new-style-ignored-callback-return-void-example",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-callback-parameter-optionality",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-callback-parameter-optionality-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-callback-parameter-optionality-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-prefer-union-over-overloads",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-prefer-union-over-overloads-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-prefer-union-over-overloads-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-prefer-optional-trailing-parameters",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-prefer-optional-trailing-parameters-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-prefer-optional-trailing-parameters-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-specific-overload-first",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-specific-overload-first-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-specific-overload-first-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-exhaustive-union-with-never",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-exhaustive-union-with-never-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-exhaustive-union-with-never-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-exact-optional-properties",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-exact-optional-properties-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-exact-optional-properties-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-check-indexed-values",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-check-indexed-values-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-check-indexed-values-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-explicit-overrides",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-explicit-overrides-good",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-explicit-overrides-bad",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/ts-constrain-secondary-argument-with-noinfer",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "new-style-constrain-secondary-argument-with-noinfer-good",
+              "matched": [
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "new-style-constrain-secondary-argument-with-noinfer-bad",
+              "matched": [
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
         }
       ],
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-06"
     }
   },
   "facts": [

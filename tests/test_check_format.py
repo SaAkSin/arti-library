@@ -160,6 +160,14 @@ class SampleTest(CheckFormatTestCase):
                 style_by_id = {style["id"]: style for style in styles}
                 self.assertIn(introduced, style_by_id[style_id]["versions"])
                 self.assertNotIn(previous, style_by_id[style_id]["versions"])
+            elif language == "typescript":
+                self.assertTrue(all(change["concept"] is None or change["concept"] in concept_ids for change in changes))
+                self.assertEqual({change["version"] for change in changes}, set(versions[language]))
+                self.assertTrue(0 < len(styles) <= 25)
+                by_id = {style["id"]: style for style in styles}
+                applicable = by_id["ts-constrain-secondary-argument-with-noinfer"]["versions"]
+                self.assertIn("5.4", applicable)
+                self.assertNotIn("5.3", applicable)
             else:
                 self.assertTrue(all(change["concept"] in concept_ids for change in changes))
                 self.assertTrue(4 <= len(styles) <= 6)

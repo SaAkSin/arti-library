@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -411,15 +412,24 @@ class TypeScriptExecutor(Executor):
         runtime = self.runtime("tsc", version)
         if not runtime.available:
             return self.missing(runtime)
-        flags = list(options.get("flags", ["--strict"]))
         out_dir = workdir / "out"
-        command = runtime.command + ["--pretty", "false", "--target", "es2020", "--outDir", str(out_dir)] + flags + [source.name]
+        command = runtime.command + ["--pretty", "false", "--outDir", str(out_dir)]
+        if options.get("project"):
+            command += ["--project", options["project"]] + list(options.get("flags", []))
+        else:
+            command += ["--target", "es2020"] + list(options.get("flags", ["--strict"])) + [source.name]
         if mode == "compile":
             command.insert(len(runtime.command), "--noEmit")
         compiled = _run(command, cwd=workdir)
         runtimes = [("typescript", runtime.full_version)]
         if compiled.returncode != 0 or mode == "compile":
             return self.completed(compiled, runtimes, merge_stdout_into_diagnostics=True)
+        if "emit" in options:
+            emitted_file = out_dir / options["emit"]
+            if not emitted_file.is_file():
+                return Outcome(exit_code=1, diagnostics=f"출력 파일을 찾지 못함: {options['emit']}", runtimes=runtimes)
+            return Outcome(exit_code=0, stdout=emitted_file.read_text(encoding="utf-8"),
+                           diagnostics=compiled.stdout + compiled.stderr, runtimes=runtimes)
         node = self.runtime("node", "node")
         outputs = sorted(out_dir.rglob(source.stem + ".js"))
         if not outputs:
@@ -467,6 +477,21 @@ class Case:
     before: Optional[Dict[str, Any]]
     first_version: Optional[str] = None
     unverified_reason: Optional[str] = None
+    support_files: Tuple[Path, ...] = ()
+
+    def input_sha256(self) -> Optional[str]:
+        """여러 파일 또는 출력 검사가 있는 TypeScript 사례의 실행 입력 지문."""
+        if not self.support_files and "emit" not in self.options:
+            return None
+        files = [Path(self.file.name), *self.support_files]
+        manifest = {
+            "files": {path.as_posix(): hashlib.sha256((self.file.parent / path).read_bytes()).hexdigest() for path in files},
+            "mode": self.mode,
+            "options": self.options,
+            "expect": self.expect,
+            "before": self.before,
+        }
+        return hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
 
 
 @dataclass
@@ -525,6 +550,35 @@ def _check_expect(where: str, expect: Any) -> Dict[str, Any]:
             except re.error as error:
                 raise DefinitionError(f"{where}: 정규식 오류: {error}") from error
     return expect
+
+
+def typescript_support_files(where: str, file: Path, mode: str, options: Dict[str, Any]) -> Tuple[Path, ...]:
+    """프로젝트와 보조 파일이 사례 디렉터리 안의 입력만 가리키는지 확인한다."""
+    def relative_path(value: Any) -> Path:
+        if not isinstance(value, str) or not value:
+            raise DefinitionError(f"{where}: 파일 경로가 문자열이어야 합니다")
+        path = Path(value)
+        if path.is_absolute() or path == Path(".") or ".." in path.parts:
+            raise DefinitionError(f"{where}: 사례 내부의 상대 파일 경로가 필요합니다: {value!r}")
+        return path
+
+    files = options.get("files", [])
+    if not isinstance(files, list):
+        raise DefinitionError(f"{where}: files는 보조 파일 경로 목록이어야 합니다")
+    paths = tuple(relative_path(value) for value in files)
+    if len(set(paths)) != len(paths) or Path(file.name) in paths:
+        raise DefinitionError(f"{where}: 보조 파일 경로가 겹칩니다")
+    base = file.parent.resolve()
+    for path in paths:
+        if not (base / path).is_file() or base not in (base / path).resolve().parents:
+            raise DefinitionError(f"{where}: 사례 디렉터리에 보조 파일이 없습니다: {path}")
+    if "project" in options and relative_path(options["project"]) not in paths:
+        raise DefinitionError(f"{where}: project에 지정한 구성 파일을 files에 적어야 합니다")
+    if "emit" in options:
+        relative_path(options["emit"])
+        if mode != "run":
+            raise DefinitionError(f"{where}: emit은 run 사례에서만 쓸 수 있습니다")
+    return paths
 
 
 def load_cases(root: Path, library: Library, facts: List[Dict[str, Any]]) -> Dict[str, List[Case]]:
@@ -587,12 +641,15 @@ def load_cases(root: Path, library: Library, facts: List[Dict[str, Any]]) -> Dic
                         raise DefinitionError(f"{where}: from은 직전 버전 {preceding}보다 뒤일 수 없습니다")
             elif before is not None or "from" in raw:
                 raise DefinitionError(f"{where}: before와 from은 since와 함께만 씁니다")
+            options = dict(raw.get("options", {}))
+            support_files = typescript_support_files(where, file, mode, options) if language == "typescript" else ()
             cases[language].append(Case(
                 language=language, id=case_id, file=file, targets=list(raw.get("targets", [])),
-                facts=list(raw.get("facts", [])), mode=mode, options=dict(raw.get("options", {})),
+                facts=list(raw.get("facts", [])), mode=mode, options=options,
                 expect={} if mode == "unverified" else _check_expect(where + "/expect", raw.get("expect")),
                 since=since, previous=previous, before=before,
                 first_version=first_version, unverified_reason=unverified_reason,
+                support_files=support_files,
             ))
     return cases
 
@@ -644,6 +701,17 @@ def plan_runs(case: Case, covered: Sequence[str]) -> List[Run]:
     return runs
 
 
+def plan_case(library: Library, case: Case) -> List[Run]:
+    covered = library.versions[case.language]
+    if case.language == "typescript" and case.targets and not case.facts and all(
+        target.startswith("styles/") for target in case.targets
+    ):
+        targets = library.targets("typescript")
+        applicable = {version for target in case.targets for version in targets[target].get("versions", covered)}
+        covered = [version for version in covered if version in applicable]
+    return plan_runs(case, covered)
+
+
 def judge(run: Run, outcome: Outcome, warning_pattern: Optional[re.Pattern]) -> Tuple[str, str]:
     if outcome.exit_code is None:
         return "missing", outcome.missing_reason
@@ -676,8 +744,13 @@ def execute_runs(runs: List[Run], executors: Dict[str, Executor], jobs: int) -> 
         else:
             with tempfile.TemporaryDirectory(prefix="library-verify-") as temp:
                 workdir = Path(temp)
-                source = workdir / ("example" + run.case.file.suffix)
+                filename = run.case.file.name if run.case.support_files else "example" + run.case.file.suffix
+                source = workdir / filename
                 shutil.copyfile(run.case.file, source)
+                for path in run.case.support_files:
+                    destination = workdir / path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(run.case.file.parent / path, destination)
                 try:
                     run.outcome = executor.execute(run.case.mode, run.version, source, workdir, run.case.options)
                 except subprocess.TimeoutExpired:
@@ -727,6 +800,9 @@ def summarize(library: Library, cases: Dict[str, List[Case]], runs: List[Run], f
     def case_report(case: Case) -> Dict[str, Any]:
         """사례별 요약: 기대대로 나온 버전, 기대와 다른 버전, 실행하지 못한 버전."""
         report_item: Dict[str, Any] = {"id": case.id, "matched": [], "mismatched": [], "missing": []}
+        digest = case.input_sha256()
+        if digest is not None:
+            report_item["input_sha256"] = digest
         for run in by_case.get((case.language, case.id), []):
             if run.verdict == "match":
                 report_item["matched"].append(run_record(run))
@@ -874,9 +950,13 @@ def check_consistency(library: Library) -> List[str]:
             if not declared_reasons.issubset(item.get("reasons", [])):
                 problems.append(f"{label}: 선언한 미검증 이유가 마지막 실행 결과와 다릅니다")
             if item["status"] == "verified":
-                planned = {case.id: [run_record(run) for run in plan_runs(case, library.versions[language])] for case in related}
+                planned = {case.id: [run_record(run) for run in plan_case(library, case)] for case in related}
                 for reason in stale_reasons(_example_texts(key.split("/", 1)[0], entry), related, planned, item):
                     problems.append(f"{label}: {reason}")
+                recorded_inputs = {case["id"]: case["input_sha256"] for case in item.get("cases", []) if "input_sha256" in case}
+                current_inputs = {case.id: digest for case in related if (digest := case.input_sha256()) is not None}
+                if recorded_inputs != current_inputs:
+                    problems.append(f"{label}: TypeScript 프로젝트·보조 파일 또는 출력 검사 입력이 마지막 실행과 다릅니다")
         for key in lookup:
             if key not in targets:
                 problems.append(f"{language} {key}: 자료에 없는 실행 결과입니다")
@@ -928,7 +1008,7 @@ def verify(root: Path, languages: Optional[List[str]], executors: Dict[str, Exec
     for language in selected:
         if language not in library.versions:
             raise DefinitionError(f"언어 항목이 아닙니다: {language}")
-    runs = [run for language in selected for case in cases[language] for run in plan_runs(case, library.versions[language])]
+    runs = [run for language in selected for case in cases[language] for run in plan_case(library, case)]
     execute_runs(runs, executors, jobs)
     return library, summarize(library, cases, runs, facts, selected)
 

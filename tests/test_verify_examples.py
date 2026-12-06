@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
@@ -95,6 +97,87 @@ class ToyRepository:
 
 
 PASS = {"*": [0, "ok", ""]}
+
+
+class TypeScriptProjectTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = ToyRepository(Path(temp.name), ["5.9", "6.0"])
+        categories = self.repo.read("data/categories.json")
+        categories["categories"][0]["items"][0]["id"] = "typescript"
+        self.repo.write("data/categories.json", categories)
+        index = self.repo.read("library.json")
+        index["items"]["typescript"] = index["items"].pop("toy")
+        self.repo.write("library.json", index)
+        self.repo.write("verification/facts.json", {"facts": []})
+        self.repo.write("verification/typescript/project/tsconfig.json", {"files": ["main.ts", "src/helper.ts"]})
+        for path, text in (
+            ("main.ts", "import './src/helper';\n"),
+            ("src/helper.ts", "export {};\n"),
+        ):
+            full = self.repo.root / "verification/typescript/project" / path
+            full.parent.mkdir(parents=True, exist_ok=True)
+            full.write_text(text, encoding="utf-8")
+        self.case = {
+            "id": "project", "file": "project/main.ts", "targets": ["changes/toy-1-2-feature"],
+            "mode": "compile", "expect": {"result": "pass"},
+            "options": {"project": "tsconfig.json", "files": ["tsconfig.json", "src/helper.ts"]},
+        }
+        self.write_case()
+
+    def write_case(self) -> None:
+        self.repo.write("verification/typescript/cases.json", {"cases": [self.case]})
+
+    def test_project_inputs_are_copied_and_checked_for_freshness(self) -> None:
+        executor = ve.TypeScriptExecutor(offline=True)
+
+        def compile_project(command: List[str], cwd: Path) -> Any:
+            self.assertIn("--noEmit", command)
+            self.assertEqual(command[-2:], ["--project", "tsconfig.json"])
+            self.assertNotIn("--target", command)
+            self.assertNotIn("--strict", command)
+            self.assertEqual((cwd / "main.ts").read_text(encoding="utf-8"), "import './src/helper';\n")
+            self.assertTrue((cwd / "tsconfig.json").is_file())
+            self.assertTrue((cwd / "src/helper.ts").is_file())
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        with patch.object(executor, "runtime", return_value=ve.Runtime("typescript", "6.0", ["tsc"], "6.0.3")), \
+             patch.object(ve, "_run", side_effect=compile_project):
+            library, report = ve.verify(self.repo.root, None, {"typescript": executor}, jobs=1)
+        ve.write_results(library, report, "2026-12-06")
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+
+        project = self.repo.root / "verification/typescript/project"
+        alternatives = {
+            "tsconfig.json": b'{"compilerOptions":{"strict":true},"files":["main.ts","src/helper.ts"]}\n',
+            "src/helper.ts": b"export const count = 6;\n",
+        }
+        for name, alternative in alternatives.items():
+            with self.subTest(name=name):
+                path = project / name
+                original = path.read_bytes()
+                path.write_bytes(alternative)
+                try:
+                    problems = ve.check_consistency(ve.load_library(self.repo.root))
+                    self.assertTrue(any("프로젝트·보조 파일" in problem for problem in problems))
+                finally:
+                    path.write_bytes(original)
+
+    def test_project_cannot_stage_a_file_outside_its_directory(self) -> None:
+        self.case["options"]["files"].append("../cases.json")
+        self.write_case()
+        library = ve.load_library(self.repo.root)
+        with self.assertRaisesRegex(ve.DefinitionError, "사례 내부의 상대 파일 경로"):
+            ve.load_cases(self.repo.root, library, [])
+
+    def test_typescript_style_runs_only_on_applicable_compilers(self) -> None:
+        self.repo.write("data/toy/styles.json", {"styles": [{"id": "new-style", "versions": ["6.0"]}]})
+        self.case["targets"] = ["styles/new-style"]
+        self.write_case()
+        library = ve.load_library(self.repo.root)
+        case, = ve.load_cases(self.repo.root, library, [])["typescript"]
+        self.assertEqual([run.version for run in ve.plan_case(library, case)], ["6.0"])
 
 
 class VerifyExamplesTest(unittest.TestCase):

@@ -1,17 +1,21 @@
 {
   "changes": [
     {
-      "id": "typescript-5-3-switch-true-narrowing",
-      "name": "switch (true) 좁히기",
-      "version": "5.3",
-      "kind": "changed",
-      "concept": "match-guard",
+      "id": "typescript-release-5-0-standard-decorators",
+      "name": "표준 데코레이터와 클래스 요소 컨텍스트",
+      "version": "5.0",
+      "kind": "added",
+      "concept": null,
       "verification": {
         "status": "verified",
         "verified_with": [
           {
             "runtime": "node",
-            "version": "22.14.0"
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
           },
           {
             "runtime": "typescript",
@@ -62,7 +66,1446 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "레거시 데코레이터에는 요소별 컨텍스트와 표준 초기화 훅이 없었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#decorators"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-const-type-parameters",
+      "name": "const 타입 매개변수로 리터럴 타입 유지",
+      "version": "5.0",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "호출 인수에서 const 단언을 쓰거나 좁은 튜플 타입을 직접 전달했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#const-type-parameters"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-computed-enum-members",
+      "name": "계산된 값의 enum도 멤버별 유니언으로 취급",
+      "version": "5.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "계산된 값이 섞인 enum은 멤버별로 고유한 타입을 표현하지 못했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#all-enums-are-union-enums"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-type-only-star-exports",
+      "name": "export type *와 네임스페이스 타입 전용 재내보내기",
+      "version": "5.0",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "공개할 타입 이름을 하나씩 나열해 재내보냈습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#support-for-export-type-"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-jsdoc-satisfies",
+      "name": "JSDoc @satisfies로 추론 타입을 유지하며 형태 검사",
+      "version": "5.0",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 주석으로 타입을 바꾸거나 별도의 대입을 추가해 검사했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#satisfies-support-in-jsdoc"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-jsdoc-overload",
+      "name": "JavaScript 함수의 JSDoc @overload 선언",
+      "version": "5.0",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "JSDoc의 단일 유니언 시그니처만으로 입력과 반환 타입을 연결하기 어려웠습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#overload-support-in-jsdoc"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-relational-implicit-coercion",
+      "name": "관계 연산에서 문자열과 숫자의 암묵적 변환 진단",
+      "version": "5.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "문자열 가능성이 있는 피연산자를 직접 숫자와 비교할 수 있었습니다. 명시적으로 변환하거나 타입을 좁힙니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#forbidden-implicit-coercions-in-relational-operators"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-legacy-constructor-parameter-decorator",
+      "name": "레거시 생성자 매개변수 데코레이터 키에 undefined 반영",
+      "version": "5.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "생성자 매개변수에는 이름이 전달되지 않아도 키 타입을 string이나 symbol로만 선언할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#more-accurate-type-checking-for-parameter-decorators-in-constructors-under---experimentaldecorators"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-0-consistent-file-casing-default",
+      "name": "파일 이름 대소문자 일치 검사가 기본으로 활성화",
+      "version": "5.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "4.9.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "설정을 생략하면 대소문자를 구분하지 않는 파일시스템에서 표기가 다른 두 참조가 통과할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#deprecations-and-default-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-implicit-undefined-return",
+      "name": "undefined 반환 함수에서 return 생략 및 문맥 추론",
+      "version": "5.1",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "반환 타입이 undefined여도 반환을 명시하거나 함수 타입을 void로 바꿨습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#easier-implicit-returns-for-undefined-returning-functions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-unrelated-accessor-types",
+      "name": "getter와 setter에 서로 다른 명시적 타입 허용",
+      "version": "5.1",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "쓰기 타입이 읽기 타입을 포함해야 해서 읽기와 쓰기 메서드를 따로 만들기도 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#unrelated-types-for-getters-and-setters"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-jsx-element-type",
+      "name": "JSX.ElementType으로 태그에 쓸 값의 타입 분리",
+      "version": "5.1",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "허용할 태그가 JSX 표현식 결과 타입에 묶여 문자열 등을 반환하는 컴포넌트가 걸러질 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#decoupled-type-checking-between-jsx-elements-and-jsx-tag-types"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-jsx-namespaced-attributes",
+      "name": "JSX 속성의 네임스페이스 접두사 허용",
+      "version": "5.1",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "콜론으로 구분한 JSX 속성 이름을 객체나 구성 요소의 일반 속성으로 표현했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#namespaced-jsx-attributes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-type-roots-module-fallback",
+      "name": "일반 모듈 검색에 실패하면 typeRoots에서 선언 검색",
+      "version": "5.1",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "사용자 지정 루트가 있어도 가져오기 대상의 대응 선언을 일반 모듈 해석에서 찾지 못할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#typeroots-are-consulted-in-module-resolution"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-1-explicit-type-roots-limit-discovery",
+      "name": "명시적 typeRoots가 상위 @types 탐색 범위를 제한",
+      "version": "5.1",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "지정한 루트에 선언이 없어도 프로젝트 상위 @types에 기대는 프로젝트가 통과할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.1 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html#explicit-typeroots-disables-upward-walks-for-node_modulestypes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-using-declarations",
+      "name": "using과 await using으로 블록 끝에서 자원 정리",
+      "version": "5.2",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "정리 코드를 try/finally에 쓰고 해제 순서와 비동기 완료를 직접 보장했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#using-declarations-and-explicit-resource-management"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-decorator-metadata",
+      "name": "표준 데코레이터의 메타데이터를 클래스에 연결",
+      "version": "5.2",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "같은 클래스의 데코레이터 사이에서 공유할 정보를 별도 저장소에 뒀습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#decorator-metadata"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-mixed-tuple-labels",
+      "name": "튜플에 이름 있는 요소와 없는 요소를 함께 사용",
+      "version": "5.2",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "어느 한 요소에 이름을 붙이면 나머지 요소에도 이름을 붙여야 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#named-and-anonymous-tuple-elements"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-union-array-methods",
+      "name": "배열 유니언에서 공통 요소 유니언으로 메서드 호출",
+      "version": "5.2",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "배열 종류를 먼저 좁히거나 요소의 유니언을 가진 배열로 옮겼습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#easier-method-usage-for-unions-of-arrays"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-type-only-implementation-extensions",
+      "name": "타입 전용 가져오기에 .ts 구현 파일 확장자 허용",
+      "version": "5.2",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 전용 경로에도 런타임 확장자 제한이 적용돼 .js 표기나 확장자 생략이 필요했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#type-only-import-paths-with-typescript-implementation-file-extensions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-2-ambient-merged-symbol-export-check",
+      "name": "앰비언트 모듈의 병합 선언에서 export 일치 검사",
+      "version": "5.2",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "함수와 같은 이름의 네임스페이스의 공개 여부가 달라도 일부 선언에서 진단되지 않았습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#consistent-export-checking-for-merged-symbols"
+        }
+      ]
+    },
+    {
+      "id": "typescript-5-3-switch-true-narrowing",
+      "name": "switch (true) 좁히기",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": "match-guard",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
       },
       "previous": {
         "description": "switch (true)의 case 조건으로는 타입이 좁혀지지 않아 if와 else if로 썼습니다.",
@@ -72,6 +1515,378 @@
         {
           "title": "TypeScript 5.3 릴리스 노트: switch (true) Narrowing",
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#switch-true-narrowing"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-import-attributes",
+      "name": "정적·동적 가져오기에 with 속성 문법 사용",
+      "version": "5.3",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "모듈 메타데이터는 초기 제안의 assert 문법이나 별도 전달 방식에 의존했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#import-attributes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-type-import-resolution-mode",
+      "name": "타입 전용 import에서 import·require 해석 방식 지정",
+      "version": "5.3",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "안정판의 타입 전용 import는 구문에서 조건별 해석을 지정하기 어려웠습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#stable-support-resolution-mode-in-import-types"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-resolution-mode-all-resolvers",
+      "name": "타입 참조 지시자의 resolution-mode를 여러 해석 방식에서 허용",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 참조의 resolution-mode는 Node16 또는 NodeNext 해석에서만 허용됐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#resolution-mode-supported-in-all-module-modes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-boolean-comparison-narrowing",
+      "name": "조건식이 true·false와 비교될 때 타입 좁히기",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": "match-guard",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 가드를 불리언 리터럴과 비교하면 대상에 좁히기가 적용되지 않았습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#narrowing-on-comparisons-to-booleans"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-has-instance-predicate",
+      "name": "Symbol.hasInstance의 타입 술어로 instanceof 좁히기",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": "structural-match",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "사용자 정의 instanceof 검사 결과를 전용 함수 가드로 한 번 더 표현했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#instanceof-narrowing-through-symbolhasinstance"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-3-super-instance-fields",
+      "name": "super로 부모 클래스의 인스턴스 필드 접근 진단",
+      "version": "5.3",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "부모의 객체 필드를 메서드처럼 super로 읽는 코드가 통과할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.3 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html#checks-for-super-property-accesses-on-instance-fields"
         }
       ]
     },
@@ -86,7 +1901,7 @@
         "verified_with": [
           {
             "runtime": "node",
-            "version": "22.14.0"
+            "version": "26.13.1"
           },
           {
             "runtime": "typescript",
@@ -137,7 +1952,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "previous": {
         "description": "클로저 안에서는 바깥에서 좁힌 타입이 풀려, 좁힌 값을 새 const에 담아 그 const를 붙잡았습니다.",
@@ -147,6 +1962,555 @@
         {
           "title": "TypeScript 5.4 릴리스 노트: Preserved Narrowing in Closures Following Last Assignments",
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#preserved-narrowing-in-closures-following-last-assignments"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-noinfer-intrinsic",
+      "name": "NoInfer로 지정 위치의 타입 추론 차단",
+      "version": "5.4",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "추가 타입 매개변수를 만들거나 허용 타입을 호출 시 명시했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#the-noinfer-utility-type"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-checked-import-attributes",
+      "name": "ImportAttributes에 맞춰 가져오기 속성 타입 검사",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "속성 이름이나 값이 프로젝트의 전역 인터페이스와 맞는지 검사하지 않았습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#checked-import-attributes-and-assertions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-conditional-type-constraints",
+      "name": "제네릭 조건부 타입의 제약을 조기에 한 분기로 단정하지 않음",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "인스턴스에 따라 다른 분기로 계산될 수 있는데 제약만으로 한 분기를 단정하기도 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#more-accurate-conditional-type-constraints"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-primitive-intersection-reduction",
+      "name": "타입 변수와 기본 타입의 불가능한 교차를 never로 축소",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "값을 가질 수 없는 교차 타입을 그대로 남기는 경우가 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#more-aggressive-reduction-of-intersections-between-type-variables-and-primitive-types"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-template-placeholder-assignability",
+      "name": "제네릭 키가 템플릿 리터럴 타입 자리표시자에 맞는지 정밀 검사",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "객체 제약에 반드시 있는 키라도 자리표시자에 대입할 수 없는 경우가 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#improved-checking-against-template-strings-with-interpolations"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-type-import-local-value-conflict",
+      "name": "격리 모듈에서 일반 import의 타입 이름과 지역 값 충돌 진단",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "isolatedModules에서 타입만 가리키는 일반 import와 지역 값이 같은 이름을 가져도 통과했습니다. 타입 전용 import로 의도를 명시합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#errors-when-type-only-imports-conflict-with-local-values"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-enum-assignability-known-values",
+      "name": "이름이 같은 서로 다른 enum의 알려진 멤버 값 비교",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "같은 멤버 이름이면 실제 값이 달라도 일부 enum 타입의 대입이 가능했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#new-enum-assignability-restrictions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-invalid-enum-member-names",
+      "name": "enum 멤버 이름에 Infinity와 NaN 금지",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "숫자 상수처럼 해석될 수 있는 이름도 enum 멤버로 선언할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#name-restrictions-on-enum-members"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-mapped-tuple-any-rest",
+      "name": "매핑 타입이 any 나머지 앞 튜플 요소 타입을 유지",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "any 나머지 요소를 사용하면 앞의 요소까지 any가 될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#better-mapped-type-preservation-over-tuples-with-any-rest-elements"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-4-async-downlevel-parameter-initializers",
+      "name": "하향 변환된 async 함수의 기본 인자 예외도 Promise 거부",
+      "version": "5.4",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "복잡한 기본 인자의 예외가 변환된 async 함수 바깥으로 동기 전파될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.4 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#emit-changes"
+        },
+        {
+          "title": "TypeScript 변환 변경",
+          "url": "https://github.com/microsoft/TypeScript/pull/56296"
         }
       ]
     },
@@ -161,7 +2525,7 @@
         "verified_with": [
           {
             "runtime": "node",
-            "version": "22.14.0"
+            "version": "26.13.1"
           },
           {
             "runtime": "typescript",
@@ -212,7 +2576,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "previous": {
         "description": "filter에 넘기는 함수에 타입 술어를 직접 적었습니다.",
@@ -222,6 +2586,2069 @@
         {
           "title": "TypeScript 5.5 릴리스 노트: Inferred Type Predicates",
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#inferred-type-predicates"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-constant-indexed-access-narrowing",
+      "name": "객체와 키가 바뀌지 않는 인덱스 접근 좁히기",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": "match-guard",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "같은 키의 값을 다시 읽을 때 앞의 타입 검사가 반영되지 않아 지역 변수에 저장했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#control-flow-narrowing-for-constant-indexed-accesses"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-jsdoc-import",
+      "name": "JavaScript JSDoc @import로 타입 이름 가져오기",
+      "version": "5.5",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "각 타입을 import() 타입으로 참조하거나 경로의 typedef를 따로 만들었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#the-jsdoc-import-tag"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-regexp-syntax-check",
+      "name": "정규식 리터럴의 잘못된 그룹 참조와 문법 진단",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "리터럴 문법 오류를 TypeScript가 미리 잡지 못했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#regular-expression-syntax-checking"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-decorator-grammar",
+      "name": "복합 데코레이터 식의 괄호 요구 강화",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "super 등의 복합 표현식을 괄호 없이 데코레이터에 쓸 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#stricter-parsing-for-decorators"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-undefined-type-name",
+      "name": "undefined를 사용자 타입 별칭 이름으로 선언할 수 없음",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "undefined라는 이름을 선언할 수 있었지만 한정하지 않은 참조에는 내장 타입이 적용됐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#undefined-is-no-longer-a-definable-type-name"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-5-reference-directive-declaration-emit",
+      "name": "선언 출력에 트리플 슬래시 참조를 유지하려면 preserve 명시",
+      "version": "5.5",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 검사기가 필요하다고 본 참조 지시자는 선언 파일에 자동 포함되기도 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.5 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#simplified-reference-directive-declaration-emit"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-6-disallowed-truthy-nullish",
+      "name": "상수 참·거짓 조건과 도달 불가한 nullish 오른쪽 항 진단",
+      "version": "5.6",
+      "kind": "changed",
+      "concept": "match-guard",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "항상 참인 정규식 객체나 우선순위 때문에 쓰이지 않는 기본값이 컴파일될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.6 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#disallowed-nullish-and-truthy-checks"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-6-arbitrary-module-identifiers",
+      "name": "문자열 리터럴 이름의 모듈 내보내기와 가져오기",
+      "version": "5.6",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "외부 식별자에 공백 등 식별자 문자가 아닌 것이 들어가면 래퍼를 만들었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.6 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#support-for-arbitrary-module-identifiers"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-6-module-format-in-node-modules",
+      "name": "node_modules의 확장자와 package.json으로 모듈 형식 확인",
+      "version": "5.6",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "패키지의 실제 형식을 적용하지 않아 존재하지 않는 기본 내보내기를 가져올 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.6 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#respecting-file-extensions-and-packagejson-from-within-node_modules"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-6-computed-override-check",
+      "name": "계산된 이름의 override와 누락된 재정의 검사",
+      "version": "5.6",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "계산된 이름은 부모에 없어도 override로 표시하거나 필요한 표기를 생략할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.6 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#correct-override-checks-on-computed-properties"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-7-never-initialized-variable",
+      "name": "중첩 함수에서도 초기화되지 않은 변수의 사용 진단",
+      "version": "5.7",
+      "kind": "changed",
+      "concept": "return-closure",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "변수를 읽는 곳이 중첩 함수면 대입이 한 번도 없는 변수 사용을 놓칠 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.7 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#checks-for-never-initialized-variables"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-7-nodenext-json-import-checks",
+      "name": "NodeNext의 ESM JSON에서 type 속성과 기본 내보내기 검사",
+      "version": "5.7",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "JSON 속성이 빠지거나 실제 없는 내보내기를 이름으로 가져와도 통과할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.7 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#validated-json-imports-in---module-nodenext"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-7-class-index-from-computed-method",
+      "name": "일반 심벌 이름의 클래스 메서드도 인덱스 시그니처를 구성",
+      "version": "5.7",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "고유 심벌이 아닌 계산된 이름의 메서드는 클래스 타입에 드러나지 않았습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.7 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#creating-index-signatures-from-non-literal-method-names-in-classes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-7-implicit-any-null-return",
+      "name": "제네릭 콜백의 null·undefined 반환에서 암묵적 any 진단",
+      "version": "5.7",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "strictNullChecks를 끄면 noImplicitAny에서도 제네릭 콜백의 반환을 놓칠 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.7 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#more-implicit-any-errors-on-functions-returning-null-and-undefined"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-8-return-branch-check",
+      "name": "return 삼항식의 각 분기를 선언한 반환 타입과 비교",
+      "version": "5.8",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "한 분기의 any가 다른 분기의 타입 오류를 숨길 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.8 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html#granular-checks-for-branches-in-return-expressions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-8-nodenext-require-esm",
+      "name": "NodeNext에서 CommonJS가 동기 ESM을 require할 때 타입 검사",
+      "version": "5.8",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "CommonJS 코드에서 ESM 값을 가져올 때는 비동기 import() 등을 사용했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.8 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html#support-for-require-of-ecmascript-modules-in---module-nodenext"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-8-computed-declaration-property",
+      "name": "선언 파일에서 변수로 계산한 클래스 속성 이름 유지",
+      "version": "5.8",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "리터럴이나 고유 심벌이 아닌 이름은 선언 파일을 만들 때 오류가 났습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.8 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html#preserved-computed-property-names-in-declaration-files"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-8-nodenext-import-assertions",
+      "name": "NodeNext에서 assert 가져오기 문법 거부",
+      "version": "5.8",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "NodeNext에서 초기 JSON 가져오기 단언 문법을 사용할 수 있었습니다. with 속성으로 바꿉니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.8 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html#restrictions-on-import-assertions-under---module-nodenext"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-9-deferred-module-evaluation",
+      "name": "import defer * as로 모듈의 첫 사용까지 평가 유예",
+      "version": "5.9",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "정적 모듈을 필요할 때 불러오려면 import()로 코드를 분리했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.9 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html#support-for-import-defer"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-5-9-generic-inference-outer-parameter-leaks",
+      "name": "중첩 제네릭 추론에서 바깥 타입 변수를 잘못 재사용하지 않음",
+      "version": "5.9",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "문맥의 바깥 타입 매개변수가 중첩 반환에 새어 들어와 과도하게 좁은 타입이 추론되기도 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.9 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html#type-argument-inference-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-thisless-function-inference",
+      "name": "this를 쓰지 않는 함수 속성도 앞서 타입 추론에 사용",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "객체 리터럴의 함수 표현식은 실제로 this를 쓰지 않아도 문맥 타입에 의존한다고 판단해 추론이 늦어질 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#less-context-sensitivity-on-this-less-functions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-hash-slash-subpath-imports",
+      "name": "패키지 내부 스펙파이어에 #/ 접두사 허용",
+      "version": "6.0",
+      "kind": "added",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "패키지 내부 가져오기 이름은 # 다음에 슬래시가 아닌 이름을 두어야 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#subpath-imports-starting-with-"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-bundler-resolution-commonjs",
+      "name": "CommonJS 출력에서 bundler 모듈 해석 사용",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "CommonJS를 출력하는 프로젝트는 bundler 해석을 고를 수 없었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#combining---moduleresolution-bundler-with---module-commonjs"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-strict-default",
+      "name": "기본 strict 검사로 암묵적 any 등의 코드 오류를 탐지",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "strict를 생략한 프로젝트에서는 암묵적 any나 null 오류를 허용할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#simple-default-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-esnext-default-module",
+      "name": "기본 esnext 출력에서 CommonJS export = 사용 시 오류",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "별도 모듈 설정 없이 CommonJS export =를 사용할 수 있었습니다. 해당 프로젝트는 모듈 형식을 직접 지정합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#simple-default-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-side-effect-import-check-default",
+      "name": "부수 효과 import의 찾을 수 없는 모듈을 기본으로 진단",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "옵션을 생략하면 잘못된 경로를 가진 부수 효과 import가 무시되기도 했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#simple-default-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-lib-replacement-default",
+      "name": "기본 lib 대체 검색이 꺼져 맞춤 전역 선언을 자동 사용하지 않음",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "표준 lib를 대체하는 패키지의 전역 선언이 libReplacement 설정 없이도 포함됐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#simple-default-changes"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-rootdir-default-project-folder",
+      "name": "프로젝트 밖의 구현 파일이 기본 rootDir 검사에서 오류",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "설정의 상위 폴더에서 가져온 구현도 공통 상위 디렉터리가 계산돼 컴파일될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#rootdir-now-defaults-to-"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-ambient-types-default-empty",
+      "name": "types 기본값이 빈 목록으로 바뀌어 암묵적 전역 타입이 빠짐",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "types를 생략하면 node_modules/@types의 전역 선언이 기본 포함되었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#types-now-defaults-to-"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-module-keyword-namespace",
+      "name": "네임스페이스 선언의 레거시 module 키워드 폐기",
+      "version": "6.0",
+      "kind": "deprecated",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "내부 모듈을 module 키워드로 선언할 수 있었습니다. namespace 키워드를 사용합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#deprecated-legacy-module-syntax-for-namespaces"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-assert-import-deprecation",
+      "name": "일반 모듈에서 import assert 문법 폐기",
+      "version": "6.0",
+      "kind": "deprecated",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "NodeNext 외의 모듈 모드에서는 기존 assert 가져오기 단언을 쓸 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#deprecated-asserts-keyword-on-imports"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-no-default-lib-reference",
+      "name": "no-default-lib 소스 지시자 폐기",
+      "version": "6.0",
+      "kind": "deprecated",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "소스의 트리플 슬래시 지시자로 기본 lib 로딩을 막거나 기본 라이브러리 파일로 표시했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#deprecated-no-default-lib-directives"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-6-0-explicit-cli-files-with-config",
+      "name": "tsconfig가 있는 폴더에서 입력 파일을 직접 지정하면 오류",
+      "version": "6.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "파일 이름을 넘기면 기존 tsconfig.json이 조용히 무시됐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 6.0 변경 원문",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#specifying-command-line-files-when-tsconfigjson-exists-is-now-an-error"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-unicode-template-code-point",
+      "name": "템플릿 리터럴 타입이 보충 평면 문자를 한 코드 포인트로 추론",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "빈 구분자의 첫 부분을 UTF-16 코드 단위로 나눠 서로게이트 쌍을 잘랐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#template-literal-types-now-preserve-unicode-code-points"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-required-arguments-without-strict",
+      "name": "strict를 끈 JavaScript 함수에서도 필수 인수 생략을 진단",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입이 any·unknown·undefined이면 일부 필수 인수를 생략할 수 있었습니다. 생략 가능하면 선택 매개변수로 선언합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#with-strict-false-corsa-no-longer-allows-omitting-arguments-for-parameters-with-type-undefined-unknown-or-any"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-explicit-typeof",
+      "name": "JSDoc 타입 위치에서 값 이름을 쓸 때 typeof 필요",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "값 이름만 JSDoc 타입 위치에 적어도 암묵적으로 값의 타입을 가져왔습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#values-are-no-longer-resolved-as-types-in-jsdoc-type-positions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-closure-types",
+      "name": "JSDoc 단독 물음표와 Closure 함수 타입 구문 제거",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "이전 검사기는 단독 물음표와 Closure식 함수 시그니처를 인식했습니다. 각각 any 또는 TypeScript식 함수 타입으로 표기합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#jsdoc-tags-and-types"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-enum-special-tag",
+      "name": "JSDoc @enum의 타입 별칭 특수 처리 제거",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "@enum을 붙인 JavaScript 객체 이름을 타입 위치에서도 쓸 수 있었습니다. 별칭은 @typedef로 정의합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#javascript-differences"
+        },
+        {
+          "title": "안정판 동작 차이",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#jsdoc-tags-and-types"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-identifier-named-typedef",
+      "name": "JSDoc @typedef 안에서 타입 이름 명시",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "타입 이름을 태그 밖의 식별자로 붙여 선언할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#javascript-differences"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-constructor-expandos",
+      "name": "JavaScript 생성자 함수와 @class의 생성자 취급 제거",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "프로토타입 멤버 정의나 @class를 붙인 함수가 생성자처럼 분석됐습니다. class로 선언합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#constructor-functions-are-no-longer-supported"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-js-arguments-rest-inference",
+      "name": "JavaScript 함수의 arguments가 암묵적 나머지 매개변수를 만들지 않음",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "함수에서 arguments를 읽기만 해도 추가 인수를 받는 타입으로 나타날 수 있었습니다. 나머지 매개변수를 명시합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#arguments-usage-within-a-js-function-body-no-longer-implies-a-args-any-parameter"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-variadic-param-type",
+      "name": "JSDoc 가변 타입과 JavaScript 나머지 매개변수 구문 분리",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "@param의 점 세 개 타입만으로 매개변수가 나머지 매개변수로 해석됐습니다. 코드에 ...를 써서 명시합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#a-variadic-type-on-a-parameter-no-longer-makes-it-a-rest-parameter-the-parameter-must-use-standard-rest-syntax"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-js-this-alias-expandos",
+      "name": "별칭으로 붙인 JavaScript this 속성의 암묵적 클래스 선언 제거",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "생성자에서 this의 별칭에 속성을 대입하면 인스턴스 필드 선언으로 인식되는 경우가 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#expando-declarations"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-constructor-property-expression",
+      "name": "생성자의 타입 주석만 붙인 this 표현식이 필드를 만들지 않음",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "대입 없이 읽기 표현식에 타입 주석만 붙여도 필드 선언으로 처리됐습니다. 클래스 필드를 선언합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#a-this-property-expression-with-a-type-annotation-in-the-constructor-no-longer-creates-a-property"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-type-assertion-narrowing",
+      "name": "JSDoc @type 단언이 표현식의 추가 좁히기를 제한",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "타입을 단언한 표현식이 다시 좁혀져 기록한 단언과 달라지는 경우가 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#type-assertions-with-type-tags-now-prevent-narrowing-of-the-type"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-legacy-assert-import-removal",
+      "name": "폐기 예고한 assert 가져오기 문법을 복구할 수 없음",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "6.0의 폐기 유예를 활용할 수 있었습니다. import 속성을 with로 표기합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#updates-since-5x-and-new-behaviors-from-60"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-postfix-type-markers",
+      "name": "JSDoc 접미 느낌표 타입 구문 제거",
+      "version": "7.0",
+      "kind": "removed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "접미 느낌표를 JSDoc 타입의 한 형태로 쓸 수 있었습니다. TypeScript의 타입을 바로 적습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#javascript-differences"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-inline-arrow-assertion",
+      "name": "JSDoc 화살표 함수의 단언 시그니처를 변수 타입에 선언",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "화살표 함수의 반환 주석에 단언을 붙여 변수 타입을 따로 지정하지 않아도 좁히기가 동작할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#jsdoc-tags"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-param-single-function",
+      "name": "한 선언문의 JSDoc @param이 첫 함수에만 적용",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "하나의 @param 주석이 같은 변수 선언문의 함수 여러 개에 적용될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#param-tags-now-apply-to-at-most-one-function"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-overload-function-expressions",
+      "name": "함수 표현식과 화살표 함수의 JSDoc @overload를 적용하지 않음",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "함수 표현식이나 화살표 함수에도 선언 함수처럼 개별 @overload를 붙일 수 있었습니다. 변수의 타입에 호출 시그니처를 적습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#overload-with-arrow-functions-and-function-expressions"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-jsdoc-class-typedef-hoisting",
+      "name": "클래스 본문의 @typedef·@callback이 바깥 스코프에 선언됨",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "클래스 안의 JSDoc 타입을 바깥 JavaScript 코드에서 직접 참조할 수 없었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#typedef-and-callback-in-a-class-body-are-hoisted-outside-the-class"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-js-top-level-this-expando",
+      "name": "JavaScript 스크립트의 최상위 this를 전역 속성 선언으로 추론하지 않음",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "최상위 this에 속성을 대입하면 globalThis의 속성처럼 타입이 선언됐습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#expando-declarations"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-js-void-expando",
+      "name": "JavaScript expando의 void 0 대입도 undefined 속성 타입을 만듦",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "void 0 초기화는 속성 타입 추론에서 특별히 무시될 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#expando-assignments-of-void-0-are-no-longer-ignored-as-a-special-case"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-commonjs-expando-aliases",
+      "name": "CommonJS module.exports 별칭을 통한 내보내기 추론 제거",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "module.exports의 지역 별칭에 속성을 추가해도 그 속성이 내보내기 타입에 들어갈 수 있었습니다. module.exports 또는 exports에 직접 대입합니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#commonjs-syntax"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-commonjs-nested-expando",
+      "name": "CommonJS 중첩 내보내기 객체의 각 단계를 명시",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "중간 객체에 대입하지 않고 중첩 속성으로 바로 내보내는 패턴이 특수 처리되는 경우가 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#commonjs-syntax"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-commonjs-module-export-mixing",
+      "name": "module.exports 전체 대입과 속성 대입을 함께 쓰는 내보내기 제한",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "previous": {
+        "description": "객체 전체를 대입한 뒤 그 객체에 별도 속성을 추가하면 같은 CommonJS 내보내기로 해석할 수 있었습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#mixing-moduleexports-assignments"
+        }
+      ]
+    },
+    {
+      "id": "typescript-release-7-0-commonjs-conditional-export-union",
+      "name": "CommonJS 조건 분기의 내보내기 타입을 유니언으로 계산",
+      "version": "7.0",
+      "kind": "changed",
+      "concept": null,
+      "verification": {
+        "status": "unverified"
+      },
+      "previous": {
+        "description": "같은 속성에 대해 분기마다 다른 값을 내보낼 때 마지막 대입 등을 기준으로 더 좁은 타입을 사용했습니다."
+      },
+      "sources": [
+        {
+          "title": "TypeScript 7.0 변경 원문",
+          "url": "https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md#commonjs-syntax"
         }
       ]
     }
