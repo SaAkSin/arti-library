@@ -5893,6 +5893,112 @@
         "result": "fail",
         "output": "trait upcasting coercion is experimental"
       }
+    },
+    {
+      "id": "enum-closed-cases-example",
+      "file": "enum_closed_cases_example.rs",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기 보관"
+      }
+    },
+    {
+      "id": "enum-closed-cases-unknown-variant",
+      "file": "enum_closed_cases_unknown_variant.rs",
+      "targets": [
+        "cells/enum-closed-cases"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0599"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "enum-explicit-value-example",
+      "file": "enum_explicit_value_example.rs",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3 9"
+      }
+    },
+    {
+      "id": "enum-explicit-value-reject-duplicate-discriminant",
+      "file": "enum_explicit_value_reject_duplicate_discriminant.rs",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0081"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "enum-explicit-value-repr-payload-discriminants",
+      "file": "enum_explicit_value_repr_payload_discriminants.rs",
+      "targets": [
+        "cells/enum-explicit-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4 7"
+      },
+      "since": "1.66",
+      "from": "1.65",
+      "before": {
+        "result": "fail",
+        "output": "discriminants on non-unit variants are experimental|custom discriminant values are not allowed"
+      }
+    },
+    {
+      "id": "enum-variant-payload-example",
+      "file": "enum_variant_payload_example.rs",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "창구 4 보관함 L7"
+      }
+    },
+    {
+      "id": "enum-variant-payload-missing-variant-field",
+      "file": "enum_variant_payload_missing_variant_field.rs",
+      "targets": [
+        "cells/enum-variant-payload"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0063"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "parse-external-enum-value-example",
+      "file": "parse_external_enum_value_example.rs",
+      "targets": [
+        "cells/parse-external-enum-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Ok(Desk)\nOk(Locker)\nErr(90)"
+      }
     }
   ]
 }
