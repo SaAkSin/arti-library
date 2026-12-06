@@ -218,6 +218,14 @@ class SampleTest(CheckFormatTestCase):
                     "statement-block",
                     "source-comment",
                 },
+                3: {
+                    "represent-basic-values",
+                    "represent-absent-value",
+                    "declare-value-type",
+                    "inspect-value-kind",
+                    "explicit-value-conversion",
+                    "narrow-numeric-value",
+                },
                 18: {
                     "yield-and-resume-sequence",
                     "send-value-to-suspended-code",

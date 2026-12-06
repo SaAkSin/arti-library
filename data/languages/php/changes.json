@@ -106,7 +106,7 @@
       "name": "단독 null·false 타입",
       "version": "8.2",
       "kind": "added",
-      "concept": null,
+      "concept": "represent-absent-value",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2406,7 +2406,7 @@
       "name": "정수 범위를 넘는 실수의 int 변환에 경고",
       "version": "8.5",
       "kind": "changed",
-      "concept": null,
+      "concept": "narrow-numeric-value",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3156,7 +3156,7 @@
       "name": "(boolean)·(integer)·(double)·(binary) 캐스트 폐기",
       "version": "8.5",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "explicit-value-conversion",
       "verification": {
         "status": "verified",
         "verified_with": [

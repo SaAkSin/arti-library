@@ -3994,6 +3994,330 @@
           "url": "https://github.com/python/cpython/blob/v1.0.1/Parser/tokenizer.c"
         }
       ]
+    },
+    {
+      "concept": "represent-basic-values",
+      "correspondence": "similar",
+      "syntax": "7; 0.75; True; False; \"07\"",
+      "example": "parcel_count = 7\nmass_ratio = 0.75\ndelivery_ready = True\nparcel_label = \"07\"\nfor value in (parcel_count, mass_ratio, delivery_ready, parcel_label):\n    print(type(value).__name__)",
+      "introduced": "2.3",
+      "previous": {
+        "description": "Python 2.3 이전에는 전용 bool 값 대신 정수 0과 1 같은 값으로 거짓과 참을 표현했습니다."
+      },
+      "differences": [
+        "bool은 고유한 타입이면서 int의 하위 타입입니다. 숫자 계산과 참·거짓 표현은 의도에 맞게 구분합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 레퍼런스의 숫자 리터럴",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#numeric-literals"
+        },
+        {
+          "title": "Python 표준 타입의 수치형",
+          "url": "https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"
+        },
+        {
+          "title": "Python 2.3의 bool 도입 PEP 285",
+          "url": "https://peps.python.org/pep-0285/"
+        }
+      ]
+    },
+    {
+      "concept": "represent-absent-value",
+      "correspondence": "similar",
+      "syntax": "값 = None; 값 is None",
+      "example": "for value in (None, \"\", 0, not 1):\n    if value is None:\n        print(\"missing\")\n    else:\n        print(\"present\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "일반 조건식은 None과 빈 문자열·0·False를 모두 거짓으로 처리합니다. is None은 None 객체만 확인합니다."
+      ],
+      "notes": [
+        "None과 is는 Python 1.0 계열에서 확인됩니다. 현대 Python에서 not 1은 불리언 False를 계산합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 데이터 모델의 None",
+          "url": "https://docs.python.org/3/reference/datamodel.html#none"
+        },
+        {
+          "title": "Python 레퍼런스의 객체 동일성 비교",
+          "url": "https://docs.python.org/3/reference/expressions.html#is-not"
+        },
+        {
+          "title": "CPython 1.0.1의 내장 None 정의",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Python/bltinmodule.c"
+        },
+        {
+          "title": "CPython 1.0.1의 is 비교 문법",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "declare-value-type",
+      "correspondence": "similar",
+      "syntax": "이름: int = 4; 다른이름 = 0.75",
+      "example": "parcel_count: int = 4\nparcel_weight = 0.75\nprint(parcel_count, parcel_weight)",
+      "introduced": "3.6",
+      "previous": {
+        "description": "Python 3.5의 타입 힌트 방식에서는 정적 검사기용 # type: int 주석을 대입문에 붙일 수 있습니다."
+      },
+      "differences": [
+        "변수 타입 표기는 Python 런타임에서 대입을 제한하지 않습니다. 타입 표기와 초기값을 바탕으로 판단하는 정적 타입 검사는 별도 검사기에 의존합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.6 변수 타입 표기 PEP 526",
+          "url": "https://peps.python.org/pep-0526/"
+        },
+        {
+          "title": "Python 3.5 타입 주석 PEP 484",
+          "url": "https://peps.python.org/pep-0484/#type-comments"
+        },
+        {
+          "title": "Python typing의 런타임과 정적 검사 구분",
+          "url": "https://docs.python.org/3/library/typing.html"
+        }
+      ]
+    },
+    {
+      "concept": "inspect-value-kind",
+      "correspondence": "none",
+      "alternative": {
+        "description": "하위 타입도 허용하려면 isinstance(값, 타입)을 쓰고, 정확히 같은 타입만 판단하려면 type(값) is 타입을 사용합니다.",
+        "example": "for value in (7, \"7\", True, 7.0):\n    print(isinstance(value, int), type(value) is int)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "True는 int의 하위 타입인 bool의 값이므로 isinstance(True, int)를 통과합니다. type(True) is int는 거짓입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 isinstance의 하위 타입 판정",
+          "url": "https://docs.python.org/3/library/functions.html#isinstance"
+        },
+        {
+          "title": "Python 내장 type의 객체 타입 조회",
+          "url": "https://docs.python.org/3/library/functions.html#type"
+        },
+        {
+          "title": "Python 2.3의 bool 도입 PEP 285",
+          "url": "https://peps.python.org/pep-0285/"
+        }
+      ]
+    },
+    {
+      "concept": "explicit-value-conversion",
+      "correspondence": "none",
+      "alternative": {
+        "description": "문자열을 숫자로 변환하는 int를 호출하고 잘못된 내용으로 난 ValueError를 처리합니다. 숫자를 문자열로 표현할 때는 str을 사용합니다.",
+        "example": "for raw in (\"42\", \"0\", \"broken\", \"\"):\n    try:\n        print(int(raw))\n    except ValueError:\n        print(\"invalid\")\nprint(type(str(42)).__name__)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "정상 입력 0은 성공한 값입니다. 정수 표기법에 맞지 않는 문자열은 0으로 바뀌지 않고 ValueError를 일으킵니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 int의 문자열과 실수 변환",
+          "url": "https://docs.python.org/3/library/functions.html#int"
+        },
+        {
+          "title": "Python 내장 str의 문자열 표현",
+          "url": "https://docs.python.org/3/library/functions.html#func-str"
+        },
+        {
+          "title": "Python 예외 ValueError",
+          "url": "https://docs.python.org/3/library/exceptions.html#ValueError"
+        }
+      ]
+    },
+    {
+      "concept": "narrow-numeric-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "int로 0 방향 절삭을 적용하고, 정해진 폭의 이진 표현이 필요하면 struct.pack에 대상 형식과 정수를 넘깁니다.",
+        "example": "import struct\n\nmeasurement = -12.75\nprint(int(measurement), round(measurement), round(2.5))\nfor value in (-128, 127, 128):\n    try:\n        encoded = struct.pack(\"b\", value)\n        print(struct.unpack(\"b\", encoded)[0])\n    except struct.error:\n        print(\"out-of-range\")"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "int는 실수를 0 방향으로 절삭합니다. round는 가장 가까운 정수를 선택하고 정확히 정중앙이면 짝수를 택합니다.",
+        "Python의 int 자체에는 부호 있는 8비트 범위 제한이 없습니다. struct의 b 형식이 그 범위를 확인하고 벗어나면 struct.error를 일으킵니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 내장 int의 문자열과 실수 변환",
+          "url": "https://docs.python.org/3/library/functions.html#int"
+        },
+        {
+          "title": "Python 내장 round의 반올림",
+          "url": "https://docs.python.org/3/library/functions.html#round"
+        },
+        {
+          "title": "Python struct의 부호 있는 바이트와 범위 검사",
+          "url": "https://docs.python.org/3/library/struct.html#format-characters"
+        }
+      ]
     }
   ]
 }

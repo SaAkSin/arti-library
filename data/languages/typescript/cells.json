@@ -6471,6 +6471,517 @@
           "url": "https://www.typescriptlang.org/tsconfig/removeComments.html"
         }
       ]
+    },
+    {
+      "concept": "represent-basic-values",
+      "correspondence": "similar",
+      "syntax": "7; 0.75; true; false; \"07\";",
+      "example": "var parcelCount = 7;\nvar massRatio = 0.75;\nvar deliveryReady = true;\nvar parcelLabel = \"07\";\nconsole.log(typeof parcelCount, typeof massRatio, typeof deliveryReady, typeof parcelLabel);",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "정수처럼 쓴 7과 소수처럼 쓴 0.75는 모두 number입니다. 따옴표를 붙인 값은 string입니다."
+      ],
+      "notes": [
+        "number는 배정밀도 부동소수점 타입입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 핸드북의 기본 타입과 변수 표기",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "ECMAScript의 Number 타입",
+          "url": "https://tc39.es/ecma262/#sec-ecmascript-language-types-number-type"
+        }
+      ]
+    },
+    {
+      "concept": "represent-absent-value",
+      "correspondence": "similar",
+      "syntax": "var 값: string | null | undefined; 값 === null || 값 === undefined;",
+      "example": "var missingValues: (string | number | boolean | null | undefined)[] = [null, undefined, \"\", 0, false];\nfor (var index = 0; index < missingValues.length; index += 1) {\n  var currentValue = missingValues[index];\n  if (currentValue === null || currentValue === undefined) {\n    console.log(\"missing\");\n  } else {\n    console.log(\"present\");\n  }\n}",
+      "introduced": "2.0",
+      "previous": {
+        "description": "이전에도 실행 중 null과 undefined를 엄격 비교할 수 있었습니다. 타입 검사에서 부재 가능성을 별도로 제한하는 strictNullChecks는 2.0부터 쓸 수 있습니다."
+      },
+      "differences": [
+        "null과 undefined는 서로 다른 값입니다. 일반 조건식은 빈 문자열·0·false도 거짓으로 처리하므로 부재를 구분하려면 엄격히 비교합니다.",
+        "strictNullChecks를 켜면 부재 가능한 값을 그 가능성이 없는 자리로 넘기는 실수를 컴파일러가 거부합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.0의 엄격한 null 검사",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#--strictnullchecks"
+        },
+        {
+          "title": "TypeScript 핸드북의 null과 undefined",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined"
+        }
+      ]
+    },
+    {
+      "concept": "declare-value-type",
+      "correspondence": "similar",
+      "syntax": "var 이름: number = 4; var 다른이름 = 0.75;",
+      "example": "var batchCount: number = 4;\nvar batchWeight = 0.75;\nbatchCount += 1;\nconsole.log(batchCount, batchWeight);",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "타입 표기는 생략하면 초기값에서 타입을 추론할 수 있습니다. 타입 표기와 추론 결과는 정적 검사에 쓰이며 출력 JavaScript에 런타임 검사를 추가하지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 핸드북의 기본 타입과 변수 표기",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "TypeScript 핸드북의 소거된 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        }
+      ]
+    },
+    {
+      "concept": "inspect-value-kind",
+      "correspondence": "similar",
+      "syntax": "if (typeof 값 === \"string\") { ... }",
+      "example": "function describeEntry(entryValue: string | number): string {\n  if (typeof entryValue === \"string\") {\n    return entryValue.toUpperCase();\n  } else {\n    return entryValue.toFixed(1);\n  }\n}\n\nconsole.log(describeEntry(\"ready\"), describeEntry(7));",
+      "introduced": "1.4",
+      "previous": {
+        "description": "이미 JavaScript의 typeof로 실행 중 비교할 수 있었습니다. 검사 결과로 분기 안 타입을 자동으로 좁히는 기능은 TypeScript 1.4부터 지원합니다."
+      },
+      "differences": [
+        "typeof 자체는 실행 중 JavaScript 값을 검사합니다. TypeScript는 그 분기 안에서 별도로 정적 타입의 범위를 좁힙니다.",
+        "typeof만으로 배열과 일반 객체를 구분할 수 없습니다. null도 typeof에서 object가 됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.4의 타입 가드",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-guards"
+        },
+        {
+          "title": "TypeScript 핸드북의 typeof 가드",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards"
+        }
+      ]
+    },
+    {
+      "concept": "explicit-value-conversion",
+      "correspondence": "none",
+      "alternative": {
+        "description": "JavaScript의 Number와 String을 호출합니다. 유한한 숫자 입력만 받는 경우 빈 문자열을 먼저 거부하고 변환 결과를 Number.isFinite로 검사합니다.",
+        "example": "function readFiniteNumber(rawValue: string): number | undefined {\n  if (rawValue.trim() === \"\") {\n    return undefined;\n  }\n  var numericValue = Number(rawValue);\n  return Number.isFinite(numericValue) ? numericValue : undefined;\n}\n\nconsole.log(readFiniteNumber(\"42\"), readFiniteNumber(\"0\"));\nconsole.log(readFiniteNumber(\"broken\"), readFiniteNumber(\"  \"));\nconsole.log(String(42));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Number는 변환할 수 없는 문자열에 NaN을 반환하지만 빈 문자열과 공백은 0으로 바꿉니다.",
+        "TypeScript의 as 타입 단언은 실행 중 값을 변환하지 않습니다."
+      ],
+      "notes": [
+        "예제 정책은 Number가 이해하는 여러 숫자 표기를 허용합니다. 10진수 등 특정 표기만 허용한다면 입력 형식도 별도로 검사합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Number 값과 변환",
+          "url": "https://tc39.es/ecma262/#sec-number-constructor"
+        },
+        {
+          "title": "ECMAScript의 String 값과 변환",
+          "url": "https://tc39.es/ecma262/#sec-string-constructor"
+        },
+        {
+          "title": "ECMAScript의 Number.isFinite",
+          "url": "https://tc39.es/ecma262/#sec-number.isfinite"
+        },
+        {
+          "title": "TypeScript 핸드북의 타입 단언",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions"
+        }
+      ]
+    },
+    {
+      "concept": "narrow-numeric-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Math.trunc로 0 방향 절삭을 적용한 뒤 유한 여부와 목표 범위를 검사하고, 유효할 때 number를 돌려줍니다.",
+        "example": "function toSignedByte(rawNumber: number): number | undefined {\n  var integerValue = Math.trunc(rawNumber);\n  if (!Number.isFinite(integerValue) || integerValue < -128 || integerValue > 127) {\n    return undefined;\n  }\n  return integerValue;\n}\n\nconsole.log(toSignedByte(-12.75), Math.round(-12.75), Math.round(-12.5));\nconsole.log(toSignedByte(-128), toSignedByte(127.9), toSignedByte(128));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Math.round는 가장 가까운 정수로 반올림하며 정중앙에서는 더 큰 정수를 택합니다.",
+        "TypeScript의 number에는 별도 8비트 정수 타입이 없습니다. 함수가 확인한 범위는 반환값의 정적 타입에 남지 않습니다."
+      ],
+      "notes": [
+        "이 예제는 절삭한 결과의 범위를 검사하므로 127.9는 127로 받아들입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Math.trunc",
+          "url": "https://tc39.es/ecma262/#sec-math.trunc"
+        },
+        {
+          "title": "ECMAScript의 Math.round",
+          "url": "https://tc39.es/ecma262/#sec-math.round"
+        },
+        {
+          "title": "ECMAScript의 Number.isFinite",
+          "url": "https://tc39.es/ecma262/#sec-number.isfinite"
+        },
+        {
+          "title": "TypeScript 핸드북의 기본 타입과 변수 표기",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ]
     }
   ]
 }

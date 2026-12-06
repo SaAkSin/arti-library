@@ -479,6 +479,42 @@
       "name": "코드에 실행되지 않는 설명 달기",
       "area": 1,
       "intent": "한 줄이나 여러 줄에 실행 결과에 영향을 주지 않는 설명을 적는다"
+    },
+    {
+      "id": "represent-basic-values",
+      "name": "기본 값 표현하기",
+      "area": 3,
+      "intent": "정수·소수·참거짓처럼 자주 쓰는 값의 종류와 리터럴을 구분한다"
+    },
+    {
+      "id": "represent-absent-value",
+      "name": "값이 없음을 표현하기",
+      "area": 3,
+      "intent": "부재를 값으로 표현하고 이 값을 빈 문자열·0·거짓과 구분한다"
+    },
+    {
+      "id": "declare-value-type",
+      "name": "값의 타입을 적거나 추론하기",
+      "area": 3,
+      "intent": "값이 들어갈 자리에서 타입을 직접 적거나 초기값에서 판단하게 한다"
+    },
+    {
+      "id": "inspect-value-kind",
+      "name": "실행 중 값의 종류 알아보기",
+      "area": 3,
+      "intent": "실제로 받은 값이 예상한 종류인지 실행 중 확인한다"
+    },
+    {
+      "id": "explicit-value-conversion",
+      "name": "값의 타입을 명시적으로 바꾸기",
+      "area": 3,
+      "intent": "문자열과 숫자 등의 표현을 바꾸며 변환에 실패하는 경우를 확인한다"
+    },
+    {
+      "id": "narrow-numeric-value",
+      "name": "숫자를 더 좁은 범위로 옮기기",
+      "area": 3,
+      "intent": "큰 범위나 소수인 수를 더 좁은 표현으로 바꿀 때 반올림·절삭·범위 초과를 구분한다"
     }
   ]
 }

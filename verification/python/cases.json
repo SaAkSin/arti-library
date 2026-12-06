@@ -3011,6 +3011,83 @@
         "result": "pass",
         "stdout": "#서가"
       }
+    },
+    {
+      "id": "represent-basic-values-example",
+      "file": "represent_basic_values_example.py",
+      "targets": [
+        "cells/represent-basic-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int\nfloat\nbool\nstr\n"
+      }
+    },
+    {
+      "id": "represent-absent-value-example",
+      "file": "represent_absent_value_example.py",
+      "targets": [
+        "cells/represent-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "missing\npresent\npresent\npresent\n"
+      }
+    },
+    {
+      "id": "declare-value-type-example",
+      "file": "declare_value_type_example.py",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4 0.75\n"
+      }
+    },
+    {
+      "id": "declare-value-type-runtime-no-type-enforcement",
+      "file": "declare_value_type_runtime_no_type_enforcement.py",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "four\n"
+      }
+    },
+    {
+      "id": "inspect-value-kind-example",
+      "file": "inspect_value_kind_example.py",
+      "targets": [
+        "cells/inspect-value-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "True True\nFalse False\nTrue False\nFalse False\n"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-example",
+      "file": "explicit_value_conversion_example.py",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "42\n0\ninvalid\ninvalid\nstr\n"
+      }
+    },
+    {
+      "id": "narrow-numeric-value-example",
+      "file": "narrow_numeric_value_example.py",
+      "targets": [
+        "cells/narrow-numeric-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-12 -13 2\n-128\n127\nout-of-range\n"
+      }
     }
   ]
 }

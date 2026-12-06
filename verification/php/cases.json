@@ -3755,6 +3755,94 @@
         "result": "pass",
         "stdout": "4"
       }
+    },
+    {
+      "id": "represent-basic-values-example",
+      "file": "represent-basic-values-example.php",
+      "targets": [
+        "cells/represent-basic-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int(7)\nfloat(0.75)\nbool(true)\nstring(2) \"07\"\n"
+      }
+    },
+    {
+      "id": "represent-absent-value-example",
+      "file": "represent-absent-value-example.php",
+      "targets": [
+        "cells/represent-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "missing\npresent\npresent\npresent\n"
+      }
+    },
+    {
+      "id": "declare-value-type-example",
+      "file": "declare-value-type-example.php",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int(4)\n"
+      }
+    },
+    {
+      "id": "declare-value-type-reject-numeric-string",
+      "file": "declare-value-type-reject-numeric-string.php",
+      "targets": [
+        "cells/declare-value-type"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TypeError: Cannot assign string to property MeterReading::\\$units of type int"
+      }
+    },
+    {
+      "id": "inspect-value-kind-example",
+      "file": "inspect-value-kind-example.php",
+      "targets": [
+        "cells/inspect-value-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "integer\nother\nother\nother\nother\n"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-example",
+      "file": "explicit-value-conversion-example.php",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "int(42)\nstring(2) \"42\"\nint(0)\nint(0)\n"
+      }
+    },
+    {
+      "id": "explicit-value-conversion-validated-input",
+      "file": "explicit-value-conversion-validated-input.php",
+      "targets": [
+        "cells/explicit-value-conversion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "42\n0\ninvalid\ninvalid\n"
+      }
+    },
+    {
+      "id": "narrow-numeric-value-example",
+      "file": "narrow-numeric-value-example.php",
+      "targets": [
+        "cells/narrow-numeric-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-12 -13\naccepted\naccepted\nout-of-range\n"
+      }
     }
   ]
 }
