@@ -2071,6 +2071,127 @@
         "result": "fail",
         "output": "\\bE225\\b"
       }
+    },
+    {
+      "id": "bind-initial-value-example",
+      "file": "bind_initial_value_example.py",
+      "targets": [
+        "cells/bind-initial-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14"
+      }
+    },
+    {
+      "id": "reassign-bound-name-example",
+      "file": "reassign_bound_name_example.py",
+      "targets": [
+        "cells/reassign-bound-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14 free"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-example",
+      "file": "prevent_name_reassignment_example.py",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['box', 'tray']"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-runtime-reassignment",
+      "file": "prevent_name_reassignment_runtime_reassignment.py",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "['box', 'tray']\n['shelf']"
+      }
+    },
+    {
+      "id": "define-named-constant-example",
+      "file": "define_named_constant_example.py",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "60"
+      }
+    },
+    {
+      "id": "define-named-constant-runtime-reassignment",
+      "file": "define_named_constant_runtime_reassignment.py",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "60\n30"
+      }
+    },
+    {
+      "id": "limit-binding-scope-example",
+      "file": "limit_binding_scope_example.py",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16"
+      }
+    },
+    {
+      "id": "limit-binding-scope-if-visible",
+      "file": "limit_binding_scope_if_visible.py",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "limit-binding-scope-function-name-hidden",
+      "file": "limit_binding_scope_function_name_hidden.py",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "NameError: name 'padding' is not defined"
+      }
+    },
+    {
+      "id": "destructure-assignment-example",
+      "file": "destructure_assignment_example.py",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 A4"
+      }
+    },
+    {
+      "id": "destructure-assignment-shape-mismatch",
+      "file": "destructure_assignment_shape_mismatch.py",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "ValueError: too many values to unpack"
+      }
     }
   ]
 }

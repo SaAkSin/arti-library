@@ -588,6 +588,309 @@
           "url": "https://python-history.blogspot.com/2009/04/origins-of-pythons-functional-features.html"
         }
       ]
+    },
+    {
+      "concept": "bind-initial-value",
+      "correspondence": "same",
+      "syntax": "이름 = 값",
+      "example": "seats = 14\nprint(seats)",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "대입이 실행될 때 이름이 객체에 연결됩니다. 따로 선언할 필요가 없습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "reassign-bound-name",
+      "correspondence": "same",
+      "syntax": "이름 = 새_값",
+      "example": "seats = 14\noriginal_seats = seats\nseats = \"free\"\nprint(original_seats, seats)",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "같은 범위에서 같은 이름에 다시 대입하면 다른 타입의 객체에도 이름을 붙일 수 있습니다. 다른 이름이 가리키던 객체는 그 대입 때문에 바뀌지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        },
+        {
+          "title": "Python 언어 참조: 이름 바인딩과 해석",
+          "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "prevent-name-reassignment",
+      "correspondence": "none",
+      "alternative": {
+        "description": "일반 이름의 재대입을 막는 런타임 문법이 없습니다. Python 3.8부터 typing.Final을 표기해 정적 타입 검사기가 재대입을 진단하도록 할 수 있습니다.",
+        "example": "from typing import Final\n\ndef read_labels() -> list[str]:\n    return [\"box\"]\n\nlabels: Final[list[str]] = read_labels()\nlabels.append(\"tray\")\nprint(labels)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Final은 정적 타입 검사에만 적용됩니다. Python 실행기는 같은 이름에 다시 대입해도 오류를 내지 않습니다.",
+        "Final이어도 이름이 가리키는 리스트·객체를 수정할 수 있습니다."
+      ],
+      "notes": [
+        "예제의 list[str] 타입 표기는 Python 3.9부터 사용합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        },
+        {
+          "title": "Python 라이브러리 참조: typing.Final",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Final"
+        },
+        {
+          "title": "PEP 591: Final 표기의 정적 검사",
+          "url": "https://peps.python.org/pep-0591/#the-final-annotation"
+        }
+      ]
+    },
+    {
+      "concept": "define-named-constant",
+      "correspondence": "none",
+      "alternative": {
+        "description": "모듈에서 대문자와 밑줄로 이름을 붙이고 고정값이라는 의도를 전달합니다.",
+        "example": "PAGES_PER_TRAY = 20\nprint(PAGES_PER_TRAY * 3)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "모듈의 대입문이 실행될 때 값이 정해집니다. 대문자 이름만으로는 실행 중 재대입을 막지 못합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8: 상수 이름 관례",
+          "url": "https://peps.python.org/pep-0008/#constants"
+        },
+        {
+          "title": "Python 언어 참조: 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        }
+      ]
+    },
+    {
+      "concept": "limit-binding-scope",
+      "correspondence": "none",
+      "alternative": {
+        "description": "if나 for에만 속하는 일반 지역 이름을 만들 수 없습니다. 안에서만 사용할 이름이 있다면 계산을 함수로 묶고 필요한 결과를 반환합니다.",
+        "example": "def label_width():\n    padding = 4\n    return 12 + padding\n\nprint(label_width())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "if에서 실행된 대입은 같은 함수나 모듈의 나머지 부분에서도 보입니다. 함수에서 만든 지역 이름은 바깥에서 바로 읽을 수 없습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 이름 바인딩과 해석",
+          "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+        }
+      ]
+    },
+    {
+      "concept": "destructure-assignment",
+      "correspondence": "similar",
+      "syntax": "이름, 이름 = 이터러블",
+      "example": "order = (7, \"A4\")\ncopies, paper_size = order\nprint(copies, paper_size)",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "별표가 없는 풀기 대입에서는 입력이 반복 가능하고 항목 수가 이름 수와 같아야 합니다. 항목 수가 다르면 실행 중 ValueError가 납니다.",
+        "딕셔너리를 그대로 풀면 값이 아닌 키를 순회합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        },
+        {
+          "title": "Python 튜토리얼: 튜플과 시퀀스",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+        },
+        {
+          "title": "CPython 1.0.1 문법 원본",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
     }
   ]
 }

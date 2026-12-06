@@ -133,12 +133,42 @@ class SampleTest(CheckFormatTestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("형식 검사 통과", result.stdout)
 
-    def test_sample_scope(self) -> None:
-        """공통 시범 개념·언어별 칸과 언어마다 정한 변화·스타일 범위를 확인한다."""
+    def test_language_data_scope(self) -> None:
+        """영역별 개념·네 언어 칸과 언어마다 정한 변화·스타일 범위를 확인한다."""
         concepts = self.repo.read(CONCEPTS)["concepts"]
         concept_ids = [concept["id"] for concept in concepts]
-        self.assertTrue(10 <= len(concept_ids) <= 15)
-        self.assertEqual({concept["area"] for concept in concepts}, {6, 10})
+        concepts_by_area: dict[int, set[str]] = {}
+        for concept in concepts:
+            concepts_by_area.setdefault(concept["area"], set()).add(concept["id"])
+        self.assertEqual(
+            concepts_by_area,
+            {
+                2: {
+                    "bind-initial-value",
+                    "reassign-bound-name",
+                    "prevent-name-reassignment",
+                    "define-named-constant",
+                    "limit-binding-scope",
+                    "destructure-assignment",
+                },
+                6: {
+                    "value-match",
+                    "structural-match",
+                    "match-guard",
+                    "exhaustive-match",
+                    "single-pattern-check",
+                },
+                10: {
+                    "anonymous-function",
+                    "capture-by-value",
+                    "capture-by-reference",
+                    "capture-in-loop",
+                    "higher-order-function",
+                    "return-closure",
+                    "callable-reference",
+                },
+            },
+        )
         categories = self.repo.read(CATEGORIES)["categories"]
         versions = {item["id"]: item["versions"] for category in categories for item in category["items"]}
         levels = set()

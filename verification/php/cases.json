@@ -2685,6 +2685,140 @@
         "result": "pass",
         "stdout": "개별 클로저"
       }
+    },
+    {
+      "id": "bind-initial-value-example",
+      "file": "bind-initial-value-example.php",
+      "targets": [
+        "cells/bind-initial-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14"
+      }
+    },
+    {
+      "id": "reassign-bound-name-example",
+      "file": "reassign-bound-name-example.php",
+      "targets": [
+        "cells/reassign-bound-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14 16"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-example",
+      "file": "prevent-name-reassignment-example.php",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "5"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-replace-property",
+      "file": "prevent-name-reassignment-replace-property.php",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot modify readonly property Shipment::\\$parcel"
+      }
+    },
+    {
+      "id": "define-named-constant-example",
+      "file": "define-named-constant-example.php",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "60"
+      }
+    },
+    {
+      "id": "define-named-constant-runtime-const-expression",
+      "file": "define-named-constant-runtime-const-expression.php",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Constant expression contains invalid operations"
+      }
+    },
+    {
+      "id": "define-named-constant-runtime-define",
+      "file": "define-named-constant-runtime-define.php",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "8"
+      }
+    },
+    {
+      "id": "limit-binding-scope-example",
+      "file": "limit-binding-scope-example.php",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16"
+      }
+    },
+    {
+      "id": "limit-binding-scope-if-visible",
+      "file": "limit-binding-scope-if-visible.php",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "limit-binding-scope-function-name-hidden",
+      "file": "limit-binding-scope-function-name-hidden.php",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "warn",
+        "stdout": "unset",
+        "output": "Undefined variable \\$padding"
+      }
+    },
+    {
+      "id": "destructure-assignment-example",
+      "file": "destructure-assignment-example.php",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 A4"
+      }
+    },
+    {
+      "id": "destructure-assignment-missing-key",
+      "file": "destructure-assignment-missing-key.php",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "warn",
+        "stdout": "empty",
+        "output": "Undefined array key"
+      }
     }
   ]
 }

@@ -2683,7 +2683,7 @@
       "name": "이미 선언한 변수에 패턴 구조 분해 대입",
       "version": "1.59",
       "kind": "added",
-      "concept": "structural-match",
+      "concept": "destructure-assignment",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -4005,7 +4005,7 @@
       "name": "구조 분해 대입에 단위 구조체·열거형 갈래 사용",
       "version": "1.62",
       "kind": "added",
-      "concept": "structural-match",
+      "concept": "destructure-assignment",
       "verification": {
         "status": "verified",
         "verified_with": [

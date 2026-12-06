@@ -1,0 +1,2 @@
+PAGES_PER_TRAY = 20
+print(PAGES_PER_TRAY * 3)
