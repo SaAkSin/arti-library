@@ -50,7 +50,9 @@ python3 -m unittest discover -s tests
 | --- | --- |
 | `since` 없음 | 다루는 모든 버전에서 `expect`. 다루는 범위보다 오래된 문법(예: PHP 8.0의 `match`)은 이렇게 범위 안의 모든 버전에서 통과하는지만 봅니다 |
 | `since` 있음(새 문법·동작 변경) | 다루는 버전 중 `since`보다 앞선 버전과 **직전 버전**에서는 `before`, 나머지에서는 `expect`. 도입 버전이나 직전 버전이 다루는 범위 밖이면(예: Rust 1.56의 직전 1.55, PHP `match`의 도입 8.0과 직전 7.4) 그 버전도 따로 실행합니다. 직전 버전에서도 통과하는 잘못된 예제는 실패로 잡힙니다 |
+| `since`와 `from` 있음 | 기반 문법이 없거나 기대 동작이 다른 더 오래된 버전을 빼고, `from`부터 실행합니다. 도입 버전과 직전 버전은 반드시 실행합니다 |
 | `mode: style` | 버전과 무관한 스타일 도구를 한 번 실행합니다 |
+| `mode: unverified` | 소프트 폐기처럼 실행 결과로 확인할 수 없는 사례입니다. 예제는 유지하고 `note`의 이유를 결과 파일에 기록합니다 |
 
 직전 버전은 `since`가 다루는 버전 목록 안이면 그 앞 항목, 아니면 부 버전에서 1을 뺀 값입니다. 부 버전이 0이면(예: `7.0`) 사례에 `previous`를 적습니다.
 
@@ -75,12 +77,14 @@ python3 -m unittest discover -s tests
 | `file` | 예 | 검증 파일 이름 |
 | `targets` | `facts`가 없을 때 | 검증하는 자료. `cells/<개념>`, `changes/<식별자>`, `styles/<식별자>` |
 | `facts` | 아니요 | 확인하는 [미확인] 사실의 식별자(`verification/facts.json`) |
-| `mode` | 아니요 | `run`(기본: 실행하고 출력 비교), `compile`(컴파일만), `style`(스타일 도구) |
-| `options` | 아니요 | 언어별 옵션. TypeScript `flags`(기본 `["--strict"]`), Rust `edition`(기본 `2021`)·`deny_warnings`, PHP 스타일 `standard`(기본 `PSR12`) |
-| `expect` | 예 | 기대 결과. `result`는 `pass`(경고 없이 통과)·`fail`(실패)·`warn`(경고와 함께 통과). `stdout`은 기대 출력, `output`은 진단에서 찾을 정규식(`warn`이면 필수) |
+| `mode` | 아니요 | `run`(기본: 실행하고 출력 비교), `compile`(컴파일만), `style`(스타일 도구), `unverified`(미검증 이유 기록) |
+| `options` | 아니요 | 언어별 옵션. TypeScript `flags`(기본 `["--strict"]`), Rust `edition`(기본 `2021`)·`deny_warnings`, PHP 스타일 `standard`(기본 `PSR12`)·`sniffs`(실행할 규칙 이름 목록) |
+| `expect` | `unverified`가 아닐 때 | 기대 결과. `result`는 `pass`(경고 없이 통과)·`fail`(실패)·`warn`(경고와 함께 통과). `stdout`은 기대 출력, `output`은 진단에서 찾을 정규식(`warn`이면 필수) |
 | `since` | 아니요 | 도입·변경 버전. 적으면 `before`가 필요합니다 |
 | `before` | `since`가 있을 때 | `since` 전 버전의 기대 결과. 모양은 `expect`와 같습니다 |
 | `previous` | 아니요 | 직전 버전을 직접 지정합니다 |
+| `from` | 아니요 | `since`가 있는 사례의 실행 시작 버전입니다. 부 버전으로 적으며 변경 직전보다 뒤일 수 없습니다 |
+| `note` | `unverified`일 때 | 실행으로 확인할 수 없는 구체적인 이유입니다. 이 사례에는 실행 조건이나 `facts`를 쓰지 않습니다 |
 
 [미확인] 사실은 `verification/facts.json`에 적고, 그 사실을 확인하는 사례의 `facts`에 식별자를 넣습니다. 사실은 연결된 사례가 모두 기대대로 나오면 검증됨이 됩니다.
 

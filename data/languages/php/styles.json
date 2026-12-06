@@ -9,10 +9,10 @@
         "verified_with": [
           {
             "runtime": "phpcs",
-            "version": "3.13.6"
+            "version": "4.0.4"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -34,10 +34,10 @@
         "verified_with": [
           {
             "runtime": "phpcs",
-            "version": "3.13.6"
+            "version": "4.0.4"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -59,10 +59,10 @@
         "verified_with": [
           {
             "runtime": "phpcs",
-            "version": "3.13.6"
+            "version": "4.0.4"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -84,10 +84,10 @@
         "verified_with": [
           {
             "runtime": "phpcs",
-            "version": "3.13.6"
+            "version": "4.0.4"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -109,10 +109,10 @@
         "verified_with": [
           {
             "runtime": "phpcs",
-            "version": "3.13.6"
+            "version": "4.0.4"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -123,6 +123,389 @@
           "title": "PER Coding Style",
           "url": "https://www.php-fig.org/per/coding-style/"
         }
+      ]
+    },
+    {
+      "id": "php-no-close-tag",
+      "rule": "PHP 코드만 들어 있는 파일에서는 끝의 ?> 닫는 태그를 생략합니다.",
+      "example": "echo '기록';",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#22-files"
+        }
+      ]
+    },
+    {
+      "id": "php-line-length",
+      "rule": "줄의 길이는 120자 이내를 목표로 하고, 가능한 한 80자 이내로 나눕니다.",
+      "example": "echo 'order summary: ',\n    'ready, waiting, completed, and archived';",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#23-lines"
+        }
+      ]
+    },
+    {
+      "id": "php-one-statement-per-line",
+      "rule": "한 줄에는 문장을 하나만 씁니다.",
+      "example": "$count = 2;\necho $count;",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#23-lines"
+        }
+      ]
+    },
+    {
+      "id": "php-header-block-spacing",
+      "rule": "파일 머리의 declare, namespace, use 선언을 각각 블록으로 두고 빈 줄 하나로 구분합니다.",
+      "example": "declare(strict_types=1);\n\nnamespace Reports;\n\nuse DateTimeImmutable;\n\necho (new DateTimeImmutable('2026-12-01'))->format('Y');",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#3-declare-statements-namespace-and-import-statements"
+        }
+      ]
+    },
+    {
+      "id": "php-declare-spacing",
+      "rule": "strict_types 선언에서 declare 뒤와 괄호 안의 = 앞뒤에 공백을 넣지 않습니다.",
+      "example": "declare(strict_types=1);\n\necho '집계';",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#3-declare-statements-namespace-and-import-statements"
+        }
+      ]
+    },
+    {
+      "id": "php-import-leading-slash",
+      "rule": "use로 가져올 때 완전한 이름의 맨 앞에 역슬래시를 붙이지 않습니다.",
+      "example": "namespace Reports;\n\nuse DateTimeImmutable;\n\necho DateTimeImmutable::class;",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#3-declare-statements-namespace-and-import-statements"
+        }
+      ]
+    },
+    {
+      "id": "php-class-name",
+      "rule": "클래스 이름은 각 단어의 첫 글자를 대문자로 연결해 씁니다. 예를 들어 ReportClock으로 표기합니다.",
+      "example": "namespace Reports;\n\nclass ReportClock\n{\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-1: Basic Coding Standard",
+          "url": "https://www.php-fig.org/psr/psr-1/#3-namespace-and-class-names"
+        }
+      ]
+    },
+    {
+      "id": "php-method-name",
+      "rule": "일반 메서드 이름은 소문자로 시작하고 뒤따르는 단어의 첫 글자를 대문자로 씁니다.",
+      "example": "namespace Reports;\n\nclass ReportClock\n{\n    public function nextDay(): int\n    {\n        return 2;\n    }\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-1: Basic Coding Standard",
+          "url": "https://www.php-fig.org/psr/psr-1/#43-methods"
+        }
+      ]
+    },
+    {
+      "id": "php-class-opening-brace",
+      "rule": "이름 있는 클래스의 여는 중괄호는 선언 다음 줄에 둡니다.",
+      "example": "namespace Reports;\n\nclass Parcel\n{\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#41-extends-and-implements"
+        }
+      ]
+    },
+    {
+      "id": "php-property-visibility",
+      "rule": "프로퍼티마다 public, protected, private 가운데 가시성을 하나 선언하고 var는 쓰지 않습니다.",
+      "example": "namespace Reports;\n\nclass Parcel\n{\n    public int $quantity = 3;\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#43-properties-and-constants"
+        }
+      ]
+    },
+    {
+      "id": "php-class-constant-visibility",
+      "rule": "클래스 상수에 가시성을 명시합니다. 타입 있는 상수도 같은 위치에 가시성을 적습니다.",
+      "example": "namespace Reports;\n\nclass Parcel\n{\n    public const LIMIT = 4;\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#43-properties-and-constants"
+        }
+      ]
+    },
+    {
+      "id": "php-method-opening-brace",
+      "rule": "메서드 선언 한 줄이 끝나면 여는 중괄호는 다음 줄에 둡니다. 매개변수 목록을 여러 줄로 나누면 닫는 괄호와 같은 줄에 둡니다.",
+      "example": "namespace Reports;\n\nclass Parcel\n{\n    public function label(): string\n    {\n        return '보관';\n    }\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#44-methods-and-functions"
+        }
+      ]
+    },
+    {
+      "id": "php-return-type-spacing",
+      "rule": "반환 타입의 콜론은 닫는 괄호 바로 뒤에 붙이고 콜론 뒤에 공백 하나를 둡니다.",
+      "example": "function formatDay(int $day): string\n{\n    return $day . '일';\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#45-method-and-function-arguments"
+        }
+      ]
+    },
+    {
+      "id": "php-call-argument-spacing",
+      "rule": "함수나 메서드를 호출할 때 같은 줄에 있는 인수의 쉼표 앞은 붙이고 뒤는 공백 하나를 둡니다.",
+      "example": "echo min(2, 8);",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#47-method-and-function-calls"
+        }
+      ]
+    },
+    {
+      "id": "php-binary-operator-spacing",
+      "rule": "대입, 비교, 산술 같은 이항 연산자 앞뒤에 공백을 둡니다.",
+      "example": "$subtotal = $base + $tax;",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PSR-12: Extended Coding Style",
+          "url": "https://www.php-fig.org/psr/psr-12/#6-operators"
+        }
+      ]
+    },
+    {
+      "id": "php-match-keyword-spacing",
+      "rule": "match 키워드와 조건의 여는 괄호 사이에 공백 하나를 둡니다.",
+      "example": "echo match ($level) {\n    1 => '낮음',\n    default => '보통',\n};",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/#52-switch-case-match"
+        }
+      ]
+    },
+    {
+      "id": "php-enum-case-lines",
+      "rule": "열거형의 case 선언은 한 줄마다 하나씩 둡니다.",
+      "example": "namespace Reports;\n\nenum State: string\n{\n    case Draft = 'draft';\n    case Ready = 'ready';\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/#9-enumerations"
+        }
+      ]
+    },
+    {
+      "id": "php-property-hook-arrow-spacing",
+      "rule": "한 식으로 적는 프로퍼티 훅은 => 앞뒤에 공백 하나를 둡니다.",
+      "example": "namespace Reports;\n\nclass Summary\n{\n    public string $label {\n        get => '대기';\n    }\n}",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "phpcs",
+            "version": "4.0.4"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PER Coding Style",
+          "url": "https://www.php-fig.org/per/coding-style/#49-property-hooks"
+        }
+      ],
+      "versions": [
+        "8.4",
+        "8.5",
+        "8.6"
       ]
     }
   ]

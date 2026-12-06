@@ -3,8 +3,8 @@
   "languages": {
     "php": {
       "summary": {
-        "verified": 20,
-        "unverified": 0,
+        "verified": 131,
+        "unverified": 1,
         "failed": 0
       },
       "items": [
@@ -643,6 +643,10 @@
           "verified_with": [
             {
               "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
               "version": "8.2.35"
             },
             {
@@ -666,11 +670,1718 @@
             {
               "id": "change-8-2-self-callable-deprecated",
               "matched": [
+                "8.1:pass",
                 "8.2:warn",
                 "8.3:warn",
                 "8.4:warn",
                 "8.5:warn",
                 "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-sensitive-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-sensitive-parameter",
+              "matched": [
+                "8.1:pass",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-standalone-null-false",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-standalone-null-false",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            },
+            {
+              "id": "change-8-2-library-standalone-null-false-2",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-readonly-class",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-readonly-class",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-true-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-true-type",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-dnf-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-dnf-types",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-enum-properties-in-constants",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-enum-properties-in-constants",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-trait-constants",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-trait-constants",
+              "matched": [
+                "8.1:fail",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-dynamic-properties",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-dynamic-properties",
+              "matched": [
+                "8.1:pass",
+                "8.2:warn",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-2-library-dynamic-properties-2",
+              "matched": [
+                "8.1:pass",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-dollar-brace-interpolation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-dollar-brace-interpolation",
+              "matched": [
+                "8.1:pass",
+                "8.2:warn",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-2-iterable-type-alias",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.1.34"
+            },
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-2-library-iterable-type-alias",
+              "matched": [
+                "8.1:pass",
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-stack-overflow-error",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-stack-overflow-error",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-trait-static-property-storage",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-trait-static-property-storage",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-negative-array-index",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-negative-array-index",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-interface-constant-visibility",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-interface-constant-visibility",
+              "matched": [
+                "8.2:pass",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-weakmap-cyclic-key",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-weakmap-cyclic-key",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-readonly-anonymous-class",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-readonly-anonymous-class",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-readonly-reinitialization-in-clone",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-readonly-reinitialization-in-clone",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-typed-class-constants",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-typed-class-constants",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-magic-method-callable-named-arguments",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-magic-method-callable-named-arguments",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-trait-final-alias",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-trait-final-alias",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-override-method",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-override-method",
+              "matched": [
+                "8.2:pass",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-dynamic-class-constant-fetch",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-dynamic-class-constant-fetch",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-arbitrary-static-initializers",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-arbitrary-static-initializers",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-string-inc-dec",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-string-inc-dec",
+              "matched": [
+                "8.2:pass",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-3-library-string-inc-dec-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-bool-null-inc-dec",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-bool-null-inc-dec",
+              "matched": [
+                "8.2:pass",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-3-library-bool-null-inc-dec-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-3-library-bool-null-inc-dec-3",
+              "matched": [
+                "8.2:pass",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-3-shutdown-exception-handler",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-3-library-shutdown-exception-handler",
+              "matched": [
+                "8.2:fail",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-recursive-comparison-error",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-recursive-comparison-error",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-readonly-indirect-reference-in-clone",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-readonly-indirect-reference-in-clone",
+              "matched": [
+                "8.3:pass",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-exit-die-callable",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-exit-die-callable",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            },
+            {
+              "id": "change-8-4-library-exit-die-callable-2",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-strict-error-level",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-strict-error-level",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-new-without-parentheses",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-new-without-parentheses",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-deprecated-attribute",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-deprecated-attribute",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-property-hooks",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-property-hooks",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-namespace-symbol-reset",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-namespace-symbol-reset",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-asymmetric-property-visibility",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-asymmetric-property-visibility",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-lazy-objects",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-lazy-objects",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-implicitly-nullable-parameters",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-implicitly-nullable-parameters",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-underscore-class-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-underscore-class-name",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-zero-negative-power",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-zero-negative-power",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-closure-diagnostic-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-closure-diagnostic-name",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-4-fiber-switch-during-destructor",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-4-library-fiber-switch-during-destructor",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
               ]
             }
           ]
@@ -764,13 +2475,2055 @@
           ]
         },
         {
+          "target": "changes/php-8-5-uncomparable-object-boolean-equality",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-uncomparable-object-boolean-equality",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-final-class-static-return-variance",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-final-class-static-return-variance",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-ticks-through-shutdown",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-ticks-through-shutdown",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-traits-before-parent-binding",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-traits-before-parent-binding",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-deferred-compilation-diagnostics",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-deferred-compilation-diagnostics",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-recoverable-class-linking-handler-exceptions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-recoverable-class-linking-handler-exceptions",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-attribute-declaration-concrete-class",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-attribute-declaration-concrete-class",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-disable-classes",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-disable-classes",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-non-array-destructuring",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-non-array-destructuring",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-overflowing-float-to-int",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-overflowing-float-to-int",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-nan-conversions",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-nan-conversions",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-closure-is-callable-subtype",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-closure-is-callable-subtype",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-fatal-error-backtraces",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-fatal-error-backtraces",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-nodiscard-attribute",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-nodiscard-attribute",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-void-cast",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-void-cast",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-static-asymmetric-visibility",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-static-asymmetric-visibility",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-constant-expression-casts",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-constant-expression-casts",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-global-constant-attributes",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-global-constant-attributes",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-deprecated-global-constant-attribute",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-deprecated-global-constant-attribute",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-pipe-operator",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-pipe-operator",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-final-promoted-property",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-final-promoted-property",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-override-property",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-override-property",
+              "matched": [
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-delayed-attribute-target-validation",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-delayed-attribute-target-validation",
+              "matched": [
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-deprecated-trait-attribute",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-deprecated-trait-attribute",
+              "matched": [
+                "8.4:fail",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-clone-with-properties",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-clone-with-properties",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-output-in-output-handler",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-output-in-output-handler",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-noncanonical-casts",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-noncanonical-casts",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-switch-case-semicolon",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-switch-case-semicolon",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-backtick-shell-operator",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-backtick-shell-operator",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-debug-info-null",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-debug-info-null",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-constant-redeclaration",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-constant-redeclaration",
+              "matched": [
+                "8.2:warn",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-alphanumeric-string-increment",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-alphanumeric-string-increment",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-invalid-closure-binding",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-invalid-closure-binding",
+              "matched": [
+                "8.2:warn",
+                "8.3:warn",
+                "8.4:warn",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-null-array-offset",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-null-array-offset",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:warn",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-5-sleep-wakeup-magic-methods",
+          "status": "unverified",
+          "outcome": "not-run",
+          "reasons": [
+            "change-8-5-library-sleep-wakeup-magic-methods: 소프트 폐기라 실행기 동작과 진단이 8.4와 같고, RFC에서만 폐기 여부를 확인할 수 있습니다."
+          ],
+          "cases": [
+            {
+              "id": "change-8-5-library-sleep-wakeup-magic-methods",
+              "matched": []
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-foreach-reference-compaction",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-foreach-reference-compaction",
+              "matched": [
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-isset-materializes-magic-property",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-isset-materializes-magic-property",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-readonly-defaults",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-readonly-defaults",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-weakmap-direct-reference-assignment",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-weakmap-direct-reference-assignment",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-enum-debug-info",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-enum-debug-info",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-override-class-constants",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-override-class-constants",
+              "matched": [
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-partial-function-application",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-partial-function-application",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-constant-object-property-write",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-constant-object-property-write",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-parameter-doc-comments",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-parameter-doc-comments",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-namespace-constant-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-namespace-constant-name",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-finally-return",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-finally-return",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-debug-info-nullable-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-debug-info-nullable-type",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-constructor-destructor-return-value",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-constructor-destructor-return-value",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-6-library-constructor-destructor-return-value-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-constructor-destructor-generator",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-constructor-destructor-generator",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-6-library-constructor-destructor-generator-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-readonly-function-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-readonly-function-name",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-let-is-identifiers",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-let-is-identifiers",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-6-library-let-is-identifiers-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-underscore-constant-alias",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-underscore-constant-alias",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            },
+            {
+              "id": "change-8-6-library-underscore-constant-alias-2",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:warn"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "changes/php-8-6-stateless-closure-identity",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "change-8-6-library-stateless-closure-identity",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
           "target": "styles/php-elseif",
           "status": "verified",
           "outcome": "pass",
           "verified_with": [
             {
               "runtime": "phpcs",
-              "version": "3.13.6"
+              "version": "4.0.4"
             }
           ],
           "cases": [
@@ -795,7 +4548,7 @@
           "verified_with": [
             {
               "runtime": "phpcs",
-              "version": "3.13.6"
+              "version": "4.0.4"
             }
           ],
           "cases": [
@@ -820,7 +4573,7 @@
           "verified_with": [
             {
               "runtime": "phpcs",
-              "version": "3.13.6"
+              "version": "4.0.4"
             }
           ],
           "cases": [
@@ -845,7 +4598,7 @@
           "verified_with": [
             {
               "runtime": "phpcs",
-              "version": "3.13.6"
+              "version": "4.0.4"
             }
           ],
           "cases": [
@@ -870,7 +4623,7 @@
           "verified_with": [
             {
               "runtime": "phpcs",
-              "version": "3.13.6"
+              "version": "4.0.4"
             }
           ],
           "cases": [
@@ -887,9 +4640,459 @@
               ]
             }
           ]
+        },
+        {
+          "target": "styles/php-no-close-tag",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-no-close-tag-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-no-close-tag-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-line-length",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-line-length-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-line-length-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-one-statement-per-line",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-one-statement-per-line-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-one-statement-per-line-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-header-block-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-header-block-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-header-block-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-declare-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-declare-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-declare-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-import-leading-slash",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-import-leading-slash-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-import-leading-slash-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-class-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-class-name-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-class-name-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-method-name",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-method-name-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-method-name-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-class-opening-brace",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-class-opening-brace-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-class-opening-brace-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-property-visibility",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-property-visibility-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-property-visibility-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-class-constant-visibility",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-class-constant-visibility-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-class-constant-visibility-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-method-opening-brace",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-method-opening-brace-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-method-opening-brace-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-return-type-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-return-type-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-return-type-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-call-argument-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-call-argument-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-call-argument-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-binary-operator-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-binary-operator-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-binary-operator-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-match-keyword-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-match-keyword-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-match-keyword-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-enum-case-lines",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-enum-case-lines-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-enum-case-lines-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "styles/php-property-hook-arrow-spacing",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "phpcs",
+              "version": "4.0.4"
+            }
+          ],
+          "cases": [
+            {
+              "id": "style-php-property-hook-arrow-spacing-good",
+              "matched": [
+                "도구:pass"
+              ]
+            },
+            {
+              "id": "style-php-property-hook-arrow-spacing-bad",
+              "matched": [
+                "도구:fail"
+              ]
+            }
+          ]
         }
       ],
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-06"
     },
     "python": {
       "summary": {

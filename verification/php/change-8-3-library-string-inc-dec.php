@@ -1,0 +1,4 @@
+<?php
+
+$value = '';
+++$value;

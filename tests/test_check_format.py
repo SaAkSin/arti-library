@@ -134,7 +134,7 @@ class SampleTest(CheckFormatTestCase):
         self.assertIn("형식 검사 통과", result.stdout)
 
     def test_sample_scope(self) -> None:
-        """언어 시범 자료: 영역 6·10의 개념 10~15개, 네 언어 칸 모두, 언어마다 스타일 5개 안팎과 버전별 참고자료."""
+        """공통 시범 개념·언어별 칸과 언어마다 정한 변화·스타일 범위를 확인한다."""
         concepts = self.repo.read(CONCEPTS)["concepts"]
         concept_ids = [concept["id"] for concept in concepts]
         self.assertTrue(10 <= len(concept_ids) <= 15)
@@ -148,9 +148,17 @@ class SampleTest(CheckFormatTestCase):
             levels.update(cell["correspondence"] for cell in cells)
             changes = self.repo.read(f"data/languages/{language}/changes.json")["changes"]
             self.assertTrue(changes)
-            self.assertTrue(all(change["concept"] in concept_ids for change in changes))
             styles = self.repo.read(f"data/languages/{language}/styles.json")["styles"]
-            self.assertTrue(4 <= len(styles) <= 6)
+            if language == "php":
+                self.assertTrue(all(change["concept"] is None or change["concept"] in concept_ids for change in changes))
+                self.assertEqual({change["version"] for change in changes}, set(versions[language]))
+                self.assertTrue(15 <= len(styles) <= 25)
+                style_ids_82 = {style["id"] for style in styles if "versions" not in style or "8.2" in style["versions"]}
+                style_ids_84 = {style["id"] for style in styles if "versions" not in style or "8.4" in style["versions"]}
+                self.assertIn("php-property-hook-arrow-spacing", style_ids_84 - style_ids_82)
+            else:
+                self.assertTrue(all(change["concept"] in concept_ids for change in changes))
+                self.assertTrue(4 <= len(styles) <= 6)
             references = self.repo.read(f"data/languages/{language}/references.json")["references"]
             for version in versions[language]:
                 kinds = {ref["kind"] for ref in references if ref["version"] == version}

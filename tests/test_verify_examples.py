@@ -127,6 +127,51 @@ class VerifyExamplesTest(unittest.TestCase):
         report = self.repo.verify()
         self.assertEqual(self.repo.item(report, "changes/toy-1-2-feature")["status"], "verified")
 
+    def test_case_start_keeps_cutover_pair_and_check_rejects_stale_matrix(self) -> None:
+        self.repo.add_case(
+            "change", {"*": [0, "", ""], "1.1": [2, "", "기반 기능 없음"], "1.2": [1, "", "변경 전"]},
+            targets=["changes/toy-1-2-feature"], **{"from": "1.2", "since": "1.3"},
+            expect={"result": "pass"}, before={"result": "fail", "output": "변경 전"},
+        )
+        report = self.repo.verify()
+        item = self.repo.item(report, "changes/toy-1-2-feature")
+        self.assertEqual(item["status"], "verified")
+        self.assertEqual(item["cases"][0]["matched"], ["1.2:fail", "1.3:pass"])
+
+        ve.write_results(ve.load_library(self.repo.root), report, "2026-12-06")
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+        del self.repo.cases[-1]["from"]
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertIn("검증 사례나 실행할 버전", ve.check_consistency(ve.load_library(self.repo.root))[0])
+
+    def test_case_start_cannot_hide_the_immediately_previous_version(self) -> None:
+        self.repo.add_case(
+            "change", PASS, targets=["changes/toy-1-2-feature"], **{"from": "1.2", "since": "1.2"},
+            expect={"result": "pass"}, before={"result": "fail"},
+        )
+        with self.assertRaisesRegex(ve.DefinitionError, "from은 직전 버전 1.1보다 뒤일 수 없습니다"):
+            self.repo.verify()
+
+    def test_declared_unverified_case_keeps_reason_without_running(self) -> None:
+        self.repo.add_case(
+            "documented-change", PASS, targets=["changes/toy-1-2-feature"],
+            mode="unverified", note="실행 결과가 변하지 않는 소프트 폐기",
+        )
+        report = self.repo.verify()
+        item = self.repo.item(report, "changes/toy-1-2-feature")
+        self.assertEqual(item["status"], "unverified")
+        self.assertEqual(item["outcome"], "not-run")
+        self.assertEqual(item["cases"][0]["matched"], [])
+        self.assertEqual(item["reasons"], ["documented-change: 실행 결과가 변하지 않는 소프트 폐기"])
+        self.assertEqual(sorted(self.repo.executor.calls), ["1.1", "1.2", "1.3"])
+        self.assertFalse(ve.has_failures(report))
+
+        ve.write_results(ve.load_library(self.repo.root), report, "2026-12-06")
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+        self.repo.cases[-1]["note"] = "수정한 사유"
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertIn("선언한 미검증 이유", ve.check_consistency(ve.load_library(self.repo.root))[0])
+
     def test_example_passing_on_previous_version_is_failure(self) -> None:
         """도입 버전 전에도 통과하는 잘못된 예제는 실패로 잡는다(REQ-006)."""
         self.repo.add_case("change", PASS, targets=["changes/toy-1-2-feature"],
