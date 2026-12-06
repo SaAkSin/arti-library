@@ -2302,6 +2302,83 @@
         "result": "fail",
         "output": "AttributeError: .* has no attribute 'code'"
       }
+    },
+    {
+      "id": "iterate-numeric-range-example",
+      "file": "iterate_numeric_range_example.py",
+      "targets": [
+        "cells/iterate-numeric-range"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "끝 제외\n2\n3\n4\n끝 포함\n2\n3\n4\n5"
+      }
+    },
+    {
+      "id": "iterate-collection-example",
+      "file": "iterate_collection_example.py",
+      "targets": [
+        "cells/iterate-collection"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "봉투\n끈"
+      }
+    },
+    {
+      "id": "iterate-index-and-value-example",
+      "file": "iterate_index_and_value_example.py",
+      "targets": [
+        "cells/iterate-index-and-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0:봉투\n1:끈\nB:봉투\nA:끈"
+      }
+    },
+    {
+      "id": "repeat-while-condition-example",
+      "file": "repeat_while_condition_example.py",
+      "targets": [
+        "cells/repeat-while-condition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3\n1\n남은 수량: 0"
+      }
+    },
+    {
+      "id": "skip-or-stop-loop-example",
+      "file": "skip_or_stop_loop_example.py",
+      "targets": [
+        "cells/skip-or-stop-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1\n3\n반복 끝"
+      }
+    },
+    {
+      "id": "exit-nested-loop-example",
+      "file": "exit_nested_loop_example.py",
+      "targets": [
+        "cells/exit-nested-loop"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1:1\n1:2\n반복 다음 (1, 2)"
+      }
+    },
+    {
+      "id": "define-iterator-protocol-example",
+      "file": "define_iterator_protocol_example.py",
+      "targets": [
+        "cells/define-iterator-protocol"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2\n3\n4\n종료"
+      }
     }
   ]
 }
