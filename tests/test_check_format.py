@@ -166,14 +166,19 @@ class SampleTest(CheckFormatTestCase):
         self.assertEqual(levels, {"same", "similar", "none"})
 
     def test_laravel_sample_scope(self) -> None:
-        """Laravel 시범 자료: 버전별 변경·권장 관례 5개 안팎, 다루는 버전마다 참고자료와 필요한 PHP 버전."""
+        """Laravel 변경·권장 관례와 버전별 참고자료 및 필요한 PHP 버전을 확인한다."""
         categories = self.repo.read(CATEGORIES)["categories"]
         versions = next(item["versions"] for category in categories for item in category["items"] if item["id"] == "laravel")
         changes = self.repo.read("data/frameworks/laravel/changes.json")["changes"]
-        self.assertTrue(4 <= len(changes) <= 7)
+        self.assertEqual({change["version"] for change in changes}, set(versions))
         self.assertTrue(all(change["previous"]["description"] for change in changes))
         practices = self.repo.read("data/frameworks/laravel/practices.json")["practices"]
-        self.assertTrue(4 <= len(practices) <= 6)
+        self.assertTrue(15 <= len(practices) <= 25)
+        applicable = {
+            version: {practice["id"] for practice in practices if version in practice.get("versions", versions)}
+            for version in versions
+        }
+        self.assertIn("laravel-configure-request-forgery", applicable["13"] - applicable["12"])
         references = self.repo.read("data/frameworks/laravel/references.json")["references"]
         requirements = self.repo.read(LARAVEL_REQUIREMENTS)["runtime_requirements"]
         self.assertEqual(sorted(requirement["version"] for requirement in requirements), sorted(versions))

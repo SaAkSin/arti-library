@@ -146,6 +146,49 @@ class VerifyLaravelTest(unittest.TestCase):
         installs.update(self.rejected("13", "8.2"))
         return installs
 
+    def test_application_case_installs_both_skeleton_majors(self) -> None:
+        self.repo.add_case(
+            "app-default", {"*": [0, "제한", ""], "12": [0, "이전 기본값", ""]},
+            targets=["changes/laravel-13-new-name"], mode="application",
+            expect={"result": "pass", "stdout": "제한"}, since="13",
+            before={"result": "pass", "stdout": "이전 기본값"},
+        )
+        item = self.repo.item(self.repo.verify(FakeEnvironment(self.all_rejections())), "changes/laravel-13-new-name")
+        outcomes = {case["id"]: case["matched"] for case in item["cases"]}
+        self.assertEqual(outcomes["app-default"], ["Laravel 12 앱 스켈레톤:pass", "Laravel 13 앱 스켈레톤:pass"])
+        self.assertIn(("laravel/laravel", "12", "8.3"), self.repo.environment.install_calls)
+        self.assertIn(("laravel/laravel", "13", "8.3"), self.repo.environment.install_calls)
+
+    def test_pinned_release_is_installed_and_part_of_persisted_plan(self) -> None:
+        self.repo.add_case(
+            "historical", {"*": [0, "변경", ""], "12.0.1": [0, "이전", ""]},
+            targets=["changes/laravel-13-new-name"], releases={"12": "12.0.1"},
+            expect={"result": "pass", "stdout": "변경"}, since="13",
+            before={"result": "pass", "stdout": "이전"},
+        )
+        installs = self.all_rejections()
+        installs[("laravel/framework", "12.0.1", "8.3")] = ("ok", "12.0.1")
+        report = self.repo.verify(FakeEnvironment(installs))
+        item = self.repo.item(report, "changes/laravel-13-new-name")
+        cases = {case["id"]: case["matched"] for case in item["cases"]}
+        self.assertEqual(cases["historical"], ["Laravel 12.0.1:pass", "Laravel 13:pass"])
+        self.assertIn(("laravel/framework", "12.0.1", "8.3"), self.repo.environment.install_calls)
+
+        vl.write_results(vl.load_framework(self.repo.root), report, "2026-12-06")
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)), [])
+        self.repo.cases[-1]["releases"]["12"] = "12.1.0"
+        self.repo.save()
+        self.assertIn("검증 사례나 실행할 버전", vl.check_consistency(vl.load_framework(self.repo.root))[0])
+
+    def test_release_must_belong_to_a_planned_major(self) -> None:
+        self.repo.add_case(
+            "historical", {"*": [0, "변경", ""]},
+            targets=["changes/laravel-13-new-name"], releases={"12": "13.0.0"},
+            expect={"result": "pass"}, since="13", before={"result": "pass"},
+        )
+        with self.assertRaisesRegex(vl.DefinitionError, "같은 정식 릴리스를 적습니다"):
+            self.repo.verify()
+
     def test_install_below_minimum_rejected_is_recorded_as_expected_failure(self) -> None:
         """요구 PHP보다 낮은 PHP에서 설치가 거부되면 그 실행을 '실패(기대대로)'로 기록하고 필요한 PHP 버전은 검증됨이 된다."""
         report = self.repo.verify(FakeEnvironment(self.all_rejections()))
