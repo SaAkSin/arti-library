@@ -211,6 +211,13 @@ class SampleTest(CheckFormatTestCase):
                     "chain-optional-steps",
                     "chain-result-steps",
                 },
+                1: {
+                    "program-entry-point",
+                    "direct-execution-guard",
+                    "statement-boundary",
+                    "statement-block",
+                    "source-comment",
+                },
                 18: {
                     "yield-and-resume-sequence",
                     "send-value-to-suspended-code",

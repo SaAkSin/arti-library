@@ -12790,7 +12790,7 @@
       "name": "별도 모듈의 main을 루트로 가져와 바이너리 진입점으로 사용",
       "version": "1.79",
       "kind": "added",
-      "concept": null,
+      "concept": "program-entry-point",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -19151,7 +19151,7 @@
       "name": "식으로 사용한 사용자 매크로의 끝 세미콜론이 기본 오류",
       "version": "1.91",
       "kind": "changed",
-      "concept": null,
+      "concept": "statement-boundary",
       "verification": {
         "status": "verified",
         "verified_with": [

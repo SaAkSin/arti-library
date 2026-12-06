@@ -6067,6 +6067,410 @@
           "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-generator.prototype.return"
         }
       ]
+    },
+    {
+      "concept": "program-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "TypeScript 소스를 JavaScript로 컴파일한 뒤 Node.js로 시작 파일을 실행합니다. 시작 함수가 필요하면 최상위에서 직접 호출합니다.",
+        "example": "function start(): void {\n    console.log(\"프로그램 시작\");\n}\n\nstart();\nconsole.log(\"파일 끝\");"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이름이 main인 함수를 자동 호출하는 TypeScript 문법은 없습니다. 파일이나 모듈의 최상위 코드는 런타임의 모듈 평가 규칙을 따릅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js 문서: CommonJS 진입 모듈",
+          "url": "https://nodejs.org/api/modules.html#accessing-the-main-module"
+        },
+        {
+          "title": "TypeScript Handbook: Modules",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+        }
+      ]
+    },
+    {
+      "concept": "direct-execution-guard",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Node.js의 CommonJS 모듈에서는 require.main과 현재 module이 같을 때만 시작 함수를 부릅니다.",
+        "example": "declare const require: { main: unknown };\ndeclare const module: unknown;\n\nexport function start(): void {\n    console.log(\"프로그램 시작\");\n}\n\nif (require.main === module) {\n    start();\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이 비교는 CommonJS 실행 환경의 규약입니다. ES 모듈·브라우저에서는 같은 전역 이름을 전제로 삼을 수 없습니다. 예제의 declare는 컴파일용 타입 표기이며 실행 시 값은 Node.js가 제공합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js 문서: CommonJS 진입 모듈",
+          "url": "https://nodejs.org/api/modules.html#accessing-the-main-module"
+        },
+        {
+          "title": "TypeScript 문서: Node.js 모듈 지원",
+          "url": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#node16-node18-node20-nodenext"
+        }
+      ]
+    },
+    {
+      "concept": "statement-boundary",
+      "correspondence": "similar",
+      "syntax": "var value = expression; console.log(value);",
+      "example": "var count =\n    4 + 3;\nconsole.log(\"수량\", count); console.log(\"완료\");",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "한 줄에 여러 문장을 쓰거나 자동 세미콜론 삽입으로 구분되는 곳에서 문장을 끝낼 수 있습니다. 줄 바꿈이 있어도 다음 줄이 앞 식에 붙을 수 있으면 문장이 하나로 이어집니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript: 자동 세미콜론 삽입",
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-language-lexical-grammar.html#sec-automatic-semicolon-insertion"
+        },
+        {
+          "title": "TypeScript Handbook: Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ]
+    },
+    {
+      "concept": "statement-block",
+      "correspondence": "similar",
+      "syntax": "if (condition) { statement1; statement2; }",
+      "example": "var outside = \"바깥\";\nif (true) {\n    var fromBlock = \"안쪽\";\n    console.log(\"블록\", fromBlock);\n}\nconsole.log(outside, fromBlock);",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "중괄호 안을 한 블록으로 다룹니다. 예제의 var는 블록 밖에서 읽을 수 있습니다. 1.4부터 지원한 let과 const로 선언하면 블록에 유효 범위를 둘 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript: 블록과 블록 문장",
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html#sec-block"
+        },
+        {
+          "title": "TypeScript Handbook: Block-scoping",
+          "url": "https://www.typescriptlang.org/docs/handbook/variable-declarations.html#block-scoping"
+        },
+        {
+          "title": "TypeScript 1.4: let과 const 선언",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#let-declarations"
+        }
+      ]
+    },
+    {
+      "concept": "source-comment",
+      "correspondence": "same",
+      "syntax": "// 한 줄\n/* 여러 줄 */",
+      "example": "// 서가에서 센 수량\nvar count = 4;\n/* 여러 줄로\n   분류 조건을 설명할 수 있습니다. */\nconsole.log(count);",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "일반 주석 본문은 실행되지 않습니다. 컴파일 결과에 주석을 남길지는 removeComments 같은 옵션이 정할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript: Comments",
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-language-lexical-grammar.html#sec-comments"
+        },
+        {
+          "title": "TypeScript TSConfig: removeComments",
+          "url": "https://www.typescriptlang.org/tsconfig/removeComments.html"
+        }
+      ]
     }
   ]
 }

@@ -6069,6 +6069,105 @@
         "result": "pass",
         "stdout": "첫 값 1\n정리\n호출자 종료"
       }
+    },
+    {
+      "id": "program-entry-point-example",
+      "file": "program_entry_point_example.rs",
+      "targets": [
+        "cells/program-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작\n파일 끝"
+      }
+    },
+    {
+      "id": "direct-execution-guard-example",
+      "file": "direct_execution_guard_example.rs",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작"
+      }
+    },
+    {
+      "id": "direct-execution-guard-imported-library",
+      "file": "direct_execution_guard_imported_library.rs",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "라이브러리 연결 완료"
+      },
+      "options": {
+        "library": "direct_execution_guard_example.rs"
+      }
+    },
+    {
+      "id": "statement-boundary-example",
+      "file": "statement_boundary_example.rs",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 ()"
+      }
+    },
+    {
+      "id": "statement-boundary-missing-let-semicolon",
+      "file": "statement_boundary_missing_let_semicolon.rs",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "expected.*(let|;)|missing.*semicolon"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "statement-block-example",
+      "file": "statement_block_example.rs",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "안쪽 4\n바깥"
+      }
+    },
+    {
+      "id": "statement-block-local-outside-block",
+      "file": "statement_block_local_outside_block.rs",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0425"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "source-comment-example",
+      "file": "source_comment_example.rs",
+      "targets": [
+        "cells/source-comment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
     }
   ]
 }

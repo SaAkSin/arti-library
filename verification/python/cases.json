@@ -2934,6 +2934,83 @@
         "result": "pass",
         "stdout": "첫째\n정리\nNone"
       }
+    },
+    {
+      "id": "program-entry-point-example",
+      "file": "program_entry_point_example.py",
+      "targets": [
+        "cells/program-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작\n파일 끝"
+      }
+    },
+    {
+      "id": "direct-execution-guard-example",
+      "file": "direct_execution_guard_example.py",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작\n가져오기: 출력 없음"
+      }
+    },
+    {
+      "id": "statement-boundary-example",
+      "file": "statement_boundary_example.py",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량 7 완료"
+      }
+    },
+    {
+      "id": "statement-boundary-missing-boundary",
+      "file": "statement_boundary_missing_boundary.py",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "SyntaxError: invalid syntax"
+      }
+    },
+    {
+      "id": "statement-block-example",
+      "file": "statement_block_example.py",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서가\n서가 4"
+      }
+    },
+    {
+      "id": "statement-block-require-indent",
+      "file": "statement_block_require_indent.py",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "IndentationError: expected an indented block"
+      }
+    },
+    {
+      "id": "source-comment-example",
+      "file": "source_comment_example.py",
+      "targets": [
+        "cells/source-comment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "#서가"
+      }
     }
   ]
 }

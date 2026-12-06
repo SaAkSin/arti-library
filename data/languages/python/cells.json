@@ -3735,6 +3735,265 @@
           "url": "https://docs.python.org/3/whatsnew/3.13.html"
         }
       ]
+    },
+    {
+      "concept": "program-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "스크립트를 실행하면 모듈의 최상위 코드가 진행됩니다. 정의한 함수를 시작점으로 삼으려면 최상위 코드에서 호출합니다.",
+        "example": "def start():\n    print(\"프로그램 시작\")\n\n\nstart()\nprint(\"파일 끝\")"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Python은 함수 이름이 main이라고 해서 자동으로 부르지 않습니다. 모듈을 처음 가져올 때도 최상위 호출이 실행될 수 있어 직접 실행에만 필요한 코드는 가드 안에 둡니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: __main__ 최상위 환경",
+          "url": "https://docs.python.org/3/library/__main__.html"
+        },
+        {
+          "title": "Python 자습서: 스크립트로 모듈 실행하기",
+          "url": "https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts"
+        }
+      ]
+    },
+    {
+      "concept": "direct-execution-guard",
+      "correspondence": "same",
+      "syntax": "if __name__ == \"__main__\":\n    start()",
+      "example": "if __name__ == \"__main__\":\n    print(\"프로그램 시작\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "스크립트나 -m 실행으로 지정하면 해당 최상위 환경의 __name__은 __main__입니다. 표준 import로 읽으면 __name__은 모듈 이름이므로 가드 안의 시작 호출은 실행되지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 문서: __main__ 최상위 환경",
+          "url": "https://docs.python.org/3/library/__main__.html"
+        },
+        {
+          "title": "Python 자습서: 스크립트로 모듈 실행하기",
+          "url": "https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts"
+        },
+        {
+          "title": "Python 1.0.1 소스: __main__ 실행 환경",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Python/pythonrun.c"
+        }
+      ]
+    },
+    {
+      "concept": "statement-boundary",
+      "correspondence": "similar",
+      "syntax": "value = expression\nother = expression; print(other)",
+      "example": "count = (\n    4\n    + 3\n)\nlabel = \"수량\"; status = \"완료\"\nprint(\"%s %d %s\" % (label, count, status))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "논리적 줄 끝이 일반 문장 경계입니다. 괄호가 아직 열려 있으면 여러 물리적 줄을 하나로 이어 읽을 수 있고, 같은 줄의 간단한 문장은 세미콜론으로 나눌 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Logical lines",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#logical-lines"
+        },
+        {
+          "title": "Python 언어 참조: Implicit line joining",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#implicit-line-joining"
+        },
+        {
+          "title": "Python 언어 참조: Simple statements",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html"
+        },
+        {
+          "title": "Python 1.0.1 소스: 문법 정의",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "statement-block",
+      "correspondence": "similar",
+      "syntax": "if condition:\n    statement1\n    statement2",
+      "example": "count = 0\nif True:\n    label = \"서가\"\n    count = 4\n    print(label)\nprint(\"%s %d\" % (label, count))",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "콜론 다음에서 들여쓴 문장을 한 묶음으로 읽고, 같은 깊이로 돌아오면 블록이 끝납니다. if 블록 자체는 함수처럼 새 변수 범위를 만들지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Indentation",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#indentation"
+        },
+        {
+          "title": "Python 언어 참조: Compound statements",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html"
+        },
+        {
+          "title": "Python 1.0.1 소스: 문법 정의",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
+        }
+      ]
+    },
+    {
+      "concept": "source-comment",
+      "correspondence": "same",
+      "syntax": "# 한 줄\n# 다음 줄 설명",
+      "example": "# 서가의 이름을 정합니다.\n# 다음 줄의 따옴표 안에서는 같은 문자도 문자열의 일부입니다.\nprint(\"#서가\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "문자열 리터럴 밖의 #부터 물리적 줄 끝까지 주석으로 읽습니다. 설명을 여러 줄 남기려면 각 줄에 #을 씁니다. 함수 등의 첫 문자열 식은 문서 문자열로 처리될 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: Comments",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#comments"
+        },
+        {
+          "title": "Python 언어 참조: 함수와 문서 문자열",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+        },
+        {
+          "title": "Python 1.0.1 소스: 주석을 읽는 토크나이저",
+          "url": "https://github.com/python/cpython/blob/v1.0.1/Parser/tokenizer.c"
+        }
+      ]
     }
   ]
 }
