@@ -365,6 +365,36 @@
       "name": "연산자로 사용자 정의 타입 계산하기",
       "area": 12,
       "intent": "새 타입에 산술 연산자를 적용할 때의 동작을 직접 정하고 동일 목적의 메서드 방식과 비교한다"
+    },
+    {
+      "id": "declare-nominal-conformance",
+      "name": "타입이 약속을 지킨다고 명시하기",
+      "area": 13,
+      "intent": "구현하는 계약의 이름을 선언하고 필요한 메서드를 채운다"
+    },
+    {
+      "id": "match-structural-contract",
+      "name": "가진 모양으로 계약 만족하기",
+      "area": 13,
+      "intent": "계약 이름을 직접 적지 않아도 필요한 멤버와 타입이 맞으면 사용할 수 있게 한다"
+    },
+    {
+      "id": "provide-default-contract-behavior",
+      "name": "계약에 공통 기본 동작 제공하기",
+      "area": 13,
+      "intent": "공통으로 쓸 구현을 한 곳에 두고 필요할 때 각 타입이 다르게 구현한다"
+    },
+    {
+      "id": "mix-implementation-into-types",
+      "name": "여러 타입에 같은 코드 섞어 쓰기",
+      "area": 13,
+      "intent": "서로 다른 타입이 특정 동작 묶음을 재사용할 수 있게 한다"
+    },
+    {
+      "id": "consume-by-contract",
+      "name": "구체 타입 대신 약속으로 다루기",
+      "area": 13,
+      "intent": "호출하는 쪽이 구체 구현을 몰라도 정해진 동작을 호출한다"
     }
   ]
 }

@@ -4911,6 +4911,407 @@
           "url": "https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#sec-applystringornumericbinaryoperator"
         }
       ]
+    },
+    {
+      "concept": "declare-nominal-conformance",
+      "correspondence": "similar",
+      "syntax": "interface Contract { action(): string; }\nclass Item implements Contract { action(): string { ... } }",
+      "example": "interface ReceiptSource {\n    receipt(): string;\n}\n\nclass CounterSource implements ReceiptSource {\n    receipt(): string {\n        return \"창구 영수증\";\n    }\n}\n\nvar counter: ReceiptSource = new CounterSource();\nconsole.log(counter.receipt());",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "implements는 클래스 선언에서 계약 충족을 정적으로 검사합니다. 타입 호환성은 여전히 구조로 판단하므로 다른 타입이 같은 멤버를 갖추면 선언 없이 값으로 대입할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Implements Clauses",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#implements-clauses"
+        },
+        {
+          "title": "TypeScript Handbook: Type Compatibility",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        }
+      ]
+    },
+    {
+      "concept": "match-structural-contract",
+      "correspondence": "same",
+      "syntax": "interface Shape { label(): string; }\nfunction useShape(value: Shape) { ... }",
+      "example": "interface ReceiptLabel {\n    label(): string;\n}\n\nclass CounterTag {\n    label(): string {\n        return \"창구\";\n    }\n}\n\nfunction displayTag(tag: ReceiptLabel): string {\n    return \"[\" + tag.label() + \"]\";\n}\n\nconsole.log(displayTag(new CounterTag()));",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "클래스에 implements를 적지 않아도 요구 멤버와 그 타입이 맞으면 통과합니다. 필수 메서드 이름이 같아도 반환 타입이 다르면 호환되지 않습니다.",
+        "비공개·보호 멤버가 포함된 클래스 타입에서는 호환성 검사에 선언 출처도 영향을 줍니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Type Compatibility",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        },
+        {
+          "title": "TypeScript Handbook: Interfaces",
+          "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+        }
+      ]
+    },
+    {
+      "concept": "provide-default-contract-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "인터페이스를 구현하는 추상 클래스에 공통 본문을 두고, 하위 클래스에서 필요하면 덮어씁니다.",
+        "example": "interface ReceiptLabel {\n    label(): string;\n}\n\nabstract class StandardLabel implements ReceiptLabel {\n    protected abstract location(): string;\n\n    label(): string {\n        return \"수령: \" + this.location();\n    }\n}\n\nclass DeskLabel extends StandardLabel {\n    protected location(): string {\n        return \"창구\";\n    }\n}\n\nclass LockerLabel extends StandardLabel {\n    protected location(): string {\n        return \"보관함\";\n    }\n\n    label(): string {\n        return \"비대면: \" + this.location();\n    }\n}\n\nvar desk: ReceiptLabel = new DeskLabel();\nvar locker: ReceiptLabel = new LockerLabel();\nconsole.log(desk.label(), locker.label());"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "인터페이스 선언은 타입 검사에 쓰이며 구현을 생성하거나 전달하지 않습니다. 구현 클래스가 추상 클래스를 상속할 때 기본 메서드를 얻습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Classes",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+        },
+        {
+          "title": "TypeScript Handbook: Interfaces",
+          "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+        }
+      ]
+    },
+    {
+      "concept": "mix-implementation-into-types",
+      "correspondence": "similar",
+      "syntax": "function withBehavior<T extends BaseConstructor>(Base: T) { return class extends Base { ... }; }",
+      "example": "type CodeSource = new (...inputs: any[]) => { code(): string };\n\nfunction withTag<T extends CodeSource>(Base: T) {\n    return class extends Base {\n        tag(): string {\n            return \"[\" + this.code() + \"]\";\n        }\n\n        fileLabel(): string {\n            return \"보관 \" + this.tag();\n        }\n    };\n}\n\nclass Desk {\n    code(): string {\n        return \"D4\";\n    }\n}\n\nclass Locker {\n    code(): string {\n        return \"L7\";\n    }\n}\n\nvar TaggedDesk = withTag(Desk);\nvar TaggedLocker = withTag(Locker);\nconsole.log(new TaggedDesk().fileLabel(), new TaggedLocker().fileLabel());",
+      "introduced": "2.2",
+      "previous": {
+        "description": "동작을 가진 별도 객체나 함수를 만들고 각 클래스에서 호출합니다. 2.2 이전에는 제네릭 클래스 팩터리에 대한 믹스인 타입 규칙을 사용할 수 없습니다."
+      },
+      "differences": [
+        "제약에 필요한 메서드를 갖춘 클래스를 전달하면 기존 타입의 동작을 상속하는 새 클래스를 반환합니다. 넘겨준 원래 클래스의 프로토타입에 메서드를 직접 추가하지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.2: Mixin classes 지원",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html#support-for-mix-in-classes"
+        },
+        {
+          "title": "TypeScript Handbook: Mixins",
+          "url": "https://www.typescriptlang.org/docs/handbook/mixins.html"
+        }
+      ]
+    },
+    {
+      "concept": "consume-by-contract",
+      "correspondence": "similar",
+      "syntax": "function displayTag(tag: ReceiptLabel): string { return tag.label(); }",
+      "example": "interface ReceiptLabel {\n    label(): string;\n}\n\nclass DeskLabel {\n    label(): string {\n        return \"창구\";\n    }\n}\n\nclass LockerLabel {\n    label(): string {\n        return \"보관함\";\n    }\n}\n\nfunction displayTag(tag: ReceiptLabel): string {\n    return \"[\" + tag.label() + \"]\";\n}\n\nconsole.log(displayTag(new DeskLabel()) + displayTag(new LockerLabel()));",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "계약 인자는 컴파일 시 구조를 검사합니다. 인터페이스 표기는 실행 파일로 옮겨지지 않으므로, 타입 검사 없이 들어온 외부 값은 실행에서 별도로 확인해야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook: Interfaces",
+          "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+        },
+        {
+          "title": "TypeScript Handbook: Type Compatibility",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        }
+      ]
     }
   ]
 }

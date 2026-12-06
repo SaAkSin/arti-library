@@ -3062,6 +3062,261 @@
           "url": "https://www.php.net/manual/en/language.oop5.magic.php"
         }
       ]
+    },
+    {
+      "concept": "declare-nominal-conformance",
+      "correspondence": "same",
+      "syntax": "interface Contract { public function action(); }\nclass Item implements Contract { public function action() { ... } }",
+      "example": "interface ReceiptSource\n{\n    public function receipt();\n}\n\nclass CounterSource implements ReceiptSource\n{\n    public function receipt()\n    {\n        return '창구 영수증';\n    }\n}\n\n$counter = new CounterSource();\necho $counter->receipt(), ':', $counter instanceof ReceiptSource ? '계약 충족' : '계약 없음';",
+      "introduced": "5.0",
+      "previous": {
+        "description": "클래스를 쓸 때 필요한 메서드를 문서와 호출 규약에 적고 실행 중 별도로 검사합니다."
+      },
+      "differences": [],
+      "notes": [
+        "직접 선언하거나 상속으로 얻은 인터페이스 이름이 계약 참여를 정합니다. 구현을 선언한 구체 클래스가 메서드를 빠뜨리면 클래스 선언을 처리할 때 오류가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체 인터페이스",
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "title": "PHP 매뉴얼: PHP 5에서 추가된 객체 모델",
+          "url": "https://www.php.net/manual/en/language.oop5.php"
+        }
+      ]
+    },
+    {
+      "concept": "match-structural-contract",
+      "correspondence": "none",
+      "alternative": {
+        "description": "이름으로 지정한 인터페이스 대신 일반 객체를 받아, 호출 가능한 멤버와 호출 결과의 타입을 직접 검사합니다.",
+        "example": "class CounterTag\n{\n    public function label(): string\n    {\n        return '창구';\n    }\n}\n\nclass NumericTag\n{\n    public function label(): int\n    {\n        return 42;\n    }\n}\n\nfunction checkedLabel(object $tag): string\n{\n    if (!is_callable([$tag, 'label'])) {\n        throw new TypeError('멤버 없음');\n    }\n\n    $label = $tag->label();\n    if (!is_string($label)) {\n        throw new TypeError('문자열 필요');\n    }\n\n    return $label;\n}\n\nforeach ([new CounterTag(), new NumericTag(), new stdClass()] as $tag) {\n    try {\n        echo checkedLabel($tag), ';';\n    } catch (TypeError $error) {\n        echo $error->getMessage(), ';';\n    }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "멤버 이름이 같아도 인터페이스 타입을 자동 충족하지 않습니다. is_callable은 시그니처나 반환 타입을 검사하지 않으므로 예제는 결과를 따로 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체 인터페이스",
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "title": "PHP 매뉴얼: is_callable",
+          "url": "https://www.php.net/manual/en/function.is-callable.php"
+        },
+        {
+          "title": "PHP 매뉴얼: is_string",
+          "url": "https://www.php.net/manual/en/function.is-string.php"
+        }
+      ]
+    },
+    {
+      "concept": "provide-default-contract-behavior",
+      "correspondence": "none",
+      "alternative": {
+        "description": "인터페이스를 구현하는 추상 클래스에 기본 메서드를 넣습니다. 자식 클래스는 그 메서드를 그대로 쓰거나 재정의합니다.",
+        "example": "interface ReceiptLabel\n{\n    public function label(): string;\n}\n\nabstract class StandardLabel implements ReceiptLabel\n{\n    abstract protected function location(): string;\n\n    public function label(): string\n    {\n        return '수령: ' . $this->location();\n    }\n}\n\nfinal class DeskLabel extends StandardLabel\n{\n    protected function location(): string\n    {\n        return '창구';\n    }\n}\n\nfinal class LockerLabel extends StandardLabel\n{\n    protected function location(): string\n    {\n        return '보관함';\n    }\n\n    public function label(): string\n    {\n        return '비대면: ' . $this->location();\n    }\n}\n\necho (new DeskLabel())->label(), ':', (new LockerLabel())->label();"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "인터페이스 메서드 자체에는 기본 구현 본문을 넣지 않습니다. 예제는 추상 클래스를 상속해야 기본 구현을 얻고 다른 클래스를 함께 상속할 수 없습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체 인터페이스",
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 클래스 추상화",
+          "url": "https://www.php.net/manual/en/language.oop5.abstract.php"
+        }
+      ]
+    },
+    {
+      "concept": "mix-implementation-into-types",
+      "correspondence": "similar",
+      "syntax": "trait Tagged { public function tag() { ... } }\nclass Desk { use Tagged; }",
+      "example": "trait Tagged\n{\n    abstract public function code();\n\n    public function tag()\n    {\n        return '[' . $this->code() . ']';\n    }\n\n    public function fileLabel()\n    {\n        return '보관 ' . $this->tag();\n    }\n}\n\nclass Desk\n{\n    use Tagged;\n\n    public function code()\n    {\n        return 'D4';\n    }\n}\n\nclass Locker\n{\n    use Tagged;\n\n    public function code()\n    {\n        return 'L7';\n    }\n}\n\n$desk = new Desk();\n$locker = new Locker();\necho $desk->fileLabel(), ':', $locker->fileLabel();",
+      "introduced": "5.4",
+      "previous": {
+        "description": "같은 구현을 별도 객체나 함수에 두고 각 클래스에서 그 구현을 호출합니다."
+      },
+      "differences": [
+        "트레이트를 쓰는 것만으로 인터페이스를 구현했다고 선언되지는 않습니다. 현재 클래스의 메서드가 트레이트보다 우선하며, 여러 트레이트의 동명 메서드는 insteadof 등으로 충돌을 명시적으로 해결합니다."
+      ],
+      "notes": [
+        "8.3부터 가져온 메서드의 재정의를 자식 클래스에서 막도록 as final을 지정할 수 있습니다.",
+        "8.5부터 트레이트 멤버를 먼저 결합한 다음 부모 클래스와의 상속 관계를 연결합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 트레이트",
+          "url": "https://www.php.net/manual/en/language.oop5.traits.php"
+        },
+        {
+          "title": "PHP 8.5 변경 원문: 부모 연결 전 트레이트 결합",
+          "url": "https://github.com/php/php-src/blob/php-8.5.0/UPGRADING"
+        }
+      ]
+    },
+    {
+      "concept": "consume-by-contract",
+      "correspondence": "same",
+      "syntax": "function printLabel(ReceiptLabel $item) { $item->label(); }",
+      "example": "interface ReceiptLabel\n{\n    public function label();\n}\n\nclass DeskLabel implements ReceiptLabel\n{\n    public function label()\n    {\n        return '창구';\n    }\n}\n\nclass LockerLabel implements ReceiptLabel\n{\n    public function label()\n    {\n        return '보관함';\n    }\n}\n\nfunction printLabel(ReceiptLabel $item)\n{\n    echo '[' . $item->label() . ']';\n}\n\nprintLabel(new DeskLabel());\nprintLabel(new LockerLabel());",
+      "introduced": "5.0",
+      "previous": {
+        "description": "기대 동작을 호출 규약으로 두고 받은 인자의 메서드를 실행 중 확인합니다."
+      },
+      "differences": [],
+      "notes": [
+        "함수는 인터페이스의 동작을 호출할 수 있습니다. 같은 이름의 메서드만 가진 객체를 넘기면 PHP는 함수 진입 전에 타입 오류를 냅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼: 객체 인터페이스",
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "title": "PHP 매뉴얼: 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        }
+      ]
     }
   ]
 }
