@@ -14572,6 +14572,1063 @@
           "url": "https://doc.rust-lang.org/std/convert/trait.TryFrom.html"
         }
       ]
+    },
+    {
+      "concept": "yield-and-resume-sequence",
+      "correspondence": "none",
+      "alternative": {
+        "description": "안정판에서는 Iterator를 구현하고 이전 위치를 필드에 저장합니다. next()는 값이 있으면 Some을, 예제의 반복이 끝나면 None을 반환합니다.",
+        "example": "struct Labels {\n    slot: u8,\n}\n\nimpl Iterator for Labels {\n    type Item = String;\n\n    fn next(&mut self) -> Option<String> {\n        if self.slot > 7 {\n            return None;\n        }\n        let label = format!(\"D{}\", self.slot);\n        self.slot += 3;\n        Some(label)\n    }\n}\n\nfn main() {\n    let mut rows = Labels { slot: 4 };\n    println!(\"{}\", rows.next().unwrap());\n    println!(\"{}\", rows.next().unwrap());\n    println!(\"{:?}\", rows.next());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "안정판에 일반 제너레이터를 만드는 yield 문법이 없습니다. 반복자의 next 함수는 호출할 때마다 새로 실행하며, 다음에 필요한 위치와 데이터는 직접 남깁니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Unstable Book: Coroutines",
+          "url": "https://doc.rust-lang.org/unstable-book/language-features/coroutines.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Iterator::next",
+          "url": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#tymethod.next"
+        }
+      ]
+    },
+    {
+      "concept": "send-value-to-suspended-code",
+      "correspondence": "none",
+      "alternative": {
+        "description": "시작·입력 대기·완료 상태를 데이터로 남깁니다. 재개 메서드가 인자를 받고 대기 중일 때만 다음 상태로 옮깁니다.",
+        "example": "enum Receipt {\n    Fresh,\n    Waiting,\n    Finished,\n}\n\nimpl Receipt {\n    fn start(&mut self) -> Option<&'static str> {\n        if let Receipt::Fresh = self {\n            *self = Receipt::Waiting;\n            return Some(\"수량?\");\n        }\n        None\n    }\n\n    fn resume(&mut self, count: u32) -> Option<u32> {\n        if let Receipt::Waiting = self {\n            *self = Receipt::Finished;\n            return Some(count * 3);\n        }\n        None\n    }\n}\n\nfn main() {\n    let mut receipt = Receipt::Fresh;\n    println!(\"{}\", receipt.start().unwrap());\n    println!(\"합계={}\", receipt.resume(4).unwrap());\n    println!(\"{:?}\", receipt.resume(2));\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "안정판 Iterator::next는 재개 값을 받지 않습니다. 직접 만든 resume 메서드는 입력과 상태를 명시해 동시에 관리하며, 일반 함수의 중간 실행 지점을 이어 가지는 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Unstable Book: Coroutines",
+          "url": "https://doc.rust-lang.org/unstable-book/language-features/coroutines.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Iterator::next",
+          "url": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#tymethod.next"
+        },
+        {
+          "title": "The Rust Programming Language: Patterns That Bind to Values",
+          "url": "https://doc.rust-lang.org/book/ch06-02-match.html#patterns-that-bind-to-values"
+        }
+      ]
+    },
+    {
+      "concept": "delegate-yields",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Iterator::chain으로 안쪽 반복자의 값을 먼저 읽고 다음 반복자의 값을 이어 붙입니다.",
+        "example": "fn desk_slots() -> impl Iterator<Item = &'static str> {\n    std::iter::once(\"D4\").chain(std::iter::once(\"D7\"))\n}\n\nfn shipment_slots() -> impl Iterator<Item = &'static str> {\n    desk_slots().chain(std::iter::once(\"다음 구역\"))\n}\n\nfn main() {\n    let mut slots = shipment_slots();\n    for slot in &mut slots {\n        println!(\"{}\", slot);\n    }\n    println!(\"{:?}\", slots.next());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "chain으로 연결한 안쪽 반복자는 None으로 끝을 알립니다. 안쪽의 별도 반환값을 바깥으로 전하려면 상태나 결과 값을 따로 설계해야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Unstable Book: Coroutines",
+          "url": "https://doc.rust-lang.org/unstable-book/language-features/coroutines.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Iterator::chain",
+          "url": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.chain"
+        }
+      ]
+    },
+    {
+      "concept": "resume-with-stack-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "안정판 async 함수들을 await로 연결하면 Future가 중단 이후 사용할 지역 상태를 보존합니다. 예제는 호출자가 poll을 두 번 수행해 대기와 완료를 확인합니다.",
+        "example": "use std::future::Future;\nuse std::pin::Pin;\nuse std::sync::Arc;\nuse std::task::{Context, Poll, Wake, Waker};\n\nstruct PauseOnce(bool);\n\nimpl Future for PauseOnce {\n    type Output = ();\n\n    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {\n        if self.0 {\n            return Poll::Ready(());\n        }\n        self.0 = true;\n        cx.waker().wake_by_ref();\n        Poll::Pending\n    }\n}\n\nstruct ManualWake;\n\nimpl Wake for ManualWake {\n    fn wake(self: Arc<Self>) {}\n}\n\nasync fn read_area(prefix: &str) -> String {\n    let area = String::from(\"B\");\n    PauseOnce(false).await;\n    format!(\"{}{}\", prefix, area)\n}\n\nasync fn label_flow() -> String {\n    let prefix = String::from(\"D\");\n    let ending = String::from(\":완료\");\n    let label = read_area(&prefix).await;\n    label + &ending\n}\n\nfn main() {\n    let mut operation = Box::pin(label_flow());\n    let waker = Waker::from(Arc::new(ManualWake));\n    let mut context = Context::from_waker(&waker);\n    println!(\"{:?}\", operation.as_mut().poll(&mut context));\n    println!(\"{:?}\", operation.as_mut().poll(&mut context));\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "await는 Future가 준비될 때까지 진행을 미룹니다. 제너레이터처럼 값을 하나씩 교환하거나 일반 함수의 호출 스택 전체를 멈추지는 않습니다. 중단이 필요한 함수마다 Future와 await로 이어야 합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Unstable Book: Coroutines",
+          "url": "https://doc.rust-lang.org/unstable-book/language-features/coroutines.html"
+        },
+        {
+          "title": "Rust 1.39: async/await 안정화",
+          "url": "https://blog.rust-lang.org/2019/11/07/Rust-1.39.0/"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Future::poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html#tymethod.poll"
+        }
+      ]
+    },
+    {
+      "concept": "finish-or-close-generator",
+      "correspondence": "none",
+      "alternative": {
+        "description": "반복자나 자원을 소유하는 값에 Drop 정리를 둡니다. 호출자가 일찍 끝내고 그 값을 drop하면 소유한 상태를 그때 정리합니다.",
+        "example": "struct Labels {\n    next: u8,\n}\n\nimpl Iterator for Labels {\n    type Item = u8;\n\n    fn next(&mut self) -> Option<u8> {\n        if self.next > 2 {\n            return None;\n        }\n        let current = self.next;\n        self.next += 1;\n        Some(current)\n    }\n}\n\nimpl Drop for Labels {\n    fn drop(&mut self) {\n        println!(\"정리\");\n    }\n}\n\nfn main() {\n    let mut rows = Labels { next: 1 };\n    println!(\"첫 값 {}\", rows.next().unwrap());\n    drop(rows);\n    println!(\"호출자 종료\");\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "이 대안은 남은 요소를 실행해 끝내거나 생성자의 최종 반환값을 전달하지 않습니다. 반복이 끝나도 상태를 계속 소유하면 Drop은 나중에 일어납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Unstable Book: Coroutines",
+          "url": "https://doc.rust-lang.org/unstable-book/language-features/coroutines.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: Drop",
+          "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리: std::mem::drop",
+          "url": "https://doc.rust-lang.org/std/mem/fn.drop.html"
+        }
+      ]
     }
   ]
 }

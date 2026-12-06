@@ -1884,7 +1884,7 @@
       "name": "소멸자 실행 중 Fiber 전환 허용",
       "version": "8.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "resume-with-stack-state",
       "verification": {
         "status": "verified",
         "verified_with": [
