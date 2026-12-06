@@ -12,7 +12,7 @@
             "version": "2.15.0"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -37,7 +37,7 @@
             "version": "2.15.0"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -62,7 +62,7 @@
             "version": "2.15.0"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -87,7 +87,7 @@
             "version": "2.15.0"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -112,7 +112,7 @@
             "version": "2.15.0"
           }
         ],
-        "checked_on": "2026-12-05"
+        "checked_on": "2026-12-06"
       },
       "sources": [
         {
@@ -123,6 +123,359 @@
           "title": "pycodestyle 오류 코드",
           "url": "https://pycodestyle.pycqa.org/en/latest/intro.html#error-codes"
         }
+      ]
+    },
+    {
+      "id": "python-maximum-line-length",
+      "rule": "코드 한 줄은 79자 이내로 적고, 길면 괄호로 묶어 줄을 나눕니다.",
+      "example": "description = (\n    \"catalog and inventory reports for the reference room \"\n    \"are refreshed each Monday morning\"\n)",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#maximum-line-length"
+        }
+      ]
+    },
+    {
+      "id": "python-continuation-indent",
+      "rule": "여는 괄호 뒤에 첫 인수를 적었다면 다음 줄의 인수를 첫 인수와 같은 열에 둘 수 있습니다.",
+      "example": "record = format_item(\"초판\",\n                     \"도서\")",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#indentation"
+        }
+      ]
+    },
+    {
+      "id": "python-final-newline",
+      "rule": "소스 파일의 마지막 줄도 줄바꿈으로 끝냅니다.",
+      "example": "batch_size = 22",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#code-lay-out"
+        }
+      ]
+    },
+    {
+      "id": "python-separate-imports",
+      "rule": "일반 import는 모듈마다 별도 줄에 적습니다.",
+      "example": "import json\nimport re",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#imports"
+        }
+      ]
+    },
+    {
+      "id": "python-imports-before-code",
+      "rule": "import는 모듈 독스트링이나 모듈 수준의 특수 이름 다음, 일반 실행 코드 앞에 둡니다.",
+      "example": "import sys\n\nprint(sys.version_info.major)",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#imports"
+        }
+      ]
+    },
+    {
+      "id": "python-bracket-whitespace",
+      "rule": "괄호와 대괄호 바로 안쪽에 공백을 넣지 않습니다.",
+      "example": "labels = [\"자료\", \"검토\"]",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#pet-peeves"
+        }
+      ]
+    },
+    {
+      "id": "python-spaces-after-commas",
+      "rule": "한 줄에서 인수를 나눌 때 쉼표 앞은 붙이고 뒤에 공백 한 칸을 둡니다.",
+      "example": "point = (2, 9)",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#pet-peeves"
+        }
+      ]
+    },
+    {
+      "id": "python-comparison-operator-spacing",
+      "rule": "비교 연산자 양옆에는 공백 한 칸을 둡니다.",
+      "example": "scheduled = request_day >= cutoff_day",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#other-recommendations"
+        }
+      ]
+    },
+    {
+      "id": "python-unannotated-keyword-spacing",
+      "rule": "키워드 인수를 넘길 때 인수 이름과 값 사이의 = 양옆에는 공백을 넣지 않습니다.",
+      "example": "record = build_record(limit=3)",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#other-recommendations"
+        }
+      ]
+    },
+    {
+      "id": "python-annotated-default-spacing",
+      "rule": "타입을 붙인 함수 매개변수의 기본값 앞 = 양옆에는 공백 한 칸을 둡니다. 콜론 뒤에도 공백을 둡니다.",
+      "example": "def reserve(seats: int = 2) -> bool:\n    return seats > 0",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#function-annotations"
+        }
+      ]
+    },
+    {
+      "id": "python-inline-comment-spacing",
+      "rule": "문장 끝의 주석은 앞 코드와 공백 두 칸 이상을 두고 # 뒤에 공백을 둡니다.",
+      "example": "refresh = 30  # 초 단위",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#inline-comments"
+        }
+      ]
+    },
+    {
+      "id": "python-simple-boolean-check",
+      "rule": "불리언 자체가 조건일 때 True나 False와 동등 비교하지 않고 값을 직접 쓰거나 not으로 반전합니다.",
+      "example": "if released:\n    print(\"공개\")",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#programming-recommendations"
+        }
+      ]
+    },
+    {
+      "id": "python-specific-except",
+      "rule": "예상할 수 있는 오류를 처리할 때 except에 예외 타입을 적습니다.",
+      "example": "try:\n    items.pop()\nexcept IndexError:\n    print(\"비어 있음\")",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#programming-recommendations"
+        }
+      ]
+    },
+    {
+      "id": "python-separate-control-suite",
+      "rule": "조건문과 반복문의 본문은 콜론 뒤 같은 줄에 이어 쓰기보다 다음 줄에 들여씁니다.",
+      "example": "if ready:\n    publish()",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#other-recommendations"
+        }
+      ]
+    },
+    {
+      "id": "python-function-names",
+      "rule": "일반 함수 이름은 소문자로 쓰고 여러 단어는 밑줄로 구분합니다.",
+      "example": "def daily_inventory():\n    return [\"분류\", \"수량\"]",
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#function-and-variable-names"
+        }
+      ]
+    },
+    {
+      "id": "python-class-names",
+      "rule": "일반 클래스 이름은 각 단어 시작을 대문자로 쓰는 CapWords 방식을 따릅니다.",
+      "example": "class CatalogEntry:\n    pass",
+      "verification": {
+        "status": "unverified"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#class-names"
+        }
+      ]
+    },
+    {
+      "id": "python-type-alias-statement-spacing",
+      "rule": "type 문에서 별칭 이름과 타입 식 사이의 = 양옆에 공백 한 칸을 둡니다.",
+      "example": "type LabeledTotal = tuple[str, int]",
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "pycodestyle",
+            "version": "2.15.0"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "PEP 8 – 파이썬 코드 스타일",
+          "url": "https://peps.python.org/pep-0008/#other-recommendations"
+        },
+        {
+          "title": "PEP 695",
+          "url": "https://peps.python.org/pep-0695/"
+        }
+      ],
+      "versions": [
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15"
       ]
     }
   ]

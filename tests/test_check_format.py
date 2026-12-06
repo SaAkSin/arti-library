@@ -149,13 +149,17 @@ class SampleTest(CheckFormatTestCase):
             changes = self.repo.read(f"data/languages/{language}/changes.json")["changes"]
             self.assertTrue(changes)
             styles = self.repo.read(f"data/languages/{language}/styles.json")["styles"]
-            if language == "php":
+            if language in {"php", "python"}:
                 self.assertTrue(all(change["concept"] is None or change["concept"] in concept_ids for change in changes))
                 self.assertEqual({change["version"] for change in changes}, set(versions[language]))
                 self.assertTrue(15 <= len(styles) <= 25)
-                style_ids_82 = {style["id"] for style in styles if "versions" not in style or "8.2" in style["versions"]}
-                style_ids_84 = {style["id"] for style in styles if "versions" not in style or "8.4" in style["versions"]}
-                self.assertIn("php-property-hook-arrow-spacing", style_ids_84 - style_ids_82)
+                style_id, previous, introduced = {
+                    "php": ("php-property-hook-arrow-spacing", "8.2", "8.4"),
+                    "python": ("python-type-alias-statement-spacing", "3.11", "3.12"),
+                }[language]
+                style_by_id = {style["id"]: style for style in styles}
+                self.assertIn(introduced, style_by_id[style_id]["versions"])
+                self.assertNotIn(previous, style_by_id[style_id]["versions"])
             else:
                 self.assertTrue(all(change["concept"] in concept_ids for change in changes))
                 self.assertTrue(4 <= len(styles) <= 6)
