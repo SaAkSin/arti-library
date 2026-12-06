@@ -1260,7 +1260,7 @@
       "name": "재귀 구조 비교에 복구 가능한 Error",
       "version": "8.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "compare-value-equality",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2020,7 +2020,7 @@
       "name": "느슨한 불리언 비교에서 비교 불가 객체의 캐스팅 결과 사용",
       "version": "8.5",
       "kind": "changed",
-      "concept": null,
+      "concept": "compare-value-equality",
       "verification": {
         "status": "verified",
         "verified_with": [

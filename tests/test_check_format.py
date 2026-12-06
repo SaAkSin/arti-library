@@ -151,6 +151,16 @@ class SampleTest(CheckFormatTestCase):
                     "limit-binding-scope",
                     "destructure-assignment",
                 },
+                4: {
+                    "arithmetic-expression",
+                    "remainder-sign",
+                    "compare-value-equality",
+                    "compare-order",
+                    "short-circuit-expression",
+                    "fallback-for-absent-value",
+                    "conditional-value",
+                    "safe-member-access",
+                },
                 6: {
                     "value-match",
                     "structural-match",

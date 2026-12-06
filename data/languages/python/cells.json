@@ -891,6 +891,383 @@
           "url": "https://github.com/python/cpython/blob/v1.0.1/Grammar/Grammar"
         }
       ]
+    },
+    {
+      "concept": "arithmetic-expression",
+      "correspondence": "similar",
+      "syntax": "왼쪽 + 오른쪽; 왼쪽 - 오른쪽; 왼쪽 * 오른쪽; 왼쪽 / 오른쪽; 왼쪽 // 오른쪽; (식)",
+      "example": "print(3 + 2 * 5 - 1, (3 + 2) * 5 - 1)\nprint(-9 / 4, -9 // 4, 8 / 4)",
+      "introduced": "3.0",
+      "previous": {
+        "description": "Python 2에서는 기본 /가 정수끼리 내림 나눗셈을 합니다. from __future__ import division을 사용해 새 나눗셈 동작을 미리 선택할 수 있습니다."
+      },
+      "differences": [
+        "정수끼리 /로 나누어도 float가 됩니다. 정수끼리 //로 나누면 아래로 내림한 정수가 되므로 음수 결과를 0을 향해 자르지 않습니다.",
+        "곱셈과 나눗셈을 덧셈과 뺄셈보다 먼저 계산합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 곱셈 계열 연산",
+          "url": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"
+        },
+        {
+          "title": "Python 언어 참조: 연산자 우선순위",
+          "url": "https://docs.python.org/3/reference/expressions.html#operator-precedence"
+        },
+        {
+          "title": "PEP 238: 나눗셈 변경",
+          "url": "https://peps.python.org/pep-0238/"
+        }
+      ]
+    },
+    {
+      "concept": "remainder-sign",
+      "correspondence": "similar",
+      "syntax": "왼쪽 % 오른쪽",
+      "example": "print(-11 % 4, 11 % -4)",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "정수에서 0이 아닌 나머지의 부호는 나누는 수의 부호를 따릅니다. 몫을 내림하는 //의 동작과 맞물립니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 곱셈 계열 연산",
+          "url": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"
+        }
+      ]
+    },
+    {
+      "concept": "compare-value-equality",
+      "correspondence": "similar",
+      "syntax": "왼쪽 == 오른쪽",
+      "example": "stock = 6\nprint(stock == \"6\", stock == 6.0)",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "숫자와 문자열을 숫자로 맞춰 비교하지 않습니다. int와 float 등은 다른 숫자 타입이라도 수치가 같으면 참이 될 수 있습니다."
+      ],
+      "notes": [
+        "사용자 정의 타입은 __eq__로 같음의 의미를 정할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 값 비교",
+          "url": "https://docs.python.org/3/reference/expressions.html#value-comparisons"
+        }
+      ]
+    },
+    {
+      "concept": "compare-order",
+      "correspondence": "similar",
+      "syntax": "왼쪽 < 오른쪽; 왼쪽 <= 오른쪽; 왼쪽 > 오른쪽; 왼쪽 >= 오른쪽",
+      "example": "print(4 < 12, \"4\" < \"12\")",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "문자열끼리는 문자 순서로 비교합니다. Python 3에서 정수와 문자열처럼 순서 비교를 지원하지 않는 타입을 섞으면 런타임 TypeError가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 값 비교",
+          "url": "https://docs.python.org/3/reference/expressions.html#value-comparisons"
+        }
+      ]
+    },
+    {
+      "concept": "short-circuit-expression",
+      "correspondence": "similar",
+      "syntax": "왼쪽 and 오른쪽; 왼쪽 or 오른쪽",
+      "example": "def scan_label():\n    print(\"스캔\")\n    return \"라벨\"\n\n\navailable = False\nprint(available and scan_label())\nprint(not available or scan_label())\nprint(available or scan_label())",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "and의 왼쪽이 거짓이거나 or의 왼쪽이 참이면 오른쪽을 평가하지 않습니다. 결과는 선택한 피연산자 자체입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 불리언 연산",
+          "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations"
+        }
+      ]
+    },
+    {
+      "concept": "fallback-for-absent-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "부재만 확인하는 전용 연산자가 없습니다. is not None으로 구분한 뒤 조건식으로 대체값을 선택합니다.",
+        "example": "def reserve_value():\n    print(\"대체\")\n    return \"미정\"\n\n\nfor value in (0, \"\", False, None):\n    chosen = value if value is not None else reserve_value()\n    print(repr(chosen))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "0·빈 문자열·False를 그대로 유지하고 None일 때만 대체식이 실행됩니다. or를 쓰면 None과 거짓으로 판정되는 값이 모두 대체됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 조건식",
+          "url": "https://docs.python.org/3/reference/expressions.html#conditional-expressions"
+        },
+        {
+          "title": "Python 언어 참조: 불리언 연산",
+          "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations"
+        }
+      ]
+    },
+    {
+      "concept": "conditional-value",
+      "correspondence": "same",
+      "syntax": "참일_때_식 if 조건 else 거짓일_때_식",
+      "example": "def label(state):\n    print(state)\n    return state\n\n\navailable = True\nchosen = label(\"준비\") if available else label(\"대기\")\nprint(\"[\" + chosen + \"]\")",
+      "introduced": "2.5",
+      "previous": {
+        "description": "if/else 문에서 분기별로 임시 변수에 결과를 대입한 뒤 그 변수를 사용합니다."
+      },
+      "differences": [],
+      "notes": [
+        "참일 때의 식을 앞에 쓰지만 조건을 먼저 평가하고 선택된 식 하나만 실행합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 조건식",
+          "url": "https://docs.python.org/3/reference/expressions.html#conditional-expressions"
+        },
+        {
+          "title": "PEP 308: 조건식",
+          "url": "https://peps.python.org/pep-0308/"
+        }
+      ]
+    },
+    {
+      "concept": "safe-member-access",
+      "correspondence": "none",
+      "alternative": {
+        "description": "None에서 자동으로 멈추는 속성 접근 연산자가 없습니다. 각 단계에서 None인지 확인한 뒤 다음 속성을 읽습니다.",
+        "example": "class Depot:\n    def __init__(self, code):\n        self.code = code\n\n\nclass Delivery:\n    def __init__(self, depot):\n        self.depot = depot\n\n\ndef depot_code(delivery):\n    depot = delivery.depot if delivery is not None else None\n    return depot.code if depot is not None else None\n\n\nprint(depot_code(None), depot_code(Delivery(None)), depot_code(Delivery(Depot(\"N3\"))))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "존재하는 객체에 요청한 속성이 없으면 일반 속성 접근처럼 AttributeError가 납니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-06"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조: 속성 참조",
+          "url": "https://docs.python.org/3/reference/expressions.html#attribute-references"
+        },
+        {
+          "title": "Python 언어 참조: 조건식",
+          "url": "https://docs.python.org/3/reference/expressions.html#conditional-expressions"
+        }
+      ]
     }
   ]
 }

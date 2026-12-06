@@ -3614,6 +3614,118 @@
         "output": "Property 'paperSize' does not exist"
       },
       "mode": "compile"
+    },
+    {
+      "id": "arithmetic-expression-example",
+      "file": "arithmetic-expression-example.ts",
+      "targets": [
+        "cells/arithmetic-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "12 24\nnumber 2.25\n2n"
+      }
+    },
+    {
+      "id": "remainder-sign-example",
+      "file": "remainder-sign-example.ts",
+      "targets": [
+        "cells/remainder-sign"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "-3 3"
+      }
+    },
+    {
+      "id": "compare-value-equality-example",
+      "file": "compare-value-equality-example.ts",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false"
+      }
+    },
+    {
+      "id": "compare-value-equality-disjoint-types",
+      "file": "compare-value-equality-disjoint-types.ts",
+      "targets": [
+        "cells/compare-value-equality"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "no overlap"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "compare-order-example",
+      "file": "compare-order-example.ts",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true false"
+      }
+    },
+    {
+      "id": "compare-order-incompatible-order",
+      "file": "compare-order-incompatible-order.ts",
+      "targets": [
+        "cells/compare-order"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "cannot be applied to types"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "short-circuit-expression-example",
+      "file": "short-circuit-expression-example.ts",
+      "targets": [
+        "cells/short-circuit-expression"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "false\ntrue\n스캔\n라벨"
+      }
+    },
+    {
+      "id": "fallback-for-absent-value-example",
+      "file": "fallback-for-absent-value-example.ts",
+      "targets": [
+        "cells/fallback-for-absent-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n\"\"\nfalse\n대체\n\"미정\"\n대체\n\"미정\""
+      }
+    },
+    {
+      "id": "conditional-value-example",
+      "file": "conditional-value-example.ts",
+      "targets": [
+        "cells/conditional-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비\n[준비]"
+      }
+    },
+    {
+      "id": "safe-member-access-example",
+      "file": "safe-member-access-example.ts",
+      "targets": [
+        "cells/safe-member-access"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "undefined undefined N3"
+      }
     }
   ]
 }
