@@ -71,6 +71,42 @@
       "name": "이미 있는 함수를 값으로 넘기기",
       "area": 10,
       "intent": "이름 있는 함수나 메서드를 호출하지 않고 값으로 넘긴다"
+    },
+    {
+      "id": "bind-initial-value",
+      "name": "이름에 첫 값 붙이기",
+      "area": 2,
+      "intent": "값을 이름으로 처음 저장하고 그 이름으로 다시 읽는다"
+    },
+    {
+      "id": "reassign-bound-name",
+      "name": "같은 이름에 새 값 넣기",
+      "area": 2,
+      "intent": "이미 붙인 이름에 새 값을 넣고 같은 이름을 새로 선언하는 경우와 구분한다"
+    },
+    {
+      "id": "prevent-name-reassignment",
+      "name": "이름의 재대입 막기",
+      "area": 2,
+      "intent": "실행 중 얻은 값에도 이름을 한 번만 붙이고, 해당 이름에 대한 후속 대입을 제한한다"
+    },
+    {
+      "id": "define-named-constant",
+      "name": "고정값에 이름 붙여 재사용하기",
+      "area": 2,
+      "intent": "반복해서 쓰는 고정값을 한 이름으로 정의하고 그 값이 정해지는 시점을 알 수 있게 한다"
+    },
+    {
+      "id": "limit-binding-scope",
+      "name": "이름이 보이는 범위 좁히기",
+      "area": 2,
+      "intent": "분기나 안쪽 블록의 이름을 필요한 곳에서만 사용할 수 있게 한다"
+    },
+    {
+      "id": "destructure-assignment",
+      "name": "묶음에서 여러 이름에 한 번에 대입하기",
+      "area": 2,
+      "intent": "구조가 이미 정해진 값에서 원하는 부분을 여러 이름에 한 번에 담는다"
     }
   ]
 }

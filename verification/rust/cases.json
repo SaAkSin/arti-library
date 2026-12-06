@@ -5052,6 +5052,141 @@
       "options": {
         "typecheck_only": true
       }
+    },
+    {
+      "id": "bind-initial-value-example",
+      "file": "bind_initial_value_example.rs",
+      "targets": [
+        "cells/bind-initial-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14"
+      }
+    },
+    {
+      "id": "reassign-bound-name-example",
+      "file": "reassign_bound_name_example.rs",
+      "targets": [
+        "cells/reassign-bound-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16\n16석"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-example",
+      "file": "prevent_name_reassignment_example.rs",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "5"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-replace-binding",
+      "file": "prevent_name_reassignment_replace_binding.rs",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "cannot assign twice to immutable variable"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "define-named-constant-example",
+      "file": "define_named_constant_example.rs",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "60"
+      }
+    },
+    {
+      "id": "define-named-constant-runtime-const-expression",
+      "file": "define_named_constant_runtime_const_expression.rs",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "cannot call non-const function|calls in constants are limited"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "limit-binding-scope-example",
+      "file": "limit_binding_scope_example.rs",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16"
+      }
+    },
+    {
+      "id": "limit-binding-scope-block-name-hidden",
+      "file": "limit_binding_scope_block_name_hidden.rs",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "cannot find value"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "destructure-assignment-example",
+      "file": "destructure_assignment_example.rs",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 A4"
+      },
+      "since": "1.59",
+      "before": {
+        "result": "fail",
+        "output": "destructuring assignments are unstable|invalid left-hand side of assignment"
+      }
+    },
+    {
+      "id": "destructure-assignment-previous",
+      "file": "destructure_assignment_previous.rs",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 A4"
+      }
+    },
+    {
+      "id": "destructure-assignment-shape-mismatch",
+      "file": "destructure_assignment_shape_mismatch.rs",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile",
+      "since": "1.59",
+      "before": {
+        "result": "fail",
+        "output": "destructuring assignments are unstable|invalid left-hand side of assignment"
+      }
     }
   ]
 }

@@ -3500,6 +3500,120 @@
           "--skipLibCheck"
         ]
       }
+    },
+    {
+      "id": "bind-initial-value-example",
+      "file": "bind-initial-value-example.ts",
+      "targets": [
+        "cells/bind-initial-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "14"
+      }
+    },
+    {
+      "id": "reassign-bound-name-example",
+      "file": "reassign-bound-name-example.ts",
+      "targets": [
+        "cells/reassign-bound-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4\n16"
+      }
+    },
+    {
+      "id": "reassign-bound-name-same-block-declaration",
+      "file": "reassign-bound-name-same-block-declaration.ts",
+      "targets": [
+        "cells/reassign-bound-name"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot redeclare block-scoped variable"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "prevent-name-reassignment-example",
+      "file": "prevent-name-reassignment-example.ts",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "5"
+      }
+    },
+    {
+      "id": "prevent-name-reassignment-replace-binding",
+      "file": "prevent-name-reassignment-replace-binding.ts",
+      "targets": [
+        "cells/prevent-name-reassignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot assign to .* because it is a constant"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "define-named-constant-example",
+      "file": "define-named-constant-example.ts",
+      "targets": [
+        "cells/define-named-constant"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "60"
+      }
+    },
+    {
+      "id": "limit-binding-scope-example",
+      "file": "limit-binding-scope-example.ts",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "16"
+      }
+    },
+    {
+      "id": "limit-binding-scope-block-name-hidden",
+      "file": "limit-binding-scope-block-name-hidden.ts",
+      "targets": [
+        "cells/limit-binding-scope"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Cannot find name 'labelPadding'"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "destructure-assignment-example",
+      "file": "destructure-assignment-example.ts",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7 A4"
+      }
+    },
+    {
+      "id": "destructure-assignment-unknown-property",
+      "file": "destructure-assignment-unknown-property.ts",
+      "targets": [
+        "cells/destructure-assignment"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Property 'paperSize' does not exist"
+      },
+      "mode": "compile"
     }
   ]
 }
