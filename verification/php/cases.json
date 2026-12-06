@@ -3152,6 +3152,192 @@
         "result": "fail",
         "output": "Return value must be of type string, int returned"
       }
+    },
+    {
+      "id": "pure-function-example",
+      "file": "pure-function-example.php",
+      "targets": [
+        "cells/pure-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "21:21"
+      }
+    },
+    {
+      "id": "immutable-value-update-example",
+      "file": "immutable-value-update-example.php",
+      "targets": [
+        "cells/immutable-value-update"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "small:large:blue"
+      }
+    },
+    {
+      "id": "compose-functions-example",
+      "file": "compose-functions-example.php",
+      "targets": [
+        "cells/compose-functions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[navy]"
+      },
+      "since": "8.5",
+      "before": {
+        "result": "fail",
+        "output": "Parse error"
+      }
+    },
+    {
+      "id": "compose-functions-nested-call",
+      "file": "compose-functions-nested-call.php",
+      "targets": [
+        "cells/compose-functions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[navy]"
+      }
+    },
+    {
+      "id": "partially-apply-function-example",
+      "file": "partially-apply-function-example.php",
+      "targets": [
+        "cells/partially-apply-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "책: 지도.:책: 수첩!"
+      },
+      "since": "8.6",
+      "before": {
+        "result": "fail",
+        "output": "Parse error"
+      }
+    },
+    {
+      "id": "partially-apply-function-closure",
+      "file": "partially-apply-function-closure.php",
+      "targets": [
+        "cells/partially-apply-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "책: 지도.:책: 수첩!"
+      }
+    },
+    {
+      "id": "curry-function-example",
+      "file": "curry-function-example.php",
+      "targets": [
+        "cells/curry-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "17:22"
+      }
+    },
+    {
+      "id": "map-values-example",
+      "file": "map-values-example.php",
+      "targets": [
+        "cells/map-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "west,east:2000,4000"
+      }
+    },
+    {
+      "id": "filter-values-example",
+      "file": "filter-values-example.php",
+      "targets": [
+        "cells/filter-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "north,south:4,3"
+      }
+    },
+    {
+      "id": "fold-values-example",
+      "file": "fold-values-example.php",
+      "targets": [
+        "cells/fold-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "19:10"
+      }
+    },
+    {
+      "id": "evaluate-on-demand-example",
+      "file": "evaluate-on-demand-example.php",
+      "targets": [
+        "cells/evaluate-on-demand"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0:D4:1:D6:2:2"
+      }
+    },
+    {
+      "id": "recursive-case-example",
+      "file": "recursive-case-example.php",
+      "targets": [
+        "cells/recursive-case"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0:4"
+      }
+    },
+    {
+      "id": "tail-call-recursion-example",
+      "file": "tail-call-recursion-example.php",
+      "targets": [
+        "cells/tail-call-recursion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3:13:13"
+      }
+    },
+    {
+      "id": "combine-product-and-sum-types-example",
+      "file": "combine-product-and-sum-types-example.php",
+      "targets": [
+        "cells/combine-product-and-sum-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서관/7:북로/2"
+      }
+    },
+    {
+      "id": "chain-optional-steps-example",
+      "file": "chain-optional-steps-example.php",
+      "targets": [
+        "cells/chain-optional-steps"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "호출,칸 0;없음;없음;"
+      }
+    },
+    {
+      "id": "chain-result-steps-example",
+      "file": "chain-result-steps-example.php",
+      "targets": [
+        "cells/chain-result-steps"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "라벨,묶음 2;재고 부족;주문 없음;"
+      }
     }
   ]
 }

@@ -195,6 +195,22 @@ class SampleTest(CheckFormatTestCase):
                     "return-closure",
                     "callable-reference",
                 },
+                11: {
+                    "pure-function",
+                    "immutable-value-update",
+                    "compose-functions",
+                    "partially-apply-function",
+                    "curry-function",
+                    "map-values",
+                    "filter-values",
+                    "fold-values",
+                    "evaluate-on-demand",
+                    "recursive-case",
+                    "tail-call-recursion",
+                    "combine-product-and-sum-types",
+                    "chain-optional-steps",
+                    "chain-result-steps",
+                },
             },
         )
         categories = self.repo.read(CATEGORIES)["categories"]
