@@ -14,7 +14,7 @@ python3 tools/verify_laravel.py
 | --- | --- |
 | (없음) | 실행하고 보고만 합니다. 자료 파일은 바꾸지 않습니다 |
 | `--write` | 실행 결과를 자료의 `verification`과 `verification/laravel/results.json`에 기록합니다 |
-| `--check` | 실행하지 않고, 자료의 검증 상태가 `verification/laravel/results.json`의 마지막 결과와 같은지만 확인합니다. PHP·Composer가 없어도 됩니다 |
+| `--check` | 실행하지 않고, 자료가 `verification/laravel/results.json`의 마지막 결과와 같은지와 그 뒤에 예제·사례가 바뀌지 않았는지 확인합니다. PHP·Composer가 없어도 됩니다 |
 | `--offline` | 내려받지 않습니다. docker 이미지를 받지 않고 Composer는 캐시만 씁니다 |
 | `--jobs <수>` | 동시에 돌릴 실행 수. 기본값은 CPU 수입니다. 설치는 Composer 캐시를 지키려고 한 번에 하나씩 합니다 |
 | `--json` | 보고를 JSON으로 출력합니다 |
@@ -135,4 +135,10 @@ PHP는 `php.ini`를 읽지 않고(`-n`) 모든 경고를 표준 오류로 내보
 
 `verified_with`에는 실제로 실행한 PHP(패치 버전까지), 설치된 Laravel(`laravel`)과 Pint(`pint`)의 버전을 적습니다. 필요한 PHP 버전은 설치가 거부된 바로 앞 PHP 버전도 함께 적습니다.
 
-`python3 tools/verify_laravel.py --check`와 테스트(`tests/test_verify_laravel.py`)가 자료의 검증 상태와 이 파일이 맞는지 확인합니다.
+`python3 tools/verify_laravel.py --check`와 테스트(`tests/test_verify_laravel.py`)가 자료와 이 파일이 맞는지 확인합니다.
+
+`--check`가 보는 것과 잡지 못하는 것은 [언어 검증의 실행하지 않고 확인하기](verification.md#실행하지-않고-확인하기)와 같습니다. Laravel에서는 여기에 더해 다음 변경도 잡습니다.
+
+- 필요한 PHP 버전의 `minimum`이나 `requirement_previous`를 바꿈(설치 사례가 달라집니다)
+- 사례 파일의 `php`를 바꿈
+- 버전별 변경의 이전 작성법 예제(`previous.example`)를 바꿈

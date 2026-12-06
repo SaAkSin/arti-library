@@ -1,6 +1,6 @@
 """실행 검증 스크립트(tools/verify_examples.py)의 테스트.
 
-실제 실행기 대신 가짜 실행기로 사례를 돌려, 버전별 판정·직전 버전 확인·미실행 이유·기록과 일치 확인을 본다.
+실제 실행기 대신 가짜 실행기로 사례를 돌려, 버전별 판정·직전 버전 확인·미실행 이유·기록과 일치 확인, 검증 뒤에 바뀐 예제·사례 찾기를 본다.
 마지막 두 테스트는 저장소의 실제 사례 정의와 자료가 마지막 실행 결과와 맞는지 확인한다(실행기는 쓰지 않음).
 """
 
@@ -226,6 +226,51 @@ class VerifyExamplesTest(unittest.TestCase):
         self.repo.write("data/toy/changes.json", changes)
         problems = ve.check_consistency(ve.load_library(self.repo.root))
         self.assertEqual(problems, ["toy changes/toy-1-2-feature: 자료의 검증 상태가 마지막 실행 결과와 다릅니다"])
+
+    def write_results(self) -> None:
+        library, report = ve.verify(self.repo.root, None, {"toy": FakeExecutor()}, jobs=1)
+        ve.write_results(library, report, "2026-12-05")
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+
+    def test_check_detects_example_changed_after_run(self) -> None:
+        """검증된 뒤에 자료의 예제만 바꾸면 실행하지 않고도 잡는다."""
+        self.write_results()
+        cells = self.repo.read("data/toy/cells.json")
+        cells["cells"][0]["example"] = "match y {}"
+        self.repo.write("data/toy/cells.json", cells)
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)),
+                         ["toy cells/value-match: 자료의 예제가 검증 파일에 없습니다(마지막 실행 뒤에 예제나 검증 파일이 바뀜)"])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(ve.main(["--root", str(self.repo.root), "--check"]), 1)
+        self.assertIn("--write", output.getvalue())
+
+    def test_check_allows_text_changed_after_run(self) -> None:
+        """실행으로 확인하지 않는 설명 문장은 바꿔도 다시 실행하라고 하지 않는다."""
+        self.write_results()
+        cells = self.repo.read("data/toy/cells.json")
+        cells["cells"][0]["notes"] = ["고친 설명"]
+        self.repo.write("data/toy/cells.json", cells)
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+
+    def test_check_detects_cases_or_versions_changed_after_run(self) -> None:
+        stale = ["toy cells/value-match: 검증 사례나 실행할 버전이 마지막 실행과 다릅니다(사례 정의나 다루는 버전이 바뀜)"]
+        self.write_results()
+        self.repo.add_case("cell-extra", PASS, targets=["cells/value-match"], expect={"result": "pass"})
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), stale)
+
+        self.repo.cases.pop()
+        self.repo.cases[0]["expect"] = {"result": "warn", "output": "old"}
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), stale)
+
+        self.repo.cases[0]["expect"] = {"result": "pass", "stdout": "ok"}
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+        categories = self.repo.read("data/categories.json")
+        categories["categories"][0]["items"][0]["versions"].append("1.4")
+        self.repo.write("data/categories.json", categories)
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), stale)
 
 
 class RepositoryVerificationTest(unittest.TestCase):

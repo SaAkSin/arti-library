@@ -32,9 +32,9 @@ python3 -m unittest discover -s tests
 python3 tools/verify_examples.py --write
 ```
 
-실행기를 찾는 방법, 사례를 적는 형식과 판정 규칙은 [실행 검증](docs/verification.md)에 있습니다. 실행기 없이 자료가 마지막 실행 결과와 같은지만 볼 때는 `python3 tools/verify_examples.py --check`를 씁니다.
+실행기를 찾는 방법, 사례를 적는 형식과 판정 규칙은 [실행 검증](docs/verification.md)에 있습니다. 실행기 없이 자료가 마지막 실행 결과와 같은지, 그 뒤에 예제나 사례가 바뀌지 않았는지 볼 때는 `python3 tools/verify_examples.py --check`를 씁니다.
 
-Laravel 자료나 `verification/laravel/`의 사례를 바꿨다면 Laravel을 PHP 버전별로 실제 설치해 다시 실행하고 결과를 기록합니다(`--write`). 설치 없이 자료가 마지막 실행 결과와 같은지만 볼 때는 `python3 tools/verify_laravel.py --check`를 씁니다. 실행 방법은 [Laravel 실행 검증](docs/laravel-verification.md)에 있습니다.
+Laravel 자료나 `verification/laravel/`의 사례를 바꿨다면 Laravel을 PHP 버전별로 실제 설치해 다시 실행하고 결과를 기록합니다(`--write`). 설치 없이 자료가 마지막 실행 결과와 같은지, 그 뒤에 예제나 사례가 바뀌지 않았는지 볼 때는 `python3 tools/verify_laravel.py --check`를 씁니다. 실행 방법은 [Laravel 실행 검증](docs/laravel-verification.md)에 있습니다.
 
 ```sh
 python3 tools/verify_laravel.py --write

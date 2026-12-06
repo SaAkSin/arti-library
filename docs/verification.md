@@ -14,7 +14,7 @@ python3 tools/verify_examples.py
 | --- | --- |
 | (없음) | 실행하고 보고만 합니다. 자료 파일은 바꾸지 않습니다 |
 | `--write` | 실행 결과를 자료의 `verification`과 `verification/results.json`에 기록합니다 |
-| `--check` | 실행하지 않고, 자료의 검증 상태가 `verification/results.json`의 마지막 결과와 같은지만 확인합니다. 실행기가 없어도 됩니다 |
+| `--check` | 실행하지 않고, 자료가 `verification/results.json`의 마지막 결과와 같은지와 그 뒤에 예제·사례가 바뀌지 않았는지 확인합니다([실행하지 않고 확인하기](#실행하지-않고-확인하기)). 실행기가 없어도 됩니다 |
 | `--language <언어>` | 그 언어만 실행합니다. 여러 번 쓸 수 있습니다. `--write`와 함께 쓰면 그 언어의 결과만 바꿉니다 |
 | `--offline` | 실행기를 내려받지 않습니다(`npx`·`uv python install`·`docker pull`을 하지 않음) |
 | `--jobs <수>` | 동시에 돌릴 실행 수. 기본값은 CPU 수입니다 |
@@ -121,4 +121,18 @@ composer global require squizlabs/php_codesniffer
 - `languages.<언어>.items[]`: 자료마다 상태, `verified_with` 또는 미검증 이유(`reasons`), 사례별로 기대대로 나온 버전(`matched`)과 기대와 다른 버전(`mismatched`)·실행하지 못한 버전(`missing`)
 - `facts[]`: [미확인] 사실마다 상태와 확인한 사례, 미검증 이유
 
-`python3 tools/verify_examples.py --check`와 테스트(`tests/test_verify_examples.py`)가 자료의 검증 상태와 이 파일이 맞는지 확인합니다.
+`python3 tools/verify_examples.py --check`와 테스트(`tests/test_verify_examples.py`)가 자료와 이 파일이 맞는지 확인합니다.
+
+## 실행하지 않고 확인하기
+
+`--check`는 예제를 실행하지 않고 다음을 봅니다. 하나라도 어긋나면 그 자료와 이유를 한 줄씩 출력하고 종료 코드 1로 끝납니다.
+
+| 확인 | 잡는 일 |
+| --- | --- |
+| 자료의 `verification`이 결과 파일에서 만든 값과 같음 | 손으로 `verified`를 적거나 지움, 실행 결과에 없는 자료를 더함 |
+| 검증됨인 자료의 예제가 그 자료의 검증 파일 중 하나에 그대로 들어 있음 | 검증 뒤에 자료의 예제만 바꿈 |
+| 검증됨인 자료의 사례와 사례별 실행 목록(버전과 기대 결과)이 결과 파일의 기록과 같음 | 검증 뒤에 사례를 더하거나 뺌, `since`·`previous`나 기대 결과(`result`)를 바꿈, 다루는 버전을 더하거나 뺌 |
+
+예제나 사례를 바꿨다면 `--write`로 다시 실행해 기록해야 `--check`가 통과합니다. 의미 차이·알아 둘 점·근거 링크처럼 실행으로 확인하지 않는 필드는 바꿔도 다시 실행하지 않아도 됩니다.
+
+실행해야만 알 수 있는 변경은 `--check`가 잡지 못합니다. 검증 파일에서 자료의 예제가 아닌 부분을 고치거나, 사례의 기대 출력(`stdout`·`output`)이나 `mode`·`options`만 바꾼 경우입니다. 검증 파일이나 사례를 바꿨다면 `--check`가 통과해도 `--write`로 다시 실행합니다.

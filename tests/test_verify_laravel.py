@@ -1,7 +1,7 @@
 """Laravel 검증 스크립트(tools/verify_laravel.py)의 테스트.
 
 실제 Composer·PHP 대신 가짜 환경으로 설치·실행 결과를 정해, 필요한 PHP 버전의 설치 판정, 버전별 변경의 직전 버전 확인,
-미실행 이유, 기록과 일치 확인을 본다. 마지막 테스트들은 저장소의 실제 사례 정의와 자료가 마지막 실행 결과와 맞는지 확인한다.
+미실행 이유, 기록과 일치 확인, 검증 뒤에 바뀐 예제·사례 찾기를 본다. 마지막 테스트들은 저장소의 실제 사례 정의와 자료가 마지막 실행 결과와 맞는지 확인한다.
 """
 
 from __future__ import annotations
@@ -286,6 +286,47 @@ class VerifyLaravelTest(unittest.TestCase):
         self.repo.write("data/laravel/changes.json", changes)
         self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)),
                          ["laravel changes/laravel-13-new-name: 자료의 검증 상태가 마지막 실행 결과와 다릅니다"])
+
+    def write_results(self) -> None:
+        framework, report = vl.verify(self.repo.root, FakeEnvironment(self.all_rejections()), jobs=1)
+        vl.write_results(framework, report, "2026-12-06")
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)), [])
+
+    def test_check_detects_examples_changed_after_run(self) -> None:
+        """검증된 뒤에 권장 관례의 예제나 이전 작성법의 예제만 바꾸면 실행하지 않고도 잡는다."""
+        self.write_results()
+        practices = self.repo.read("data/laravel/practices.json")
+        practices["practices"][0]["example"] = "other();"
+        self.repo.write("data/laravel/practices.json", practices)
+        changes = self.repo.read("data/laravel/changes.json")
+        changes["changes"][0]["previous"]["example"] = "missing_old();"
+        self.repo.write("data/laravel/changes.json", changes)
+        stale = "자료의 예제가 검증 파일에 없습니다(마지막 실행 뒤에 예제나 검증 파일이 바뀜)"
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)),
+                         [f"laravel changes/laravel-13-new-name: {stale}", f"laravel practices/laravel-good-habit: {stale}"])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(vl.main(["--root", str(self.repo.root), "--check"]), 1)
+        self.assertIn("--write", output.getvalue())
+
+    def test_check_detects_minimum_or_cases_changed_after_run(self) -> None:
+        stale = "검증 사례나 실행할 버전이 마지막 실행과 다릅니다(사례 정의나 다루는 버전이 바뀜)"
+        self.write_results()
+        requirements = self.repo.read("data/laravel/runtime-requirements.json")
+        requirements["runtime_requirements"][1]["minimum"] = "8.4"
+        self.repo.write("data/laravel/runtime-requirements.json", requirements)
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)), [f"laravel runtime_requirements/13: {stale}"])
+
+        requirements["runtime_requirements"][1]["minimum"] = "8.3"
+        self.repo.write("data/laravel/runtime-requirements.json", requirements)
+        self.repo.add_case("habit-extra", {"*": [0, "ok", ""]}, targets=["practices/laravel-good-habit"], expect={"result": "pass"})
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)), [f"laravel practices/laravel-good-habit: {stale}"])
+
+        self.repo.cases.pop()
+        self.repo.top["php"] = "8.4"
+        self.repo.save()
+        self.assertEqual(vl.check_consistency(vl.load_framework(self.repo.root)),
+                         ["laravel: 사례를 실행할 PHP 버전(8.4)이 마지막 실행(8.3)과 다릅니다"])
 
     def test_check_requires_reason_for_unverified(self) -> None:
         installs = self.all_rejections()
