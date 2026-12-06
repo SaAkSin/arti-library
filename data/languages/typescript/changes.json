@@ -66,7 +66,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "레거시 데코레이터에는 요소별 컨텍스트와 표준 초기화 훅이 없었습니다."
@@ -140,7 +140,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "호출 인수에서 const 단언을 쓰거나 좁은 튜플 타입을 직접 전달했습니다."
@@ -214,7 +214,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "계산된 값이 섞인 enum은 멤버별로 고유한 타입을 표현하지 못했습니다."
@@ -288,7 +288,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "공개할 타입 이름을 하나씩 나열해 재내보냈습니다."
@@ -362,7 +362,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 주석으로 타입을 바꾸거나 별도의 대입을 추가해 검사했습니다."
@@ -436,7 +436,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "JSDoc의 단일 유니언 시그니처만으로 입력과 반환 타입을 연결하기 어려웠습니다."
@@ -510,7 +510,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "문자열 가능성이 있는 피연산자를 직접 숫자와 비교할 수 있었습니다. 명시적으로 변환하거나 타입을 좁힙니다."
@@ -584,7 +584,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "생성자 매개변수에는 이름이 전달되지 않아도 키 타입을 string이나 symbol로만 선언할 수 있었습니다."
@@ -658,7 +658,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "설정을 생략하면 대소문자를 구분하지 않는 파일시스템에서 표기가 다른 두 참조가 통과할 수 있었습니다."
@@ -728,7 +728,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "반환 타입이 undefined여도 반환을 명시하거나 함수 타입을 void로 바꿨습니다."
@@ -798,7 +798,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "쓰기 타입이 읽기 타입을 포함해야 해서 읽기와 쓰기 메서드를 따로 만들기도 했습니다."
@@ -868,7 +868,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "허용할 태그가 JSX 표현식 결과 타입에 묶여 문자열 등을 반환하는 컴포넌트가 걸러질 수 있었습니다."
@@ -957,7 +957,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "사용자 지정 루트가 있어도 가져오기 대상의 대응 선언을 일반 모듈 해석에서 찾지 못할 수 있었습니다."
@@ -1027,7 +1027,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "지정한 루트에 선언이 없어도 프로젝트 상위 @types에 기대는 프로젝트가 통과할 수 있었습니다."
@@ -1097,7 +1097,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "정리 코드를 try/finally에 쓰고 해제 순서와 비동기 완료를 직접 보장했습니다."
@@ -1167,7 +1167,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "같은 클래스의 데코레이터 사이에서 공유할 정보를 별도 저장소에 뒀습니다."
@@ -1233,7 +1233,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "어느 한 요소에 이름을 붙이면 나머지 요소에도 이름을 붙여야 했습니다."
@@ -1299,7 +1299,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "배열 종류를 먼저 좁히거나 요소의 유니언을 가진 배열로 옮겼습니다."
@@ -1365,7 +1365,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 전용 경로에도 런타임 확장자 제한이 적용돼 .js 표기나 확장자 생략이 필요했습니다."
@@ -1431,7 +1431,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "함수와 같은 이름의 네임스페이스의 공개 여부가 달라도 일부 선언에서 진단되지 않았습니다."
@@ -1505,7 +1505,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "switch (true)의 case 조건으로는 타입이 좁혀지지 않아 if와 else if로 썼습니다.",
@@ -1568,7 +1568,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "모듈 메타데이터는 초기 제안의 assert 문법이나 별도 전달 방식에 의존했습니다."
@@ -1630,7 +1630,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "안정판의 타입 전용 import는 구문에서 조건별 해석을 지정하기 어려웠습니다."
@@ -1692,7 +1692,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 참조의 resolution-mode는 Node16 또는 NodeNext 해석에서만 허용됐습니다."
@@ -1754,7 +1754,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 가드를 불리언 리터럴과 비교하면 대상에 좁히기가 적용되지 않았습니다."
@@ -1816,7 +1816,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "사용자 정의 instanceof 검사 결과를 전용 함수 가드로 한 번 더 표현했습니다."
@@ -1878,7 +1878,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모의 객체 필드를 메서드처럼 super로 읽는 코드가 통과할 수 있었습니다."
@@ -1952,7 +1952,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클로저 안에서는 바깥에서 좁힌 타입이 풀려, 좁힌 값을 새 const에 담아 그 const를 붙잡았습니다.",
@@ -2011,7 +2011,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "추가 타입 매개변수를 만들거나 허용 타입을 호출 시 명시했습니다."
@@ -2069,7 +2069,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "속성 이름이나 값이 프로젝트의 전역 인터페이스와 맞는지 검사하지 않았습니다."
@@ -2127,7 +2127,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "인스턴스에 따라 다른 분기로 계산될 수 있는데 제약만으로 한 분기를 단정하기도 했습니다."
@@ -2185,7 +2185,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "값을 가질 수 없는 교차 타입을 그대로 남기는 경우가 있었습니다."
@@ -2243,7 +2243,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "객체 제약에 반드시 있는 키라도 자리표시자에 대입할 수 없는 경우가 있었습니다."
@@ -2301,7 +2301,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "isolatedModules에서 타입만 가리키는 일반 import와 지역 값이 같은 이름을 가져도 통과했습니다. 타입 전용 import로 의도를 명시합니다."
@@ -2359,7 +2359,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "같은 멤버 이름이면 실제 값이 달라도 일부 enum 타입의 대입이 가능했습니다."
@@ -2436,7 +2436,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "any 나머지 요소를 사용하면 앞의 요소까지 any가 될 수 있었습니다."
@@ -2498,7 +2498,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "복잡한 기본 인자의 예외가 변환된 async 함수 바깥으로 동기 전파될 수 있었습니다."
@@ -2576,7 +2576,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "filter에 넘기는 함수에 타입 술어를 직접 적었습니다.",
@@ -2631,7 +2631,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "같은 키의 값을 다시 읽을 때 앞의 타입 검사가 반영되지 않아 지역 변수에 저장했습니다."
@@ -2685,7 +2685,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "각 타입을 import() 타입으로 참조하거나 경로의 typedef를 따로 만들었습니다."
@@ -2739,7 +2739,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "리터럴 문법 오류를 TypeScript가 미리 잡지 못했습니다."
@@ -2793,7 +2793,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "super 등의 복합 표현식을 괄호 없이 데코레이터에 쓸 수 있었습니다."
@@ -2847,7 +2847,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "undefined라는 이름을 선언할 수 있었지만 한정하지 않은 참조에는 내장 타입이 적용됐습니다."
@@ -2901,7 +2901,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 검사기가 필요하다고 본 참조 지시자는 선언 파일에 자동 포함되기도 했습니다."
@@ -2951,7 +2951,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "항상 참인 정규식 객체나 우선순위 때문에 쓰이지 않는 기본값이 컴파일될 수 있었습니다."
@@ -3001,7 +3001,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "외부 식별자에 공백 등 식별자 문자가 아닌 것이 들어가면 래퍼를 만들었습니다."
@@ -3051,7 +3051,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "패키지의 실제 형식을 적용하지 않아 존재하지 않는 기본 내보내기를 가져올 수 있었습니다."
@@ -3101,7 +3101,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "계산된 이름은 부모에 없어도 override로 표시하거나 필요한 표기를 생략할 수 있었습니다."
@@ -3147,7 +3147,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "변수를 읽는 곳이 중첩 함수면 대입이 한 번도 없는 변수 사용을 놓칠 수 있었습니다."
@@ -3193,7 +3193,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "JSON 속성이 빠지거나 실제 없는 내보내기를 이름으로 가져와도 통과할 수 있었습니다."
@@ -3239,7 +3239,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "고유 심벌이 아닌 계산된 이름의 메서드는 클래스 타입에 드러나지 않았습니다."
@@ -3285,7 +3285,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "strictNullChecks를 끄면 noImplicitAny에서도 제네릭 콜백의 반환을 놓칠 수 있었습니다."
@@ -3327,7 +3327,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "한 분기의 any가 다른 분기의 타입 오류를 숨길 수 있었습니다."
@@ -3369,7 +3369,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "CommonJS 코드에서 ESM 값을 가져올 때는 비동기 import() 등을 사용했습니다."
@@ -3411,7 +3411,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "리터럴이나 고유 심벌이 아닌 이름은 선언 파일을 만들 때 오류가 났습니다."
@@ -3453,7 +3453,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "NodeNext에서 초기 JSON 가져오기 단언 문법을 사용할 수 있었습니다. with 속성으로 바꿉니다."
@@ -3491,7 +3491,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "정적 모듈을 필요할 때 불러오려면 import()로 코드를 분리했습니다."
@@ -3529,7 +3529,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "문맥의 바깥 타입 매개변수가 중첩 반환에 새어 들어와 과도하게 좁은 타입이 추론되기도 했습니다."
@@ -3563,7 +3563,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "객체 리터럴의 함수 표현식은 실제로 this를 쓰지 않아도 문맥 타입에 의존한다고 판단해 추론이 늦어질 수 있었습니다."
@@ -3597,7 +3597,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "패키지 내부 가져오기 이름은 # 다음에 슬래시가 아닌 이름을 두어야 했습니다."
@@ -3631,7 +3631,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "CommonJS를 출력하는 프로젝트는 bundler 해석을 고를 수 없었습니다."
@@ -3665,7 +3665,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "strict를 생략한 프로젝트에서는 암묵적 any나 null 오류를 허용할 수 있었습니다."
@@ -3699,7 +3699,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "별도 모듈 설정 없이 CommonJS export =를 사용할 수 있었습니다. 해당 프로젝트는 모듈 형식을 직접 지정합니다."
@@ -3733,7 +3733,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "옵션을 생략하면 잘못된 경로를 가진 부수 효과 import가 무시되기도 했습니다."
@@ -3767,7 +3767,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "표준 lib를 대체하는 패키지의 전역 선언이 libReplacement 설정 없이도 포함됐습니다."
@@ -3801,7 +3801,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "설정의 상위 폴더에서 가져온 구현도 공통 상위 디렉터리가 계산돼 컴파일될 수 있었습니다."
@@ -3835,7 +3835,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "types를 생략하면 node_modules/@types의 전역 선언이 기본 포함되었습니다."
@@ -3869,7 +3869,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "내부 모듈을 module 키워드로 선언할 수 있었습니다. namespace 키워드를 사용합니다."
@@ -3903,7 +3903,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "NodeNext 외의 모듈 모드에서는 기존 assert 가져오기 단언을 쓸 수 있었습니다."
@@ -3937,7 +3937,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "소스의 트리플 슬래시 지시자로 기본 lib 로딩을 막거나 기본 라이브러리 파일로 표시했습니다."
@@ -3971,7 +3971,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "파일 이름을 넘기면 기존 tsconfig.json이 조용히 무시됐습니다."
@@ -4001,7 +4001,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "빈 구분자의 첫 부분을 UTF-16 코드 단위로 나눠 서로게이트 쌍을 잘랐습니다."
@@ -4031,7 +4031,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입이 any·unknown·undefined이면 일부 필수 인수를 생략할 수 있었습니다. 생략 가능하면 선택 매개변수로 선언합니다."
@@ -4061,7 +4061,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "값 이름만 JSDoc 타입 위치에 적어도 암묵적으로 값의 타입을 가져왔습니다."
@@ -4091,7 +4091,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "이전 검사기는 단독 물음표와 Closure식 함수 시그니처를 인식했습니다. 각각 any 또는 TypeScript식 함수 타입으로 표기합니다."
@@ -4121,7 +4121,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "@enum을 붙인 JavaScript 객체 이름을 타입 위치에서도 쓸 수 있었습니다. 별칭은 @typedef로 정의합니다."
@@ -4155,7 +4155,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "타입 이름을 태그 밖의 식별자로 붙여 선언할 수 있었습니다."
@@ -4185,7 +4185,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "프로토타입 멤버 정의나 @class를 붙인 함수가 생성자처럼 분석됐습니다. class로 선언합니다."
@@ -4215,7 +4215,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "함수에서 arguments를 읽기만 해도 추가 인수를 받는 타입으로 나타날 수 있었습니다. 나머지 매개변수를 명시합니다."
@@ -4245,7 +4245,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "@param의 점 세 개 타입만으로 매개변수가 나머지 매개변수로 해석됐습니다. 코드에 ...를 써서 명시합니다."
@@ -4275,7 +4275,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "생성자에서 this의 별칭에 속성을 대입하면 인스턴스 필드 선언으로 인식되는 경우가 있었습니다."
@@ -4305,7 +4305,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "대입 없이 읽기 표현식에 타입 주석만 붙여도 필드 선언으로 처리됐습니다. 클래스 필드를 선언합니다."
@@ -4354,7 +4354,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "6.0의 폐기 유예를 활용할 수 있었습니다. import 속성을 with로 표기합니다."
@@ -4403,7 +4403,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "화살표 함수의 반환 주석에 단언을 붙여 변수 타입을 따로 지정하지 않아도 좁히기가 동작할 수 있었습니다."
@@ -4433,7 +4433,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "하나의 @param 주석이 같은 변수 선언문의 함수 여러 개에 적용될 수 있었습니다."
@@ -4463,7 +4463,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "함수 표현식이나 화살표 함수에도 선언 함수처럼 개별 @overload를 붙일 수 있었습니다. 변수의 타입에 호출 시그니처를 적습니다."
@@ -4512,7 +4512,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "최상위 this에 속성을 대입하면 globalThis의 속성처럼 타입이 선언됐습니다."
@@ -4542,7 +4542,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "void 0 초기화는 속성 타입 추론에서 특별히 무시될 수 있었습니다."
@@ -4572,7 +4572,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "module.exports의 지역 별칭에 속성을 추가해도 그 속성이 내보내기 타입에 들어갈 수 있었습니다. module.exports 또는 exports에 직접 대입합니다."
@@ -4621,7 +4621,7 @@
             "version": "7.0.2"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "객체 전체를 대입한 뒤 그 객체에 별도 속성을 추가하면 같은 CommonJS 내보내기로 해석할 수 있었습니다."

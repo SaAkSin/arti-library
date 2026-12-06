@@ -2478,6 +2478,171 @@
         "result": "pass",
         "stdout": "N4"
       }
+    },
+    {
+      "id": "pure-function-example",
+      "file": "pure_function_example.py",
+      "targets": [
+        "cells/pure-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "21 21"
+      }
+    },
+    {
+      "id": "immutable-value-update-example",
+      "file": "immutable_value_update_example.py",
+      "targets": [
+        "cells/immutable-value-update"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "small large blue"
+      }
+    },
+    {
+      "id": "compose-functions-example",
+      "file": "compose_functions_example.py",
+      "targets": [
+        "cells/compose-functions"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[navy] [rust]"
+      }
+    },
+    {
+      "id": "partially-apply-function-example",
+      "file": "partially_apply_function_example.py",
+      "targets": [
+        "cells/partially-apply-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "책: 지도. 책: 수첩!"
+      }
+    },
+    {
+      "id": "curry-function-example",
+      "file": "curry_function_example.py",
+      "targets": [
+        "cells/curry-function"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "17 22"
+      }
+    },
+    {
+      "id": "map-values-example",
+      "file": "map_values_example.py",
+      "targets": [
+        "cells/map-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[2000, 4000, 1000]"
+      }
+    },
+    {
+      "id": "filter-values-example",
+      "file": "filter_values_example.py",
+      "targets": [
+        "cells/filter-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "[('north', 4), ('south', 3)]"
+      }
+    },
+    {
+      "id": "fold-values-example",
+      "file": "fold_values_example.py",
+      "targets": [
+        "cells/fold-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "19 10"
+      }
+    },
+    {
+      "id": "evaluate-on-demand-example",
+      "file": "evaluate_on_demand_example.py",
+      "targets": [
+        "cells/evaluate-on-demand"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\nD4 1\nD6 2"
+      }
+    },
+    {
+      "id": "recursive-case-example",
+      "file": "recursive_case_example.py",
+      "targets": [
+        "cells/recursive-case"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0 4"
+      }
+    },
+    {
+      "id": "tail-call-recursion-example",
+      "file": "tail_call_recursion_example.py",
+      "targets": [
+        "cells/tail-call-recursion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "3 13 13"
+      }
+    },
+    {
+      "id": "tail-call-recursion-cpython-recursion-limit",
+      "file": "tail_call_recursion_cpython_recursion_limit.py",
+      "targets": [
+        "cells/tail-call-recursion"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "재귀 한도"
+      }
+    },
+    {
+      "id": "combine-product-and-sum-types-example",
+      "file": "combine_product_and_sum_types_example.py",
+      "targets": [
+        "cells/combine-product-and-sum-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서관/7 북로/2"
+      }
+    },
+    {
+      "id": "chain-optional-steps-example",
+      "file": "chain_optional_steps_example.py",
+      "targets": [
+        "cells/chain-optional-steps"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "칸 0 1\nNone 1\nNone 1"
+      }
+    },
+    {
+      "id": "chain-result-steps-example",
+      "file": "chain_result_steps_example.py",
+      "targets": [
+        "cells/chain-result-steps"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 2 1\n재고 부족 1\n주문 없음 1"
+      }
     }
   ]
 }

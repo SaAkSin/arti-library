@@ -34,7 +34,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "call_user_func('self::hello')처럼 self·parent·static을 담은 문자열이나 배열로 메서드를 넘겼습니다. 8.2부터 폐기 경고가 납니다. self::hello(...)나 [self::class, 'hello']로 바꿉니다.",
@@ -85,7 +85,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "호출 기록에 노출되면 안 되는 값을 인수로 직접 넘기지 않거나 오류 기록에서 값을 가렸습니다."
@@ -135,7 +135,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "null과 false는 유니언 안에서만 쓸 수 있었습니다. 단독 반환 타입을 생략하고 반환값을 문서화했습니다."
@@ -185,7 +185,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클래스 이름에 readonly를 붙일 수 없어 읽기 전용으로 만들 프로퍼티마다 readonly를 붙였습니다."
@@ -235,7 +235,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "항상 true를 돌려주는 함수도 반환 타입은 bool로 선언했습니다."
@@ -285,7 +285,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "여러 인터페이스를 동시에 구현한 객체 또는 다른 타입을 받을 때 유니언을 넓게 선언하고 본문에서 검사했습니다."
@@ -335,7 +335,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수에는 열거형 케이스 자체를 담고, 이름이나 값은 실행 중에 꺼냈습니다."
@@ -385,7 +385,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "트레이트가 쓸 상수는 트레이트를 사용하는 클래스 등에서 선언했습니다."
@@ -435,7 +435,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "객체에 선언하지 않은 프로퍼티도 바로 대입했습니다. 프로퍼티를 선언하거나 동적 키가 필요한 클래스에 #[\\AllowDynamicProperties]를 붙입니다."
@@ -485,7 +485,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "변수 앞에 달러를 두고 이름을 중괄호로 감쌌습니다. 이제 달러를 중괄호 안으로 옮겨 \"{$name}\"으로 씁니다. 식으로 이름을 계산할 때는 \"{${식}}\"으로 씁니다."
@@ -535,7 +535,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "유니언에 쓴 iterable은 타입 이름 그대로 남았습니다. 8.2부터 해당 유니언은 array와 Traversable로 풀리며 단독 iterable 및 ?iterable의 리플렉션 이름은 유지됩니다."
@@ -581,7 +581,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "이전 버전에서는 네이티브 호출 스택이 고갈되면 프로세스가 비정상 종료될 수 있었습니다. 중첩 호출을 줄이거나 반복문으로 바꿉니다."
@@ -623,7 +623,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모와 자식이 각각 같은 트레이트를 사용해도 정적 프로퍼티 저장소를 공유했습니다. 두 클래스가 값을 공유해야 하면 자식에서 트레이트를 다시 사용하지 않습니다."
@@ -665,7 +665,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "빈 배열에 음수 키만 있었다면 다음 자동 정수 키는 0이었습니다. 8.3부터 음수 키에 1을 더합니다."
@@ -707,7 +707,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "인터페이스가 공개한 상수를 구현 클래스가 protected로 좁혀도 지나가는 경우가 있었습니다. 구현 클래스에서도 public을 유지합니다."
@@ -749,7 +749,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "값이 직접 또는 간접으로 키를 가리키면 WeakMap 바깥에서 키에 도달할 수 없어도 항목이 남았습니다."
@@ -791,7 +791,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "익명 클래스 전체를 readonly로 표시할 수 없어 프로퍼티마다 readonly로 선언했습니다."
@@ -837,7 +837,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "복제 메서드에서 이미 초기화된 readonly 프로퍼티를 다시 대입할 수 없었습니다. 새 객체를 만드는 복제용 메서드를 따로 작성했습니다."
@@ -883,7 +883,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수 값 유형은 선언에서 강제할 수 없었습니다. 기반 클래스의 규약을 문서에 적었습니다."
@@ -929,7 +929,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "매직 메서드가 받는 호출을 클로저로 참조할 때 이름 있는 인수를 넘길 수 없었습니다. 위치 인수로 넘겼습니다."
@@ -971,7 +971,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "트레이트 내부에서 final을 선언하거나 트레이트를 사용하는 클래스에 final 메서드를 따로 작성했습니다."
@@ -1013,7 +1013,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모의 메서드 이름이 바뀌어도 자식의 오타를 PHP가 발견해 주지 않았습니다."
@@ -1059,7 +1059,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "변수에 담긴 이름으로 클래스 상수를 읽으려면 constant()에 클래스 이름과 상수 이름을 연결해 넘겼습니다."
@@ -1105,7 +1105,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수 식만 초기값에 쓸 수 있어, 함수 인자에서 구한 값은 본문에서 처음 한 번 대입했습니다."
@@ -1151,7 +1151,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "빈 문자열이나 숫자가 아닌 문자열에 ++ 또는 --를 써도 경고 없이 작동하거나 원래 값이 남았습니다. 숫자는 숫자 타입으로 다루고, 영숫자 문자열을 증가시킬 때는 str_increment()를 씁니다."
@@ -1197,7 +1197,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "true·false의 증감과 null 감소는 아무 값도 바꾸지 않고 넘어갔습니다. 수치로 계산할 값은 먼저 명시적으로 변환합니다."
@@ -1243,7 +1243,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "종료 함수 안에서 발생한 예외를 처리하려면 종료 함수 자체에서 잡았습니다."
@@ -1285,7 +1285,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "스스로를 참조하는 두 값을 비교하면 잡을 수 없는 치명적 오류가 났습니다. 순환 참조가 있을 수 있는 값은 필요한 필드만 비교합니다."
@@ -1323,7 +1323,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "8.3에서는 복제 메서드가 readonly 프로퍼티의 참조를 얻어 간접 수정할 수 있었습니다. 복제할 때는 프로퍼티에 직접 새 값을 대입합니다."
@@ -1365,7 +1365,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "exit와 die는 호출 가능한 값으로 쓸 수 없었고 int가 아닌 인수는 문자열로 변환했습니다. 8.4부터 strict_types와 일반 매개변수 타입 검사에 따릅니다."
@@ -1411,7 +1411,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "E_STRICT 비트가 E_ALL에 들어 있었습니다. 이 비트는 8.4부터 빠졌으며 E_STRICT 상수 자체도 폐기 경고를 냅니다."
@@ -1457,7 +1457,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "생성 직후 메서드나 프로퍼티에 접근하려면 (new Meter(7))->value처럼 new 식을 괄호로 감쌌습니다."
@@ -1503,7 +1503,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "대체 함수와 사용 중단 시기를 문서화하거나, 함수 본문에서 직접 폐기 경고를 냈습니다. 이 속성은 클래스 상수에도 붙일 수 있습니다."
@@ -1549,7 +1549,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "프로퍼티를 읽거나 쓸 때 검증·변환하려면 별도 접근자 메서드나 __get()·__set()을 사용했습니다."
@@ -1595,7 +1595,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "같은 네임스페이스의 앞 블록이 선언한 이름을 별도 블록에서 가져오면 충돌이 날 수 있어 다른 별칭을 썼습니다."
@@ -1637,7 +1637,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "외부에 값을 읽게 하되 변경을 막으려면 비공개 프로퍼티와 공개 getter를 따로 뒀습니다."
@@ -1683,7 +1683,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "객체가 실제로 필요할 때 생성하려면 팩터리 호출이나 프록시의 초기화 시점을 직접 관리했습니다."
@@ -1729,7 +1729,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "function format(int $value = null)처럼 기본값으로 null을 허용했습니다. ?int 또는 int|null을 명시합니다."
@@ -1775,7 +1775,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클래스 이름을 밑줄 하나로 선언할 수 있었습니다. 뜻이 드러나는 이름으로 바꿉니다."
@@ -1821,7 +1821,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "0 ** -1처럼 계산하면 경고 없이 무한대가 나왔습니다. 밑이 0이면 계산 전에 처리합니다."
@@ -1867,7 +1867,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "디버깅 출력과 리플렉션에서 같은 함수 안 클로저의 이름을 구분하기 어려웠습니다."
@@ -1909,7 +1909,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "소멸자에서 현재 Fiber를 중단할 수 없었습니다. 중단이 필요한 정리는 소멸자 밖에서 호출했습니다."
@@ -1951,7 +1951,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수 식에는 익명 함수를 쓸 수 없어, 매개변수 기본값을 null로 두고 함수 안에서 기본 함수를 골랐습니다.",
@@ -1998,7 +1998,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수에는 함수 이름 문자열을 담고, 쓸 때 호출했습니다.",
@@ -2045,7 +2045,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "열거형 케이스 같은 비교 불가 객체는 우변이 변수에 든 bool이면 리터럴 비교와 다른 결과가 날 수 있었습니다."
@@ -2087,7 +2087,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모가 static을 반환할 때 final 자식에서도 static으로 선언해야 했습니다."
@@ -2129,7 +2129,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "종료 처리의 끝까지 tick 콜백이 실행된다고 가정할 수 없었습니다."
@@ -2171,7 +2171,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모 상속을 먼저 검사했기 때문에 트레이트가 최종적으로 제공하는 멤버를 반영하기 전에 일부 상속 검사가 실패했습니다. 트레이트와 부모에 동일한 프로퍼티가 있으면 리플렉션이 가리키는 선언 클래스도 바뀔 수 있습니다."
@@ -2213,7 +2213,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "컴파일 또는 부모·인터페이스와의 연결 중에 사용자 오류 처리기가 바로 실행될 수 있었습니다. 8.5에서는 단계가 끝난 뒤 실행되며 치명적 오류가 나면 사용자 처리기를 거치지 않습니다."
@@ -2255,7 +2255,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "연결 오류를 받는 사용자 오류 처리기가 예외를 던지면 치명적 오류가 되어 클래스도 사용할 수 없었습니다."
@@ -2297,7 +2297,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "추상 클래스·열거형·인터페이스·트레이트에 #[\\Attribute]를 붙여도 읽거나 인스턴스화하기 전까지 문제가 드러나지 않았습니다."
@@ -2339,7 +2339,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "disable_classes로 일부 클래스의 사용을 제한할 수 있었습니다. 실행 환경의 격리와 권한 제한으로 제어합니다."
@@ -2385,7 +2385,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "숫자나 문자열을 [] 또는 list()로 분해해도 대상 변수에 null이 들어갈 뿐 경고가 없었습니다. 먼저 타입을 확인합니다."
@@ -2431,7 +2431,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "정수 범위 밖의 실수 또는 실수 형태 문자열을 명시적이나 암시적으로 int로 바꿔도 문제가 드러나지 않을 수 있었습니다."
@@ -2477,7 +2477,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "NAN을 다른 타입으로 강제 변환해도 경고가 없었습니다. NAN인지 확인한 뒤 처리합니다."
@@ -2523,7 +2523,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상속한 callable 반환 타입을 자식이 Closure로 좁힐 수 없었습니다."
@@ -2565,7 +2565,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "실행 시간 초과처럼 예외로 잡을 수 없는 치명적 오류는 호출 경로 없이 위치와 메시지만 남겼습니다."
@@ -2611,7 +2611,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "반환값을 써야 한다는 요구를 문서화하거나 정적 분석으로 검사했습니다."
@@ -2657,7 +2657,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "반환값을 쓰지 않는다는 의도를 주석으로 남겼습니다. (void)는 #[\\NoDiscard] 경고도 억제합니다."
@@ -2703,7 +2703,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클래스 밖에서 정적 프로퍼티의 값은 읽되 쓰기는 막으려면 공개 정적 getter를 뒀습니다."
@@ -2749,7 +2749,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수 값은 원하는 타입의 리터럴로 다시 적거나 값의 변환을 실행 시점으로 미뤘습니다."
@@ -2791,7 +2791,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "속성이 필요한 상수는 클래스 상수로 옮겼습니다. define()으로 만드는 런타임 상수에는 직접 속성을 붙이지 않습니다."
@@ -2837,7 +2837,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "전역 const 사용 중단을 문서로만 알렸습니다. 8.5부터 const를 읽을 때 폐기 경고를 낼 수 있습니다."
@@ -2858,7 +2858,7 @@
       "name": "|> 연산자로 단일 인수 callable을 연결",
       "version": "8.5",
       "kind": "added",
-      "concept": null,
+      "concept": "compose-functions",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2883,7 +2883,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "앞 작업의 반환값을 중간 변수에 저장하거나, 함수 호출을 중첩해 다음 작업으로 넘겼습니다."
@@ -2929,7 +2929,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "재선언을 막으려면 final 프로퍼티를 클래스 본문에 쓰고 생성자에서 대입했습니다."
@@ -2971,7 +2971,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "부모 프로퍼티 이름을 잘못 써도 독립된 프로퍼티로 선언됐습니다."
@@ -3013,7 +3013,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "내장 속성을 지원하지 않는 대상에 붙이는 경우 속성에 따라 컴파일 단계에서 오류가 났습니다. 이 메타 속성을 달면 속성 인스턴스를 만들 때 오류를 확인할 수 있습니다."
@@ -3047,7 +3047,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "호출할 메서드만 폐기 표시하거나, 트레이트 전체를 더 쓰지 말라고 문서에 적었습니다."
@@ -3093,7 +3093,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "복제 뒤 바꿀 프로퍼티를 각각 대입하거나, readonly 프로퍼티가 있으면 복제용 생성 메서드를 작성했습니다. 새 문법에서도 대입하려는 프로퍼티의 쓰기 가시성이 적용됩니다."
@@ -3139,7 +3139,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "사용자 출력 처리기에서 echo로 직접 출력할 수 있었지만 출력이 사라졌습니다. 처리한 문자열은 콜백에서 반환합니다."
@@ -3181,7 +3181,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "긴 이름이나 별칭으로 캐스트했습니다. (bool), (int), (float), (string)으로 바꿉니다."
@@ -3227,7 +3227,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "case 값 뒤에 세미콜론을 쓸 수 있었습니다. 콜론으로 바꿉니다."
@@ -3273,7 +3273,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "백틱으로 감싼 문자열을 셸에서 실행했습니다. 꼭 셸을 실행해야 한다면 명시적 API를 쓰고 인수 경계를 확인합니다."
@@ -3319,7 +3319,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "디버깅에 보여 줄 값이 없을 때 null을 반환했습니다. 빈 배열을 반환합니다."
@@ -3365,7 +3365,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "이미 정의한 상수를 선언하면 경고가 나고 기존 값이 유지됐습니다. 8.5 경고는 PHP 9에서 오류가 된다는 점도 알립니다. 중복 선언을 제거합니다."
@@ -3411,7 +3411,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "8.3에서 소프트 폐기됐지만 영숫자 문자열에는 진단 없이 ++를 쓸 수 있었습니다. str_increment()로 바꿉니다."
@@ -3457,7 +3457,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "정적 클로저에 인스턴스를 연결하거나 스코프가 맞지 않으면 경고가 났습니다. 8.5부터 이 경고는 PHP 9에서 오류가 될 예정임을 알립니다."
@@ -3503,7 +3503,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "null 키가 빈 문자열 키로 바뀌었습니다. 빈 문자열 키가 뜻에 맞으면 직접 쓴 뒤 접근합니다."
@@ -3560,7 +3560,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "참조 순회 도중 삭제된 슬롯이 압축되면 건너뛰는 요소가 생길 수 있었습니다. 순회할 배열의 구조 변경은 루프 뒤로 미루면 이전 버전에서도 안전합니다."
@@ -3606,7 +3606,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "프로퍼티 접근 시 __isset()이 값을 직접 만들었는데도 ??와 empty()는 이어서 __get()을 호출할 수 있었습니다."
@@ -3648,7 +3648,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "일반 readonly 프로퍼티의 기본값은 생성자 안에서 대입했습니다. 8.6에서는 선언에서 초기값을 주면 생성자에서 다시 대입할 수 없습니다."
@@ -3694,7 +3694,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "참조를 넣기 전에 키를 먼저 만들고 나서 참조를 연결해야 했습니다."
@@ -3736,7 +3736,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "열거형의 디버깅 표현을 바꾸려면 별도 메서드에서 필요한 값을 꺼내 출력했습니다."
@@ -3778,7 +3778,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수 이름에 오타가 있으면 부모나 인터페이스 상수를 구현하지 않고 별도 상수를 추가할 수 있었습니다."
@@ -3824,7 +3824,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "일부 인수를 미리 채워 두려면 새 클로저나 화살표 함수를 만들었습니다. ?로 남긴 인수는 원래 기본값이 있어도 필수이며, ...는 남은 매개변수의 선택 여부를 유지합니다."
@@ -3874,7 +3874,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "상수의 객체를 보조 변수로 꺼내거나 별도 메서드를 통해 프로퍼티를 바꿨습니다. 이제 객체 프로퍼티에는 직접 대입할 수 있지만 상수의 객체 자체를 바꿀 수는 없습니다."
@@ -3920,7 +3920,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "함수 문서 주석에서 @param으로 매개변수를 설명했습니다. 매개변수 선언 앞의 주석은 리플렉션에서 읽을 수 없었습니다."
@@ -3966,7 +3966,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클래스 상수 이름으로 namespace를 사용할 수 있었습니다. 대문자 이름으로 바꾸고 참조도 함께 갱신합니다."
@@ -4012,7 +4012,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "finally의 return은 앞서 정한 반환값이나 예외를 덮어쓸 수 있었습니다. finally에서는 자원을 정리하고 반환은 블록 밖에서 합니다."
@@ -4058,7 +4058,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "array|null 또는 ?array를 선언할 수 있었습니다. 반환 타입은 array로 선언하고 정보가 없으면 빈 배열을 반환합니다."
@@ -4100,7 +4100,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "생성자·소멸자에서 값을 return해도 객체 생성·소멸 결과에 쓰이지 않았습니다. 값 없는 return을 쓰거나 다른 메서드에서 반환합니다."
@@ -4146,7 +4146,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "생성자·소멸자에 yield를 쓸 수 있었습니다. 반복 결과를 반환할 별도 메서드로 분리합니다."
@@ -4192,7 +4192,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "함수를 readonly라고 선언할 수 있었습니다. 하는 일이 드러나는 다른 이름으로 바꿉니다."
@@ -4238,7 +4238,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "클래스·인터페이스·트레이트·열거형·함수·상수의 이름이나 use 선언의 별칭으로 let과 is를 쓸 수 있었습니다."
@@ -4288,7 +4288,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "밑줄 하나를 상수 이름이나 가져오기 별칭으로 쓸 수 있었습니다. 역할이 드러나는 이름을 씁니다."
@@ -4334,7 +4334,7 @@
             "version": "8.6.0"
           }
         ],
-        "checked_on": "2026-12-06"
+        "checked_on": "2026-12-07"
       },
       "previous": {
         "description": "같은 코드 위치에서 만든 상태 없는 클로저도 서로 다른 객체였습니다. 별도 식별이 필요하면 클로저 객체의 동일성에 의존하지 말고 식별자를 직접 둡니다."
