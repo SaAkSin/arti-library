@@ -3678,6 +3678,83 @@
         "result": "pass",
         "stdout": "첫째:본문:정리:완료:첫째:정리:중단:종료"
       }
+    },
+    {
+      "id": "program-entry-point-example",
+      "file": "program-entry-point-example.php",
+      "targets": [
+        "cells/program-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작:파일 끝"
+      }
+    },
+    {
+      "id": "direct-execution-guard-example",
+      "file": "direct-execution-guard-example.php",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작\n가져오기: 출력 없음"
+      }
+    },
+    {
+      "id": "statement-boundary-example",
+      "file": "statement-boundary-example.php",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량=7:완료"
+      }
+    },
+    {
+      "id": "statement-boundary-missing-semicolon",
+      "file": "statement-boundary-missing-semicolon.php",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Parse error"
+      }
+    },
+    {
+      "id": "statement-boundary-closing-tag-ends-statement",
+      "file": "statement-boundary-closing-tag-ends-statement.php",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "닫힘"
+      }
+    },
+    {
+      "id": "statement-block-example",
+      "file": "statement-block-example.php",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "서가:서가 4"
+      }
+    },
+    {
+      "id": "source-comment-example",
+      "file": "source-comment-example.php",
+      "targets": [
+        "cells/source-comment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
     }
   ]
 }

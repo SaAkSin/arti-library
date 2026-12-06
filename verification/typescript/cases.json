@@ -4511,6 +4511,111 @@
         "result": "pass",
         "stdout": "첫째\n정리 중 false\n중단 true"
       }
+    },
+    {
+      "id": "program-entry-point-example",
+      "file": "program-entry-point-example.ts",
+      "targets": [
+        "cells/program-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작\n파일 끝"
+      }
+    },
+    {
+      "id": "direct-execution-guard-example",
+      "file": "direct-execution-guard-example.ts",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "프로그램 시작"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "node16"
+        ]
+      }
+    },
+    {
+      "id": "direct-execution-guard-imported-module",
+      "file": "direct-execution-guard-imported-module.ts",
+      "targets": [
+        "cells/direct-execution-guard"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "가져오기 완료"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "node16"
+        ],
+        "files": [
+          "direct-execution-guard-example.ts"
+        ]
+      }
+    },
+    {
+      "id": "statement-boundary-example",
+      "file": "statement-boundary-example.ts",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수량 7\n완료"
+      }
+    },
+    {
+      "id": "statement-boundary-newline-continues-indexing",
+      "file": "statement-boundary-newline-continues-indexing.ts",
+      "targets": [
+        "cells/statement-boundary"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "앞"
+      }
+    },
+    {
+      "id": "statement-block-example",
+      "file": "statement-block-example.ts",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "블록 안쪽\n바깥 안쪽"
+      }
+    },
+    {
+      "id": "statement-block-lexical-shadowing",
+      "file": "statement-block-lexical-shadowing.ts",
+      "targets": [
+        "cells/statement-block"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "안쪽\n바깥"
+      }
+    },
+    {
+      "id": "source-comment-example",
+      "file": "source-comment-example.ts",
+      "targets": [
+        "cells/source-comment"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
     }
   ]
 }
