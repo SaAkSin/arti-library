@@ -10067,6 +10067,514 @@
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html"
         }
       ]
+    },
+    {
+      "concept": "spawn-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Node.js의 Worker 두 개를 시작한다. 각 스레드가 준비 메시지를 보낼 때까지 기다렸다가 실행 신호를 보낸다.",
+        "example": "import { isMainThread, parentPort, Worker } from \"node:worker_threads\";\n\nfunction receive(worker: Worker): Promise<string> {\n    return new Promise(resolve => worker.once(\"message\", resolve));\n}\n\nasync function startWorkers(): Promise<void> {\n    const workers = [new Worker(__filename), new Worker(__filename)];\n    const ready = await Promise.all(workers.map(receive));\n    console.log(\"준비\", ready.filter(message => message === \"준비\").length);\n\n    const finished = workers.map(receive);\n    for (const worker of workers) {\n        worker.postMessage(\"시작\");\n    }\n    const results = await Promise.all(finished);\n    console.log(\"완료\", results.filter(message => message === \"완료\").length);\n}\n\nif (isMainThread) {\n    void startWorkers();\n} else if (parentPort) {\n    const parent = parentPort;\n    parent.once(\"message\", () => parent.postMessage(\"완료\"));\n    parent.postMessage(\"준비\");\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Worker 스레드는 같은 프로세스 안에서 독립 JavaScript 실행 환경을 사용한다. Promise를 여럿 만드는 것만으로 새 스레드가 생기지 않는다. 예제는 Node.js CommonJS로 컴파일한 같은 파일을 Worker에서도 실행한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        }
+      ]
+    },
+    {
+      "concept": "join-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Worker의 message로 결과를 받고 error와 exit로 실패·종료를 관찰한다. 정상 경로는 exit까지 확인하고, 실패는 error의 원인으로 구분한다.",
+        "example": "import { isMainThread, parentPort, Worker, workerData } from \"node:worker_threads\";\n\nfunction join(worker: Worker): Promise<number> {\n    return new Promise((resolve, reject) => {\n        let result: unknown;\n        worker.on(\"message\", value => { result = value; });\n        worker.once(\"error\", reject);\n        worker.once(\"exit\", code => {\n            if (code === 0 && typeof result === \"number\") {\n                resolve(result);\n            } else {\n                reject(new Error(\"작업이 결과 없이 종료됨\"));\n            }\n        });\n    });\n}\n\nasync function main(): Promise<void> {\n    const results = await Promise.allSettled([\n        join(new Worker(__filename, { workerData: 21 })),\n        join(new Worker(__filename, { workerData: -1 })),\n    ]);\n    for (const result of results) {\n        if (result.status === \"fulfilled\") {\n            console.log(\"반환\", result.value);\n        } else {\n            console.log(\"실패\", result.reason.message);\n        }\n    }\n}\n\nif (isMainThread) {\n    void main();\n} else {\n    const quantity = workerData as number;\n    if (quantity < 0) {\n        throw new Error(\"수량 오류\");\n    }\n    parentPort?.postMessage(quantity * 2);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "메시지 수신과 스레드 종료는 다른 사건이다. Node.js에서 그 Worker가 보낸 메시지는 exit보다 먼저 전달된다. Promise.allSettled는 관찰 결과를 모을 뿐 Worker를 만들거나 스레드를 직접 합류시키지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "title": "Node.js Worker의 종료 이벤트",
+          "url": "https://nodejs.org/api/worker_threads.html#event-exit"
+        }
+      ]
+    },
+    {
+      "concept": "send-through-channel",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Node.js MessageChannel의 한쪽 포트를 Worker에 전송하고, 작업은 그 포트로 메시지를 보낸 뒤 닫는다. 반대 포트에서 수신 건수와 합계를 확인한다.",
+        "example": "import { isMainThread, MessageChannel, type MessagePort, Worker, workerData } from \"node:worker_threads\";\n\nif (isMainThread) {\n    const { port1, port2 } = new MessageChannel();\n    const seen: number[] = [];\n    port1.on(\"message\", value => seen.push(value));\n    port1.once(\"close\", () => {\n        console.log(\"접수\", seen.length);\n        console.log(\"합계\", seen.reduce((sum, quantity) => sum + quantity, 0));\n    });\n    new Worker(__filename, { workerData: port2, transferList: [port2] });\n} else {\n    const port = workerData as MessagePort;\n    port.postMessage(2);\n    port.postMessage(3);\n    port.close();\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "포트는 transferList를 통해 소유권을 넘긴다. 일반 객체 메시지는 구조화된 복제로 전달할 수 있고 전송 가능한 버퍼는 소유권 이동과 구분한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "title": "Node.js의 MessagePort.postMessage",
+          "url": "https://nodejs.org/api/worker_threads.html#portpostmessagevalue-transferlist"
+        },
+        {
+          "title": "Node.js의 MessagePort.close",
+          "url": "https://nodejs.org/api/worker_threads.html#portclose"
+        }
+      ]
+    },
+    {
+      "concept": "share-mutable-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Worker에 일반 객체와 SharedArrayBuffer를 함께 넘긴다. 객체 필드 변경은 복사본에만 반영되고 공유 버퍼의 같은 위치는 양쪽 스레드에서 보인다.",
+        "example": "import { isMainThread, parentPort, Worker, workerData } from \"node:worker_threads\";\n\ntype Inputs = { copy: { count: number }; shared: SharedArrayBuffer };\n\nif (isMainThread) {\n    const copy = { count: 0 };\n    const shared = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT);\n    const worker = new Worker(__filename, { workerData: { copy, shared } });\n    worker.once(\"message\", childCount => {\n        console.log(\"원래 객체\", copy.count);\n        console.log(\"작업 복사본\", childCount);\n        console.log(\"공유 버퍼\", Atomics.load(new Int32Array(shared), 0));\n    });\n} else {\n    const { copy, shared } = workerData as Inputs;\n    copy.count += 1;\n    Atomics.store(new Int32Array(shared), 0, 1);\n    parentPort?.postMessage(copy.count);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "버퍼를 가리키는 객체가 각 실행 환경에 있어도 실제 바이트 저장소는 공유된다. 공유 메모리는 여러 연산을 하나의 트랜잭션으로 만들지 않는다. 같은 위치에 접근하는 동기화는 Atomics 같은 API로 별도 설계한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "title": "Node.js의 workerData 복제",
+          "url": "https://nodejs.org/api/worker_threads.html#worker_threadsworkerdata"
+        },
+        {
+          "title": "MDN의 SharedArrayBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer"
+        },
+        {
+          "title": "ECMAScript의 Atomics",
+          "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics-object"
+        }
+      ]
+    },
+    {
+      "concept": "lock-critical-section",
+      "correspondence": "none",
+      "alternative": {
+        "description": "같은 공유 배열의 첫 칸을 Worker 간 잠금으로 사용한다. compareExchange로 얻은 잠금 안에서 나머지 두 칸을 함께 바꾸고 finally에서 해제한다.",
+        "example": "import { isMainThread, Worker, workerData } from \"node:worker_threads\";\n\ntype Packet = { shared: SharedArrayBuffer; quantity: number };\n\nfunction lockAndAccept(data: Int32Array, quantity: number): void {\n    while (Atomics.compareExchange(data, 0, 0, 1) !== 0) {\n        Atomics.wait(data, 0, 1);\n    }\n    try {\n        data[1] += 1;\n        data[2] += quantity;\n    } finally {\n        Atomics.store(data, 0, 0);\n        Atomics.notify(data, 0, 1);\n    }\n}\n\nfunction waitForExit(worker: Worker): Promise<void> {\n    return new Promise((resolve, reject) => {\n        worker.once(\"error\", reject);\n        worker.once(\"exit\", code => {\n            if (code === 0) resolve();\n            else reject(new Error(\"작업 스레드 실패\"));\n        });\n    });\n}\n\nasync function main(): Promise<void> {\n    const shared = new SharedArrayBuffer(3 * Int32Array.BYTES_PER_ELEMENT);\n    await Promise.all([2, 3].map(quantity =>\n        waitForExit(new Worker(__filename, { workerData: { shared, quantity } })),\n    ));\n    const data = new Int32Array(shared);\n    console.log(\"접수\", Atomics.load(data, 1));\n    console.log(\"합계\", Atomics.load(data, 2));\n}\n\nif (isMainThread) {\n    void main();\n} else {\n    const { shared, quantity } = workerData as Packet;\n    const data = new Int32Array(shared);\n    for (let index = 0; index < 20; index++) {\n        lockAndAccept(data, quantity);\n    }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "대기 차례의 공정성이나 강제 종료 뒤의 잠금 복구는 이 예제가 보장하지 않는다. Atomics.wait는 작업 스레드에서 호출하고 메인 스레드는 종료 이벤트를 기다린다. 일반적인 공유 자원을 다룰 때는 런타임에서 제공하는 잠금의 범위와 안정화 여부를 확인한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "title": "ECMAScript의 Atomics",
+          "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics-object"
+        },
+        {
+          "title": "MDN의 Atomics.wait",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/wait"
+        }
+      ]
+    },
+    {
+      "concept": "update-state-atomically",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Worker들이 공유 정수 배열의 같은 칸을 Atomics.add로 갱신한다. 이전 값이 0부터 39까지 정확히 한 번씩 나온 뒤 최종 값을 읽는다.",
+        "example": "import { isMainThread, parentPort, Worker, workerData } from \"node:worker_threads\";\n\nfunction receive(worker: Worker): Promise<number[]> {\n    return new Promise((resolve, reject) => {\n        let previous: number[] = [];\n        worker.on(\"message\", values => { previous = values; });\n        worker.once(\"error\", reject);\n        worker.once(\"exit\", code => {\n            if (code === 0) resolve(previous);\n            else reject(new Error(\"작업 스레드 실패\"));\n        });\n    });\n}\n\nasync function main(): Promise<void> {\n    const shared = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT);\n    const parts = await Promise.all([0, 1].map(() =>\n        receive(new Worker(__filename, { workerData: shared })),\n    ));\n    const previous = parts.flat().sort((left, right) => left - right);\n    if (previous.length !== 40 || previous.some((value, index) => value !== index)) {\n        throw new Error(\"중복 또는 누락된 순번\");\n    }\n    console.log(\"접수\", previous.length);\n    console.log(\"최종 값\", Atomics.load(new Int32Array(shared), 0));\n}\n\nif (isMainThread) {\n    void main();\n} else {\n    const total = new Int32Array(workerData as SharedArrayBuffer);\n    const previous = Array.from({ length: 20 }, () => Atomics.add(total, 0, 1));\n    parentPort?.postMessage(previous);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Atomics.add 한 번은 해당 칸을 읽고 수정하는 한 원자 연산이다. Atomics.load와 Atomics.store를 따로 호출하거나 Atomics.add를 두 칸에 적용해도 전체 조합이 하나의 원자 연산이 되지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 작업 스레드",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "title": "ECMAScript의 Atomics",
+          "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics-object"
+        },
+        {
+          "title": "MDN의 Atomics.add",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/add"
+        }
+      ]
     }
   ]
 }
