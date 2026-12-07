@@ -10575,6 +10575,515 @@
           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/add"
         }
       ]
+    },
+    {
+      "concept": "automatic-memory-reclamation",
+      "correspondence": "none",
+      "alternative": {
+        "description": "JavaScript 실행기가 도달할 수 없는 객체를 수거한다. 예제는 두 명시적 참조를 차례로 해제하고 마지막 참조가 남아 있을 때 값을 읽는다.",
+        "example": "function observeBindings(): void {\n    let original: { label: string } | null = { label: \"측정 자료\" };\n    let alias: { label: string } | null = original;\n\n    original = null;\n    console.log(\"남은 이름:\", alias.label);\n    alias = null;\n    console.log(\"직접 참조 제거:\", original === null && alias === null);\n}\n\nobserveBindings();"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "TypeScript의 타입 주석은 수거 정책을 정하지 않는다. 예제 출력은 참조 해제만 확인하며 쓰레기 수거의 실행 시점이나 운영체제 메모리 반환 시점은 확인하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "MDN의 JavaScript 메모리 관리",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        },
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        }
+      ]
+    },
+    {
+      "concept": "reference-count-and-cycle",
+      "correspondence": "none",
+      "alternative": {
+        "description": "서로 참조하는 두 객체를 만들어, 순환 여부와 그 순환에 이르는 외부 참조의 유무를 구분한다.",
+        "example": "type Station = { label: string; peer?: Station };\n\nfunction linkStations(): Station {\n    const east: Station = { label: \"동쪽\" };\n    const west: Station = { label: \"서쪽\" };\n    east.peer = west;\n    west.peer = east;\n    return east;\n}\n\nlet root: Station | null = linkStations();\nconsole.log(\"순환 확인:\", root.peer?.peer === root);\nroot = null;\nconsole.log(\"직접 참조 제거:\", root === null);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "참조 개수만 세면 고리 내부 참조가 남는다. JavaScript의 도달 가능성 기반 수거는 접근할 수 없는 고리를 회수 대상으로 볼 수 있다. 예제는 고리와 외부 이름의 해제만 확인하고 수거 콜백이나 수거 시점에는 의존하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "MDN의 JavaScript 메모리 관리",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        },
+        {
+          "title": "MDN의 FinalizationRegistry 보장 범위",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry"
+        }
+      ]
+    },
+    {
+      "concept": "move-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "호스트의 structuredClone에 transfer 목록을 주어 ArrayBuffer의 데이터를 새 버퍼로 넘긴다. 분리된 원래 버퍼와 뷰는 더 이상 원래 데이터를 읽지 못한다.",
+        "example": "const source = new ArrayBuffer(2);\nconst original = new Uint8Array(source);\noriginal.set([21, 23]);\n\nconst destination = structuredClone(source, { transfer: [source] });\n\nconsole.log(\"대상:\", Array.from(new Uint8Array(destination)).join(\" \"));\nconsole.log(\"원래 버퍼의 길이:\", source.byteLength);\nconsole.log(\"원래 뷰의 길이:\", original.length);\ntry {\n    new Uint8Array(source);\n} catch (error) {\n    if (!(error instanceof TypeError)) throw error;\n    console.log(\"원래 버퍼 사용 거부\");\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Node.js에서는 전역 structuredClone이 17.0부터 제공됐다. 이 예제는 전송 가능한 값의 런타임 동작이다. 일반 대입은 옛 이름을 무효화하지 않으며 TypeScript 컴파일러도 버퍼가 분리된 상태를 추적하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js structuredClone",
+          "url": "https://nodejs.org/api/globals.html#structuredclonevalue-options"
+        },
+        {
+          "title": "MDN의 구조화 복제와 전송",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone#transferring_values"
+        },
+        {
+          "title": "MDN의 ArrayBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer"
+        }
+      ]
+    },
+    {
+      "concept": "borrow-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "함수 매개변수에 Readonly를 적용해 그 타입으로 읽는 쪽이 직접 속성을 대입하지 못하게 한다. 원래 가변 이름은 변경할 수 있다.",
+        "example": "type Reading = { count: number };\nfunction observe(view: Readonly<Reading>): number {\n    return view.count;\n}\n\nconst owner: Reading = { count: 21 };\nconsole.log(\"조회:\", observe(owner));\nowner.count = 23;\nconsole.log(\"원본:\", owner.count);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Readonly의 검사는 얕고 정적인 보호다. 전용 대여 기간, 배타적 접근이나 실행 중 객체 동결을 제공하지 않는다. 다른 가변 별칭은 같은 객체를 바꿀 수 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript의 Readonly 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype"
+        },
+        {
+          "title": "TypeScript의 readonly 객체 속성",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#readonly-properties"
+        },
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        }
+      ]
+    },
+    {
+      "concept": "bound-reference-lifetime",
+      "correspondence": "none",
+      "alternative": {
+        "description": "자원 접근을 콜백으로 제한하고, 호출이 끝나면 상태를 바꿔 범위 밖에서 호출한 읽기 함수를 거부한다.",
+        "example": "function withReading<T>(use: (read: () => number) => T): T {\n    let active = true;\n    try {\n        return use(() => {\n            if (!active) throw new Error(\"읽기 기간 종료\");\n            return 21;\n        });\n    } finally {\n        active = false;\n    }\n}\n\nconst later = withReading(read => {\n    console.log(\"범위 안:\", read());\n    return read;\n});\n\ntry {\n    later();\n} catch (error) {\n    if (!(error instanceof Error)) throw error;\n    console.log(error.message);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "클로저 자체가 남고 상태를 캡처할 수 있다. 범위 밖에서 호출을 금지하는 것은 예제의 런타임 검사이며 일반 참조 수명을 TypeScript가 정적으로 제한하지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        },
+        {
+          "title": "MDN의 클로저",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+        },
+        {
+          "title": "MDN의 try...catch와 finally",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+        }
+      ]
+    },
+    {
+      "concept": "release-owned-resource-on-scope-exit",
+      "correspondence": "same",
+      "syntax": "using file = new FileLease(fd);  [Symbol.dispose](): void { … }",
+      "example": "import { closeSync, openSync, readSync } from \"node:fs\";\n\nfunction assertClosed(fd: number): void {\n    try {\n        readSync(fd, new Uint8Array(1), 0, 1, null);\n    } catch (error) {\n        if (error instanceof Error && \"code\" in error && error.code === \"EBADF\") {\n            console.log(\"닫힘 확인\");\n            return;\n        }\n        throw error;\n    }\n    throw new Error(\"파일이 아직 열려 있습니다.\");\n}\n\nclass FileLease {\n    constructor(readonly fd: number) {}\n    [Symbol.dispose](): void {\n        closeSync(this.fd);\n        console.log(\"반납\");\n    }\n}\n\nfunction inspect(fail: boolean): void {\n    const fd = openSync(__filename, \"r\");\n    try {\n        using file = new FileLease(fd);\n        console.log(\"읽기:\", readSync(file.fd, new Uint8Array(1), 0, 1, null));\n        if (fail) throw new Error(\"작업 실패\");\n    } catch (error) {\n        if (!(error instanceof Error) || error.message !== \"작업 실패\") throw error;\n        console.log(error.message);\n    }\n    assertClosed(fd);\n}\n\ninspect(false);\ninspect(true);",
+      "introduced": "5.2",
+      "previous": {
+        "description": "using 전에는 try/finally로 같은 파일의 닫힘을 보장한다.",
+        "example": "import { closeSync, openSync, readSync } from \"node:fs\";\n\nfunction assertClosed(fd: number): void {\n    try {\n        readSync(fd, new Uint8Array(1), 0, 1, null);\n    } catch (error) {\n        if (error instanceof Error && \"code\" in error && error.code === \"EBADF\") {\n            console.log(\"닫힘 확인\");\n            return;\n        }\n        throw error;\n    }\n    throw new Error(\"파일이 아직 열려 있습니다.\");\n}\n\nconst fd = openSync(__filename, \"r\");\ntry {\n    console.log(\"읽기:\", readSync(fd, new Uint8Array(1), 0, 1, null));\n} finally {\n    closeSync(fd);\n    console.log(\"반납\");\n}\nassertClosed(fd);"
+      },
+      "differences": [],
+      "notes": [
+        "using은 블록에서 나갈 때 등록된 Symbol.dispose를 호출하고, 해당 메서드가 파일을 닫는다. 이 예제는 정상과 예외 모두에서 실제 파일 읽기가 거부됨을 확인한다. 실행기는 Symbol.dispose를 제공해야 하고 컴파일 시 ESNext.Disposable 라이브러리가 필요하다. 자원 반납은 JavaScript 객체의 GC 시점과 별개다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2의 using과 명시적 자원 관리",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#using-declarations-and-explicit-resource-management"
+        },
+        {
+          "title": "Node.js의 파일 API",
+          "url": "https://nodejs.org/api/fs.html"
+        },
+        {
+          "title": "Node.js의 EBADF",
+          "url": "https://nodejs.org/api/errors.html#common-system-errors"
+        }
+      ]
     }
   ]
 }

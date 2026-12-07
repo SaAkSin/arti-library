@@ -4733,7 +4733,7 @@
       "name": "가변 대여 예약의 이행 경고를 제거하고 해당 표현 허용",
       "version": "1.62",
       "kind": "changed",
-      "concept": null,
+      "concept": "borrow-a-value",
       "verification": {
         "status": "unverified"
       },
@@ -5165,7 +5165,7 @@
       "name": "길이 0의 반복 배열 식에서도 평가한 요소를 소멸",
       "version": "1.63",
       "kind": "changed",
-      "concept": null,
+      "concept": "automatic-memory-reclamation",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -8778,7 +8778,7 @@
       "name": "참조 또는 Copy 값을 drop·forget해도 소유 값이 정리되지 않으면 진단",
       "version": "1.71",
       "kind": "changed",
-      "concept": null,
+      "concept": "release-owned-resource-on-scope-exit",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -12676,7 +12676,7 @@
       "name": "if·match 값을 바인딩할 때 임시 참조의 수명 연장",
       "version": "1.79",
       "kind": "changed",
-      "concept": null,
+      "concept": "bound-reference-lifetime",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -18755,7 +18755,7 @@
       "name": "튜플 구조체와 튜플 열거형 갈래 생성을 통해 임시 대여 수명 연장",
       "version": "1.89",
       "kind": "changed",
-      "concept": null,
+      "concept": "bound-reference-lifetime",
       "verification": {
         "status": "verified",
         "verified_with": [

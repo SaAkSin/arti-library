@@ -6978,6 +6978,117 @@
         "result": "pass",
         "stdout": "접수 40\n최종 값 40"
       }
+    },
+    {
+      "id": "automatic-memory-reclamation-example",
+      "file": "automatic_memory_reclamation_example.rs",
+      "targets": [
+        "cells/automatic-memory-reclamation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "사용 중: 2\n소멸 경로: 2\n범위 종료"
+      }
+    },
+    {
+      "id": "reference-count-and-cycle-example",
+      "file": "reference_count_and_cycle_example.rs",
+      "targets": [
+        "cells/reference-count-and-cycle"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "순환 남음: true\n순환 정리: true"
+      }
+    },
+    {
+      "id": "move-a-value-example",
+      "file": "move_a_value_example.rs",
+      "targets": [
+        "cells/move-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대상: 북쪽\nCopy: 21 21"
+      }
+    },
+    {
+      "id": "move-a-value-use-after-move",
+      "file": "move_a_value_use_after_move.rs",
+      "targets": [
+        "cells/move-a-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0382|borrow of moved value"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "borrow-a-value-example",
+      "file": "borrow_a_value_example.rs",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기: 1\n원본: B!"
+      }
+    },
+    {
+      "id": "borrow-a-value-overlapping-borrows",
+      "file": "borrow_a_value_overlapping_borrows.rs",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0502|cannot borrow .* as mutable"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "bound-reference-lifetime-example",
+      "file": "bound_reference_lifetime_example.rs",
+      "targets": [
+        "cells/bound-reference-lifetime"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대여: 북쪽\n원본: 북쪽,21"
+      }
+    },
+    {
+      "id": "bound-reference-lifetime-outlives-owner",
+      "file": "bound_reference_lifetime_outlives_owner.rs",
+      "targets": [
+        "cells/bound-reference-lifetime"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0597|does not live long enough"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "release-owned-resource-on-scope-exit-example",
+      "file": "release_owned_resource_on_scope_exit_example.rs",
+      "targets": [
+        "cells/release-owned-resource-on-scope-exit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기 확인\n반납\n정상 종료\n읽기 확인\n반납\n오류 확인: true"
+      }
     }
   ]
 }

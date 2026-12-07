@@ -724,7 +724,7 @@
       "name": "WeakMap 값에서만 도달하는 순환 키도 수거",
       "version": "8.3",
       "kind": "changed",
-      "concept": null,
+      "concept": "reference-count-and-cycle",
       "verification": {
         "status": "verified",
         "verified_with": [

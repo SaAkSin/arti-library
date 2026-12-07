@@ -6634,6 +6634,326 @@
           "url": "https://www.php.net/manual/en/function.flock.php"
         }
       ]
+    },
+    {
+      "concept": "automatic-memory-reclamation",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP는 객체의 강한 참조를 세어 관리한다. unset으로 한 이름을 제거하고 PHP 7.4 이상의 WeakReference로 대상이 남아 있는지만 관찰한다.",
+        "example": "$value = (object) ['label' => '측정 자료'];\n$alias = $value;\n$observer = WeakReference::create($value);\n\nunset($value);\necho '남은 이름: ', $alias->label, PHP_EOL;\necho $observer->get() !== null ? '관찰 가능' : '대상 없음', PHP_EOL;\nunset($alias);\necho $observer->get() === null ? '대상 없음' : '대상 남음', PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 예제의 순환 없는 객체는 마지막 강한 참조가 제거됐을 때 약한 참조에서 사라진다. unset을 호출해도 별칭이 남아 있으면 객체는 유효하다. 약한 참조 결과는 객체의 관찰 가능 여부이며 메모리가 운영체제로 반환된 시점을 나타내지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP의 참조 수 관리",
+          "url": "https://www.php.net/manual/en/features.gc.refcounting-basics.php"
+        },
+        {
+          "title": "PHP WeakReference",
+          "url": "https://www.php.net/manual/en/class.weakreference.php"
+        },
+        {
+          "title": "PHP unset",
+          "url": "https://www.php.net/manual/en/function.unset.php"
+        }
+      ]
+    },
+    {
+      "concept": "reference-count-and-cycle",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP는 참조 수와 별도로 순환 수거기를 둔다. 자동 순환 수거를 끈 상태에서 일반 강한 참조 두 개의 고리를 구성하고 gc_collect_cycles로 직접 검사한다.",
+        "example": "final class Station\n{\n    public ?Station $partner = null;\n}\n\n$wasEnabled = gc_enabled();\ngc_disable();\ntry {\n    $east = new Station();\n    $west = new Station();\n    $east->partner = $west;\n    $west->partner = $east;\n    $observer = WeakReference::create($east);\n    unset($east, $west);\n\n    echo $observer->get() !== null ? '순환 남음' : '대상 없음', PHP_EOL;\n    gc_collect_cycles();\n    echo $observer->get() === null ? '순환 정리 확인' : '순환 남음', PHP_EOL;\n} finally {\n    if ($wasEnabled) {\n        gc_enable();\n    }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "대상들이 서로를 참조하므로 이름을 지워도 단순 참조 수는 0이 되지 않는다. 예제의 수거 호출과 약한 참조 관찰은 임계값에 따른 일반 자동 순환 수거의 시점을 가정하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP의 참조 수 관리",
+          "url": "https://www.php.net/manual/en/features.gc.refcounting-basics.php"
+        },
+        {
+          "title": "PHP의 순환 수거",
+          "url": "https://www.php.net/manual/en/features.gc.collecting-cycles.php"
+        },
+        {
+          "title": "PHP gc_collect_cycles",
+          "url": "https://www.php.net/manual/en/function.gc-collect-cycles.php"
+        },
+        {
+          "title": "PHP WeakReference",
+          "url": "https://www.php.net/manual/en/class.weakreference.php"
+        }
+      ]
+    },
+    {
+      "concept": "move-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "값을 넘기는 함수가 호출자의 변수에 접근하도록 참조 매개변수를 받고, 객체를 반환하기 전에 전달받은 자리를 null로 비운다.",
+        "example": "final class Parcel\n{\n    public function __construct(public string $label)\n    {\n    }\n}\n\nfunction take(?Parcel &$slot): Parcel\n{\n    if ($slot === null) {\n        throw new LogicException('비어 있는 자리');\n    }\n    $parcel = $slot;\n    $slot = null;\n    return $parcel;\n}\n\n$source = new Parcel('북쪽');\n$alias = $source;\n$destination = take($source);\necho '대상: ', $destination->label, PHP_EOL;\necho $source === null ? '원래 자리 비움' : '원본 남음', PHP_EOL;\necho $alias === $destination ? '별칭으로 접근 가능' : '대상 다름', PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이는 예제에서 정한 저장 규약이다. PHP의 일반 객체 대입은 객체 핸들을 복사하고 원래 변수를 자동으로 무효화하지 않는다. 다른 별칭도 같은 객체를 계속 사용할 수 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 참조가 하는 일",
+          "url": "https://www.php.net/manual/en/language.references.whatdo.php"
+        },
+        {
+          "title": "PHP 객체 핸들과 변수",
+          "url": "https://www.php.net/manual/en/language.oop5.references.php"
+        }
+      ]
+    },
+    {
+      "concept": "borrow-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "함수에서 호출자의 배열을 수정해야 하면 참조 매개변수로 받고 필요한 속성만 갱신한다.",
+        "example": "function markInspected(array &$record): void\n{\n    $record['inspected'] = true;\n}\n\n$record = ['label' => '북쪽', 'inspected' => false];\n$copy = $record;\nmarkInspected($record);\necho '원본: ', $record['label'], ' ', ($record['inspected'] ? '확인' : '대기'), PHP_EOL;\necho '복사본: ', ($copy['inspected'] ? '확인' : '대기'), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "PHP의 &는 변수에 대한 별칭을 만들며 컴파일러가 배타적 대여나 사용 기간을 검사하지 않는다. 이 예제의 일반 배열 대입은 최상위 속성 변경을 공유하지 않는다. 참조나 객체가 들어 있는 중첩 값까지 깊게 복제하는 예제는 아니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 참조가 하는 일",
+          "url": "https://www.php.net/manual/en/language.references.whatdo.php"
+        },
+        {
+          "title": "PHP 참조로 전달하기",
+          "url": "https://www.php.net/manual/en/language.references.pass.php"
+        }
+      ]
+    },
+    {
+      "concept": "bound-reference-lifetime",
+      "correspondence": "none",
+      "alternative": {
+        "description": "콜백 종료 시 상태를 변경하고, 반환된 읽기 함수의 모든 호출에서 그 상태를 확인한다.",
+        "example": "function withReading(callable $use): mixed\n{\n    $active = true;\n    $read = static function () use (&$active): int {\n        if (!$active) {\n            throw new LogicException('읽기 기간 종료');\n        }\n        return 21;\n    };\n\n    try {\n        return $use($read);\n    } finally {\n        $active = false;\n    }\n}\n\n$later = withReading(static function (Closure $read): Closure {\n    echo '범위 안: ', $read(), PHP_EOL;\n    return $read;\n});\n\ntry {\n    $later();\n} catch (LogicException $error) {\n    echo $error->getMessage(), PHP_EOL;\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "콜백이 반환한 클로저는 범위 밖에서도 남아 있다. 이 예는 클래스·변수의 정적 수명을 검사하지 않고, 명시적인 사용 기간을 런타임에서 강제한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 객체 핸들과 변수",
+          "url": "https://www.php.net/manual/en/language.oop5.references.php"
+        },
+        {
+          "title": "PHP 익명 함수의 변수 캡처",
+          "url": "https://www.php.net/manual/en/functions.anonymous.php"
+        },
+        {
+          "title": "PHP의 finally",
+          "url": "https://www.php.net/manual/en/control-structures.finally.php"
+        }
+      ]
+    },
+    {
+      "concept": "release-owned-resource-on-scope-exit",
+      "correspondence": "none",
+      "alternative": {
+        "description": "파일을 연 뒤 try/finally로 작업 구간을 명시하고 finally에서 fclose를 호출한다. 정상이나 예외 경로 모두 파일 핸들의 닫힘을 확인한다.",
+        "example": "function inspectTempFile(bool $fail): void\n{\n    $handle = tmpfile();\n    if ($handle === false) {\n        throw new RuntimeException('파일을 열지 못했습니다.');\n    }\n\n    try {\n        try {\n            fwrite($handle, '측정');\n            if ($fail) {\n                throw new LogicException('작업 실패');\n            }\n            echo '작업 완료', PHP_EOL;\n        } finally {\n            fclose($handle);\n            echo is_resource($handle) ? '열림' : '반납', PHP_EOL;\n        }\n    } catch (LogicException $error) {\n        echo $error->getMessage(), PHP_EOL;\n    }\n}\n\ninspectTempFile(false);\ninspectTempFile(true);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "파일 닫힘은 메모리의 자동 수거와 별개다. 일반 코드의 순서로 예외와 반환을 다루는 예제이며, 프로세스 강제 종료나 PHP exit에서 finally 실행을 약속하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP의 finally",
+          "url": "https://www.php.net/manual/en/control-structures.finally.php"
+        },
+        {
+          "title": "PHP fclose",
+          "url": "https://www.php.net/manual/en/function.fclose.php"
+        },
+        {
+          "title": "PHP tmpfile",
+          "url": "https://www.php.net/manual/en/function.tmpfile.php"
+        }
+      ]
     }
   ]
 }

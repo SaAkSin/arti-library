@@ -1044,7 +1044,7 @@
       "name": "using과 await using으로 블록 끝에서 자원 정리",
       "version": "5.2",
       "kind": "added",
-      "concept": null,
+      "concept": "release-owned-resource-on-scope-exit",
       "verification": {
         "status": "verified",
         "verified_with": [
