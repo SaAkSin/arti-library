@@ -6012,6 +6012,280 @@
           "url": "https://docs.python.org/3/library/typing.html#typing.Final"
         }
       ]
+    },
+    {
+      "concept": "await-async-result",
+      "correspondence": "same",
+      "syntax": "async def read_sensor(ready, available): … await ready.wait() …",
+      "example": "import asyncio\n\n\nasync def read_sensor(ready, began, available):\n    print(\"측정 대기\")\n    began.set()\n    await ready.wait()\n    if not available:\n        raise ValueError(\"측정값 없음\")\n    return 21\n\n\nasync def main():\n    for available in (True, False):\n        began = asyncio.Event()\n        ready = asyncio.Event()\n\n        reading = asyncio.ensure_future(read_sensor(ready, began, available))\n        await began.wait()\n        print(\"다른 일\")\n        ready.set()\n        try:\n            print(\"수신\", await reading)\n        except ValueError as error:\n            print(error)\n\n\nasyncio.run(main())",
+      "introduced": "3.7",
+      "previous": {
+        "description": "async def와 await는 3.5부터 쓸 수 있다. 3.5와 3.6에서는 예제의 asyncio.run 대신 직접 만든 이벤트 루프의 run_until_complete를 쓰고 종료 시 루프를 닫는다."
+      },
+      "differences": [],
+      "notes": [
+        "코루틴 함수를 호출하면 코루틴 객체가 생긴다. 그 자체로 실행되지는 않으므로 await로 진행시키거나 실행기에 태스크로 예약한다. 태스크의 반환값이나 예외는 태스크를 await한 지점에서 받는다. 이 예제는 Event로 작업 시작과 데이터 준비 순서를 맞춘다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 코루틴 및 비동기 문법 PEP 492",
+          "url": "https://peps.python.org/pep-0492/"
+        },
+        {
+          "title": "Python asyncio 코루틴",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#coroutines"
+        },
+        {
+          "title": "Python asyncio.Event",
+          "url": "https://docs.python.org/3/library/asyncio-sync.html#asyncio.Event"
+        },
+        {
+          "title": "Python asyncio 실행기",
+          "url": "https://docs.python.org/3/library/asyncio-runner.html"
+        }
+      ]
+    },
+    {
+      "concept": "iterate-async-values",
+      "correspondence": "same",
+      "syntax": "async def readings(next_ready): … yield 21 …  async for value in readings(next_ready): …",
+      "example": "import asyncio\n\n\nasync def readings(next_ready):\n    yield 21\n    await next_ready.wait()\n    yield 23\n\n\nasync def main():\n    next_ready = asyncio.Event()\n    async for value in readings(next_ready):\n        print(\"수신\", value)\n        if value == 21:\n            print(\"다음 값 준비\")\n            asyncio.get_running_loop().call_soon(next_ready.set)\n    print(\"종료\")\n\n\nasyncio.run(main())",
+      "introduced": "3.7",
+      "previous": {
+        "description": "async for는 3.5에, async def 안의 yield는 3.6에 추가됐다. 이 예제의 asyncio.run과 asyncio.get_running_loop는 3.7부터 쓸 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "비동기 반복은 각 __anext__의 대기 결과가 준비된 뒤 본문에 넘긴다. 이 예에서는 Event가 두 번째 값을 내보낼 시점을 결정한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 코루틴 및 비동기 문법 PEP 492",
+          "url": "https://peps.python.org/pep-0492/"
+        },
+        {
+          "title": "Python 비동기 제너레이터 PEP 525",
+          "url": "https://peps.python.org/pep-0525/"
+        },
+        {
+          "title": "Python 언어 참조의 async for",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#the-async-for-statement"
+        },
+        {
+          "title": "Python asyncio 실행기",
+          "url": "https://docs.python.org/3/library/asyncio-runner.html"
+        }
+      ]
+    },
+    {
+      "concept": "await-independent-results",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Python 3.11 이상의 asyncio.TaskGroup으로 작업을 함께 관리한다. 정상적으로 나왔으면 결과를 받고 한 작업이 일반 예외로 실패하면 나머지 작업의 취소와 정리가 끝난 뒤 예외 그룹을 받는다.",
+        "example": "import asyncio\n\n\nasync def main():\n    async def value(name):\n        return name\n\n    async with asyncio.TaskGroup() as tasks:\n        north = tasks.create_task(value(\"북쪽\"))\n        south = tasks.create_task(value(\"남쪽\"))\n    print(north.result(), south.result())\n\n    started = asyncio.Event()\n\n    async def waiting():\n        try:\n            print(\"북쪽 대기\")\n            started.set()\n            await asyncio.Event().wait()\n        finally:\n            print(\"북쪽 정리\")\n\n    async def fail():\n        await started.wait()\n        print(\"남쪽 실패\")\n        raise ValueError(\"측정값 없음\")\n\n    try:\n        async with asyncio.TaskGroup() as tasks:\n            tasks.create_task(waiting())\n            tasks.create_task(fail())\n    except* ValueError:\n        print(\"그룹 실패 확인\")\n\n\nasyncio.run(main())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "3.10 등에서는 asyncio.gather로 작업을 함께 기다릴 수 있지만 기본 gather는 한 태스크의 일반 예외가 호출자에게 전달될 때 나머지 태스크를 자동 취소하지 않는다. 같은 정책이 필요하면 취소와 재대기를 직접 처리한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python asyncio.TaskGroup",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups"
+        },
+        {
+          "title": "Python asyncio.gather",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#running-tasks-concurrently"
+        },
+        {
+          "title": "Python의 예외 그룹 PEP 654",
+          "url": "https://peps.python.org/pep-0654/"
+        }
+      ]
+    },
+    {
+      "concept": "cancel-or-time-limit-async",
+      "correspondence": "none",
+      "alternative": {
+        "description": "asyncio.Task.cancel로 취소를 요청하고 작업이 실제로 끝날 때까지 await해 확인한다. 3.11부터 asyncio.timeout 문맥으로 기한을 설정할 수 있다.",
+        "example": "import asyncio\n\n\nasync def main():\n    began = asyncio.Event()\n\n    async def wait_for_reading():\n        try:\n            print(\"대기\")\n            began.set()\n            await asyncio.Event().wait()\n        finally:\n            print(\"정리\")\n\n    reading = asyncio.create_task(wait_for_reading())\n    await began.wait()\n    print(\"취소 요청\")\n    reading.cancel()\n    try:\n        await reading\n    except asyncio.CancelledError:\n        print(\"취소 확인\")\n\n\nasyncio.run(main())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "취소 예외는 태스크가 실행을 재개할 때 전달되므로 정리에는 try/finally를 쓴다. 취소를 요청한 것과 태스크의 취소가 완료된 것은 다르다. asyncio.timeout이 발행한 취소는 문맥 밖에서 TimeoutError로 바뀐다. 예전 asyncio.wait_for는 제한 뒤에도 취소가 끝날 때까지 기다릴 수 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python asyncio의 태스크 취소",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#task-cancellation"
+        },
+        {
+          "title": "Python asyncio의 시간 제한",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#timeouts"
+        },
+        {
+          "title": "Python asyncio.Event",
+          "url": "https://docs.python.org/3/library/asyncio-sync.html#asyncio.Event"
+        }
+      ]
+    },
+    {
+      "concept": "run-async-at-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Python 3.7 이상에서 동기 진입점의 asyncio.run이 코루틴을 실행하고 루프를 닫은 뒤 결과를 반환한다.",
+        "example": "import asyncio\n\n\nasync def main():\n    print(\"루프 진입\")\n    try:\n        ready = asyncio.Event()\n        asyncio.get_running_loop().call_soon(ready.set)\n        await ready.wait()\n        return 21\n    finally:\n        print(\"작업 정리\")\n\n\nif __name__ == \"__main__\":\n    result = asyncio.run(main())\n    print(\"반환\", result)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이벤트 루프 관리가 라이브러리의 역할이다. 같은 스레드에 루프가 이미 실행 중이면 그 루프에서 await해야 한다. 3.7 전에는 루프를 직접 만들고 run_until_complete 및 종료 처리를 구성한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python asyncio 실행기",
+          "url": "https://docs.python.org/3/library/asyncio-runner.html"
+        },
+        {
+          "title": "Python 코루틴 및 비동기 문법 PEP 492",
+          "url": "https://peps.python.org/pep-0492/"
+        }
+      ]
     }
   ]
 }

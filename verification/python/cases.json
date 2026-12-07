@@ -3521,6 +3521,83 @@
         "result": "pass",
         "stdout": "모드 read\nread\n모드 read"
       }
+    },
+    {
+      "id": "await-async-result-example",
+      "file": "await_async_result_example.py",
+      "targets": [
+        "cells/await-async-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "측정 대기\n다른 일\n수신 21\n측정 대기\n다른 일\n측정값 없음"
+      }
+    },
+    {
+      "id": "iterate-async-values-example",
+      "file": "iterate_async_values_example.py",
+      "targets": [
+        "cells/iterate-async-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수신 21\n다음 값 준비\n수신 23\n종료"
+      }
+    },
+    {
+      "id": "await-independent-results-example",
+      "file": "await_independent_results_example.py",
+      "targets": [
+        "cells/await-independent-results"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "북쪽 남쪽\n북쪽 대기\n남쪽 실패\n북쪽 정리\n그룹 실패 확인"
+      }
+    },
+    {
+      "id": "cancel-or-time-limit-async-example",
+      "file": "cancel_or_time_limit_async_example.py",
+      "targets": [
+        "cells/cancel-or-time-limit-async"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기\n취소 요청\n정리\n취소 확인"
+      }
+    },
+    {
+      "id": "cancel-or-time-limit-async-timeout-cleanup",
+      "file": "cancel_or_time_limit_async_timeout_cleanup.py",
+      "targets": [
+        "cells/cancel-or-time-limit-async"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기\n정리\n시간 제한 확인"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-example",
+      "file": "run_async_at_entry_point_example.py",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "루프 진입\n작업 정리\n반환 21"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-nested-runner",
+      "file": "run_async_at_entry_point_nested_runner.py",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "asyncio.run\\(\\) cannot be called from a running event loop"
+      }
     }
   ]
 }

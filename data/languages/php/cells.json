@@ -6056,6 +6056,264 @@
           "url": "https://phpstan.org/writing-php-code/phpdoc-types"
         }
       ]
+    },
+    {
+      "concept": "await-async-result",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP 8.1부터 Fiber를 중단하고 호출자가 준비 값을 넣어 재개할 수 있다. 정상 종료한 뒤 getReturn으로 결과를 읽고, 작업 예외는 재개 호출에서 처리한다.",
+        "example": "function runReading(bool $available): void\n{\n    $reading = new Fiber(function (): int {\n        $value = Fiber::suspend('측정 대기');\n        if ($value === null) {\n            throw new RuntimeException('측정값 없음');\n        }\n        return $value;\n    });\n\n    echo $reading->start(), PHP_EOL;\n    try {\n        $reading->resume($available ? 21 : null);\n        echo '수신 ', $reading->getReturn(), PHP_EOL;\n    } catch (RuntimeException $error) {\n        echo $error->getMessage(), PHP_EOL;\n    }\n}\n\nrunReading(true);\nrunReading(false);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Fiber의 suspend는 제어를 돌려주는 지점이다. 준비 신호와 재개 시점을 이 예제의 호출자가 공급한다. PHP 자체에는 이를 자동으로 처리하는 await 구문이나 내장 비동기 실행기가 없다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 Fiber 클래스",
+          "url": "https://www.php.net/manual/en/class.fiber.php"
+        },
+        {
+          "title": "PHP Fiber::getReturn",
+          "url": "https://www.php.net/manual/en/fiber.getreturn.php"
+        }
+      ]
+    },
+    {
+      "concept": "iterate-async-values",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP 8.1의 Fiber에 호출자가 준비된 값을 넣어 하나씩 생성하고, 표준 Generator와 foreach로 소비한다.",
+        "example": "function sensorValues(Fiber $sensor, iterable $preparedValues): Generator\n{\n    $sensor->start();\n    foreach ($preparedValues as $value) {\n        yield $sensor->resume($value);\n    }\n    $sensor->resume(null);\n}\n\n$sensor = new Fiber(function (): void {\n    $value = Fiber::suspend();\n    while ($value !== null) {\n        $value = Fiber::suspend($value);\n    }\n});\n\nforeach (sensorValues($sensor, [21, 23]) as $value) {\n    echo $value, PHP_EOL;\n}\necho $sensor->isTerminated() ? '종료' : '대기', PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "PHP에는 for await에 대응하는 구문이 없다. foreach와 Generator는 순서를 보장하지만 갑자기 들어올 입력을 비동기로 기다리지 않는다. 예제 배열은 로컬에서 준비 완료를 순서대로 전달한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 제너레이터",
+          "url": "https://www.php.net/manual/en/language.generators.overview.php"
+        },
+        {
+          "title": "PHP Fiber::resume",
+          "url": "https://www.php.net/manual/en/fiber.resume.php"
+        }
+      ]
+    },
+    {
+      "concept": "await-independent-results",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP 8.1의 Fiber 두 개를 각각 중단점까지 시작한 뒤 준비된 순서대로 재개한다. 한쪽의 예외를 받은 뒤에도 다른 작업을 계속 진행한다.",
+        "example": "function startReading(string $station): Fiber\n{\n    $work = new Fiber(function () use ($station): string {\n        if (!Fiber::suspend()) {\n            throw new RuntimeException($station . ' 실패');\n        }\n        return $station . ' 완료';\n    });\n    $work->start();\n    echo $station, ' 대기', PHP_EOL;\n    return $work;\n}\n\n$north = startReading('북쪽');\n$south = startReading('남쪽');\n\ntry {\n    $south->resume(false);\n} catch (RuntimeException $error) {\n    echo $error->getMessage(), PHP_EOL;\n}\n$north->resume(true);\necho $north->getReturn(), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "예제는 준비 시점을 호출자가 직접 전달하며, 각각의 재개는 순차 호출이다. Fiber만으로 I/O 감시, 자동 완료 통지, 동시 완료 대기나 실패 전파 정책까지 제공하지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 Fiber 클래스",
+          "url": "https://www.php.net/manual/en/class.fiber.php"
+        }
+      ]
+    },
+    {
+      "concept": "cancel-or-time-limit-async",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP 8.1부터 중단된 Fiber에 throw로 취소용 예외를 전달할 수 있다. 호출자는 정리 후 종료 여부를 판정한다.",
+        "example": "class StopReading extends RuntimeException\n{\n}\n\n$work = new Fiber(function (): void {\n    try {\n        echo '대기', PHP_EOL;\n        Fiber::suspend();\n        echo '측정 완료', PHP_EOL;\n    } finally {\n        echo '정리', PHP_EOL;\n    }\n});\n\n$work->start();\necho '취소 요청', PHP_EOL;\ntry {\n    $work->throw(new StopReading());\n} catch (StopReading $error) {\n    echo $work->isTerminated() ? '취소 확인' : '대기 중', PHP_EOL;\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "실행 중인 작업을 임의의 시점에 강제 중단하는 기능은 아니다. Fiber가 취소 예외를 잡고 계속 실행할 수도 있다. 시간 제한을 사용하려면 호출자나 실행기가 별도로 시계를 확인해 취소를 전달한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP Fiber::throw",
+          "url": "https://www.php.net/manual/en/fiber.throw.php"
+        }
+      ]
+    },
+    {
+      "concept": "run-async-at-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "일반 PHP 진입점에서 PHP 8.1의 Fiber를 직접 시작하고 재개한 뒤 종료 결과를 모은다.",
+        "example": "$work = new Fiber(function (): string {\n    try {\n        Fiber::suspend();\n        return '수집 완료';\n    } finally {\n        echo '자원 정리', PHP_EOL;\n    }\n});\n\necho '진입', PHP_EOL;\n$work->start();\necho '재개', PHP_EOL;\n$work->resume();\necho $work->getReturn(), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "예제는 단일 작업의 수동 드라이버다. 애플리케이션의 자동 I/O 처리와 이벤트 루프가 필요하면 이를 제공하는 실행기에서 진입점과 종료 절차를 구성해야 한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        },
+        {
+          "title": "PHP Fiber::start",
+          "url": "https://www.php.net/manual/en/fiber.start.php"
+        }
+      ]
     }
   ]
 }

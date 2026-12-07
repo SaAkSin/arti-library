@@ -7465,7 +7465,7 @@
       "name": "async fn의 must_use가 Future의 평가 결과에도 적용",
       "version": "1.67",
       "kind": "changed",
-      "concept": null,
+      "concept": "await-async-result",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -10644,7 +10644,7 @@
       "name": "트레이트에서 async fn과 반환 위치 impl Trait 선언",
       "version": "1.75",
       "kind": "added",
-      "concept": null,
+      "concept": "await-async-result",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -11938,7 +11938,7 @@
       "name": "async 트레이트 메서드를 구체 Future 반환 시그니처로 구현",
       "version": "1.78",
       "kind": "added",
-      "concept": null,
+      "concept": "await-async-result",
       "verification": {
         "status": "verified",
         "verified_with": [

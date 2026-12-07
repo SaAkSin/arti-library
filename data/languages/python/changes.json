@@ -256,7 +256,7 @@
       "name": "async 함수에서 안쪽 비동기 컴프리헨션이 바깥으로 전파",
       "version": "3.11",
       "kind": "added",
-      "concept": null,
+      "concept": "iterate-async-values",
       "verification": {
         "status": "verified",
         "verified_with": [
