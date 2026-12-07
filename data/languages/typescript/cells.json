@@ -9136,6 +9136,511 @@
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#respecting-file-extensions-and-packagejson-from-within-node_modules"
         }
       ]
+    },
+    {
+      "concept": "generic-type-parameter",
+      "correspondence": "same",
+      "syntax": "interface Parcel<T> { payload: T }; function wrap<T>(value: T): Parcel<T>",
+      "example": "interface Parcel<T> { payload: T }\n\nfunction wrap<T>(value: T): Parcel<T> {\n    return { payload: value };\n}\n\nconsole.log(wrap(12).payload + 1);\nconsole.log(wrap(\"동쪽\").payload + \" 창고\");",
+      "introduced": "0.9",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "호출할 때 인수에서 T를 추론하거나 wrap<number>(12)처럼 지정한다. 컴파일 뒤 타입 매개변수는 JavaScript에 남지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook의 제네릭",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "title": "TypeScript의 삭제된 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        },
+        {
+          "title": "TypeScript 0.9의 제네릭 도입",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-0-9/"
+        }
+      ]
+    },
+    {
+      "concept": "constrain-type-parameter",
+      "correspondence": "same",
+      "syntax": "function shippingWeight<T extends { weight: number }>(item: T): number",
+      "example": "function shippingWeight<T extends { weight: number }>(item: T): number {\n    return item.weight;\n}\n\nconsole.log(shippingWeight({ weight: 4, bin: \"북쪽\" }));",
+      "introduced": "0.9",
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "extends 제약은 구조를 검사한다. 같은 필드를 가진 타입이면 클래스 계보가 없어도 된다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Handbook의 제네릭 제약",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints"
+        },
+        {
+          "title": "TypeScript의 삭제된 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        },
+        {
+          "title": "TypeScript 0.9의 제네릭 도입",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-0-9/"
+        }
+      ]
+    },
+    {
+      "concept": "union-and-intersection-types",
+      "correspondence": "same",
+      "syntax": "type Either = Labelled | Priced; type Both = Labelled & Priced",
+      "example": "type Labelled = { label: string };\ntype Priced = { cents: number };\n\nfunction describe(entry: Labelled | Priced): string {\n    if (\"label\" in entry) {\n        return entry.label;\n    }\n    return entry.cents + \"센트\";\n}\n\nfunction pack(entry: Labelled & Priced): string {\n    return entry.label + \" \" + entry.cents;\n}\n\nconsole.log(describe({ cents: 500 }));\nconsole.log(pack({ label: \"원두\", cents: 500 }));",
+      "introduced": "2.7",
+      "previous": {
+        "description": "1.4부터 유니언, 1.6부터 교차 타입을 쓸 수 있다. 2.7 전에는 이 예제의 in 좁히기 대신 사용자 정의 타입 가드로 속성을 구분한다."
+      },
+      "differences": [],
+      "notes": [
+        "유니언은 후보 중 하나 이상을, 교차는 모든 항의 제약을 만족해야 한다. 정적 교차 타입은 객체를 합치는 JavaScript 연산이 아니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.4의 유니언 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#union-types"
+        },
+        {
+          "title": "TypeScript 1.6의 교차 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#intersection-types"
+        },
+        {
+          "title": "TypeScript 2.7의 in 속성 좁히기",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html"
+        },
+        {
+          "title": "TypeScript Handbook의 교차 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types"
+        }
+      ]
+    },
+    {
+      "concept": "map-or-conditionally-select-types",
+      "correspondence": "same",
+      "syntax": "type Map<T> = { [K in keyof T]: string }; type PickWire<T> = T extends number ? number[] : string",
+      "example": "type Readings = { ceiling: number; door: string };\ntype ReadingText<T> = { readonly [K in keyof T]: string };\ntype WireValue<T> = T extends number ? number[] : string;\n\nvar display: ReadingText<Readings> = { ceiling: \"21도\", door: \"닫힘\" };\nvar samples: WireValue<Readings[\"ceiling\"]> = [21, 22];\nconsole.log(display.door + \" \" + samples.length);",
+      "introduced": "2.8",
+      "previous": {
+        "description": "2.1부터 키별 매핑을 쓸 수 있다. 2.8 전에는 조건부 타입의 각 결과 타입을 따로 선언한다."
+      },
+      "differences": [],
+      "notes": [
+        "매핑은 키와 속성 타입을 바꾸고, 조건부 타입은 타입 관계로 결과를 고른다. readonly나 결과 타입 계산이 실행 중 객체를 변환하거나 동결하지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.1의 매핑 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#mapped-types"
+        },
+        {
+          "title": "TypeScript 2.8의 조건부 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#conditional-types"
+        }
+      ]
+    },
+    {
+      "concept": "express-related-output-type",
+      "correspondence": "same",
+      "syntax": "function readField<T, K extends keyof T>(source: T, field: K): T[K]",
+      "example": "interface Inventory { shelf: string; stock: number }\n\nfunction readField<T, K extends keyof T>(source: T, field: K): T[K] {\n    return source[field];\n}\n\nvar inventory: Inventory = { shelf: \"B\", stock: 18 };\nconsole.log(readField(inventory, \"stock\") + 2);\nconsole.log(readField(inventory, \"shelf\").toLowerCase());",
+      "introduced": "2.1",
+      "previous": {
+        "description": "2.1 전에는 허용하는 키마다 별도의 오버로드로 그 키와 반환 타입의 관계를 선언할 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "K가 T의 키로 제한되므로 반환 타입 T[K]는 실제로 선택한 속성의 타입을 따른다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.1의 keyof와 조회 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#keyof-and-lookup-types"
+        },
+        {
+          "title": "TypeScript Handbook의 인덱스 접근 타입",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-literal-type-information",
+      "correspondence": "same",
+      "syntax": "function remember<const T extends { mode: string }>(settings: T): T",
+      "example": "function remember<const T extends { mode: string }>(settings: T): T {\n    return settings;\n}\n\nconst direct = remember({ mode: \"quiet\" });\nconst fixed: \"quiet\" = direct.mode;\nconst stored = { mode: \"quiet\" };\nconst wide: string = remember(stored).mode;\nconsole.log(fixed + \" \" + wide);",
+      "introduced": "5.0",
+      "previous": {
+        "description": "3.4부터 호출하는 곳에서 객체 리터럴에 as const를 지정할 수 있다.",
+        "example": "function remember<T extends { mode: string }>(settings: T): T {\n    return settings;\n}\n\nconst settings = remember({ mode: \"quiet\" } as const);\nconst fixed: \"quiet\" = settings.mode;\nconsole.log(fixed);"
+      },
+      "differences": [],
+      "notes": [
+        "const 타입 매개변수는 호출에 직접 쓴 리터럴의 추론을 좁게 유지한다. 이미 string으로 넓어진 속성 타입에서 구체 값을 복원할 수 없고 런타임 동결도 하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0의 const 타입 매개변수",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#const-type-parameters"
+        },
+        {
+          "title": "TypeScript 3.4의 const 단언",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions"
+        }
+      ]
     }
   ]
 }

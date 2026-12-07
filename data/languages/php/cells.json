@@ -5738,6 +5738,324 @@
           "url": "https://www.php-fig.org/psr/psr-4/"
         }
       ]
+    },
+    {
+      "concept": "generic-type-parameter",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP에는 함수나 클래스의 네이티브 타입 매개변수가 없다. 네이티브 mixed와 array로 실행하고 PHPDoc @template로 입력과 배열 요소 타입의 관계를 적는다.",
+        "example": "/**\n * @template T\n * @param T $payload\n * @return array{payload: T}\n */\nfunction wrapReading(mixed $payload): array\n{\n    return ['payload' => $payload];\n}\n\necho wrapReading(4)['payload'] + 3, PHP_EOL;\necho strtoupper(wrapReading('north')['payload']), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "PHPStan 같은 별도 검사기를 실행하면 호출마다 T를 추론한다. PHP가 실행 중 검사하는 반환 선언은 array이며 PHPDoc 배열의 요소 타입은 검사하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHPStan의 PHPDoc 제네릭",
+          "url": "https://phpstan.org/blog/generics-in-php-using-phpdocs"
+        },
+        {
+          "title": "PHP Foundation의 제네릭 현황",
+          "url": "https://thephp.foundation/blog/2024/08/19/state-of-generics-and-collections/"
+        }
+      ]
+    },
+    {
+      "concept": "constrain-type-parameter",
+      "correspondence": "none",
+      "alternative": {
+        "description": "인터페이스를 네이티브 매개변수 타입에 지정하고 PHPDoc @template T of ReportSource로 실제 구현 타입을 보존한다.",
+        "example": "interface ReportSource\n{\n    public function report(): string;\n}\n\nfinal class Thermometer implements ReportSource\n{\n    public function report(): string\n    {\n        return '실내';\n    }\n}\n\n/**\n * @template T of ReportSource\n * @param T $source\n * @return T\n */\nfunction keepReporting(ReportSource $source): ReportSource\n{\n    return $source;\n}\n\necho keepReporting(new Thermometer())->report(), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "실행기는 ReportSource를 구현하는지만 검사한다. 인수의 더 구체적인 타입과 반환 타입이 같은 관계는 별도 정적 검사기가 PHPDoc에서 해석한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHPStan의 PHPDoc 제네릭",
+          "url": "https://phpstan.org/blog/generics-in-php-using-phpdocs"
+        }
+      ]
+    },
+    {
+      "concept": "union-and-intersection-types",
+      "correspondence": "similar",
+      "syntax": "function describeLabel(string|int $label): string; function packItem(Labelled&Priced $item): string",
+      "example": "declare(strict_types=1);\n\ninterface Labelled\n{\n    public function label(): string;\n}\n\ninterface Priced\n{\n    public function cents(): int;\n}\n\nfinal class Coffee implements Labelled, Priced\n{\n    public function label(): string\n    {\n        return '원두';\n    }\n\n    public function cents(): int\n    {\n        return 500;\n    }\n}\n\nfunction describeLabel(string|int $label): string\n{\n    return (string) $label;\n}\n\nfunction packItem(Labelled&Priced $item): string\n{\n    return $item->label() . ' ' . $item->cents();\n}\n\necho describeLabel(500), PHP_EOL;\necho packItem(new Coffee()), PHP_EOL;",
+      "introduced": "8.1",
+      "previous": {
+        "description": "8.0에서는 유니언을 쓸 수 있다. 교차 제약은 두 인터페이스를 상속하는 인터페이스를 선언하거나 두 조건을 직접 검사한다."
+      },
+      "differences": [
+        "PHP의 네이티브 교차 타입은 클래스·인터페이스 타입에 쓴다. 예제의 인수 제약은 PHP가 실행 중 검사한다."
+      ],
+      "notes": [
+        "8.2부터 (A&B)|C처럼 괄호로 교차 항을 묶은 선언도 가능하다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHP 8.0의 유니언 타입",
+          "url": "https://www.php.net/manual/en/migration80.new-features.php"
+        },
+        {
+          "title": "PHP 8.1의 교차 타입",
+          "url": "https://www.php.net/manual/en/migration81.new-features.php"
+        }
+      ]
+    },
+    {
+      "concept": "map-or-conditionally-select-types",
+      "correspondence": "none",
+      "alternative": {
+        "description": "실행 코드는 is_int와 유니언 반환 선언으로 나눈다. 별도 PHPStan 검사에서는 PHPDoc 조건부 반환 타입으로 인수 타입별 결과를 연결할 수 있다.",
+        "example": "/**\n * @template T of int|string\n * @param T $sample\n * @return (T is int ? list<int> : string)\n */\nfunction toWire(int|string $sample): array|string\n{\n    if (is_int($sample)) {\n        return [$sample];\n    }\n\n    return strtoupper($sample);\n}\n\necho count(toWire(21)), PHP_EOL;\necho strtolower(toWire('closed')), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "PHP 네이티브 타입 선언은 array|string 중 하나인지 검사한다. 타입의 키를 돌며 새 타입을 만들거나 각 인수에 맞는 결과 타입을 런타임에서 계산하는 선언은 없다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHPStan의 조건부 반환 타입",
+          "url": "https://phpstan.org/writing-php-code/phpdoc-types#conditional-return-types"
+        }
+      ]
+    },
+    {
+      "concept": "express-related-output-type",
+      "correspondence": "none",
+      "alternative": {
+        "description": "동적 new로 전달받은 클래스에서 객체를 만든다. PHPDoc class-string<T>와 @return T는 PHPStan이 클래스 이름과 반환 타입의 관계를 검사하는 대안이다.",
+        "example": "final class Barometer\n{\n    public function unit(): string\n    {\n        return 'hPa';\n    }\n}\n\n/**\n * @template T of object\n * @param class-string<T> $class\n * @return T\n */\nfunction makeReadingSource(string $class): object\n{\n    return new $class();\n}\n\necho makeReadingSource(Barometer::class)->unit(), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "PHP의 반환 타입은 object다. 동적 new는 실제 클래스와 접근 가능한 생성자가 필요하며 class-string<T> 자체는 생성자 매개변수까지 보장하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHPStan의 PHPDoc 제네릭",
+          "url": "https://phpstan.org/blog/generics-in-php-using-phpdocs"
+        },
+        {
+          "title": "PHPStan의 PHPDoc 타입",
+          "url": "https://phpstan.org/writing-php-code/phpdoc-types"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-literal-type-information",
+      "correspondence": "similar",
+      "syntax": "function acceptReady(true $ready): true",
+      "example": "declare(strict_types=1);\n\nfunction acceptReady(true $ready): true\n{\n    return $ready;\n}\n\nvar_export(acceptReady(true));\necho PHP_EOL;",
+      "introduced": "8.2",
+      "previous": {
+        "description": "8.2 전에는 bool로 받고 값이 true인지 비교한다. 임의 문자열의 특정 철자가 필요하면 역시 직접 검사한다.",
+        "example": "declare(strict_types=1);\n\nfunction acceptReady(bool $ready): bool\n{\n    if ($ready !== true) {\n        throw new InvalidArgumentException('준비 값은 true여야 합니다.');\n    }\n\n    return $ready;\n}\n\necho acceptReady(true) ? '준비' : '대기', PHP_EOL;"
+      },
+      "differences": [
+        "true와 false는 네이티브 단일 값 타입으로 쓸 수 있다. 임의의 문자열·정수 리터럴 타입은 PHPDoc과 별도 검사기로 표현하거나 실행 중 값을 직접 비교한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 타입 선언",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "PHP 8.2의 독립 true·false·null 타입",
+          "url": "https://www.php.net/manual/en/migration82.new-features.php"
+        },
+        {
+          "title": "PHPStan의 PHPDoc 타입",
+          "url": "https://phpstan.org/writing-php-code/phpdoc-types"
+        }
+      ]
     }
   ]
 }

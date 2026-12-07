@@ -4156,6 +4156,127 @@
         "result": "pass",
         "stdout": "arti-example/parcel-labels\n배송표\n"
       }
+    },
+    {
+      "id": "generic-type-parameter-example",
+      "file": "generic-type-parameter-example.php",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7\nNORTH"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-example",
+      "file": "constrain-type-parameter-example.php",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "실내"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-non-report-source",
+      "file": "constrain-type-parameter-non-report-source.php",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type ReportSource, stdClass given"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-example",
+      "file": "union-and-intersection-types-example.php",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "500\n원두 500"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-missing-price",
+      "file": "union-and-intersection-types-missing-price.php",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type Labelled&Priced, NameOnly given"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-outside-union",
+      "file": "union-and-intersection-types-outside-union.php",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type string\\|int, (?:bool|true) given"
+      }
+    },
+    {
+      "id": "map-or-conditionally-select-types-example",
+      "file": "map-or-conditionally-select-types-example.php",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1\nclosed"
+      }
+    },
+    {
+      "id": "express-related-output-type-example",
+      "file": "express-related-output-type-example.php",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "hPa"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-example",
+      "file": "preserve-literal-type-information-example.php",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "true"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-widened-bool",
+      "file": "preserve-literal-type-information-widened-bool.php",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "must be of type true, (?:bool|false) given"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-previous",
+      "file": "preserve-literal-type-information-previous.php",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비"
+      }
     }
   ]
 }

@@ -6633,6 +6633,173 @@
       "options": {
         "library": "module_parts/public_facade.rs"
       }
+    },
+    {
+      "id": "generic-type-parameter-example",
+      "file": "generic_type_parameter_example.rs",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "13\nNORTH"
+      }
+    },
+    {
+      "id": "generic-type-parameter-wrong-payload",
+      "file": "generic_type_parameter_wrong_payload.rs",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "constrain-type-parameter-example",
+      "file": "constrain_type_parameter_example.rs",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-missing-trait-impl",
+      "file": "constrain_type_parameter_missing_trait_impl.rs",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "trait bound.*HasWeight.*not satisfied"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "union-and-intersection-types-example",
+      "file": "union_and_intersection_types_example.rs",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "차\n500\n원두 500"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-missing-price",
+      "file": "union_and_intersection_types_missing_price.rs",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "trait bound.*Priced.*not satisfied"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "map-or-conditionally-select-types-example",
+      "file": "map_or_conditionally_select_types_example.rs",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2 1"
+      }
+    },
+    {
+      "id": "map-or-conditionally-select-types-wrong-wire-type",
+      "file": "map_or_conditionally_select_types_wrong_wire_type.rs",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "express-related-output-type-example",
+      "file": "express_related_output_type_example.rs",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "73 true"
+      }
+    },
+    {
+      "id": "express-related-output-type-wrong-output-type",
+      "file": "express_related_output_type_wrong_output_type.rs",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "mismatched types"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-example",
+      "file": "preserve_literal_type_information_example.rs",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-wrong-length",
+      "file": "preserve_literal_type_information_wrong_length.rs",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "expected (?:struct )?`Frame<2>`\\s+found (?:struct )?`Frame<3>`|expected `2(?:_usize)?`, found `3(?:_usize)?`"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-previous",
+      "file": "preserve_literal_type_information_previous.rs",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "2"
+      }
     }
   ]
 }
