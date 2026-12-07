@@ -945,6 +945,45 @@ def verification_object(item: Dict[str, Any], checked_on: str) -> Dict[str, Any]
     return {"status": "unverified"}
 
 
+def _compact_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _result_array(records: List[Dict[str, Any]], indent: int) -> str:
+    record_indent = " " * (indent + 2)
+    # 배열의 첫 번째나 마지막 자료를 바꿔도 기존 자료 줄의 쉼표를 고치지 않는다.
+    separator = f"\n{record_indent},\n"
+    rows = [f"{record_indent}{_compact_json(record)}" for record in records]
+    body = separator.join(rows) + "\n" if rows else ""
+    return f"[\n{body}{' ' * indent}]"
+
+
+def write_results_json(path: Path, results: Dict[str, Any]) -> None:
+    """기존 JSON 구조에서 자료와 사실의 내용을 각각 한 줄로 기록한다."""
+    sections = []
+    for language, section in results["languages"].items():
+        metadata = [
+            f"      {_compact_json(key)}: {_compact_json(value)},"
+            for key, value in section.items() if key != "items"
+        ]
+        sections.append("\n".join([
+            f"    {_compact_json(language)}: {{",
+            *metadata,
+            f'      "items": {_result_array(section["items"], indent=6)}',
+            "    }",
+        ]))
+    lines = [
+        "{",
+        f'  "note": {_compact_json(results["note"])},',
+        '  "languages": {',
+        ",\n".join(sections),
+        "  },",
+        f'  "facts": {_result_array(results["facts"], indent=2)}',
+        "}",
+    ]
+    path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+
+
 def write_results(library: Library, report: Dict[str, Any], checked_on: str) -> None:
     results_path = library.root / RESULTS_FILE
     previous = load_json(results_path) if results_path.exists() else {"languages": {}, "facts": []}
@@ -963,7 +1002,7 @@ def write_results(library: Library, report: Dict[str, Any], checked_on: str) -> 
     previous["facts"] = sorted(kept + report["facts"], key=lambda fact: (fact["language"], fact["id"]))
     previous["languages"] = dict(sorted(previous["languages"].items()))
     previous["note"] = "tools/verify_examples.py --write가 만든 마지막 실행 결과입니다. 손으로 고치지 않습니다."
-    write_json(results_path, {"note": previous["note"], "languages": previous["languages"], "facts": previous["facts"]})
+    write_results_json(results_path, previous)
 
 
 def check_consistency(library: Library) -> List[str]:

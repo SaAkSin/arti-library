@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import difflib
 import io
 import json
 import subprocess
@@ -439,6 +440,103 @@ class VerifyExamplesTest(unittest.TestCase):
         ve.write_results(library, report, "2026-12-05")
         self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
 
+    def test_result_layout_preserves_fields_and_repeats_bytes(self) -> None:
+        self.repo.add_case(
+            "mixed", {"1.2": [1, "", "다른 진단\n다음 줄"], "missing": ["1.3"], "*": [0, "ok", ""]},
+            targets=["changes/toy-1-2-feature"], facts=["toy-fact"], expect={"result": "pass"},
+        )
+        library = ve.load_library(self.repo.root)
+        report = self.repo.verify()
+        report["languages"]["toy"]["checked_on"] = "2026-12-05"
+        previous = {
+            "note": "tools/verify_examples.py --write가 만든 마지막 실행 결과입니다. 손으로 고치지 않습니다.",
+            **report,
+        }
+        self.repo.write(ve.RESULTS_FILE, previous)
+        result_path = self.repo.root / ve.RESULTS_FILE
+        self.assertIn(b'        {\n', result_path.read_bytes())
+        ve.write_results(library, report, "2026-12-05")
+        first = result_path.read_bytes()
+        self.assertEqual(self.repo.read(ve.RESULTS_FILE), previous)
+
+        ve.write_results(library, self.repo.verify(), "2026-12-05")
+        self.assertEqual(result_path.read_bytes(), first)
+
+    def test_added_target_keeps_existing_result_lines_at_every_position(self) -> None:
+        result_path = self.repo.root / ve.RESULTS_FILE
+        for position, kind, index in (("처음", "cells", 0), ("중간", "cells", 1), ("끝", "styles", 0)):
+            with self.subTest(position=position):
+                self.write_results()
+                before = result_path.read_text(encoding="utf-8").splitlines()
+                rel = f"data/toy/{kind}.json"
+                original = self.repo.read(rel)
+                added_target = {"verification": {"status": "unverified"}}
+                added_target["concept" if kind == "cells" else "id"] = "added"
+                updated = {kind: original[kind][:index] + [added_target] + original[kind][index:]}
+                try:
+                    self.repo.write(rel, updated)
+                    self.write_results()
+                    after = result_path.read_text(encoding="utf-8").splitlines()
+                    rows_before = [line for line in before if line.lstrip().startswith('{"target":')]
+                    rows_after = [line for line in after if line.lstrip().startswith('{"target":')]
+                    result_index = {"처음": 0, "중간": 1, "끝": 2}[position]
+                    self.assertEqual(rows_after[:result_index] + rows_after[result_index + 1:], rows_before)
+                    added = rows_after[result_index].strip()
+                    self.assertEqual(json.loads(added)["target"], f"{kind}/added")
+
+                    diff = list(difflib.ndiff(before, after))
+                    removed = [line[2:].strip() for line in diff if line.startswith("- ")]
+                    inserted = [line[2:].strip() for line in diff if line.startswith("+ ")]
+                    self.assertEqual(removed, ['"summary": {"verified":1,"unverified":1,"failed":0},'])
+                    self.assertCountEqual(inserted, [added, ",", '"summary": {"verified":1,"unverified":2,"failed":0},'])
+                finally:
+                    self.repo.write(rel, original)
+
+    def test_check_detects_missing_results_and_old_targets(self) -> None:
+        self.write_results()
+        library = ve.load_library(self.repo.root)
+        result_path = self.repo.root / ve.RESULTS_FILE
+        results = self.repo.read(ve.RESULTS_FILE)
+        result_path.unlink()
+        self.assertEqual(ve.check_consistency(library), [f"{ve.RESULTS_FILE}이 없습니다. --write로 한 번 실행하세요"])
+
+        ve.write_results_json(result_path, {**results, "languages": {}})
+        self.assertEqual(ve.check_consistency(library), ["toy: 실행 결과가 없습니다"])
+
+        section = results["languages"]["toy"]
+        items = section["items"]
+        section["items"] = items[:-1]
+        ve.write_results_json(result_path, results)
+        self.assertEqual(ve.check_consistency(library), ["toy changes/toy-1-2-feature: 실행 결과에 없는 자료입니다"])
+
+        section["items"] = items
+        ve.write_results_json(result_path, results)
+        self.repo.write("data/toy/changes.json", {"changes": []})
+        self.assertEqual(
+            ve.check_consistency(ve.load_library(self.repo.root)),
+            ["toy changes/toy-1-2-feature: 자료에 없는 실행 결과입니다"],
+        )
+
+    def test_check_detects_missing_and_changed_unverified_reasons(self) -> None:
+        self.repo.add_case(
+            "declared", PASS, targets=["changes/toy-1-2-feature"],
+            mode="unverified", note="실행 조건을 갖추지 못했습니다.",
+        )
+        self.write_results()
+        results = self.repo.read(ve.RESULTS_FILE)
+        changed_reason = "toy changes/toy-1-2-feature: 선언한 미검증 이유가 마지막 실행 결과와 다릅니다"
+        self.repo.item(results, "changes/toy-1-2-feature").pop("reasons")
+        ve.write_results_json(self.repo.root / ve.RESULTS_FILE, results)
+        self.assertEqual(
+            ve.check_consistency(ve.load_library(self.repo.root)),
+            ["toy changes/toy-1-2-feature: 미검증인데 이유가 없습니다", changed_reason],
+        )
+
+        self.write_results()
+        self.repo.cases[-1]["note"] = "새 실행 조건을 확인해야 합니다."
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [changed_reason])
+
     def test_check_detects_example_changed_after_run(self) -> None:
         """검증된 뒤에 자료의 예제만 바꾸면 실행하지 않고도 잡는다."""
         self.write_results()
@@ -474,6 +572,14 @@ class VerifyExamplesTest(unittest.TestCase):
         self.repo.cases[0]["expect"] = {"result": "pass", "stdout": "ok"}
         self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
         self.assertEqual(ve.check_consistency(ve.load_library(self.repo.root)), [])
+        saved_case = self.repo.cases.pop()
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
+        self.assertEqual(
+            ve.check_consistency(ve.load_library(self.repo.root)),
+            ["toy cells/value-match: 자료의 예제가 검증 파일에 없습니다(마지막 실행 뒤에 예제나 검증 파일이 바뀜)", *stale],
+        )
+        self.repo.cases.append(saved_case)
+        self.repo.write("verification/toy/cases.json", {"cases": self.repo.cases})
         categories = self.repo.read("data/categories.json")
         categories["categories"][0]["items"][0]["versions"].append("1.4")
         self.repo.write("data/categories.json", categories)
