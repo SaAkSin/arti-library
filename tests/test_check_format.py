@@ -16,6 +16,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import Any, Callable, List
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
@@ -111,6 +112,14 @@ class SampleTest(CheckFormatTestCase):
     def test_repository_sample_passes(self) -> None:
         self.assertEqual(self.repo.violations(), [])
         self.assertEqual(self.run_main(), 0)
+
+    def test_export_without_git_keeps_format_only_output(self) -> None:
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            code = check_format.main(["--root", str(self.repo.root)])
+        self.assertEqual(code, 0)
+        self.assertRegex(stdout.getvalue(), r"^형식 검사 통과: 파일 \d+개, 형식 버전 1\.0\n$")
+        self.assertEqual(stderr.getvalue(), "")
 
     def test_command_line_reports_location_and_fails(self) -> None:
         self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].pop("verification"))
@@ -721,6 +730,190 @@ class FileProblemTest(CheckFormatTestCase):
             lambda data: data["items"]["php"].update(styles=data["items"]["php"]["changes"]),
         )
         self.assertViolation(f"{check_format.ENTRY_FILE}#/items/php/styles", "같은 파일을 두 곳에서 가리킵니다")
+
+
+@unittest.skipUnless(shutil.which("git"), "Git 인덱스 사례에는 Git이 필요합니다.")
+class FlowArchiveTest(CheckFormatTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.git("init", "--quiet", "--template=")
+        self.git("config", "core.autocrlf", "false")
+
+    def git(self, *args: str, input_bytes: bytes = b"") -> bytes:
+        result = subprocess.run(
+            ["git", *args], cwd=self.repo.root, input=input_bytes, capture_output=True, check=True,
+        )
+        return result.stdout
+
+    def write_bytes(self, name: str, content: bytes) -> None:
+        path = self.repo.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    def stage_entries(self, entries: dict[str, int]) -> None:
+        # 작업 파일 복사 없이 실제 blob 객체를 만들어 한도 경계를 검사한다.
+        objects = {
+            size: self.git("hash-object", "-w", "--stdin", input_bytes=b"x" * size).strip()
+            for size in set(entries.values())
+        }
+        index_info = b"".join(
+            b"100644 " + objects[size] + b"\t" + name.encode("utf-8") + b"\0"
+            for name, size in entries.items()
+        )
+        self.git("update-index", "-z", "--index-info", input_bytes=index_info)
+
+    def run_with_output(self) -> tuple[int, str, str]:
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            code = check_format.main(["--root", str(self.repo.root)])
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_counts_index_paths_and_unique_parent_directories(self) -> None:
+        entries = {
+            ".gitignore": b"ignored/\n",
+            "files/nested/first.txt": b"same",
+            "files/nested/second.txt": b"same",
+            "files/other/빈 파일.txt": b"",
+            "old.txt": b"removed",
+        }
+        for path, content in entries.items():
+            self.write_bytes(path, content)
+        self.write_bytes("ignored/file.txt", b"ignored")
+        self.write_bytes("untracked/file.txt", b"untracked")
+        self.write_bytes("intent/file.txt", b"intent")
+        (self.repo.root / "empty-dir").mkdir()
+        self.git("add", "--", *entries)
+        self.git("add", "-N", "--", "intent/file.txt")
+        self.git("rm", "--cached", "--", "old.txt")
+        self.assertTrue((self.repo.root / "old.txt").exists())
+
+        usage = check_format.flow_archive_usage(self.repo.root)
+        self.assertEqual(usage, check_format.FlowArchiveUsage(7, 9, 17, ".gitignore"))
+
+    def test_staged_blob_size_uses_the_committed_object_bytes(self) -> None:
+        self.write_bytes(".gitattributes", b"*.txt text eol=crlf\n")
+        self.write_bytes("line.txt", b"line\r\n" * 10)
+        self.git("add", ".gitattributes", "line.txt")
+        self.assertEqual(self.git("show", ":line.txt"), b"line\n" * 10)
+        self.write_bytes("line.txt", b"unstaged edit\n" * 100)
+        staged = self.git("rev-parse", ":line.txt").strip().decode("ascii")
+        replacement = self.git("hash-object", "-w", "--stdin", input_bytes=b"local").strip().decode("ascii")
+        self.git("replace", staged, replacement)
+        self.assertEqual(self.git("cat-file", "-s", staged), b"5\n")
+
+        self.assertEqual(
+            check_format.flow_archive_usage(self.repo.root),
+            check_format.FlowArchiveUsage(2, 50, 70, "line.txt"),
+        )
+
+    def test_sparse_checkout_includes_tracked_files_absent_from_disk(self) -> None:
+        self.write_bytes("visible/entry.txt", b"on")
+        self.write_bytes("omitted/nested/entry.txt", b"off disk")
+        self.git("add", "visible", "omitted")
+        self.git("-c", "user.name=형식 검사", "-c", "user.email=fixture@example.test",
+                 "commit", "--quiet", "--no-gpg-sign", "-m", "희소 체크아웃 사례")
+        self.git("sparse-checkout", "init", "--cone", "--sparse-index")
+        self.git("sparse-checkout", "set", "visible")
+        self.assertFalse((self.repo.root / "omitted/nested/entry.txt").exists())
+        index = self.repo.root / ".git/index"
+        previous_index = index.read_bytes()
+        self.assertEqual(
+            check_format.flow_archive_usage(self.repo.root),
+            check_format.FlowArchiveUsage(5, 8, 10, "omitted/nested/entry.txt"),
+        )
+        self.assertEqual(index.read_bytes(), previous_index)
+
+    def test_entry_boundary_and_one_over(self) -> None:
+        limit = check_format.FLOW_ENTRY_LIMIT
+        self.stage_entries({f"entries/{index:04d}.txt": 0 for index in range(limit - 1)})
+
+        code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 0, stderr)
+        self.assertIn(f"Git 트리 항목 {limit:,}/{limit:,}개", stdout)
+        self.assertIn("경고: Git 트리 항목", stderr)
+
+        self.stage_entries({"entries/extra.txt": 0})
+        code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")
+        self.assertIn(f"Git 트리 항목 {limit + 1:,}/{limit:,}개 (1개 초과)", stderr)
+
+    def test_exact_file_and_total_boundaries_and_total_one_over(self) -> None:
+        file_limit = check_format.FLOW_FILE_LIMIT
+        total_limit = check_format.FLOW_TOTAL_LIMIT
+        self.stage_entries({f"entry-{index}.bin": file_limit for index in range(total_limit // file_limit)})
+
+        code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 0, stderr)
+        self.assertIn(f"{file_limit:,}/{file_limit:,}바이트", stdout)
+        self.assertIn(f"전체 파일 크기 {total_limit:,}/{total_limit:,}바이트", stdout)
+        self.assertIn("경고: 가장 큰 파일", stderr)
+        self.assertIn("경고: 전체 파일 크기", stderr)
+
+        self.stage_entries({"extra.bin": 1})
+        code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")
+        self.assertIn(f"전체 파일 크기 {total_limit + 1:,}/{total_limit:,}바이트 (1바이트 초과)", stderr)
+        self.assertNotIn("가장 큰 파일", stderr)
+
+    def test_single_file_one_over(self) -> None:
+        limit = check_format.FLOW_FILE_LIMIT
+        self.stage_entries({"큰 파일.bin": limit + 1})
+        code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")
+        self.assertIn(f"'큰 파일.bin' {limit + 1:,}/{limit:,}바이트 (1바이트 초과)", stderr)
+        self.assertNotIn("전체 파일 크기", stderr)
+
+    def test_warning_includes_first_integer_at_eighty_percent(self) -> None:
+        measurements = (
+            ("entries", check_format.FLOW_ENTRY_LIMIT, "Git 트리 항목"),
+            ("file_bytes", check_format.FLOW_FILE_LIMIT, "가장 큰 파일"),
+            ("total_bytes", check_format.FLOW_TOTAL_LIMIT, "전체 파일 크기"),
+        )
+        for field, limit, label in measurements:
+            first_warning = (limit * 80 + 99) // 100
+            for used, expected_warning in ((first_warning - 1, False), (first_warning, True)):
+                with self.subTest(field=field, used=used):
+                    values = dict(entries=0, file_bytes=0, total_bytes=0)
+                    values[field] = used
+                    usage = check_format.FlowArchiveUsage(**values)
+                    with patch.object(check_format, "flow_archive_usage", return_value=usage):
+                        code, stdout, stderr = self.run_with_output()
+                    self.assertEqual(code, 0)
+                    self.assertIn(f"Flow 동기화 사용량: {label} {used:,}/{limit:,}", stdout)
+                    self.assertEqual(f"경고: {label}" in stderr, expected_warning)
+
+    def test_unmerged_path_cannot_produce_a_commit_snapshot(self) -> None:
+        blob = self.git("hash-object", "-w", "--stdin", input_bytes=b"conflict").strip()
+        self.git("update-index", "--index-info", input_bytes=b"100644 " + blob + b" 2\tconflict.txt\n")
+        code, _, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertIn("커밋할 상태를 확정하지 못한 Git 항목", stderr)
+        self.assertIn("conflict.txt", stderr)
+
+    def test_special_git_entries_cannot_be_measured_as_regular_files(self) -> None:
+        blob = self.git("hash-object", "-w", "--stdin", input_bytes=b"target").strip().decode("ascii")
+        self.git("update-index", "--add", "--cacheinfo", f"120000,{blob},link.txt")
+        code, _, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertIn("Flow에 보낼 수 있는 일반 파일이 아닙니다: 'link.txt'", stderr)
+
+    def test_missing_blob_is_reported_without_guessed_size(self) -> None:
+        object_id = self.git("hash-object", "--stdin", input_bytes="없는 객체".encode("utf-8")).strip().decode("ascii")
+        self.git("update-index", "--add", "--cacheinfo", f"100644,{object_id},missing.txt")
+        code, _, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertIn("로컬 Git에서 파일의 blob 크기를 읽지 못했습니다: 'missing.txt'", stderr)
+
+    def test_format_violation_keeps_existing_output(self) -> None:
+        self.repo.edit(PHP_CELLS, lambda data: data["cells"][0].pop("verification"))
+        with patch.object(check_format, "flow_archive_usage", side_effect=AssertionError("Git 검사 호출")):
+            code, stdout, stderr = self.run_with_output()
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, f"{PHP_CELLS}#/cells/0: 필수 필드가 없습니다: verification\n")
+        self.assertRegex(stderr, r"^형식 위반 1건 \(파일 \d+개 확인\)\n$")
 
 
 if __name__ == "__main__":
