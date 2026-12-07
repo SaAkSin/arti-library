@@ -3,7 +3,7 @@
   "languages": {
     "php": {
       "summary": {
-        "verified": 230,
+        "verified": 236,
         "unverified": 1,
         "failed": 0
       },
@@ -4842,6 +4842,290 @@
           ]
         },
         {
+          "target": "cells/generic-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "generic-type-parameter-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/constrain-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "constrain-type-parameter-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            },
+            {
+              "id": "constrain-type-parameter-non-report-source",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/union-and-intersection-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "union-and-intersection-types-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            },
+            {
+              "id": "union-and-intersection-types-missing-price",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            },
+            {
+              "id": "union-and-intersection-types-outside-union",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/map-or-conditionally-select-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "map-or-conditionally-select-types-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/express-related-output-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "express-related-output-type-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/preserve-literal-type-information",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "php",
+              "version": "8.2.35"
+            },
+            {
+              "runtime": "php",
+              "version": "8.3.36"
+            },
+            {
+              "runtime": "php",
+              "version": "8.4.27"
+            },
+            {
+              "runtime": "php",
+              "version": "8.5.12"
+            },
+            {
+              "runtime": "php",
+              "version": "8.6.0"
+            }
+          ],
+          "cases": [
+            {
+              "id": "preserve-literal-type-information-example",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-widened-bool",
+              "matched": [
+                "8.2:fail",
+                "8.3:fail",
+                "8.4:fail",
+                "8.5:fail",
+                "8.6:fail"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-previous",
+              "matched": [
+                "8.2:pass",
+                "8.3:pass",
+                "8.4:pass",
+                "8.5:pass",
+                "8.6:pass"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/php-8-2-deprecate-partially-supported-callables",
           "status": "verified",
           "outcome": "pass",
@@ -9301,7 +9585,7 @@
     },
     "python": {
       "summary": {
-        "verified": 200,
+        "verified": 206,
         "unverified": 7,
         "failed": 0
       },
@@ -13996,6 +14280,270 @@
           ]
         },
         {
+          "target": "cells/generic-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "generic-type-parameter-example",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "generic-type-parameter-previous",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/constrain-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "constrain-type-parameter-example",
+              "matched": [
+                "3.11:fail",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "constrain-type-parameter-previous",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/union-and-intersection-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "union-and-intersection-types-example",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/map-or-conditionally-select-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "map-or-conditionally-select-types-example",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/express-related-output-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "express-related-output-type-example",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/preserve-literal-type-information",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "python",
+              "version": "3.11.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.12.16"
+            },
+            {
+              "runtime": "python",
+              "version": "3.13.18"
+            },
+            {
+              "runtime": "python",
+              "version": "3.14.10"
+            },
+            {
+              "runtime": "python",
+              "version": "3.15.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "preserve-literal-type-information-example",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-runtime-annotation",
+              "matched": [
+                "3.11:pass",
+                "3.12:pass",
+                "3.13:pass",
+                "3.14:pass",
+                "3.15:pass"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/python-3-11-assert-never",
           "status": "verified",
           "outcome": "pass",
@@ -17441,7 +17989,7 @@
     },
     "rust": {
       "summary": {
-        "verified": 312,
+        "verified": 318,
         "unverified": 54,
         "failed": 0
       },
@@ -46192,6 +46740,1790 @@
           ]
         },
         {
+          "target": "cells/generic-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "generic-type-parameter-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "generic-type-parameter-wrong-payload",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/constrain-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "constrain-type-parameter-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "constrain-type-parameter-missing-trait-impl",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/union-and-intersection-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "union-and-intersection-types-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "union-and-intersection-types-missing-price",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/map-or-conditionally-select-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "map-or-conditionally-select-types-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "map-or-conditionally-select-types-wrong-wire-type",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/express-related-output-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "express-related-output-type-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "express-related-output-type-wrong-output-type",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/preserve-literal-type-information",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "rust",
+              "version": "1.56.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.57.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.58.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.59.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.60.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.61.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.62.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.63.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.64.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.65.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.66.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.67.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.68.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.69.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.70.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.71.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.72.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.73.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.74.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.75.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.76.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.77.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.78.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.79.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.80.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.81.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.82.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.83.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.84.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.85.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.86.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.87.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.88.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.89.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.90.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.91.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.92.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.93.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.94.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.95.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.96.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.97.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.98.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.99.0"
+            },
+            {
+              "runtime": "rust",
+              "version": "1.100.1"
+            }
+          ],
+          "cases": [
+            {
+              "id": "preserve-literal-type-information-example",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-wrong-length",
+              "matched": [
+                "1.56:fail",
+                "1.57:fail",
+                "1.58:fail",
+                "1.59:fail",
+                "1.60:fail",
+                "1.61:fail",
+                "1.62:fail",
+                "1.63:fail",
+                "1.64:fail",
+                "1.65:fail",
+                "1.66:fail",
+                "1.67:fail",
+                "1.68:fail",
+                "1.69:fail",
+                "1.70:fail",
+                "1.71:fail",
+                "1.72:fail",
+                "1.73:fail",
+                "1.74:fail",
+                "1.75:fail",
+                "1.76:fail",
+                "1.77:fail",
+                "1.78:fail",
+                "1.79:fail",
+                "1.80:fail",
+                "1.81:fail",
+                "1.82:fail",
+                "1.83:fail",
+                "1.84:fail",
+                "1.85:fail",
+                "1.86:fail",
+                "1.87:fail",
+                "1.88:fail",
+                "1.89:fail",
+                "1.90:fail",
+                "1.91:fail",
+                "1.92:fail",
+                "1.93:fail",
+                "1.94:fail",
+                "1.95:fail",
+                "1.96:fail",
+                "1.97:fail",
+                "1.98:fail",
+                "1.99:fail",
+                "1.100:fail"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-previous",
+              "matched": [
+                "1.56:pass",
+                "1.57:pass",
+                "1.58:pass",
+                "1.59:pass",
+                "1.60:pass",
+                "1.61:pass",
+                "1.62:pass",
+                "1.63:pass",
+                "1.64:pass",
+                "1.65:pass",
+                "1.66:pass",
+                "1.67:pass",
+                "1.68:pass",
+                "1.69:pass",
+                "1.70:pass",
+                "1.71:pass",
+                "1.72:pass",
+                "1.73:pass",
+                "1.74:pass",
+                "1.75:pass",
+                "1.76:pass",
+                "1.77:pass",
+                "1.78:pass",
+                "1.79:pass",
+                "1.80:pass",
+                "1.81:pass",
+                "1.82:pass",
+                "1.83:pass",
+                "1.84:pass",
+                "1.85:pass",
+                "1.86:pass",
+                "1.87:pass",
+                "1.88:pass",
+                "1.89:pass",
+                "1.90:pass",
+                "1.91:pass",
+                "1.92:pass",
+                "1.93:pass",
+                "1.94:pass",
+                "1.95:pass",
+                "1.96:pass",
+                "1.97:pass",
+                "1.98:pass",
+                "1.99:pass",
+                "1.100:pass"
+              ]
+            }
+          ]
+        },
+        {
           "target": "changes/rust-1-56-disjoint-closure-captures",
           "status": "verified",
           "outcome": "pass",
@@ -72334,7 +74666,7 @@
     },
     "typescript": {
       "summary": {
-        "verified": 218,
+        "verified": 224,
         "unverified": 9,
         "failed": 0
       },
@@ -81853,6 +84185,593 @@
                 "7.0:fail"
               ],
               "input_sha256": "bab721e941b3e7eeaa293506deca2adb64339be2ad436fb9b9998d9a006bf0a3"
+            }
+          ]
+        },
+        {
+          "target": "cells/generic-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "generic-type-parameter-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "generic-type-parameter-invalid-payload",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/constrain-type-parameter",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "constrain-type-parameter-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "constrain-type-parameter-missing-weight",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/union-and-intersection-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "union-and-intersection-types-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "union-and-intersection-types-missing-price",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/map-or-conditionally-select-types",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "map-or-conditionally-select-types-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "map-or-conditionally-select-types-wrong-branch",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/express-related-output-type",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "express-related-output-type-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "express-related-output-type-wrong-field-type",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            }
+          ]
+        },
+        {
+          "target": "cells/preserve-literal-type-information",
+          "status": "verified",
+          "outcome": "pass",
+          "verified_with": [
+            {
+              "runtime": "node",
+              "version": "26.13.1"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.0.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.1.6"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.2.2"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.3.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.4.5"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.5.4"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.6.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.7.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.8.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "5.9.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "6.0.3"
+            },
+            {
+              "runtime": "typescript",
+              "version": "7.0.2"
+            }
+          ],
+          "cases": [
+            {
+              "id": "preserve-literal-type-information-example",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-widened-mode",
+              "matched": [
+                "5.0:fail",
+                "5.1:fail",
+                "5.2:fail",
+                "5.3:fail",
+                "5.4:fail",
+                "5.5:fail",
+                "5.6:fail",
+                "5.7:fail",
+                "5.8:fail",
+                "5.9:fail",
+                "6.0:fail",
+                "7.0:fail"
+              ]
+            },
+            {
+              "id": "preserve-literal-type-information-previous",
+              "matched": [
+                "5.0:pass",
+                "5.1:pass",
+                "5.2:pass",
+                "5.3:pass",
+                "5.4:pass",
+                "5.5:pass",
+                "5.6:pass",
+                "5.7:pass",
+                "5.8:pass",
+                "5.9:pass",
+                "6.0:pass",
+                "7.0:pass"
+              ]
             }
           ]
         },

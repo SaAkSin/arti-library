@@ -206,7 +206,7 @@
       "name": "true 리터럴 타입",
       "version": "8.2",
       "kind": "added",
-      "concept": null,
+      "concept": "preserve-literal-type-information",
       "verification": {
         "status": "verified",
         "verified_with": [

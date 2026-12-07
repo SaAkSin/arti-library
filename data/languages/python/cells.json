@@ -5696,6 +5696,322 @@
           "url": "https://peps.python.org/pep-0420/"
         }
       ]
+    },
+    {
+      "concept": "generic-type-parameter",
+      "correspondence": "same",
+      "syntax": "def wrap_reading[T](payload: T) -> T:",
+      "example": "def wrap_reading[T](payload: T) -> T:\n    return payload\n\n\nprint(wrap_reading(4) + 3)\nprint(wrap_reading(\"north\").upper())",
+      "introduced": "3.12",
+      "previous": {
+        "description": "3.11 등에서는 typing.TypeVar로 T를 선언해 매개변수와 반환 주석에 재사용한다.",
+        "example": "from typing import TypeVar\n\nT = TypeVar(\"T\")\n\n\ndef wrap_reading(payload: T) -> T:\n    return payload\n\n\nprint(wrap_reading(4) + 3)\nprint(wrap_reading(\"north\").upper())"
+      },
+      "differences": [],
+      "notes": [
+        "정적 검사기는 호출마다 T를 추론한다. Python은 타입 매개변수를 런타임에서도 조회할 수 있지만 함수 호출에서 주석 준수를 강제하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.12 타입 매개변수 PEP 695",
+          "url": "https://peps.python.org/pep-0695/"
+        },
+        {
+          "title": "Python typing.TypeVar",
+          "url": "https://docs.python.org/3/library/typing.html#typing.TypeVar"
+        }
+      ]
+    },
+    {
+      "concept": "constrain-type-parameter",
+      "correspondence": "same",
+      "syntax": "def shipping_weight[T: HasWeight](item: T) -> int:",
+      "example": "from typing import Protocol\n\n\nclass HasWeight(Protocol):\n    def weight(self) -> int:\n        ...\n\n\nclass Package:\n    def weight(self) -> int:\n        return 4\n\n\ndef shipping_weight[T: HasWeight](item: T) -> int:\n    return item.weight()\n\n\nprint(shipping_weight(Package()))",
+      "introduced": "3.12",
+      "previous": {
+        "description": "3.11 등에서는 TypeVar에 bound=HasWeight를 준다. 표준 라이브러리의 Protocol은 3.8부터 쓸 수 있다.",
+        "example": "from typing import Protocol, TypeVar\n\n\nclass HasWeight(Protocol):\n    def weight(self) -> int:\n        ...\n\n\nclass Package:\n    def weight(self) -> int:\n        return 4\n\n\nT = TypeVar(\"T\", bound=HasWeight)\n\n\ndef shipping_weight(item: T) -> int:\n    return item.weight()\n\n\nprint(shipping_weight(Package()))"
+      },
+      "differences": [],
+      "notes": [
+        "상한을 쓰면 검사기가 필요한 동작을 확인한다. HasWeight는 구조적 Protocol이라 Package가 이를 직접 상속할 필요는 없다. T: (int, str)처럼 후보를 열거하는 제약은 상한과 다른 규칙이다. 실행기는 어느 쪽 주석도 자동 강제하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 3.12 타입 매개변수 PEP 695",
+          "url": "https://peps.python.org/pep-0695/"
+        },
+        {
+          "title": "Python typing.TypeVar",
+          "url": "https://docs.python.org/3/library/typing.html#typing.TypeVar"
+        },
+        {
+          "title": "Python 타입 명세의 프로토콜",
+          "url": "https://typing.python.org/en/latest/spec/protocol.html"
+        }
+      ]
+    },
+    {
+      "concept": "union-and-intersection-types",
+      "correspondence": "similar",
+      "syntax": "str | int; class Listing(Labelled, Priced, Protocol): ...",
+      "example": "from typing import Protocol\n\n\nclass Labelled(Protocol):\n    def label(self) -> str:\n        ...\n\n\nclass Priced(Protocol):\n    def cents(self) -> int:\n        ...\n\n\nclass Listing(Labelled, Priced, Protocol):\n    pass\n\n\nclass Coffee:\n    def label(self) -> str:\n        return \"원두\"\n\n    def cents(self) -> int:\n        return 500\n\n\ndef describe(label: str | int) -> str:\n    return str(label)\n\n\ndef pack(item: Listing) -> str:\n    return \"{} {}\".format(item.label(), item.cents())\n\n\nprint(describe(500))\nprint(pack(Coffee()))",
+      "introduced": "3.10",
+      "previous": {
+        "description": "3.9 등에서는 typing.Union[str, int]로 합집합을 표현한다. 복합 Protocol은 표준 라이브러리의 3.8부터 쓸 수 있다."
+      },
+      "differences": [
+        "유니언은 |로 직접 표현한다. 모두 필요한 동작은 여러 Protocol을 상속한 새 Protocol로 묶을 수 있고 임의 타입 쌍을 위한 일반 교차 타입 연산자는 없다."
+      ],
+      "notes": [
+        "호출에 붙인 타입 주석은 자동 검사하지 않는다. 개별 런타임 검사와 정적 Protocol의 멤버 타입 검사는 별개다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 유니언 연산자 PEP 604",
+          "url": "https://peps.python.org/pep-0604/"
+        },
+        {
+          "title": "Python 타입 명세의 프로토콜",
+          "url": "https://typing.python.org/en/latest/spec/protocol.html"
+        }
+      ]
+    },
+    {
+      "concept": "map-or-conditionally-select-types",
+      "correspondence": "none",
+      "alternative": {
+        "description": "임의 타입의 필드를 매핑하거나 타입 조건식을 평가하는 표준 타입 문법이 없다. 유한한 경우는 @overload로 입력별 결과를 선언하고 구현은 isinstance로 분기한다.",
+        "example": "from typing import overload\n\n\n@overload\ndef to_wire(sample: int) -> list[int]:\n    ...\n\n\n@overload\ndef to_wire(sample: str) -> str:\n    ...\n\n\ndef to_wire(sample: int | str) -> list[int] | str:\n    if isinstance(sample, int):\n        return [sample]\n    return sample.upper()\n\n\nprint(len(to_wire(21)))\nprint(to_wire(\"closed\").lower())"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "오버로드 선택은 정적 검사기에서 이루어진다. 실행 시에는 마지막 함수 몸체가 모든 입력을 처리한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 타입 명세의 오버로드",
+          "url": "https://typing.python.org/en/latest/spec/overload.html"
+        },
+        {
+          "title": "Python typing.overload",
+          "url": "https://docs.python.org/3/library/typing.html#typing.overload"
+        }
+      ]
+    },
+    {
+      "concept": "express-related-output-type",
+      "correspondence": "same",
+      "syntax": "T = TypeVar('T'); def make_source(kind: type[T]) -> T:",
+      "example": "from typing import TypeVar\n\nT = TypeVar(\"T\")\n\n\nclass Thermometer:\n    def unit(self) -> str:\n        return \"°C\"\n\n\nclass Barometer:\n    def unit(self) -> str:\n        return \"hPa\"\n\n\ndef make_source(kind: type[T]) -> T:\n    return kind()\n\n\nprint(make_source(Thermometer).unit())\nprint(make_source(Barometer).unit())",
+      "introduced": "3.9",
+      "previous": {
+        "description": "3.9 전에는 typing.Type[T]로 클래스 객체와 결과 인스턴스 타입의 관계를 표현할 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "type[T]는 클래스 객체를 받는 타입이며 반환하는 것은 그 클래스의 인스턴스다. 예제는 인수 없이 생성할 수 있는 클래스를 넘긴다. 타입 주석 자체가 이 생성자 조건을 런타임에서 검사하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 타입 명세의 클래스 객체 타입",
+          "url": "https://typing.python.org/en/latest/spec/special-types.html#type"
+        },
+        {
+          "title": "Python 표준 제네릭 PEP 585",
+          "url": "https://peps.python.org/pep-0585/"
+        },
+        {
+          "title": "Python typing.TypeVar",
+          "url": "https://docs.python.org/3/library/typing.html#typing.TypeVar"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-literal-type-information",
+      "correspondence": "same",
+      "syntax": "mode: Literal[\"read\", \"append\"]; fixed: Final = \"read\"",
+      "example": "from typing import Final, Literal\n\n\ndef open_archive(mode: Literal[\"read\", \"append\"]) -> str:\n    return \"모드 \" + mode\n\n\nfixed: Final = \"read\"\nwide: str = \"read\"\nprint(open_archive(fixed))\nprint(wide)",
+      "introduced": "3.8",
+      "previous": {
+        "description": "표준 라이브러리에 Literal이 없던 버전에서는 str을 받고 허용하는 값인지를 직접 검사할 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "정적 검사기는 단순 리터럴로 초기화한 Final을 리터럴 인수 자리에 쓸 수 있는 것으로 본다. str로 넓힌 변수에는 값이 같아도 이 보장이 없고, 실행기는 Literal·Final 주석을 강제하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 리터럴 타입 PEP 586",
+          "url": "https://peps.python.org/pep-0586/"
+        },
+        {
+          "title": "Python 타입 명세의 리터럴 타입",
+          "url": "https://typing.python.org/en/latest/spec/literal.html"
+        },
+        {
+          "title": "Python typing.Final",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Final"
+        }
+      ]
     }
   ]
 }

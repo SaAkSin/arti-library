@@ -3412,6 +3412,115 @@
         "result": "pass",
         "stdout": "배송표 2\n"
       }
+    },
+    {
+      "id": "generic-type-parameter-example",
+      "file": "generic_type_parameter_example.py",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7\nNORTH"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError"
+      }
+    },
+    {
+      "id": "generic-type-parameter-previous",
+      "file": "generic_type_parameter_previous.py",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "7\nNORTH"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-example",
+      "file": "constrain_type_parameter_example.py",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      },
+      "since": "3.12",
+      "before": {
+        "result": "fail",
+        "output": "SyntaxError"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-previous",
+      "file": "constrain_type_parameter_previous.py",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-example",
+      "file": "union_and_intersection_types_example.py",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "500\n원두 500"
+      }
+    },
+    {
+      "id": "map-or-conditionally-select-types-example",
+      "file": "map_or_conditionally_select_types_example.py",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "1\nclosed"
+      }
+    },
+    {
+      "id": "express-related-output-type-example",
+      "file": "express_related_output_type_example.py",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "°C\nhPa"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-example",
+      "file": "preserve_literal_type_information_example.py",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모드 read\nread"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-runtime-annotation",
+      "file": "preserve_literal_type_information_runtime_annotation.py",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모드 read\nread\n모드 read"
+      }
     }
   ]
 }

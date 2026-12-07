@@ -3261,7 +3261,7 @@
       "name": "const fn 시그니처의 제네릭 트레이트 제약",
       "version": "1.61",
       "kind": "added",
-      "concept": null,
+      "concept": "constrain-type-parameter",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -5724,7 +5724,7 @@
       "name": "트레이트 연관 타입에 수명·타입 매개변수 선언",
       "version": "1.65",
       "kind": "added",
-      "concept": null,
+      "concept": "express-related-output-type",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -8440,7 +8440,7 @@
       "name": "연관 타입의 트레이트 제약 분석 개선",
       "version": "1.69",
       "kind": "changed",
-      "concept": null,
+      "concept": "constrain-type-parameter",
       "verification": {
         "status": "unverified"
       },
@@ -12562,7 +12562,7 @@
       "name": "트레이트 인수에서 연관 타입의 bound를 직접 표현",
       "version": "1.79",
       "kind": "added",
-      "concept": null,
+      "concept": "constrain-type-parameter",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -18459,7 +18459,7 @@
       "name": "const 제네릭 인자를 밑줄로 지정해 값 추론",
       "version": "1.89",
       "kind": "added",
-      "concept": null,
+      "concept": "preserve-literal-type-information",
       "verification": {
         "status": "verified",
         "verified_with": [

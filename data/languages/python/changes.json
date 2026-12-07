@@ -651,7 +651,7 @@
       "name": "제네릭 함수·클래스 선언의 대괄호 타입 매개변수",
       "version": "3.12",
       "kind": "added",
-      "concept": null,
+      "concept": "generic-type-parameter",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1332,7 +1332,7 @@
       "name": "대괄호 타입 매개변수에 기본 타입 지정",
       "version": "3.13",
       "kind": "added",
-      "concept": null,
+      "concept": "generic-type-parameter",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2384,7 +2384,7 @@
       "name": "타입 합집합 T | U와 typing.Union의 런타임 타입 통합",
       "version": "3.14",
       "kind": "changed",
-      "concept": null,
+      "concept": "union-and-intersection-types",
       "verification": {
         "status": "verified",
         "verified_with": [

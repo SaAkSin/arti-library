@@ -5213,6 +5213,155 @@
           "counts.js"
         ]
       }
+    },
+    {
+      "id": "generic-type-parameter-example",
+      "file": "generic-type-parameter-example.ts",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "13\n동쪽 창고"
+      }
+    },
+    {
+      "id": "generic-type-parameter-invalid-payload",
+      "file": "generic-type-parameter-invalid-payload.ts",
+      "targets": [
+        "cells/generic-type-parameter"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "not assignable to parameter of type 'number'"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "constrain-type-parameter-example",
+      "file": "constrain-type-parameter-example.ts",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "4"
+      }
+    },
+    {
+      "id": "constrain-type-parameter-missing-weight",
+      "file": "constrain-type-parameter-missing-weight.ts",
+      "targets": [
+        "cells/constrain-type-parameter"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Property 'weight' is missing"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "union-and-intersection-types-example",
+      "file": "union-and-intersection-types-example.ts",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "500센트\n원두 500"
+      }
+    },
+    {
+      "id": "union-and-intersection-types-missing-price",
+      "file": "union-and-intersection-types-missing-price.ts",
+      "targets": [
+        "cells/union-and-intersection-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Property 'cents' is missing"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "map-or-conditionally-select-types-example",
+      "file": "map-or-conditionally-select-types-example.ts",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "닫힘 2"
+      }
+    },
+    {
+      "id": "map-or-conditionally-select-types-wrong-branch",
+      "file": "map-or-conditionally-select-types-wrong-branch.ts",
+      "targets": [
+        "cells/map-or-conditionally-select-types"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "not assignable to type 'number\\[\\]'"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "express-related-output-type-example",
+      "file": "express-related-output-type-example.ts",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "20\nb"
+      }
+    },
+    {
+      "id": "express-related-output-type-wrong-field-type",
+      "file": "express-related-output-type-wrong-field-type.ts",
+      "targets": [
+        "cells/express-related-output-type"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Type 'string' is not assignable to type 'number'"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "preserve-literal-type-information-example",
+      "file": "preserve-literal-type-information-example.ts",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "quiet quiet"
+      }
+    },
+    {
+      "id": "preserve-literal-type-information-widened-mode",
+      "file": "preserve-literal-type-information-widened-mode.ts",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Type 'string' is not assignable to type '[\"']?quiet"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "preserve-literal-type-information-previous",
+      "file": "preserve-literal-type-information-previous.ts",
+      "targets": [
+        "cells/preserve-literal-type-information"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "quiet"
+      }
     }
   ]
 }

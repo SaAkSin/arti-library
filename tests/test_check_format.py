@@ -234,6 +234,14 @@ class SampleTest(CheckFormatTestCase):
                     "reexport-module-member",
                     "group-modules-in-package",
                 },
+                15: {
+                    "generic-type-parameter",
+                    "constrain-type-parameter",
+                    "union-and-intersection-types",
+                    "map-or-conditionally-select-types",
+                    "express-related-output-type",
+                    "preserve-literal-type-information",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",

@@ -83,7 +83,7 @@
       "name": "const 타입 매개변수로 리터럴 타입 유지",
       "version": "5.0",
       "kind": "added",
-      "concept": null,
+      "concept": "preserve-literal-type-information",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2086,7 +2086,7 @@
       "name": "제네릭 조건부 타입의 제약을 조기에 한 분기로 단정하지 않음",
       "version": "5.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "map-or-conditionally-select-types",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2144,7 +2144,7 @@
       "name": "타입 변수와 기본 타입의 불가능한 교차를 never로 축소",
       "version": "5.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "union-and-intersection-types",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3508,7 +3508,7 @@
       "name": "중첩 제네릭 추론에서 바깥 타입 변수를 잘못 재사용하지 않음",
       "version": "5.9",
       "kind": "changed",
-      "concept": null,
+      "concept": "generic-type-parameter",
       "verification": {
         "status": "verified",
         "verified_with": [
