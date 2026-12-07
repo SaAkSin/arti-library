@@ -11084,6 +11084,504 @@
           "url": "https://nodejs.org/api/errors.html#common-system-errors"
         }
       ]
+    },
+    {
+      "concept": "attach-metadata",
+      "correspondence": "similar",
+      "syntax": "@route(\"/readings\") class Station { … }  context.metadata!.route = path;",
+      "example": "if (!Object.getOwnPropertyDescriptor(Symbol, \"metadata\")) {\n    Object.defineProperty(Symbol, \"metadata\", { value: Symbol(\"declaration metadata\") });\n}\n\nfunction route(path: string) {\n    return (_value: Function, context: ClassDecoratorContext): void => {\n        context.metadata!.route = path;\n    };\n}\n\n@route(\"/readings\")\nclass Station {\n    reading(): number {\n        return 21;\n    }\n}\n\nconsole.log(\"메타데이터:\", Station[Symbol.metadata]?.route);\nconsole.log(\"메서드 값:\", new Station().reading());",
+      "introduced": "5.2",
+      "previous": {
+        "description": "5.0과 5.1의 표준 데코레이터는 별도 WeakMap에 클래스와 메타데이터를 연결할 수 있다."
+      },
+      "differences": [
+        "데코레이터가 클래스 초기화 중 metadata 객체에 값을 저장한다. 이 예제는 정보를 기록하고 메서드 자체는 교체하지 않는다."
+      ],
+      "notes": [
+        "낮은 JavaScript 대상으로 변환할 때 esnext.decorators 선언과 실행기의 Symbol.metadata가 필요하다. 없는 경우 예제처럼 심볼을 한 번 준비한다. TypeScript 타입 전체가 자동으로 리플렉션 정보로 남지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.2의 데코레이터 메타데이터",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#decorator-metadata"
+        },
+        {
+          "title": "TypeScript 5.0의 표준 데코레이터",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#decorators"
+        },
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        }
+      ]
+    },
+    {
+      "concept": "decorate-definition",
+      "correspondence": "same",
+      "syntax": "@record sample(quantity: number): number { … }",
+      "example": "function record<This, Args extends unknown[], Result>(\n    original: (this: This, ...args: Args) => Result,\n    context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,\n) {\n    return function (this: This, ...args: Args): Result {\n        console.log(\"기록 시작:\", String(context.name));\n        try {\n            return original.apply(this, args);\n        } finally {\n            console.log(\"기록 종료\");\n        }\n    };\n}\n\nclass Station {\n    @record\n    sample(quantity: number): number {\n        return quantity * 2;\n    }\n}\n\nconst result = new Station().sample(21);\nconsole.log(\"감싼 결과:\", result);",
+      "introduced": "5.0",
+      "previous": {
+        "description": "5.0 전에는 명시적 래퍼를 두거나 experimentalDecorators의 다른 인자 규약을 사용한다."
+      },
+      "differences": [],
+      "notes": [
+        "표준 데코레이터가 클래스 초기화 중 대체 메서드를 반환하고, 기록은 그 메서드를 호출할 때 나타난다. this와 원래 인수·반환 타입을 유지한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 5.0의 표준 데코레이터",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#decorators"
+        }
+      ]
+    },
+    {
+      "concept": "inspect-program-structure",
+      "correspondence": "none",
+      "alternative": {
+        "description": "실행기에 남는 클래스와 프로토타입, 값의 typeof를 JavaScript API로 조사한다.",
+        "example": "interface Reading {\n    count: number;\n}\n\nclass Station {\n    sample(): Reading {\n        return { count: 21 };\n    }\n}\n\nconst members = Object.getOwnPropertyNames(Station.prototype).sort();\nconsole.log(\"클래스:\", Station.name);\nconsole.log(\"프로토타입:\", members.join(\" \"));\nconsole.log(\"값의 종류:\", typeof new Station().sample().count);"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "인터페이스는 타입 검사에 사용되고 실행 파일에는 값으로 남지 않는다. 인터페이스 이름을 런타임 값처럼 읽는 코드는 컴파일에서 거부된다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        },
+        {
+          "title": "MDN의 Object.getOwnPropertyNames",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames"
+        }
+      ]
+    },
+    {
+      "concept": "expand-source-macro",
+      "correspondence": "none",
+      "alternative": {
+        "description": "고정된 이름과 값으로 선언 문자열을 반복 생성한다. 필요하면 생성 파일을 별도 빌드 입력으로 사용한다.",
+        "example": "const entries = [[\"north\", 21], [\"south\", 23]] as const;\nconst declarations = entries.map(([name, value]) =>\n    `export const ${name} = ${JSON.stringify(value)};`,\n);\n\nconsole.log(\"생성한 선언:\", declarations.length);\nconsole.log(declarations.join(\"\\n\"));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 예제는 생성기의 런타임 출력을 확인한다. 현재 TypeScript 파일의 문법이 그 자리에서 확장되는 방식은 아니다. AST 변환을 쓰려면 별도 스크립트에서 TypeScript 패키지의 Compiler API와 변환 단계를 구성하며, 이 사례는 그 외부 변환 스크립트를 실행하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript Compiler API",
+          "url": "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API"
+        },
+        {
+          "title": "MDN의 템플릿 리터럴",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals"
+        }
+      ]
+    },
+    {
+      "concept": "generate-from-declaration",
+      "correspondence": "none",
+      "alternative": {
+        "description": "실행 환경에 남기는 값 선언에서 항목 이름을 읽고, 이름마다 조회 함수 하나를 등록한다.",
+        "example": "const manifest = { north: 21, south: 23 };\n\nfunction readers(values: Record<string, number>): Map<string, () => number> {\n    const result = new Map<string, () => number>();\n    for (const key of Object.keys(values)) {\n        result.set(key, () => values[key]);\n    }\n    return result;\n}\n\nconst read = readers(manifest);\nconsole.log(\"생성:\", [...read.keys()].join(\" \"));\nmanifest.north = 25;\nconsole.log(\"조회:\", read.get(\"north\")!(), read.get(\"south\")!());"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "함수는 이 생성기를 실행할 때 생긴다. 타입 별칭·인터페이스만으로 실행할 메서드가 만들어지지 않는다. 별도 컴파일러 도구로 소스를 읽어 구현을 출력하는 정적 생성과 이 예제의 런타임 생성은 실행 시점이 다르다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript의 타입 삭제",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"
+        },
+        {
+          "title": "TypeScript Compiler API",
+          "url": "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API"
+        },
+        {
+          "title": "MDN의 Object.keys",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys"
+        }
+      ]
+    },
+    {
+      "concept": "include-code-conditionally",
+      "correspondence": "none",
+      "alternative": {
+        "description": "공통 소스와 선택 기능을 파일로 나누고, 빌드 대상에 맞는 tsconfig의 files 목록을 선택한다. 예제 스크립트는 두 구성에 모두 들어가는 기본 파일이다.",
+        "example": "console.log(\"기본 모듈\");"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "검증 사례는 선택 기능을 가져오는 import 없이 두 프로젝트를 각각 컴파일해 진단 파일의 JavaScript 산출물이 선택 빌드에서만 생기는지 확인한다. files는 루트 입력 목록이므로 포함된 파일에서 선택 기능을 import하면 의존 파일로 들어갈 수 있다. 런타임 if 분기나 문장 단위 조건부 컴파일과 다르다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript의 프로젝트 파일 목록",
+          "url": "https://www.typescriptlang.org/tsconfig/#files"
+        },
+        {
+          "title": "TypeScript의 프로젝트 구성",
+          "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html"
+        }
+      ]
     }
   ]
 }

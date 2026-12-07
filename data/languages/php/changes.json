@@ -1478,7 +1478,7 @@
       "name": "함수와 메서드 등에 #[\\Deprecated] 적용",
       "version": "8.4",
       "kind": "added",
-      "concept": null,
+      "concept": "attach-metadata",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2766,7 +2766,7 @@
       "name": "네임스페이스·전역 const에 속성을 선언",
       "version": "8.5",
       "kind": "added",
-      "concept": null,
+      "concept": "attach-metadata",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2992,7 +2992,7 @@
       "name": "#[\\DelayedTargetValidation]으로 속성 대상 검사 지연",
       "version": "8.5",
       "kind": "added",
-      "concept": null,
+      "concept": "attach-metadata",
       "verification": {
         "status": "verified",
         "verified_with": [

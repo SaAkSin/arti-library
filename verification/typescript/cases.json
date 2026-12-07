@@ -5682,6 +5682,142 @@
           "commonjs"
         ]
       }
+    },
+    {
+      "id": "attach-metadata-example",
+      "file": "attach-metadata-example.ts",
+      "targets": [
+        "cells/attach-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "메타데이터: /readings\n메서드 값: 21"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS2550|TS2339|TS6046"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2020,dom,esnext.decorators",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "decorate-definition-example",
+      "file": "decorate-definition-example.ts",
+      "targets": [
+        "cells/decorate-definition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기록 시작: sample\n기록 종료\n감싼 결과: 42"
+      }
+    },
+    {
+      "id": "inspect-program-structure-example",
+      "file": "inspect-program-structure-example.ts",
+      "targets": [
+        "cells/inspect-program-structure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "클래스: Station\n프로토타입: constructor sample\n값의 종류: number"
+      }
+    },
+    {
+      "id": "inspect-program-structure-erased-interface",
+      "file": "inspect-program-structure-erased-interface.ts",
+      "targets": [
+        "cells/inspect-program-structure"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2693|only refers to a type"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "expand-source-macro-example",
+      "file": "expand-source-macro-example.ts",
+      "targets": [
+        "cells/expand-source-macro"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성한 선언: 2\nexport const north = 21;\nexport const south = 23;"
+      }
+    },
+    {
+      "id": "generate-from-declaration-example",
+      "file": "generate-from-declaration-example.ts",
+      "targets": [
+        "cells/generate-from-declaration"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성: north south\n조회: 25 23"
+      }
+    },
+    {
+      "id": "include-code-conditionally-example",
+      "file": "include-code-conditionally-example.ts",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본 모듈"
+      },
+      "options": {
+        "project": "meta-report.base.json",
+        "files": [
+          "meta-report.base.json",
+          "meta-report.feature.ts"
+        ]
+      }
+    },
+    {
+      "id": "include-code-conditionally-omitted",
+      "file": "include-code-conditionally-omitted.ts",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "출력 파일을 찾지 못함: meta-report\\.feature\\.js"
+      },
+      "options": {
+        "project": "meta-report.missing.json",
+        "files": [
+          "meta-report.missing.json",
+          "meta-report.feature.ts"
+        ],
+        "emit": "meta-report.feature.js"
+      }
+    },
+    {
+      "id": "include-code-conditionally-included",
+      "file": "include-code-conditionally-included.ts",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "\"use strict\";\nconsole.log(\"진단 모듈\");"
+      },
+      "options": {
+        "project": "meta-report.full.json",
+        "files": [
+          "meta-report.full.json",
+          "meta-report.feature.ts"
+        ],
+        "emit": "meta-report.feature.js"
+      }
     }
   ]
 }

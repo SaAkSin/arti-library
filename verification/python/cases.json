@@ -3730,6 +3730,72 @@
         "result": "pass",
         "stdout": "작업 완료\n반납: True\n작업 실패\n반납: True"
       }
+    },
+    {
+      "id": "attach-metadata-example",
+      "file": "attach_metadata_example.py",
+      "targets": [
+        "cells/attach-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본 타입: int\n메타데이터: 측정 결과\n함수 값: 21"
+      }
+    },
+    {
+      "id": "decorate-definition-example",
+      "file": "decorate_definition_example.py",
+      "targets": [
+        "cells/decorate-definition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기록 시작\n기록 종료\n42\nsample"
+      }
+    },
+    {
+      "id": "inspect-program-structure-example",
+      "file": "inspect_program_structure_example.py",
+      "targets": [
+        "cells/inspect-program-structure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "이름: sample\n매개변수: room limit\n기본값: 2\n반환: int"
+      }
+    },
+    {
+      "id": "expand-source-macro-example",
+      "file": "expand_source_macro_example.py",
+      "targets": [
+        "cells/expand-source-macro"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "변환 완료\n21\n23"
+      }
+    },
+    {
+      "id": "generate-from-declaration-example",
+      "file": "generate_from_declaration_example.py",
+      "targets": [
+        "cells/generate-from-declaration"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성: B 2\n필드 비교: True"
+      }
+    },
+    {
+      "id": "include-code-conditionally-example",
+      "file": "include_code_conditionally_example.py",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "최적화: 0\n진단 포함\n최적화: 1\n실행"
+      }
     }
   ]
 }

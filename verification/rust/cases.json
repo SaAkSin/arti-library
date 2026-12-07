@@ -7089,6 +7089,132 @@
         "result": "pass",
         "stdout": "읽기 확인\n반납\n정상 종료\n읽기 확인\n반납\n오류 확인: true"
       }
+    },
+    {
+      "id": "attach-metadata-example",
+      "file": "attach_metadata_example.rs",
+      "targets": [
+        "cells/attach-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "함수 값: 21"
+      }
+    },
+    {
+      "id": "attach-metadata-diagnostic-uses-metadata",
+      "file": "attach_metadata_diagnostic_uses_metadata.rs",
+      "targets": [
+        "cells/attach-metadata"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "deprecated.*새 채널 사용"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "decorate-definition-example",
+      "file": "decorate_definition_example.rs",
+      "targets": [
+        "cells/decorate-definition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "원본: 42\n기록 시작\n기록 종료\n감싼 결과: 42"
+      }
+    },
+    {
+      "id": "inspect-program-structure-example",
+      "file": "inspect_program_structure_example.rs",
+      "targets": [
+        "cells/inspect-program-structure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "타입 일치: true\n다른 타입: false\n조회: 21"
+      }
+    },
+    {
+      "id": "expand-source-macro-example",
+      "file": "expand_source_macro_example.rs",
+      "targets": [
+        "cells/expand-source-macro"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "21 23"
+      }
+    },
+    {
+      "id": "expand-source-macro-bad-macro-input",
+      "file": "expand_source_macro_bad_macro_input.rs",
+      "targets": [
+        "cells/expand-source-macro"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "no rules expected|unexpected token"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "generate-from-declaration-example",
+      "file": "generate_from_declaration_example.rs",
+      "targets": [
+        "cells/generate-from-declaration"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "같은 필드: true\n다른 필드: false\n원본: B 2"
+      }
+    },
+    {
+      "id": "generate-from-declaration-without-derived-impl",
+      "file": "generate_from_declaration_without_derived_impl.rs",
+      "targets": [
+        "cells/generate-from-declaration"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0599|no method named .clone."
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "include-code-conditionally-example",
+      "file": "include_code_conditionally_example.rs",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본 빌드"
+      }
+    },
+    {
+      "id": "include-code-conditionally-uses-excluded-item",
+      "file": "include_code_conditionally_uses_excluded_item.rs",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0425|cannot find function.*diagnostics_available"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
     }
   ]
 }
