@@ -3598,6 +3598,72 @@
         "result": "fail",
         "output": "asyncio.run\\(\\) cannot be called from a running event loop"
       }
+    },
+    {
+      "id": "spawn-concurrent-work-example",
+      "file": "spawn_concurrent_work_example.py",
+      "targets": [
+        "cells/spawn-concurrent-work"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비 2\n완료 2"
+      }
+    },
+    {
+      "id": "join-concurrent-work-example",
+      "file": "join_concurrent_work_example.py",
+      "targets": [
+        "cells/join-concurrent-work"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "반환 42\n실패 수량 오류\n합류"
+      }
+    },
+    {
+      "id": "send-through-channel-example",
+      "file": "send_through_channel_example.py",
+      "targets": [
+        "cells/send-through-channel"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "접수 2\n합계 5"
+      }
+    },
+    {
+      "id": "share-mutable-state-example",
+      "file": "share_mutable_state_example.py",
+      "targets": [
+        "cells/share-mutable-state"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "원본 공유\n복사본 복사"
+      }
+    },
+    {
+      "id": "lock-critical-section-example",
+      "file": "lock_critical_section_example.py",
+      "targets": [
+        "cells/lock-critical-section"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "접수 40\n합계 100"
+      }
+    },
+    {
+      "id": "update-state-atomically-example",
+      "file": "update_state_atomically_example.py",
+      "targets": [
+        "cells/update-state-atomically"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "접수 40\n최종 값 40"
+      }
     }
   ]
 }

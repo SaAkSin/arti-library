@@ -6314,6 +6314,326 @@
           "url": "https://www.php.net/manual/en/fiber.start.php"
         }
       ]
+    },
+    {
+      "concept": "spawn-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "PHP CLI에서 proc_open으로 자식 프로세스 둘을 독립 실행한다. 둘이 파이프로 준비를 알린 후 부모가 시작 신호를 보낸다.",
+        "example": "$code = <<<'PHP'\necho \"준비\\n\";\nif (trim(fgets(STDIN)) !== \"시작\") {\n    exit(1);\n}\necho \"완료\\n\";\nPHP;\n\n$workers = [];\nfor ($index = 0; $index < 2; $index++) {\n    $child = proc_open([PHP_BINARY, '-n', '-r', $code], [0 => ['pipe', 'r'], 1 => ['pipe', 'w']], $pipes);\n    if (!is_resource($child)) {\n        throw new RuntimeException('작업을 시작하지 못했습니다.');\n    }\n    $workers[] = [$child, $pipes[0], $pipes[1]];\n}\n\n$ready = 0;\nforeach ($workers as [$child, $input, $output]) {\n    $ready += (int) (trim(fgets($output)) === '준비');\n}\necho '준비 ', $ready, PHP_EOL;\n\nforeach ($workers as [$child, $input, $output]) {\n    fwrite($input, \"시작\\n\");\n    fclose($input);\n}\n\n$completed = 0;\nforeach ($workers as [$child, $input, $output]) {\n    $completed += (int) (trim(fgets($output)) === '완료');\n    fclose($output);\n    if (proc_close($child) !== 0) {\n        throw new RuntimeException('자식 프로세스가 실패했습니다.');\n    }\n}\necho '완료 ', $completed, PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 예제에는 배열 인수로 실행 파일과 인자를 나누는 PHP 7.4 이상의 proc_open이 필요하다. 서버 설정이 프로세스 생성 함수를 제한할 수 있다. 같은 프로세스에서 제어를 넘기는 Fiber나 일반 함수의 순차 호출과 별도 프로세스 실행은 다르다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP proc_close",
+          "url": "https://www.php.net/manual/en/function.proc-close.php"
+        },
+        {
+          "title": "PHP Fibers",
+          "url": "https://www.php.net/manual/en/language.fibers.php"
+        }
+      ]
+    },
+    {
+      "concept": "join-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "자식의 출력 파이프에서 전달된 결과를 읽고 파이프를 닫은 뒤 proc_close로 종료를 기다려 상태 코드를 받는다.",
+        "example": "$code = <<<'PHP'\n$quantity = (int) $argv[1];\nif ($quantity < 0) {\n    echo \"수량 오류\\n\";\n    exit(2);\n}\necho $quantity * 2, PHP_EOL;\nPHP;\n\n$workers = [];\nforeach ([21, -1] as $quantity) {\n    $child = proc_open([PHP_BINARY, '-n', '-r', $code, '--', (string) $quantity], [1 => ['pipe', 'w']], $pipes);\n    if (!is_resource($child)) {\n        throw new RuntimeException('작업을 시작하지 못했습니다.');\n    }\n    $workers[] = [$child, $pipes[1]];\n}\n\nforeach ($workers as [$child, $output]) {\n    $result = trim(stream_get_contents($output));\n    fclose($output);\n    $status = proc_close($child);\n    if ($status === 0) {\n        echo '반환 ', $result, PHP_EOL;\n    } else {\n        echo '실패 ', $status, ' ', $result, PHP_EOL;\n    }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "파이프로 받은 데이터와 프로세스의 종료 코드는 별개다. 함수의 반환값이 부모에게 자동으로 공유되거나 자식의 예외가 부모에게 그대로 전달되지는 않는다. 예제는 작은 출력을 하나의 파이프로 읽는다. 입출력이 여러 갈래인 프로그램은 파이프가 가득 차 서로 기다리지 않도록 함께 처리한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP proc_close",
+          "url": "https://www.php.net/manual/en/function.proc-close.php"
+        }
+      ]
+    },
+    {
+      "concept": "send-through-channel",
+      "correspondence": "none",
+      "alternative": {
+        "description": "자식의 출력 파이프에 메시지마다 한 줄의 JSON을 쓰고 부모에서 줄 단위로 읽는다.",
+        "example": "$code = <<<'PHP'\nforeach ([['quantity' => 2], ['quantity' => 3]] as $message) {\n    echo json_encode($message, JSON_THROW_ON_ERROR), PHP_EOL;\n}\nPHP;\n\n$child = proc_open([PHP_BINARY, '-n', '-r', $code], [1 => ['pipe', 'w']], $pipes);\nif (!is_resource($child)) {\n    throw new RuntimeException('작업을 시작하지 못했습니다.');\n}\n$received = 0;\n$total = 0;\nwhile (($line = fgets($pipes[1])) !== false) {\n    $message = json_decode($line, true, 512, JSON_THROW_ON_ERROR);\n    $received++;\n    $total += $message['quantity'];\n}\nfclose($pipes[1]);\nif (proc_close($child) !== 0) {\n    throw new RuntimeException('전송 작업이 실패했습니다.');\n}\necho '접수 ', $received, PHP_EOL;\necho '합계 ', $total, PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "파이프는 바이트 스트림이므로 메시지 경계는 예제의 줄바꿈 규약이 만든다. 값을 직렬화해 전달할 뿐 PHP 객체의 메모리를 공유하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP fgets",
+          "url": "https://www.php.net/manual/en/function.fgets.php"
+        },
+        {
+          "title": "PHP JSON 함수",
+          "url": "https://www.php.net/manual/en/ref.json.php"
+        }
+      ]
+    },
+    {
+      "concept": "share-mutable-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "독립 프로세스의 변수는 각각 관리하고 공통 상태가 필요하면 같은 파일과 같은 저장 규약을 사용한다. 예제에서 부모는 자식이 끝난 뒤 그 파일을 읽는다.",
+        "example": "$code = <<<'PHP'\n$local = (int) $argv[1] + 1;\nif (file_put_contents($argv[2], (string) $local) === false) {\n    exit(1);\n}\necho $local, PHP_EOL;\nPHP;\n\n$sharedFile = tmpfile();\nif ($sharedFile === false) {\n    throw new RuntimeException('임시 파일을 열지 못했습니다.');\n}\ntry {\n    $original = 0;\n    $path = stream_get_meta_data($sharedFile)['uri'];\n    $child = proc_open([PHP_BINARY, '-n', '-r', $code, '--', (string) $original, $path], [1 => ['pipe', 'w']], $pipes);\n    if (!is_resource($child)) {\n        throw new RuntimeException('작업을 시작하지 못했습니다.');\n    }\n    $local = trim(stream_get_contents($pipes[1]));\n    fclose($pipes[1]);\n    if (proc_close($child) !== 0) {\n        throw new RuntimeException('자식 프로세스가 실패했습니다.');\n    }\n    echo '부모 변수 ', $original, PHP_EOL;\n    echo '자식 변수 ', $local, PHP_EOL;\n    echo '공유 파일 ', stream_get_contents($sharedFile), PHP_EOL;\n} finally {\n    fclose($sharedFile);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "예제에서 공유하는 것은 파일 내용이다. 인자로 전달한 숫자는 자식에서 복원된 별도 값이다. 프로세스 간 공유 메모리는 shmop 등 별도의 확장이 필요하며 이 사례는 해당 확장을 실행하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP tmpfile",
+          "url": "https://www.php.net/manual/en/function.tmpfile.php"
+        },
+        {
+          "title": "PHP 공유 메모리 확장",
+          "url": "https://www.php.net/manual/en/book.shmop.php"
+        }
+      ]
+    },
+    {
+      "concept": "lock-critical-section",
+      "correspondence": "none",
+      "alternative": {
+        "description": "두 자식 프로세스에서 같은 파일에 flock(LOCK_EX)을 잡은 뒤, 건수와 합계를 한 임계 구역에서 읽고 갱신한다.",
+        "example": "$code = <<<'PHP'\n$state = fopen($argv[1], 'r+');\nif ($state === false) {\n    exit(1);\n}\n$quantity = (int) $argv[2];\nfor ($index = 0; $index < 20; $index++) {\n    if (!flock($state, LOCK_EX)) {\n        exit(1);\n    }\n    try {\n        rewind($state);\n        [$count, $sum] = array_map('intval', explode(' ', trim(fgets($state))));\n        $updated = ($count + 1) . ' ' . ($sum + $quantity) . PHP_EOL;\n        rewind($state);\n        if (!ftruncate($state, 0) || fwrite($state, $updated) !== strlen($updated) || !fflush($state)) {\n            throw new RuntimeException('공유 값을 갱신하지 못했습니다.');\n        }\n    } finally {\n        flock($state, LOCK_UN);\n    }\n}\nfclose($state);\nPHP;\n\n$state = tmpfile();\nif ($state === false) {\n    throw new RuntimeException('임시 파일을 열지 못했습니다.');\n}\ntry {\n    fwrite($state, \"0 0\\n\");\n    fflush($state);\n    $path = stream_get_meta_data($state)['uri'];\n    $workers = [];\n    foreach ([2, 3] as $quantity) {\n        $child = proc_open([PHP_BINARY, '-n', '-r', $code, '--', $path, (string) $quantity], [], $pipes);\n        if (!is_resource($child)) {\n            throw new RuntimeException('작업을 시작하지 못했습니다.');\n        }\n        $workers[] = $child;\n    }\n    foreach ($workers as $child) {\n        if (proc_close($child) !== 0) {\n            throw new RuntimeException('자식 프로세스가 실패했습니다.');\n        }\n    }\n    rewind($state);\n    [$count, $sum] = explode(' ', trim(fgets($state)));\n    echo '접수 ', $count, PHP_EOL;\n    echo '합계 ', $sum, PHP_EOL;\n} finally {\n    fclose($state);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "예제의 파일은 모든 참여자가 동일한 배타 잠금을 걸어 접근하는 로컬 파일이다. 쓰고 나서 플러시한 뒤 잠금을 풀고, 부모는 두 자식 모두 종료한 뒤 읽는다. 잠금은 임의의 PHP 변수나 잠금 규약을 따르지 않는 접근을 자동으로 보호하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP flock",
+          "url": "https://www.php.net/manual/en/function.flock.php"
+        },
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP tmpfile",
+          "url": "https://www.php.net/manual/en/function.tmpfile.php"
+        }
+      ]
+    },
+    {
+      "concept": "update-state-atomically",
+      "correspondence": "none",
+      "alternative": {
+        "description": "갱신할 상태의 소유자를 한 프로세스로 제한한다. 두 독립 작업은 갱신 요청을 보내고 상태 소유자는 요청마다 순서대로 처리한다.",
+        "example": "$code = <<<'PHP'\nfor ($index = 0; $index < 20; $index++) {\n    echo \"1\\n\";\n}\nPHP;\n\n$workers = [];\nfor ($index = 0; $index < 2; $index++) {\n    $child = proc_open([PHP_BINARY, '-n', '-r', $code], [1 => ['pipe', 'w']], $pipes);\n    if (!is_resource($child)) {\n        throw new RuntimeException('작업을 시작하지 못했습니다.');\n    }\n    $workers[] = [$child, $pipes[1]];\n}\n\n$accepted = 0;\n$total = 0;\nforeach ($workers as [$child, $output]) {\n    while (($line = fgets($output)) !== false) {\n        if (trim($line) !== '1') {\n            throw new RuntimeException('잘못된 갱신 요청입니다.');\n        }\n        $total += (int) $line;\n        $accepted++;\n    }\n    fclose($output);\n    if (proc_close($child) !== 0) {\n        throw new RuntimeException('자식 프로세스가 실패했습니다.');\n    }\n}\necho '접수 ', $accepted, PHP_EOL;\necho '최종 값 ', $total, PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "예제의 +=는 언어가 제공하는 공유 메모리 원자 연산이 아니다. 숫자에 직접 접근하는 실행 단위가 하나여서 중간 상태를 다른 작업에 노출하지 않는다. 다른 프로세스도 직접 읽고 쓰는 설계에서는 잠금이나 저장소의 원자 갱신 계약이 필요하다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        },
+        {
+          "title": "PHP proc_close",
+          "url": "https://www.php.net/manual/en/function.proc-close.php"
+        },
+        {
+          "title": "PHP flock",
+          "url": "https://www.php.net/manual/en/function.flock.php"
+        }
+      ]
     }
   ]
 }

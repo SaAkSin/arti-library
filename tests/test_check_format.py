@@ -249,6 +249,14 @@ class SampleTest(CheckFormatTestCase):
                     "cancel-or-time-limit-async",
                     "run-async-at-entry-point",
                 },
+                20: {
+                    "spawn-concurrent-work",
+                    "join-concurrent-work",
+                    "send-through-channel",
+                    "share-mutable-state",
+                    "lock-critical-section",
+                    "update-state-atomically",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",

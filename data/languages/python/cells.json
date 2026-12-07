@@ -6286,6 +6286,314 @@
           "url": "https://peps.python.org/pep-0492/"
         }
       ]
+    },
+    {
+      "concept": "spawn-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "threading.Thread의 start로 두 스레드를 시작한다. 둘 다 준비 신호를 보낸 뒤 메인 스레드가 작업 진행을 허용한다.",
+        "example": "import queue\nimport threading\n\n\ndef prepare(region, ready, go, completed):\n    ready.put(region)\n    go.wait()\n    completed.put(region)\n\n\nready = queue.Queue()\ncompleted = queue.Queue()\ngo = threading.Event()\nworkers = [\n    threading.Thread(target=prepare, args=(region, ready, go, completed))\n    for region in (\"북쪽\", \"남쪽\")\n]\nfor worker in workers:\n    worker.start()\n\nprint(\"준비\", len({ready.get() for _ in workers}))\ngo.set()\nfor worker in workers:\n    worker.join()\nprint(\"완료\", len({completed.get() for _ in workers}))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "스레드는 한 프로세스에서 실행된다. 일반 CPython 빌드에서는 GIL 때문에 한 인터프리터에서 한 번에 한 스레드만 Python 바이트코드를 실행하므로 CPU 작업의 병렬 실행은 별도 프로세스와 구분한다. 3.13부터 GIL을 끌 수 있는 별도 free-threaded 빌드가 있다. 예제는 처리 속도 대신 서로 독립된 시작과 종료를 확인한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python threading",
+          "url": "https://docs.python.org/3/library/threading.html"
+        },
+        {
+          "title": "Python multiprocessing",
+          "url": "https://docs.python.org/3/library/multiprocessing.html"
+        }
+      ]
+    },
+    {
+      "concept": "join-concurrent-work",
+      "correspondence": "none",
+      "alternative": {
+        "description": "concurrent.futures.Future.result로 대기해 반환값 또는 예외를 받고, 실행 풀의 문맥을 나오면서 남은 작업의 종료를 기다린다.",
+        "example": "from concurrent.futures import ThreadPoolExecutor\n\n\ndef convert(quantity):\n    if quantity < 0:\n        raise ValueError(\"수량 오류\")\n    return quantity * 2\n\n\nwith ThreadPoolExecutor(max_workers=2) as pool:\n    first = pool.submit(convert, 21)\n    second = pool.submit(convert, -1)\n    print(\"반환\", first.result())\n    try:\n        second.result()\n    except ValueError as error:\n        print(\"실패\", error)\nprint(\"합류\")"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Future.result는 작업의 예외를 다시 전달한다. threading.Thread.join은 스레드의 종료만 기다리고 작업 함수의 반환값을 전달하거나 그 예외를 다시 일으키지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 동시 작업과 Future",
+          "url": "https://docs.python.org/3/library/concurrent.futures.html"
+        },
+        {
+          "title": "Python threading",
+          "url": "https://docs.python.org/3/library/threading.html"
+        }
+      ]
+    },
+    {
+      "concept": "send-through-channel",
+      "correspondence": "none",
+      "alternative": {
+        "description": "한 프로세스 내에서는 스레드에 안전한 queue.Queue를 공유해 put으로 보내고 get으로 받는다.",
+        "example": "import queue\nimport threading\n\n\ndef send(outbox, producer, count):\n    outbox.put((producer, count))\n\n\noutbox = queue.Queue()\nworkers = [\n    threading.Thread(target=send, args=(outbox, producer, count))\n    for producer, count in ((\"북쪽\", 2), (\"남쪽\", 3))\n]\nfor worker in workers:\n    worker.start()\n\nmessages = [outbox.get() for _ in workers]\nfor worker in workers:\n    worker.join()\nprint(\"접수\", len({producer for producer, _ in messages}))\nprint(\"합계\", sum(count for _, count in messages))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "FIFO는 큐에 넣은 순서의 보장이다. 어느 생산자가 먼저 넣는지는 스케줄러가 정한다. queue.Queue는 값을 복사하지 않고 같은 객체의 참조를 건넨다. 별도 프로세스에는 multiprocessing.Queue처럼 직렬화와 전송을 제공하는 도구가 필요하다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python queue.Queue",
+          "url": "https://docs.python.org/3/library/queue.html#queue.Queue"
+        },
+        {
+          "title": "Python multiprocessing",
+          "url": "https://docs.python.org/3/library/multiprocessing.html"
+        }
+      ]
+    },
+    {
+      "concept": "share-mutable-state",
+      "correspondence": "none",
+      "alternative": {
+        "description": "같은 프로세스의 스레드에 원본 객체를 건네면 상태를 공유한다. 복사본을 건네면 이 예제의 최상위 항목은 원본과 별개다.",
+        "example": "import threading\n\n\ndef mark(registry, key):\n    registry[key] = \"완료\"\n\n\nregistry = {}\ncopy = registry.copy()\nfirst = threading.Thread(target=mark, args=(registry, \"공유\"))\nsecond = threading.Thread(target=mark, args=(copy, \"복사\"))\nfirst.start()\nsecond.start()\nfirst.join()\nsecond.join()\nprint(\"원본\", \", \".join(registry))\nprint(\"복사본\", \", \".join(copy))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "dict.copy는 얕은 복사이므로 안쪽 가변 값까지 분리하지 않는다. 예제는 원본과 복사본을 작업마다 하나씩 갱신한다. 여러 작업이 같은 객체를 동시에 변경하면 별도의 동기화가 필요하고, 프로세스는 명시적 공유 메모리나 IPC가 필요하다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python threading",
+          "url": "https://docs.python.org/3/library/threading.html"
+        },
+        {
+          "title": "Python multiprocessing",
+          "url": "https://docs.python.org/3/library/multiprocessing.html"
+        },
+        {
+          "title": "Python dict.copy",
+          "url": "https://docs.python.org/3/library/stdtypes.html#dict.copy"
+        }
+      ]
+    },
+    {
+      "concept": "lock-critical-section",
+      "correspondence": "none",
+      "alternative": {
+        "description": "같은 threading.Lock을 with로 획득하고 접수 건수와 수량 변경을 한 임계 구역에 둔다.",
+        "example": "import threading\n\n\nclass Inventory:\n    def __init__(self):\n        self.count = 0\n        self.amount = 0\n        self.lock = threading.Lock()\n\n    def accept(self, quantity):\n        with self.lock:\n            self.count += 1\n            self.amount += quantity\n\n\ninventory = Inventory()\nstart = threading.Barrier(3)\n\n\ndef receive(quantity):\n    start.wait()\n    for _ in range(20):\n        inventory.accept(quantity)\n\n\nworkers = [threading.Thread(target=receive, args=(quantity,)) for quantity in (2, 3)]\nfor worker in workers:\n    worker.start()\nstart.wait()\nfor worker in workers:\n    worker.join()\nprint(\"접수\", inventory.count)\nprint(\"합계\", inventory.amount)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "공유된 두 필드를 함께 읽어야 하는 실행 중 독자도 같은 잠금을 사용해야 한다. 이 예에서는 두 스레드를 join한 뒤에만 읽는다. threading.Lock은 해당 객체를 공유하는 프로세스 안의 스레드를 조율한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python Lock 객체",
+          "url": "https://docs.python.org/3/library/threading.html#lock-objects"
+        },
+        {
+          "title": "Python threading",
+          "url": "https://docs.python.org/3/library/threading.html"
+        }
+      ]
+    },
+    {
+      "concept": "update-state-atomically",
+      "correspondence": "none",
+      "alternative": {
+        "description": "multiprocessing.Value가 제공하는 공유 정수의 같은 프로세스 간 잠금 아래에서 읽기와 덧셈·쓰기를 묶는다.",
+        "example": "import multiprocessing\n\n\ndef add_batch(total, ready, go):\n    ready.put(\"준비\")\n    go.wait()\n    for _ in range(20):\n        with total.get_lock():\n            total.value += 1\n\n\nif __name__ == \"__main__\":\n    context = multiprocessing.get_context(\"spawn\")\n    total = context.Value(\"i\", 0)\n    ready = context.Queue()\n    go = context.Event()\n    workers = [context.Process(target=add_batch, args=(total, ready, go)) for _ in range(2)]\n    for worker in workers:\n        worker.start()\n    for _ in workers:\n        ready.get()\n    go.set()\n    for worker in workers:\n        worker.join()\n        if worker.exitcode != 0:\n            raise RuntimeError(\"자식 프로세스 실패\")\n    ready.close()\n    print(\"접수\", len(workers) * 20)\n    print(\"최종 값\", total.value)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Value의 속성 읽기와 쓰기에 각각 잠금이 있어도 += 전체는 원자적이지 않다. get_lock으로 전체 연산을 보호하면 같은 잠금을 따르는 작업끼리는 중간에 끼어들지 못한다. 이는 Python 연산자나 하드웨어 원자 명령의 보장이 아니다. 예제에서 spawn을 쓸 때 자식이 진입점을 다시 실행하지 않도록 __main__ 가드를 둔다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python multiprocessing",
+          "url": "https://docs.python.org/3/library/multiprocessing.html"
+        },
+        {
+          "title": "Python 공유 ctypes 객체",
+          "url": "https://docs.python.org/3/library/multiprocessing.html#multiprocessing.Value"
+        },
+        {
+          "title": "Python의 프로세스 시작 방식",
+          "url": "https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods"
+        }
+      ]
     }
   ]
 }
