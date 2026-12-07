@@ -137,10 +137,15 @@ composer global require squizlabs/php_codesniffer
 
 `verification/results.json`은 `--write`가 만든 마지막 실행 결과입니다. 손으로 고치지 않습니다.
 
+자료 하나의 결과와 사실 하나의 결과를 각각 한 줄에 씁니다. 배열을 구분하는 쉼표는 별도 줄에 두기 때문에 자료의 추가 위치에 관계없이 기존 자료의 줄이 그대로 남습니다. 언어별 집계와 검사 날짜도 자료가 담긴 줄과 떨어져 있어 바뀐 자료를 따로 확인할 수 있습니다.
+
 - `languages.<언어>.summary`: 검증됨·미검증·실패 수
-- `languages.<언어>.items[]`: 자료마다 상태, `verified_with` 또는 미검증 이유(`reasons`), 사례별로 기대대로 나온 버전(`matched`)과 기대와 다른 버전(`mismatched`)·실행하지 못한 버전(`missing`)
+- `languages.<언어>.checked_on`: 마지막 실행 날짜
+- `languages.<언어>.items[]`: 자료마다 상태, 판정 결과(`outcome`), `verified_with` 또는 미검증 이유(`reasons`), 사례별로 기대대로 나온 버전(`matched`)과 기대와 다른 버전(`mismatched`)·실행하지 못한 버전(`missing`)
 - `languages.<언어>.items[].cases[].input_sha256`: TypeScript의 보조 파일·출력 검사 또는 Rust의 보조 라이브러리·edition 비교 사례에서 주 파일·보조 파일·실행 옵션·기대 결과를 나타내는 지문
 - `facts[]`: [미확인] 사실마다 상태와 확인한 사례, 미검증 이유
+
+JSON의 필드와 값은 이전 배치와 같습니다. `--language`로 일부 언어만 다시 실행하면 선택한 언어의 결과와 그 언어에 속한 사실을 갱신하고, 이미 기록된 다른 언어의 결과와 사실을 보존합니다.
 
 `python3 tools/verify_examples.py --check`와 테스트(`tests/test_verify_examples.py`)가 자료와 이 파일이 맞는지 확인합니다.
 
