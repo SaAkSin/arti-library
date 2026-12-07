@@ -9641,6 +9641,432 @@
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions"
         }
       ]
+    },
+    {
+      "concept": "await-async-result",
+      "correspondence": "same",
+      "syntax": "async function collect(source: Promise<number>): Promise<number> { return (await source) + 1; }",
+      "example": "async function collect(source: Promise<number>): Promise<number> {\n    console.log(\"측정 대기\");\n    return (await source) + 1;\n}\n\nasync function show(source: Promise<number>): Promise<void> {\n    try {\n        const reading = await collect(source);\n        console.log(\"수신\", reading);\n    } catch (error) {\n        console.log(\"측정 실패\");\n    }\n}\n\nasync function main(): Promise<void> {\n    const result = show(Promise.resolve(21));\n    console.log(\"다른 일\");\n    await result;\n    await show(Promise.reject(new Error(\"값 없음\")));\n}\n\nmain();",
+      "introduced": "1.7",
+      "previous": {
+        "description": "async/await 전에는 결과와 거부를 Promise의 then과 catch 또는 호스트의 콜백으로 연결한다."
+      },
+      "differences": [],
+      "notes": [
+        "async 함수 호출은 Promise를 반환한다. await는 현재 함수의 진행을 양보하고, 거부된 Promise는 await 위치에서 예외가 된다. 1.7은 ES6 대상에서 지원했고 2.1부터 하위 대상으로 변환할 수 있다. 실행 환경은 Promise를 제공해야 한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 async 함수",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+        },
+        {
+          "title": "TypeScript 1.7의 async/await",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html"
+        },
+        {
+          "title": "TypeScript 2.1의 하위 대상 async 변환",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html"
+        }
+      ]
+    },
+    {
+      "concept": "iterate-async-values",
+      "correspondence": "same",
+      "syntax": "async function* readings(): AsyncIterableIterator<number> { /* … */ }  for await (const value of readings()) { /* … */ }",
+      "example": "async function* readings(start: Promise<number>): AsyncIterableIterator<number> {\n    const first = await start;\n    yield first;\n    yield await Promise.resolve(first + 2);\n}\n\nasync function main(): Promise<void> {\n    for await (const value of readings(Promise.resolve(21))) {\n        console.log(\"수신\", value);\n    }\n    console.log(\"종료\");\n}\n\nmain();",
+      "introduced": "2.3",
+      "previous": {
+        "description": "2.3 전에는 비동기 입력을 돌려주는 함수의 Promise를 순서대로 연결하고 끝났는지 직접 판정한다."
+      },
+      "differences": [],
+      "notes": [
+        "for await는 다음 결과를 기다린 뒤 반복 본문을 실행한다. 하향 변환에서는 실행기의 Promise와 Symbol.asyncIterator 지원 및 컴파일 옵션을 확인한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.3의 비동기 반복 및 제너레이터",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html"
+        },
+        {
+          "title": "MDN의 for await...of",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of"
+        }
+      ]
+    },
+    {
+      "concept": "await-independent-results",
+      "correspondence": "none",
+      "alternative": {
+        "description": "작업을 각각 시작하고 JavaScript의 Promise.all로 묶는다. 모두 성공하면 입력 순서로 배열을 받고, 하나라도 실패하면 모으는 Promise가 거부된다.",
+        "example": "async function main(): Promise<void> {\n    const stored = await Promise.all([Promise.resolve(\"북쪽\"), Promise.resolve(\"남쪽\")]);\n    console.log(stored.join(\" \"));\n\n    let release: () => void = () => { throw new Error(\"준비되지 않음\"); };\n    const gate = new Promise<void>(resolve => { release = resolve; });\n\n    async function north(): Promise<string> {\n        console.log(\"북쪽 대기\");\n        await gate;\n        console.log(\"북쪽 완료\");\n        return \"북쪽 자료\";\n    }\n\n    async function south(): Promise<string> {\n        console.log(\"남쪽 시작\");\n        throw new Error(\"남쪽 실패\");\n    }\n\n    const remaining = north();\n    try {\n        await Promise.all([remaining, south()]);\n    } catch (error) {\n        console.log(\"모으기 실패\");\n    }\n\n    release();\n    console.log(await remaining);\n}\n\nmain();"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "Promise.all 자체는 작업을 시작하지 않고 이미 만든 Promise들을 기다린다. 먼저 실패해도 나머지 작업을 취소하지 않는다. 모든 개별 성공과 실패가 필요하면 ES2020 Promise.allSettled를 사용한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "MDN의 Promise.all",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+        },
+        {
+          "title": "MDN의 Promise.allSettled",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+        },
+        {
+          "title": "ECMAScript의 async 함수",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+        }
+      ]
+    },
+    {
+      "concept": "cancel-or-time-limit-async",
+      "correspondence": "none",
+      "alternative": {
+        "description": "호스트가 제공하는 AbortController로 작업에 취소 신호를 보낸다. 작업이 신호를 받아야 대기 중인 Promise를 거부하고 정리 뒤 호출자에 알릴 수 있다.",
+        "example": "function untilAbort(signal: AbortSignal): Promise<void> {\n    return new Promise((resolve, reject) => {\n        const stop = () => reject(new Error(\"요청 취소\"));\n        if (signal.aborted) {\n            stop();\n        } else {\n            signal.addEventListener(\"abort\", stop, { once: true });\n        }\n    });\n}\n\nasync function waitForReading(signal: AbortSignal): Promise<void> {\n    try {\n        console.log(\"대기\");\n        await untilAbort(signal);\n    } finally {\n        console.log(\"정리\");\n    }\n}\n\nasync function main(): Promise<void> {\n    const controller = new AbortController();\n    const reading = waitForReading(controller.signal);\n    console.log(\"취소 요청\");\n    controller.abort();\n\n    try {\n        await reading;\n    } catch (error) {\n        console.log(\"취소 확인\");\n    }\n}\n\nmain();"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "TypeScript의 Promise 타입이나 await가 취소를 강제하지 않는다. Node.js에서는 AbortController 전역이 14.17에 추가됐고 15.4부터 실험 기능 표시가 해제됐다. Promise.race로 먼저 기다리기를 끝내더라도 원본 작업은 계속될 수 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "MDN의 Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        },
+        {
+          "title": "Node.js의 AbortController",
+          "url": "https://nodejs.org/api/globals.html#class-abortcontroller"
+        },
+        {
+          "title": "MDN의 Promise.race",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race"
+        }
+      ]
+    },
+    {
+      "concept": "run-async-at-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Node.js에서 일반 스크립트가 async main을 호출하고, 반환된 Promise에 성공과 실패 처리를 건다. 실행 중 필요한 자원은 애플리케이션이 닫는다.",
+        "example": "async function main(): Promise<number> {\n    try {\n        console.log(\"작업 시작\");\n        return await Promise.resolve(21);\n    } finally {\n        console.log(\"정리\");\n    }\n}\n\nconsole.log(\"진입\");\nmain().then(value => console.log(\"완료\", value)).catch(error => console.error(error));\nconsole.log(\"호출 반환\");"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "TypeScript는 자체 이벤트 루프를 만들지 않는다. Node.js는 이벤트 루프에 할 일이 없으면 종료할 수 있으므로 미해결 Promise 하나만으로 프로세스를 유지하지 않는다. 맞는 모듈과 대상 설정에서는 3.8부터 최상위 await로 모듈 초기화를 기다리는 방식도 가능하다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 async 함수",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+        },
+        {
+          "title": "Node.js의 프로세스 종료와 이벤트 루프",
+          "url": "https://nodejs.org/api/process.html#event-beforeexit"
+        },
+        {
+          "title": "TypeScript 3.8의 최상위 await",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html"
+        }
+      ]
     }
   ]
 }

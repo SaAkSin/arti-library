@@ -242,6 +242,13 @@ class SampleTest(CheckFormatTestCase):
                     "express-related-output-type",
                     "preserve-literal-type-information",
                 },
+                19: {
+                    "await-async-result",
+                    "iterate-async-values",
+                    "await-independent-results",
+                    "cancel-or-time-limit-async",
+                    "run-async-at-entry-point",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",

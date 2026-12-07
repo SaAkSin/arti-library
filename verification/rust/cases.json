@@ -6800,6 +6800,103 @@
         "result": "pass",
         "stdout": "2"
       }
+    },
+    {
+      "id": "await-async-result-example",
+      "file": "await_async_result_example.rs",
+      "targets": [
+        "cells/await-async-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "실행 요청\n측정 대기\n준비 신호\nOk(22)\n측정 대기\n준비 신호\nErr(\"측정값 없음\")"
+      },
+      "options": {
+        "library": "run_async_at_entry_point_example.rs"
+      }
+    },
+    {
+      "id": "iterate-async-values-example",
+      "file": "iterate_async_values_example.rs",
+      "targets": [
+        "cells/iterate-async-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "준비 신호\n수신 21\n준비 신호\n수신 23\n준비 신호\n종료"
+      },
+      "options": {
+        "library": "run_async_at_entry_point_example.rs"
+      }
+    },
+    {
+      "id": "iterate-async-values-unstable-async-iterator",
+      "file": "iterate_async_values_unstable_async_iterator.rs",
+      "targets": [
+        "cells/iterate-async-values"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "unstable library feature.*async_iterator|could not find `async_iter` in `std`"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "await-independent-results-example",
+      "file": "await_independent_results_example.rs",
+      "targets": [
+        "cells/await-independent-results"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "북쪽 대기\n남쪽 Ready(Err(\"실패\"))\n북쪽 Ready(Ok(\"완료\"))"
+      },
+      "options": {
+        "library": "run_async_at_entry_point_example.rs"
+      }
+    },
+    {
+      "id": "cancel-or-time-limit-async-example",
+      "file": "cancel_or_time_limit_async_example.rs",
+      "targets": [
+        "cells/cancel-or-time-limit-async"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기\n취소 요청\n정리\n취소 확인"
+      },
+      "options": {
+        "library": "run_async_at_entry_point_example.rs"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-example",
+      "file": "run_async_at_entry_point_example.rs",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "진입\n작업 시작\n작업 정리\n반환 21"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-async-main",
+      "file": "run_async_at_entry_point_async_main.rs",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "E0752|main.*function.*not allowed to be.*async"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
     }
   ]
 }

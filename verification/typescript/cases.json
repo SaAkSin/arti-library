@@ -5362,6 +5362,83 @@
         "result": "pass",
         "stdout": "quiet"
       }
+    },
+    {
+      "id": "await-async-result-example",
+      "file": "await-async-result-example.ts",
+      "targets": [
+        "cells/await-async-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "측정 대기\n다른 일\n수신 22\n측정 대기\n측정 실패"
+      }
+    },
+    {
+      "id": "iterate-async-values-example",
+      "file": "iterate-async-values-example.ts",
+      "targets": [
+        "cells/iterate-async-values"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "수신 21\n수신 23\n종료"
+      }
+    },
+    {
+      "id": "await-independent-results-example",
+      "file": "await-independent-results-example.ts",
+      "targets": [
+        "cells/await-independent-results"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "북쪽 남쪽\n북쪽 대기\n남쪽 시작\n모으기 실패\n북쪽 완료\n북쪽 자료"
+      }
+    },
+    {
+      "id": "cancel-or-time-limit-async-example",
+      "file": "cancel-or-time-limit-async-example.ts",
+      "targets": [
+        "cells/cancel-or-time-limit-async"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대기\n취소 요청\n정리\n취소 확인"
+      }
+    },
+    {
+      "id": "cancel-or-time-limit-async-race",
+      "file": "cancel-or-time-limit-async-race.ts",
+      "targets": [
+        "cells/cancel-or-time-limit-async"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기다리기 중단\n작업은 완료"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-example",
+      "file": "run-async-at-entry-point-example.ts",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "진입\n작업 시작\n호출 반환\n정리\n완료 21"
+      }
+    },
+    {
+      "id": "run-async-at-entry-point-pending-promise",
+      "file": "run-async-at-entry-point-pending-promise.ts",
+      "targets": [
+        "cells/run-async-at-entry-point"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "진입"
+      }
     }
   ]
 }

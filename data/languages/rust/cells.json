@@ -24499,6 +24499,1082 @@
           "url": "https://doc.rust-lang.org/reference/items/generics.html#const-generics"
         }
       ]
+    },
+    {
+      "concept": "await-async-result",
+      "correspondence": "similar",
+      "syntax": "async fn collect(source: impl Future<Output = Result<u32, &'static str>>) -> Result<u32, &'static str> { … source.await? … }",
+      "example": "use std::future::Future;\n\nasync fn collect(\n    source: impl Future<Output = Result<u32, &'static str>>,\n) -> Result<u32, &'static str> {\n    println!(\"측정 대기\");\n    let value = source.await?;\n    Ok(value + 1)\n}",
+      "introduced": "1.39",
+      "previous": {
+        "description": "1.39 전에는 async/await 문법 없이 Future의 상태 전이를 구현하거나 준비 완료 콜백을 연결했다."
+      },
+      "differences": [
+        "async fn 호출은 아직 실행하지 않은 Future를 만든다. 실행기에서 poll하거나 실행 중인 Future에서 await해야 진행된다. await 자체가 실패를 던지지는 않는다. 이 예는 Future의 Output인 Result에서 ?로 오류를 돌려보낸다."
+      ],
+      "notes": [
+        "실행 검증은 진입점 예제의 표준 라이브러리 기반 실행기에서 먼저 Pending인 입력을 한 번 깨워 결과와 오류를 확인한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Future와 poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+        },
+        {
+          "title": "The Rust Book의 비동기 실행기와 문법",
+          "url": "https://doc.rust-lang.org/book/ch17-00-async-await.html"
+        },
+        {
+          "title": "Rust 1.39의 async/await",
+          "url": "https://blog.rust-lang.org/2019/11/07/Rust-1.39.0/"
+        }
+      ]
+    },
+    {
+      "concept": "iterate-async-values",
+      "correspondence": "none",
+      "alternative": {
+        "description": "지원되는 안정 Rust에서는 값을 돌려주는 async next 메서드와 while let의 .await를 조합할 수 있다. 다음 값이 없으면 Option::None을 돌려 반복을 끝낸다.",
+        "example": "use std::collections::VecDeque;\nuse std::future::Future;\n\nstruct Readings(VecDeque<u32>);\n\nimpl Readings {\n    async fn next(&mut self, ready: impl Future<Output = ()>) -> Option<u32> {\n        ready.await;\n        self.0.pop_front()\n    }\n}\n\nasync fn consume<F: Future<Output = ()>>(mut source: Readings, mut next_ready: impl FnMut() -> F) {\n    while let Some(value) = source.next(next_ready()).await {\n        println!(\"수신 {}\", value);\n    }\n    println!(\"종료\");\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "표준 AsyncIterator는 실험용이다. 이 예제는 각 값과 종료에 대한 준비 신호를 테스트가 공급한다. 외부 런타임 예제는 흔히 futures 계열의 Stream과 확장 메서드를 사용한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Future와 poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+        },
+        {
+          "title": "Rust의 실험용 AsyncIterator",
+          "url": "https://doc.rust-lang.org/std/async_iter/trait.AsyncIterator.html"
+        },
+        {
+          "title": "The Rust Book의 스트림",
+          "url": "https://doc.rust-lang.org/book/ch17-04-streams.html"
+        }
+      ]
+    },
+    {
+      "concept": "await-independent-results",
+      "correspondence": "none",
+      "alternative": {
+        "description": "두 Future를 같은 실행기에서 진행시켜 각 결과를 읽는다. 표준 라이브러리만 쓰는 이 예제는 지연이 한 번인 두 작업을 직접 poll해 대기·실패·완료를 확인한다.",
+        "example": "use std::future::Future;\nuse std::task::Context;\n\nfn observe(\n    context: &mut Context<'_>,\n    north: impl Future<Output = Result<&'static str, &'static str>>,\n    south: impl Future<Output = Result<&'static str, &'static str>>,\n) {\n    let mut north = Box::pin(north);\n    let mut south = Box::pin(south);\n    assert!(north.as_mut().poll(context).is_pending());\n    println!(\"북쪽 대기\");\n    println!(\"남쪽 {:?}\", south.as_mut().poll(context));\n    println!(\"북쪽 {:?}\", north.as_mut().poll(context));\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "두 번째 작업에 실패가 나도 첫 Future까지 같이 종료되지는 않는다. 외부 실행기의 join 계열 기능은 실패 때 다른 작업을 취소하는지와 여러 결과의 반환 순서를 API별로 확인한다. 예제의 고정 poll 순서는 입력이 정해진 검증용이며 I/O 준비 상태나 범용 스케줄링을 처리하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Future와 poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+        },
+        {
+          "title": "The Rust Book의 비동기 실행기와 문법",
+          "url": "https://doc.rust-lang.org/book/ch17-00-async-await.html"
+        },
+        {
+          "title": "The Rust Book의 여러 Future 실행",
+          "url": "https://doc.rust-lang.org/book/ch17-02-concurrency-with-async.html"
+        }
+      ]
+    },
+    {
+      "concept": "cancel-or-time-limit-async",
+      "correspondence": "none",
+      "alternative": {
+        "description": "아직 진행 중인 소유 Future를 버리면 그 Future는 더 이상 poll되지 않고 보관 중인 값은 Drop으로 정리된다. 예제는 표준 라이브러리의 pending에서 중단시킨 작업을 버린다.",
+        "example": "use std::future::{pending, Future};\nuse std::task::Context;\n\nstruct Cleanup;\n\nimpl Drop for Cleanup {\n    fn drop(&mut self) {\n        println!(\"정리\");\n    }\n}\n\nasync fn hold() {\n    let _cleanup = Cleanup;\n    println!(\"대기\");\n    pending::<()>().await;\n    println!(\"작업 완료\");\n}\n\nfn cancel(context: &mut Context<'_>) {\n    let mut operation = Box::pin(hold());\n    assert!(operation.as_mut().poll(context).is_pending());\n    println!(\"취소 요청\");\n    drop(operation);\n    println!(\"취소 확인\");\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 방식은 소유한 Future를 버리는 것에 한정된다. 이미 실행기에 등록된 독립 태스크의 핸들을 버리는 동작이나, 작업에 의해 시작된 외부 부수 효과에 대한 취소 보장은 실행기와 작업의 계약을 확인한다. 시간 제한도 시계와 깨우기 기능을 제공하는 실행기에서 조합한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Future와 poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 pending",
+          "url": "https://doc.rust-lang.org/std/future/fn.pending.html"
+        },
+        {
+          "title": "Rust Reference의 소멸 순서",
+          "url": "https://doc.rust-lang.org/reference/destructors.html"
+        }
+      ]
+    },
+    {
+      "concept": "run-async-at-entry-point",
+      "correspondence": "none",
+      "alternative": {
+        "description": "동기 fn main에서 실행기의 block_on으로 Future를 끝까지 진행시킨다. 예제는 Rust 1.51 이상에서 단일 Future를 위해 표준 Wake와 park/unpark를 사용한다.",
+        "example": "use std::future::Future;\nuse std::pin::Pin;\nuse std::sync::Arc;\nuse std::task::{Context, Poll, Wake, Waker};\nuse std::thread::{self, Thread};\n\nstruct WakeThread(Thread);\n\nimpl Wake for WakeThread {\n    fn wake(self: Arc<Self>) {\n        self.0.unpark();\n    }\n}\n\npub fn thread_waker() -> Waker {\n    Waker::from(Arc::new(WakeThread(thread::current())))\n}\n\npub fn block_on<F: Future>(future: F) -> F::Output {\n    let mut future = Box::pin(future);\n    let waker = thread_waker();\n    let mut context = Context::from_waker(&waker);\n    loop {\n        match future.as_mut().poll(&mut context) {\n            Poll::Ready(value) => return value,\n            Poll::Pending => thread::park(),\n        }\n    }\n}\n\nstruct PauseOnce(bool);\n\nimpl Future for PauseOnce {\n    type Output = ();\n\n    fn poll(mut self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<()> {\n        if self.0 {\n            return Poll::Ready(());\n        }\n        self.0 = true;\n        context.waker().wake_by_ref();\n        Poll::Pending\n    }\n}\n\npub fn pause_once() -> impl Future<Output = ()> {\n    PauseOnce(false)\n}\n\npub fn main() {\n    println!(\"진입\");\n    let reading = block_on(async {\n        println!(\"작업 시작\");\n        pause_once().await;\n        println!(\"작업 정리\");\n        21\n    });\n    println!(\"반환 {}\", reading);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "async fn main만 선언하면 컴파일 오류가 난다. 실제 I/O·타이머·여러 태스크는 해당 기능을 제공하는 실행기로 구성한다. 이 예제의 실행기는 깨우기와 단일 Future 결과 반환만 담당한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "The Rust Book의 비동기 실행기와 문법",
+          "url": "https://doc.rust-lang.org/book/ch17-00-async-await.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 Future와 poll",
+          "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+        },
+        {
+          "title": "Rust std::task::Wake",
+          "url": "https://doc.rust-lang.org/std/task/trait.Wake.html"
+        },
+        {
+          "title": "Rust 컴파일 오류 E0752",
+          "url": "https://doc.rust-lang.org/stable/error_codes/E0752.html"
+        }
+      ]
     }
   ]
 }
