@@ -1,0 +1,9 @@
+{
+  "name": "@arti-example/parcel-labels",
+  "private": true,
+  "type": "commonjs",
+  "exports": {
+    ".": {"types": "./labels.d.ts", "default": "./labels.js"},
+    "./counts": {"types": "./counts.d.ts", "default": "./counts.js"}
+  }
+}

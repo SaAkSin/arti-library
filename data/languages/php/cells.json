@@ -5407,6 +5407,337 @@
           "url": "https://www.php.net/manual/en/control-structures.try-catch.php"
         }
       ]
+    },
+    {
+      "concept": "organize-code-into-modules",
+      "correspondence": "similar",
+      "syntax": "require_once __DIR__ . '/파일.php'; \\이름공간\\함수();",
+      "example": "require_once __DIR__ . '/labels.php';\nrequire_once __DIR__ . '/labels.php';\necho \\ParcelLabels\\title(), \"\\n\";",
+      "introduced": "5.3",
+      "previous": {
+        "description": "이전에는 require_once에 dirname(__FILE__)로 만든 경로를 전달하고, 이름 충돌을 줄이도록 함수에 접두사를 붙입니다."
+      },
+      "differences": [
+        "require_once는 파일의 최상위 코드를 실행하고 같은 요청에서 동일 파일을 다시 포함하지 않습니다. 네임스페이스 선언 자체는 파일을 읽지 않습니다.",
+        "직접 실행은 새 요청이라 초기화가 다시 실행됩니다. 예제 모듈의 직접 실행용 동작은 진입 파일을 확인한 뒤 실행합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 네임스페이스 기본",
+          "url": "https://www.php.net/manual/en/language.namespaces.basics.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 require_once",
+          "url": "https://www.php.net/manual/en/function.require-once.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 파일 포함과 실행",
+          "url": "https://www.php.net/manual/en/function.include.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 __DIR__",
+          "url": "https://www.php.net/manual/en/language.constants.magic.php"
+        }
+      ]
+    },
+    {
+      "concept": "import-selected-names",
+      "correspondence": "similar",
+      "syntax": "use function 이름공간\\함수;",
+      "example": "use function SelectedLabels\\labelText;\n\nvar_dump(function_exists('SelectedLabels\\labelText'));\nrequire_once __DIR__ . '/selected.php';\necho labelText(), \"\\n\";\nvar_dump(function_exists('SelectedLabels\\batchCode'));",
+      "introduced": "5.6",
+      "previous": {
+        "description": "PHP 5.5까지는 함수를 use로 가져올 수 없었습니다. 파일을 포함하고 \\이름공간\\함수()로 부릅니다."
+      },
+      "differences": [
+        "use function은 현재 파일에서 부를 이름을 컴파일할 때 정합니다. 파일을 읽거나 지정한 함수만 따로 로드하지 않습니다.",
+        "예제에서는 파일을 포함한 뒤 가져오기로 선택하지 않은 함수도 원래 전체 이름으로 존재합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 가져오기와 별칭",
+          "url": "https://www.php.net/manual/en/language.namespaces.importing.php"
+        },
+        {
+          "title": "PHP 5.6 변경 기록의 함수 이름 가져오기",
+          "url": "https://www.php.net/ChangeLog-5.php#5.6.0"
+        },
+        {
+          "title": "PHP 매뉴얼의 함수·상수 이름 가져오기",
+          "url": "https://www.php.net/manual/en/language.namespaces.faq.php"
+        }
+      ]
+    },
+    {
+      "concept": "alias-imported-name",
+      "correspondence": "same",
+      "syntax": "use function 원래이름공간\\함수 as 새이름;",
+      "example": "use function InboundLabels\\name as inboundName;\nuse function OutboundLabels\\name as outboundName;\n\nrequire_once __DIR__ . '/directions.php';\necho inboundName(), ' / ', outboundName(), \"\\n\";",
+      "introduced": "5.6",
+      "previous": {
+        "description": "함수를 use로 가져오기 전에는 두 함수의 전체 네임스페이스 경로를 각 호출에 적습니다."
+      },
+      "differences": [],
+      "notes": [
+        "별칭은 현재 파일의 이름 해석에서만 쓰이며 원래 함수 이름을 바꾸지 않습니다.",
+        "PHP 8.6부터 클래스나 상수의 use 별칭으로 단독 _를 쓰는 방식은 폐기 대상입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 가져오기와 별칭",
+          "url": "https://www.php.net/manual/en/language.namespaces.importing.php"
+        },
+        {
+          "title": "PHP 5.6 변경 기록의 함수 이름 가져오기",
+          "url": "https://www.php.net/ChangeLog-5.php#5.6.0"
+        },
+        {
+          "title": "PHP 8.6 언더스코어 별칭 폐기",
+          "url": "https://github.com/php/php-src/blob/php-8.6.0/UPGRADING"
+        }
+      ]
+    },
+    {
+      "concept": "control-module-exports",
+      "correspondence": "none",
+      "alternative": {
+        "description": "파일 차원의 export 목록 대신 공개 클래스 메서드를 진입점으로 만들고 클래스의 보조 메서드를 private으로 둡니다.",
+        "example": "require_once __DIR__ . '/LabelOffice.php';\n\necho \\LabelOffice::title(), \"\\n\";\ntry {\n    \\LabelOffice::rawCode();\n} catch (\\Error $problem) {\n    echo \"비공개 메서드 접근 거부\\n\";\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "public과 private는 클래스 멤버에 적용합니다. 일반 네임스페이스 함수에는 파일 내부에서만 쓸 수 있도록 막는 가시성 키워드가 없습니다.",
+        "예제에서 클래스 외부의 private 메서드 호출은 실행 중 Error가 됩니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 클래스 메서드 가시성",
+          "url": "https://www.php.net/manual/en/language.oop5.visibility.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 네임스페이스에서 지원하는 이름",
+          "url": "https://www.php.net/manual/en/language.namespaces.definition.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 Error",
+          "url": "https://www.php.net/manual/en/class.error.php"
+        }
+      ]
+    },
+    {
+      "concept": "reexport-module-member",
+      "correspondence": "none",
+      "alternative": {
+        "description": "공개 네임스페이스에 작은 전달 함수를 두고 안쪽 모듈의 함수를 부릅니다. 호출자는 공개 경로를 사용합니다.",
+        "example": "require_once __DIR__ . '/public_api.php';\n\necho \\ParcelApi\\label(), \"\\n\";\nvar_dump(function_exists('ParcelApi\\leafLabel'));"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "use 별칭은 선언한 파일의 이름 해석에만 쓰입니다. 그대로는 다른 파일에서 호출할 수 있는 공개 함수 이름이 생기지 않습니다.",
+        "전달 함수는 별도의 함수입니다. 아래 예제의 안쪽 네임스페이스 함수는 전체 이름을 아는 경우에도 PHP가 호출을 막지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 매뉴얼의 가져오기와 별칭",
+          "url": "https://www.php.net/manual/en/language.namespaces.importing.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 함수 정의",
+          "url": "https://www.php.net/manual/en/functions.user-defined.php"
+        },
+        {
+          "title": "PHP 매뉴얼의 네임스페이스 기본",
+          "url": "https://www.php.net/manual/en/language.namespaces.basics.php"
+        }
+      ]
+    },
+    {
+      "concept": "group-modules-in-package",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Composer 패키지는 composer.json의 name으로 식별하고 autoload의 PSR-4 매핑으로 클래스 네임스페이스와 파일 디렉터리를 연결합니다.",
+        "example": "$manifest = json_decode(file_get_contents(__DIR__ . '/composer.json'), true);\nrequire __DIR__ . '/autoload.php';\n\necho $manifest['name'], \"\\n\";\necho \\ParcelPack\\Label::title(), \"\\n\";"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "PHP의 namespace나 use만으로는 패키지 이름이나 파일 로드 규칙을 정하지 않습니다. 오토로더의 매핑이 있어야 클래스 이름을 파일과 연결합니다."
+      ],
+      "notes": [
+        "예제의 autoload.php는 매핑을 재현하는 검증용 로더입니다. Composer에서 생성하는 로더의 진입 파일은 vendor/autoload.php입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Composer 스키마의 패키지 name",
+          "url": "https://getcomposer.org/doc/04-schema.md#name"
+        },
+        {
+          "title": "Composer 스키마의 PSR-4 매핑",
+          "url": "https://getcomposer.org/doc/04-schema.md#psr-4"
+        },
+        {
+          "title": "PHP-FIG의 PSR-4 오토로딩 규칙",
+          "url": "https://www.php-fig.org/psr/psr-4/"
+        }
+      ]
     }
   ]
 }

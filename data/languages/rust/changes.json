@@ -8478,7 +8478,7 @@
       "name": "서로 같은 이름을 내보내는 글로브 재내보내기에 기본 경고",
       "version": "1.70",
       "kind": "changed",
-      "concept": null,
+      "concept": "reexport-module-member",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -20377,7 +20377,7 @@
       "name": "가져오기 경로의 특수 키워드를 별칭으로 사용할 수 있음",
       "version": "1.95",
       "kind": "added",
-      "concept": null,
+      "concept": "alias-imported-name",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -20618,7 +20618,7 @@
       "name": "모듈 가져오기 경로 끝의 self를 중괄호 밖에 쓸 수 있음",
       "version": "1.97",
       "kind": "added",
-      "concept": null,
+      "concept": "import-selected-names",
       "verification": {
         "status": "verified",
         "verified_with": [

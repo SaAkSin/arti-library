@@ -8607,6 +8607,535 @@
           "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html#--target-es2022"
         }
       ]
+    },
+    {
+      "concept": "organize-code-into-modules",
+      "correspondence": "similar",
+      "syntax": "export function 함수() { ... } / 다른 파일에서 import { 함수 } from \"./파일\";",
+      "example": "import { title } from \"./module-parts/started_labels\";\n\nconsole.log(title());",
+      "introduced": "1.5",
+      "previous": {
+        "description": "TypeScript 1.4까지는 외부 모듈을 정의해 export하고 import 이름 = require(...) 형식으로 가져올 수 있었습니다."
+      },
+      "differences": [
+        "export나 import가 있는 파일은 독립된 모듈 스코프를 가집니다. 값을 가져오면 이 예제처럼 로드하는 모듈 환경에서 최상위 코드가 실행됩니다.",
+        "예제는 CommonJS의 require.main으로 직접 실행을 구분합니다. TypeScript 5.9의 import defer처럼 평가 시점을 바꾸는 별도 문법도 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.5의 ES6 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules"
+        },
+        {
+          "title": "TypeScript 핸드북의 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+        },
+        {
+          "title": "Node.js CommonJS 직접 실행 판정",
+          "url": "https://nodejs.org/api/modules.html#accessing-the-main-module"
+        },
+        {
+          "title": "TypeScript 5.9의 모듈 평가 유예",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html#support-for-import-defer"
+        }
+      ]
+    },
+    {
+      "concept": "import-selected-names",
+      "correspondence": "similar",
+      "syntax": "import { 값 } from \"./파일\"; import type { 타입 } from \"./형식파일\";",
+      "example": "import { label } from \"./module-parts/labels\";\nimport type { EntryShape } from \"./module-parts/entry_shape\";\n\nconst entry: EntryShape = { id: 7 };\nconsole.log(label(\"a-\" + entry.id));",
+      "introduced": "3.8",
+      "previous": {
+        "description": "값을 선택하는 일반 ES 모듈 import는 TypeScript 1.5부터, 타입 전용 import는 3.8부터 쓸 수 있습니다. 기존에는 일반 import가 타입으로만 쓰이는지 컴파일러가 판단했습니다."
+      },
+      "differences": [
+        "선택한 이름만 현재 스코프에서 부를 수 있습니다. 값 가져오기는 실행 중 의존성을 만들지만 타입 전용 import는 출력에서 지워집니다.",
+        "예제의 타입 파일에 있는 최상위 출력은 타입만 가져올 때 실행되지 않습니다."
+      ],
+      "notes": [
+        "TypeScript 5.4부터 격리 모듈 설정에서 타입으로만 쓸 일반 import가 지역 값과 충돌하면 타입 전용 형태로 바꾸라는 진단을 받습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.5의 ES6 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules"
+        },
+        {
+          "title": "TypeScript 3.8 타입 전용 import",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export"
+        },
+        {
+          "title": "TypeScript 5.4의 격리 모듈 이름 충돌 진단",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#errors-when-type-only-imports-conflict-with-local-values"
+        }
+      ]
+    },
+    {
+      "concept": "alias-imported-name",
+      "correspondence": "same",
+      "syntax": "import { 원래이름 as 새이름 } from \"./파일\";",
+      "example": "import { label as outboundLabel } from \"./module-parts/labels\";\nimport { label as inboundLabel } from \"./module-parts/inbound\";\n\nconsole.log(inboundLabel(\"A-7\"));\nconsole.log(outboundLabel(\"a-7\"));",
+      "introduced": "1.5",
+      "previous": {
+        "description": "이전 외부 모듈 방식에서는 모듈 전체에 서로 다른 이름을 붙인 뒤 각 속성을 읽습니다."
+      },
+      "differences": [],
+      "notes": [
+        "같은 내보내기 이름을 현재 코드에서 서로 다르게 부릅니다. 모듈의 원래 공개 이름은 그대로입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.5의 ES6 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules"
+        },
+        {
+          "title": "ECMAScript의 가져오기 바인딩",
+          "url": "https://tc39.es/ecma262/#sec-imports"
+        }
+      ]
+    },
+    {
+      "concept": "control-module-exports",
+      "correspondence": "similar",
+      "syntax": "export function 공개함수() { ... } / function 내부함수() { ... }",
+      "example": "// labels.ts에서는 label만 export합니다.\nimport { label } from \"./module-parts/labels\";\n\nconsole.log(label(\"a-7\"));",
+      "introduced": "1.5",
+      "previous": {
+        "description": "이전 외부 모듈에도 export 선언은 있었지만, ES 모듈의 가져오기와 내보내기 방식은 TypeScript 1.5에서 지원합니다."
+      },
+      "differences": [
+        "label은 공개해 다른 모듈에서 가져올 수 있습니다. 보조 함수 normalize는 공개하지 않아 설치된 컴파일러가 외부의 named import를 거부합니다."
+      ],
+      "notes": [
+        "TypeScript 5.6부터 모듈에서 문자열 리터럴을 내보내기 이름으로 사용할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.5의 ES6 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules"
+        },
+        {
+          "title": "TypeScript 핸드북의 모듈 내보내기",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+        },
+        {
+          "title": "TypeScript 5.6의 문자열 리터럴 내보내기 이름",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#support-for-arbitrary-module-identifiers"
+        }
+      ]
+    },
+    {
+      "concept": "reexport-module-member",
+      "correspondence": "same",
+      "syntax": "export { 원래이름 as 공개이름 } from \"./파일\";",
+      "example": "// public_api.ts는 export { label as parcelLabel } from \"./labels\";로 공개 경로를 만듭니다.\nimport { parcelLabel } from \"./module-parts/public_api\";\n\nconsole.log(parcelLabel(\"a-7\"));",
+      "introduced": "1.5",
+      "previous": {
+        "description": "이전에는 안쪽 모듈을 먼저 가져오고 별도 공개 함수나 변수에 다시 연결했습니다."
+      },
+      "differences": [],
+      "notes": [
+        "from을 붙인 재내보내기는 새로운 공개 경로를 만들지만 현재 파일 안의 지역 바인딩을 만들어 주지는 않습니다.",
+        "TypeScript 5.0부터 export type *로 타입만 한꺼번에 다시 내보낼 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 1.5의 ES6 모듈",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules"
+        },
+        {
+          "title": "ECMAScript의 내보내기 선언",
+          "url": "https://tc39.es/ecma262/#sec-exports"
+        },
+        {
+          "title": "TypeScript 5.0의 타입 전용 별표 재내보내기",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#support-for-export-type-"
+        }
+      ]
+    },
+    {
+      "concept": "group-modules-in-package",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Node.js용 패키지는 package.json의 name으로 식별하고 exports에서 외부에 공개할 루트와 하위 경로를 정합니다. TypeScript는 Node.js 규칙을 따르는 모듈 해석으로 이를 읽습니다.",
+        "example": "// package.json은 이름과 두 공개 경로를 정의합니다.\nimport { label } from \"@arti-example/parcel-labels\";\nimport { packageCount } from \"@arti-example/parcel-labels/counts\";\n\nconsole.log(label(\"A-7\"), packageCount());"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "package.json의 선언과 실행 환경이 실제 로드할 파일을 정합니다. 타입 선언을 찾았다는 것만으로 실행 파일이나 설치 상태를 보장하지 않습니다.",
+        "예제는 설치된 외부 패키지 대신 같은 로컬 패키지의 공개 경로 두 곳을 이름으로 참조합니다."
+      ],
+      "notes": [
+        "TypeScript 5.6부터 node_modules 안 의존성의 package.json 및 확장자에 따른 모듈 형식 판정이 여러 모듈 설정에 확대됐습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Node.js의 package.json과 공개 경로",
+          "url": "https://nodejs.org/api/packages.html#package-entry-points"
+        },
+        {
+          "title": "Node.js의 같은 패키지 이름으로 참조하기",
+          "url": "https://nodejs.org/api/packages.html#self-referencing-a-package-using-its-name"
+        },
+        {
+          "title": "TypeScript 모듈 해석과 패키지 자기 이름",
+          "url": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#packagejson-imports-and-self-name-imports"
+        },
+        {
+          "title": "TypeScript 5.6의 패키지 모듈 형식 해석",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#respecting-file-extensions-and-packagejson-from-within-node_modules"
+        }
+      ]
     }
   ]
 }

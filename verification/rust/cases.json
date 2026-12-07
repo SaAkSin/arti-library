@@ -6530,6 +6530,109 @@
         "result": "pass",
         "stdout": "묶음 읽기 실패\ninvalid digit found in string\ntrue\n"
       }
+    },
+    {
+      "id": "organize-code-into-modules-example",
+      "file": "organize_code_into_modules_example.rs",
+      "targets": [
+        "cells/organize-code-into-modules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표\n"
+      }
+    },
+    {
+      "id": "import-selected-names-example",
+      "file": "import_selected_names_example.rs",
+      "targets": [
+        "cells/import-selected-names"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 7\n"
+      }
+    },
+    {
+      "id": "alias-imported-name-example",
+      "file": "alias_imported_name_example.rs",
+      "targets": [
+        "cells/alias-imported-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입고 / 출고\n"
+      }
+    },
+    {
+      "id": "control-module-exports-example",
+      "file": "control_module_exports_example.rs",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\n"
+      }
+    },
+    {
+      "id": "control-module-exports-reject-private-function",
+      "file": "control_module_exports_reject_private_function.rs",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0603\\]: function .raw_label. is private"
+      },
+      "mode": "compile",
+      "options": {
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "reexport-module-member-example",
+      "file": "reexport_module_member_example.rs",
+      "targets": [
+        "cells/reexport-module-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표\n"
+      },
+      "options": {
+        "library": "module_parts/public_facade.rs"
+      }
+    },
+    {
+      "id": "reexport-module-member-reject-private-module-path",
+      "file": "reexport_module_member_reject_private_module_path.rs",
+      "targets": [
+        "cells/reexport-module-member"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "error\\[E0603\\]: module .internal. is private"
+      },
+      "mode": "compile",
+      "options": {
+        "library": "module_parts/public_facade.rs",
+        "typecheck_only": true
+      }
+    },
+    {
+      "id": "group-modules-in-package-example",
+      "file": "group_modules_in_package_example.rs",
+      "targets": [
+        "cells/group-modules-in-package"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표\n"
+      },
+      "options": {
+        "library": "module_parts/public_facade.rs"
+      }
     }
   ]
 }
