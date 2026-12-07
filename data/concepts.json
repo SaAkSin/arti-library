@@ -629,6 +629,42 @@
       "name": "오류에 설명을 더하고 원인 남기기",
       "area": 16,
       "intent": "지금 실패한 동작의 설명을 붙이면서 이전 실패의 원인도 보존한다"
+    },
+    {
+      "id": "organize-code-into-modules",
+      "name": "코드를 파일과 모듈로 나누기",
+      "area": 17,
+      "intent": "관련 기능을 한 단위에 모으고 다른 파일에서 참조할 수 있게 한다"
+    },
+    {
+      "id": "import-selected-names",
+      "name": "모듈에서 필요한 이름만 불러오기",
+      "area": 17,
+      "intent": "사용할 함수나 타입만 선택해 현재 코드에서 쓴다"
+    },
+    {
+      "id": "alias-imported-name",
+      "name": "가져온 이름에 별칭 붙이기",
+      "area": 17,
+      "intent": "이름이 겹칠 때 다른 이름을 써 참조 대상을 분명히 한다"
+    },
+    {
+      "id": "control-module-exports",
+      "name": "모듈이 공개할 이름 정하기",
+      "area": 17,
+      "intent": "다른 모듈이 쓸 이름을 공개하고 내부에서만 쓰는 이름의 노출을 제한한다"
+    },
+    {
+      "id": "reexport-module-member",
+      "name": "여러 모듈의 공개 진입점 만들기",
+      "area": 17,
+      "intent": "안쪽 모듈의 기능을 한 공개 경로에서 다시 제공한다"
+    },
+    {
+      "id": "group-modules-in-package",
+      "name": "모듈을 하나의 패키지로 묶기",
+      "area": 17,
+      "intent": "함께 배포하거나 사용하는 모듈을 한 묶음으로 식별한다"
     }
   ]
 }

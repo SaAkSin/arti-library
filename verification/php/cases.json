@@ -4090,6 +4090,72 @@
         "result": "pass",
         "stdout": "묶음 읽기 실패\n장치 기록 없음\nbool(true)\n"
       }
+    },
+    {
+      "id": "organize-code-into-modules-example",
+      "file": "organize-code-into-modules-example.php",
+      "targets": [
+        "cells/organize-code-into-modules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모듈 초기화\n배송표\n모듈 초기화\n직접 실행\n"
+      }
+    },
+    {
+      "id": "import-selected-names-example",
+      "file": "import-selected-names-example.php",
+      "targets": [
+        "cells/import-selected-names"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "bool(false)\n배송표\nbool(true)\n"
+      }
+    },
+    {
+      "id": "alias-imported-name-example",
+      "file": "alias-imported-name-example.php",
+      "targets": [
+        "cells/alias-imported-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입고 / 출고\n"
+      }
+    },
+    {
+      "id": "control-module-exports-example",
+      "file": "control-module-exports-example.php",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\n비공개 메서드 접근 거부\n"
+      }
+    },
+    {
+      "id": "reexport-module-member-example",
+      "file": "reexport-module-member-example.php",
+      "targets": [
+        "cells/reexport-module-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표\nbool(false)\n"
+      }
+    },
+    {
+      "id": "group-modules-in-package-example",
+      "file": "group-modules-in-package-example.php",
+      "targets": [
+        "cells/group-modules-in-package"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "arti-example/parcel-labels\n배송표\n"
+      }
     }
   ]
 }

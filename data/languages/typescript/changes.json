@@ -231,7 +231,7 @@
       "name": "export type *와 네임스페이스 타입 전용 재내보내기",
       "version": "5.0",
       "kind": "added",
-      "concept": null,
+      "concept": "reexport-module-member",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2260,7 +2260,7 @@
       "name": "격리 모듈에서 일반 import의 타입 이름과 지역 값 충돌 진단",
       "version": "5.4",
       "kind": "changed",
-      "concept": null,
+      "concept": "import-selected-names",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2968,7 +2968,7 @@
       "name": "문자열 리터럴 이름의 모듈 내보내기와 가져오기",
       "version": "5.6",
       "kind": "added",
-      "concept": null,
+      "concept": "control-module-exports",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3018,7 +3018,7 @@
       "name": "node_modules의 확장자와 package.json으로 모듈 형식 확인",
       "version": "5.6",
       "kind": "changed",
-      "concept": null,
+      "concept": "group-modules-in-package",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -3470,7 +3470,7 @@
       "name": "import defer * as로 모듈의 첫 사용까지 평가 유예",
       "version": "5.9",
       "kind": "added",
-      "concept": null,
+      "concept": "organize-code-into-modules",
       "verification": {
         "status": "verified",
         "verified_with": [

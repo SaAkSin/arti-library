@@ -226,6 +226,14 @@ class SampleTest(CheckFormatTestCase):
                     "explicit-value-conversion",
                     "narrow-numeric-value",
                 },
+                17: {
+                    "organize-code-into-modules",
+                    "import-selected-names",
+                    "alias-imported-name",
+                    "control-module-exports",
+                    "reexport-module-member",
+                    "group-modules-in-package",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",

@@ -3346,6 +3346,72 @@
         "result": "pass",
         "stdout": "묶음 읽기 실패\n장치 기록 없음\nTrue\n"
       }
+    },
+    {
+      "id": "organize-code-into-modules-example",
+      "file": "organize_code_into_modules_example.py",
+      "targets": [
+        "cells/organize-code-into-modules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모듈 초기화\n배송표\n모듈 초기화\n직접 실행\n"
+      }
+    },
+    {
+      "id": "import-selected-names-example",
+      "file": "import_selected_names_example.py",
+      "targets": [
+        "cells/import-selected-names"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모듈 초기화\n배송표\nFalse\n"
+      }
+    },
+    {
+      "id": "alias-imported-name-example",
+      "file": "alias_imported_name_example.py",
+      "targets": [
+        "cells/alias-imported-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입고 / 출고\n"
+      }
+    },
+    {
+      "id": "control-module-exports-example",
+      "file": "control_module_exports_example.py",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\nFalse\nA-7\n"
+      }
+    },
+    {
+      "id": "reexport-module-member-example",
+      "file": "reexport_module_member_example.py",
+      "targets": [
+        "cells/reexport-module-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 True\n"
+      }
+    },
+    {
+      "id": "group-modules-in-package-example",
+      "file": "group_modules_in_package_example.py",
+      "targets": [
+        "cells/group-modules-in-package"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 2\n"
+      }
     }
   ]
 }

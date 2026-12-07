@@ -4263,7 +4263,7 @@
       "name": "상수 이름이나 클래스·상수의 use 별칭으로 _ 사용 폐기",
       "version": "8.6",
       "kind": "deprecated",
-      "concept": null,
+      "concept": "alias-imported-name",
       "verification": {
         "status": "verified",
         "verified_with": [

@@ -5010,6 +5010,209 @@
           "es2022,dom"
         ]
       }
+    },
+    {
+      "id": "organize-code-into-modules-example",
+      "file": "organize-code-into-modules-example.ts",
+      "targets": [
+        "cells/organize-code-into-modules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모듈 초기화\n배송표\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/started_labels.ts"
+        ]
+      }
+    },
+    {
+      "id": "organize-code-into-modules-direct-module",
+      "file": "module-parts/started_labels.ts",
+      "targets": [
+        "cells/organize-code-into-modules"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "모듈 초기화\n직접 실행\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ]
+      }
+    },
+    {
+      "id": "import-selected-names-example",
+      "file": "import-selected-names-example.ts",
+      "targets": [
+        "cells/import-selected-names"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/labels.ts",
+          "module-parts/entry_shape.ts"
+        ]
+      }
+    },
+    {
+      "id": "alias-imported-name-example",
+      "file": "alias-imported-name-example.ts",
+      "targets": [
+        "cells/alias-imported-name"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입고 A-7\n배송표 A-7\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/labels.ts",
+          "module-parts/inbound.ts"
+        ]
+      }
+    },
+    {
+      "id": "control-module-exports-example",
+      "file": "control-module-exports-example.ts",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/labels.ts"
+        ]
+      }
+    },
+    {
+      "id": "control-module-exports-reject-private-import",
+      "file": "control-module-exports-reject-private-import.ts",
+      "targets": [
+        "cells/control-module-exports"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS(?:2305|2459):.*normalize"
+      },
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/labels.ts"
+        ]
+      }
+    },
+    {
+      "id": "reexport-module-member-example",
+      "file": "reexport-module-member-example.ts",
+      "targets": [
+        "cells/reexport-module-member"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ],
+        "files": [
+          "module-parts/labels.ts",
+          "module-parts/public_api.ts"
+        ]
+      }
+    },
+    {
+      "id": "group-modules-in-package-example",
+      "file": "module-package/group-modules-in-package-example.ts",
+      "targets": [
+        "cells/group-modules-in-package"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 A-7 2\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "node16",
+          "--rootDir",
+          "."
+        ],
+        "files": [
+          "package.json",
+          "labels.d.ts",
+          "labels.js",
+          "counts.d.ts",
+          "counts.js"
+        ]
+      }
+    },
+    {
+      "id": "group-modules-in-package-reject-unexported-package-path",
+      "file": "module-package/group-modules-in-package-reject-unexported-package-path.ts",
+      "targets": [
+        "cells/group-modules-in-package"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2307: Cannot find module '@arti-example/parcel-labels/labels'"
+      },
+      "mode": "compile",
+      "options": {
+        "flags": [
+          "--strict",
+          "--module",
+          "node16",
+          "--rootDir",
+          "."
+        ],
+        "files": [
+          "package.json",
+          "labels.d.ts",
+          "labels.js",
+          "counts.d.ts",
+          "counts.js"
+        ]
+      }
     }
   ]
 }
