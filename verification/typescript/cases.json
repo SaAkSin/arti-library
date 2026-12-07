@@ -5565,6 +5565,123 @@
           "commonjs"
         ]
       }
+    },
+    {
+      "id": "automatic-memory-reclamation-example",
+      "file": "automatic-memory-reclamation-example.ts",
+      "targets": [
+        "cells/automatic-memory-reclamation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "남은 이름: 측정 자료\n직접 참조 제거: true"
+      }
+    },
+    {
+      "id": "reference-count-and-cycle-example",
+      "file": "reference-count-and-cycle-example.ts",
+      "targets": [
+        "cells/reference-count-and-cycle"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "순환 확인: true\n직접 참조 제거: true"
+      }
+    },
+    {
+      "id": "move-a-value-example",
+      "file": "move-a-value-example.ts",
+      "targets": [
+        "cells/move-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대상: 21 23\n원래 버퍼의 길이: 0\n원래 뷰의 길이: 0\n원래 버퍼 사용 거부"
+      }
+    },
+    {
+      "id": "borrow-a-value-example",
+      "file": "borrow-a-value-example.ts",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "조회: 21\n원본: 23"
+      }
+    },
+    {
+      "id": "borrow-a-value-readonly-write",
+      "file": "borrow-a-value-readonly-write.ts",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2540|read-only property"
+      },
+      "mode": "compile"
+    },
+    {
+      "id": "bound-reference-lifetime-example",
+      "file": "bound-reference-lifetime-example.ts",
+      "targets": [
+        "cells/bound-reference-lifetime"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "범위 안: 21\n읽기 기간 종료"
+      }
+    },
+    {
+      "id": "release-owned-resource-on-scope-exit-example",
+      "file": "release-owned-resource-on-scope-exit-example.ts",
+      "targets": [
+        "cells/release-owned-resource-on-scope-exit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기: 1\n반납\n닫힘 확인\n읽기: 1\n반납\n작업 실패\n닫힘 확인"
+      },
+      "since": "5.2",
+      "before": {
+        "result": "fail",
+        "output": "TS1434|TS6046"
+      },
+      "options": {
+        "files": [
+          "file-lease.fixture.d.ts"
+        ],
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs",
+          "--lib",
+          "es2020,dom,esnext.disposable",
+          "--skipLibCheck"
+        ]
+      }
+    },
+    {
+      "id": "release-owned-resource-on-scope-exit-previous",
+      "file": "release-owned-resource-on-scope-exit-previous.ts",
+      "targets": [
+        "cells/release-owned-resource-on-scope-exit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기: 1\n반납\n닫힘 확인"
+      },
+      "options": {
+        "files": [
+          "file-lease.fixture.d.ts"
+        ],
+        "flags": [
+          "--strict",
+          "--module",
+          "commonjs"
+        ]
+      }
     }
   ]
 }

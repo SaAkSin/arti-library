@@ -4398,6 +4398,72 @@
         "result": "pass",
         "stdout": "접수 40\n최종 값 40"
       }
+    },
+    {
+      "id": "automatic-memory-reclamation-example",
+      "file": "automatic-memory-reclamation-example.php",
+      "targets": [
+        "cells/automatic-memory-reclamation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "남은 이름: 측정 자료\n관찰 가능\n대상 없음"
+      }
+    },
+    {
+      "id": "reference-count-and-cycle-example",
+      "file": "reference-count-and-cycle-example.php",
+      "targets": [
+        "cells/reference-count-and-cycle"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "순환 남음\n순환 정리 확인"
+      }
+    },
+    {
+      "id": "move-a-value-example",
+      "file": "move-a-value-example.php",
+      "targets": [
+        "cells/move-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대상: 북쪽\n원래 자리 비움\n별칭으로 접근 가능"
+      }
+    },
+    {
+      "id": "borrow-a-value-example",
+      "file": "borrow-a-value-example.php",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "원본: 북쪽 확인\n복사본: 대기"
+      }
+    },
+    {
+      "id": "bound-reference-lifetime-example",
+      "file": "bound-reference-lifetime-example.php",
+      "targets": [
+        "cells/bound-reference-lifetime"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "범위 안: 21\n읽기 기간 종료"
+      }
+    },
+    {
+      "id": "release-owned-resource-on-scope-exit-example",
+      "file": "release-owned-resource-on-scope-exit-example.php",
+      "targets": [
+        "cells/release-owned-resource-on-scope-exit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "작업 완료\n반납\n반납\n작업 실패"
+      }
     }
   ]
 }

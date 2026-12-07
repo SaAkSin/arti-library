@@ -3664,6 +3664,72 @@
         "result": "pass",
         "stdout": "접수 40\n최종 값 40"
       }
+    },
+    {
+      "id": "automatic-memory-reclamation-example",
+      "file": "automatic_memory_reclamation_example.py",
+      "targets": [
+        "cells/automatic-memory-reclamation"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "남은 이름: 측정 자료\n직접 이름 삭제"
+      }
+    },
+    {
+      "id": "reference-count-and-cycle-example",
+      "file": "reference_count_and_cycle_example.py",
+      "targets": [
+        "cells/reference-count-and-cycle"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "순환 남음: True\n순환 정리: True"
+      }
+    },
+    {
+      "id": "move-a-value-example",
+      "file": "move_a_value_example.py",
+      "targets": [
+        "cells/move-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "대상: 북쪽\n원래 자리 비움: True\n별칭으로 접근 가능: True"
+      }
+    },
+    {
+      "id": "borrow-a-value-example",
+      "file": "borrow_a_value_example.py",
+      "targets": [
+        "cells/borrow-a-value"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "조회: 21\n뷰로 쓰기 거부\n원본 변경 반영: 23"
+      }
+    },
+    {
+      "id": "bound-reference-lifetime-example",
+      "file": "bound_reference_lifetime_example.py",
+      "targets": [
+        "cells/bound-reference-lifetime"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "범위 안: 21\n뷰 사용 종료\n원본: 21"
+      }
+    },
+    {
+      "id": "release-owned-resource-on-scope-exit-example",
+      "file": "release_owned_resource_on_scope_exit_example.py",
+      "targets": [
+        "cells/release-owned-resource-on-scope-exit"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "작업 완료\n반납: True\n작업 실패\n반납: True"
+      }
     }
   ]
 }

@@ -6594,6 +6594,326 @@
           "url": "https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods"
         }
       ]
+    },
+    {
+      "concept": "automatic-memory-reclamation",
+      "correspondence": "none",
+      "alternative": {
+        "description": "런타임이 도달할 수 없는 객체를 회수한다. del은 바인딩을 제거하며, 같은 객체의 다른 강한 이름은 그대로 읽을 수 있다.",
+        "example": "class Reading:\n    label = \"측정 자료\"\n\n\nsource = Reading()\nalias = source\ndel source\n\nprint(\"남은 이름:\", alias.label)\ndel alias\nprint(\"직접 이름 삭제\")"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "CPython은 참조 수와 순환 수거를 함께 쓴다. 참조 수가 0일 때 바로 정리되는 경우가 있지만 Python 언어가 구현 전반의 수거 시점이나 운영체제 메모리 반환을 약속하지 않는다. 출력은 이름을 지우는 동작과 남은 별칭만 확인한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 언어 참조의 객체",
+          "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+        },
+        {
+          "title": "Python gc",
+          "url": "https://docs.python.org/3/library/gc.html"
+        },
+        {
+          "title": "Python del",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#the-del-statement"
+        }
+      ]
+    },
+    {
+      "concept": "reference-count-and-cycle",
+      "correspondence": "none",
+      "alternative": {
+        "description": "CPython의 순환 수거를 잠시 끈 뒤 서로 참조하는 두 객체를 만든다. 이름 삭제 전후와 명시적 gc.collect 호출 뒤를 약한 참조로 구분한다.",
+        "example": "import gc\nimport weakref\n\n\nclass Reading:\n    def __init__(self):\n        self.partner = None\n\n\nactive = gc.isenabled()\ngc.disable()\ntry:\n    east = Reading()\n    west = Reading()\n    east.partner = west\n    west.partner = east\n    observer = weakref.ref(east)\n    del east, west\n\n    print(\"순환 남음:\", observer() is not None)\n    gc.collect()\n    print(\"순환 정리:\", observer() is None)\nfinally:\n    if active:\n        gc.enable()"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "gc.disable은 자동 순환 수거만 막고 참조 계산을 끄지 않는다. 약한 관찰자는 대상을 살려 두지 않는다. 이 사례의 결과는 재현 가능한 수동 수거를 확인하며, 실제 프로그램에서 자동 수거가 실행되는 때를 예측하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python gc",
+          "url": "https://docs.python.org/3/library/gc.html"
+        },
+        {
+          "title": "Python weakref",
+          "url": "https://docs.python.org/3/library/weakref.html"
+        },
+        {
+          "title": "Python 언어 참조의 객체",
+          "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+        }
+      ]
+    },
+    {
+      "concept": "move-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "저장소의 pop으로 기존 항목을 제거하면서 그 객체를 받아 새 이름에 바인딩한다.",
+        "example": "slots = {\"현재\": {\"label\": \"북쪽\"}}\nalias = slots[\"현재\"]\ndestination = slots.pop(\"현재\")\n\nprint(\"대상:\", destination[\"label\"])\nprint(\"원래 자리 비움:\", \"현재\" not in slots)\nprint(\"별칭으로 접근 가능:\", alias is destination)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "일반 대입은 같은 객체에 새 이름을 연결할 수 있다. pop은 사전의 항목을 제거하지만 별칭을 자동 무효화하거나 컴파일 시점에 소유권을 검사하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 대입문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"
+        },
+        {
+          "title": "Python dict.pop",
+          "url": "https://docs.python.org/3/library/stdtypes.html#dict.pop"
+        },
+        {
+          "title": "Python 언어 참조의 객체",
+          "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+        }
+      ]
+    },
+    {
+      "concept": "borrow-a-value",
+      "correspondence": "none",
+      "alternative": {
+        "description": "MappingProxyType으로 원본 매핑의 읽기 전용 뷰를 전달한다. 호출자는 뷰를 통해 값을 읽되 항목을 대입할 수 없다.",
+        "example": "from types import MappingProxyType\n\n\nowner = {\"count\": 21}\nview = MappingProxyType(owner)\n\nprint(\"조회:\", view[\"count\"])\ntry:\n    view[\"count\"] = 22\nexcept TypeError:\n    print(\"뷰로 쓰기 거부\")\n\nowner[\"count\"] = 23\nprint(\"원본 변경 반영:\", view[\"count\"])"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이 뷰는 읽기 전용이지만 원본의 변경을 반영한다. 중첩된 가변 객체까지 읽기 전용으로 바꾸거나 뷰와 원본의 사용 기간을 정적으로 검사하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python MappingProxyType",
+          "url": "https://docs.python.org/3/library/types.html#types.MappingProxyType"
+        },
+        {
+          "title": "Python 언어 참조의 객체",
+          "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+        }
+      ]
+    },
+    {
+      "concept": "bound-reference-lifetime",
+      "correspondence": "none",
+      "alternative": {
+        "description": "memoryview의 문맥 관리자를 사용하면 범위가 끝날 때 버퍼 뷰가 반납된다. 이후 같은 뷰에 접근하면 ValueError가 발생한다.",
+        "example": "source = bytearray([21])\n\nwith memoryview(source) as view:\n    print(\"범위 안:\", view[0])\n\ntry:\n    print(view[0])\nexcept ValueError:\n    print(\"뷰 사용 종료\")\nprint(\"원본:\", source[0])"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "범위 밖에서 뷰 이름이 남고 원본 bytearray도 계속 사용할 수 있다. 특정 버퍼 뷰가 런타임에서 정한 규칙이며 일반 참조 수명을 컴파일러가 검사하는 기능은 아니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python memoryview.release",
+          "url": "https://docs.python.org/3/library/stdtypes.html#memoryview.release"
+        },
+        {
+          "title": "Python with 문",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+        }
+      ]
+    },
+    {
+      "concept": "release-owned-resource-on-scope-exit",
+      "correspondence": "same",
+      "syntax": "with TemporaryFile(mode=\"w+\") as handle: …",
+      "example": "# -*- coding: utf-8 -*-\nfrom __future__ import with_statement\nfrom tempfile import TemporaryFile\n\n\ndef inspect_file(fail):\n    handle = TemporaryFile(mode=\"w+\")\n    try:\n        with handle:\n            handle.write(\"측정\")\n            if fail:\n                raise ValueError(\"작업 실패\")\n            print(\"작업 완료\")\n    except ValueError:\n        print(\"작업 실패\")\n    print(\"반납: %s\" % handle.closed)\n\n\ninspect_file(False)\ninspect_file(True)",
+      "introduced": "2.5",
+      "previous": {
+        "description": "Python 2.5보다 앞선 버전에서는 try/finally에서 close를 호출한다."
+      },
+      "differences": [],
+      "notes": [
+        "2.5에서는 예제처럼 __future__ 기능을 켜고, 2.6부터는 이 가져오기를 생략할 수 있다. with는 문맥 관리자의 __exit__ 호출을 맡고, 예제의 파일 객체는 정상과 예외 경로 모두 핸들을 닫는다. 임의 객체의 자동 수거를 기다리는 방식과 다르다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python with 문",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+        },
+        {
+          "title": "Python IOBase와 close",
+          "url": "https://docs.python.org/3/library/io.html#io.IOBase"
+        },
+        {
+          "title": "Python TemporaryFile",
+          "url": "https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryFile"
+        },
+        {
+          "title": "Python 2.5의 with 문",
+          "url": "https://peps.python.org/pep-0343/"
+        }
+      ]
     }
   ]
 }

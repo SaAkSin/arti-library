@@ -257,6 +257,14 @@ class SampleTest(CheckFormatTestCase):
                     "lock-critical-section",
                     "update-state-atomically",
                 },
+                21: {
+                    "automatic-memory-reclamation",
+                    "reference-count-and-cycle",
+                    "move-a-value",
+                    "borrow-a-value",
+                    "bound-reference-lifetime",
+                    "release-owned-resource-on-scope-exit",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",
