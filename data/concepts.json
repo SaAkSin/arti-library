@@ -803,6 +803,42 @@
       "name": "소유한 자원을 범위 끝에서 반납하기",
       "area": 21,
       "intent": "값의 수명이 끝날 때 파일 등 사용 중인 자원의 반납이 어떻게 실행되는지 확인한다"
+    },
+    {
+      "id": "attach-metadata",
+      "name": "선언에 읽을 수 있는 정보 달기",
+      "area": 22,
+      "intent": "함수나 타입에 별도 정보를 붙여 처리기나 실행 중 조회가 읽도록 한다"
+    },
+    {
+      "id": "decorate-definition",
+      "name": "선언에 동작 덧붙이기",
+      "area": 22,
+      "intent": "함수나 타입을 더 작은 동작으로 감싸거나 초기화 시점에 동작을 보완한다"
+    },
+    {
+      "id": "inspect-program-structure",
+      "name": "실행 중 타입이나 선언 정보 읽기",
+      "area": 22,
+      "intent": "이름·멤버·타입 등 프로그램 구조를 코드에서 읽는다"
+    },
+    {
+      "id": "expand-source-macro",
+      "name": "반복되는 코드 모양을 확장하기",
+      "area": 22,
+      "intent": "주어진 입력의 모양으로 여러 구문을 만들어 컴파일 또는 변환 시점에 펼친다"
+    },
+    {
+      "id": "generate-from-declaration",
+      "name": "선언을 바탕으로 구현 자동 생성하기",
+      "area": 22,
+      "intent": "타입이나 선언을 읽고 반복해서 작성할 구현을 생성한다"
+    },
+    {
+      "id": "include-code-conditionally",
+      "name": "조건에 따라 코드를 빌드에 넣기",
+      "area": 22,
+      "intent": "환경이나 기능 선택에 따라 필요한 코드 구간만 포함한다"
     }
   ]
 }

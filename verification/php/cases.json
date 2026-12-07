@@ -4464,6 +4464,83 @@
         "result": "pass",
         "stdout": "작업 완료\n반납\n반납\n작업 실패"
       }
+    },
+    {
+      "id": "attach-metadata-example",
+      "file": "attach-metadata-example.php",
+      "targets": [
+        "cells/attach-metadata"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "메타데이터: /readings\n함수 값: 21\n속성 인스턴스 생성"
+      }
+    },
+    {
+      "id": "decorate-definition-example",
+      "file": "decorate-definition-example.php",
+      "targets": [
+        "cells/decorate-definition"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "원본: 42\n기록 시작\n기록 종료\n감싼 결과: 42"
+      }
+    },
+    {
+      "id": "inspect-program-structure-example",
+      "file": "inspect-program-structure-example.php",
+      "targets": [
+        "cells/inspect-program-structure"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "타입: Station\n메서드: sample\nroom: string\nlimit: int\n반환: int"
+      }
+    },
+    {
+      "id": "expand-source-macro-example",
+      "file": "expand-source-macro-example.php",
+      "targets": [
+        "cells/expand-source-macro"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성한 문장: 2\n21\n23"
+      }
+    },
+    {
+      "id": "generate-from-declaration-example",
+      "file": "generate-from-declaration-example.php",
+      "targets": [
+        "cells/generate-from-declaration"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "생성: north south\n조회: 25 23"
+      }
+    },
+    {
+      "id": "include-code-conditionally-example",
+      "file": "include-code-conditionally-example.php",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "기본 기능 실행"
+      }
+    },
+    {
+      "id": "include-code-conditionally-inactive-branch-syntax",
+      "file": "include-code-conditionally-inactive-branch-syntax.php",
+      "targets": [
+        "cells/include-code-conditionally"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Parse error|syntax error"
+      }
     }
   ]
 }

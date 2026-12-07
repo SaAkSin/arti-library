@@ -5,7 +5,7 @@
       "name": "표준 데코레이터와 클래스 요소 컨텍스트",
       "version": "5.0",
       "kind": "added",
-      "concept": null,
+      "concept": "decorate-definition",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1114,7 +1114,7 @@
       "name": "표준 데코레이터의 메타데이터를 클래스에 연결",
       "version": "5.2",
       "kind": "added",
-      "concept": null,
+      "concept": "attach-metadata",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -2756,7 +2756,7 @@
       "name": "복합 데코레이터 식의 괄호 요구 강화",
       "version": "5.5",
       "kind": "changed",
-      "concept": null,
+      "concept": "decorate-definition",
       "verification": {
         "status": "verified",
         "verified_with": [

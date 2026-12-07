@@ -1872,7 +1872,7 @@
       "name": "파생 Debug와 Clone이 읽는 필드도 다른 사용이 없으면 경고",
       "version": "1.57",
       "kind": "changed",
-      "concept": null,
+      "concept": "generate-from-declaration",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -9863,7 +9863,7 @@
       "name": "사용자 매크로 block 조각을 async 블록으로 보간",
       "version": "1.73",
       "kind": "added",
-      "concept": null,
+      "concept": "expand-source-macro",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -15079,7 +15079,7 @@
       "name": "모든 판에서 expr_2021 매크로 조각 사용",
       "version": "1.83",
       "kind": "added",
-      "concept": null,
+      "concept": "expand-source-macro",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -16719,7 +16719,7 @@
       "name": "2024판 macro_rules의 expr 조각에 const 블록·와일드카드 표현식 포함",
       "version": "1.85",
       "kind": "changed",
-      "concept": null,
+      "concept": "expand-source-macro",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -18157,7 +18157,7 @@
       "name": "cfg 조건에 true와 false를 그대로 사용",
       "version": "1.88",
       "kind": "added",
-      "concept": null,
+      "concept": "include-code-conditionally",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -20465,7 +20465,7 @@
       "name": "사용자 매크로의 expr 조각을 cfg 조건에 전달",
       "version": "1.96",
       "kind": "added",
-      "concept": null,
+      "concept": "include-code-conditionally",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -20926,7 +20926,7 @@
       "name": "사용자 특성·파생 매크로 결과에 본문이 외부인 mod 선언 지원",
       "version": "1.99",
       "kind": "added",
-      "concept": null,
+      "concept": "decorate-definition",
       "verification": {
         "status": "unverified"
       },

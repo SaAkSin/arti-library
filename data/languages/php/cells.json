@@ -6954,6 +6954,330 @@
           "url": "https://www.php.net/manual/en/function.tmpfile.php"
         }
       ]
+    },
+    {
+      "concept": "attach-metadata",
+      "correspondence": "same",
+      "syntax": "#[Route('/readings')] function readings(): int { … }",
+      "example": "#[Attribute(Attribute::TARGET_FUNCTION)]\nfinal class Route\n{\n    public function __construct(public string $path)\n    {\n        echo '속성 인스턴스 생성', PHP_EOL;\n    }\n}\n\n#[Route('/readings')]\nfunction readings(): int\n{\n    return 21;\n}\n\n$declaration = new ReflectionFunction('readings');\n$route = $declaration->getAttributes(Route::class)[0];\necho '메타데이터: ', $route->getArguments()[0], PHP_EOL;\necho '함수 값: ', readings(), PHP_EOL;\n$route->newInstance();",
+      "introduced": "8.0",
+      "previous": {
+        "description": "PHP 8.0 전에는 PHPDoc 규약이나 별도 등록표로 선언과 정보를 연결할 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "Reflection으로 속성의 이름과 인수를 읽는 동작은 속성 클래스를 만들거나 대상 함수를 감싸지 않는다. newInstance가 속성 객체의 생성자를 호출한다. 일부 내장 속성에는 별도의 엔진 의미가 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 속성 개요",
+          "url": "https://www.php.net/manual/en/language.attributes.overview.php"
+        },
+        {
+          "title": "PHP 속성을 읽는 Reflection",
+          "url": "https://www.php.net/manual/en/language.attributes.reflection.php"
+        },
+        {
+          "title": "PHP ReflectionAttribute::newInstance",
+          "url": "https://www.php.net/manual/en/reflectionattribute.newinstance.php"
+        }
+      ]
+    },
+    {
+      "concept": "decorate-definition",
+      "correspondence": "none",
+      "alternative": {
+        "description": "기존 callable을 캡처하는 새 클로저를 만들고, 앞뒤 동작이 필요한 곳에서 그 클로저를 호출한다.",
+        "example": "function recordCall(callable $action): Closure\n{\n    return static function (int $value) use ($action): int {\n        echo '기록 시작', PHP_EOL;\n        try {\n            return $action($value);\n        } finally {\n            echo '기록 종료', PHP_EOL;\n        }\n    };\n}\n\n$original = static fn (int $value): int => $value * 2;\n$wrapped = recordCall($original);\necho '원본: ', $original(21), PHP_EOL;\n$result = $wrapped(21);\necho '감싼 결과: ', $result, PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "일반 PHP 속성은 이 클로저를 자동 설치하지 않는다. 래퍼와 원본 callable은 별도이며 기록은 래퍼를 실행할 때 동작한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP 익명 함수",
+          "url": "https://www.php.net/manual/en/functions.anonymous.php"
+        },
+        {
+          "title": "PHP 속성 개요",
+          "url": "https://www.php.net/manual/en/language.attributes.overview.php"
+        },
+        {
+          "title": "PHP finally",
+          "url": "https://www.php.net/manual/en/control-structures.finally.php"
+        }
+      ]
+    },
+    {
+      "concept": "inspect-program-structure",
+      "correspondence": "none",
+      "alternative": {
+        "description": "ReflectionClass와 ReflectionMethod로 선언에서 클래스·메서드 이름과 매개변수·반환 타입을 읽는다.",
+        "example": "final class Station\n{\n    public function sample(string $room, int $limit = 2): int\n    {\n        return $limit;\n    }\n}\n\n$class = new ReflectionClass(Station::class);\n$method = $class->getMethod('sample');\necho '타입: ', $class->getShortName(), PHP_EOL;\necho '메서드: ', $method->getName(), PHP_EOL;\nforeach ($method->getParameters() as $parameter) {\n    echo $parameter->getName(), ': ', $parameter->getType()->getName(), PHP_EOL;\n}\necho '반환: ', $method->getReturnType()->getName(), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "샘플 클래스의 메서드는 호출하지 않는다. getType은 선언이 없는 경우 null일 수 있고, 유니언이나 교차 타입은 예제의 ReflectionNamedType과 다른 객체로 표현된다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP Reflection",
+          "url": "https://www.php.net/manual/en/book.reflection.php"
+        },
+        {
+          "title": "PHP ReflectionMethod",
+          "url": "https://www.php.net/manual/en/class.reflectionmethod.php"
+        },
+        {
+          "title": "PHP ReflectionNamedType",
+          "url": "https://www.php.net/manual/en/class.reflectionnamedtype.php"
+        }
+      ]
+    },
+    {
+      "concept": "expand-source-macro",
+      "correspondence": "none",
+      "alternative": {
+        "description": "고정된 값 목록과 문장 틀을 사용해 소스 문자열을 만든 뒤 별도 PHP CLI에서 파싱하고 실행한다.",
+        "example": "$values = [21, 23];\n$statements = [];\nforeach ($values as $value) {\n    $statements[] = 'echo ' . var_export($value, true) . ', PHP_EOL;';\n}\necho '생성한 문장: ', count($statements), PHP_EOL;\n$process = proc_open(\n    [PHP_BINARY, '-n', '-r', implode(PHP_EOL, $statements)],\n    [1 => ['pipe', 'w']],\n    $pipes,\n);\nif (!is_resource($process)) {\n    throw new RuntimeException('생성한 소스를 실행하지 못했습니다.');\n}\necho stream_get_contents($pipes[1]);\nfclose($pipes[1]);\nif (proc_close($process) !== 0) {\n    throw new RuntimeException('생성한 소스의 실행이 실패했습니다.');\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "문장 생성기는 현재 스크립트 실행 중 동작하며 생성된 구문은 자식 CLI에서 새로 파싱된다. PHP 컴파일러가 현재 파일의 구문을 끼워 넣는 매크로는 아니다. 실행 검증은 PHP 7.4 이상 명령 인수 배열을 쓴다. 프로세스 생성이 없는 환경에서는 생성한 소스만 출력해 목록과 문장 수를 확인할 수 있다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP var_export",
+          "url": "https://www.php.net/manual/en/function.var-export.php"
+        },
+        {
+          "title": "PHP CLI의 -r 실행",
+          "url": "https://www.php.net/manual/en/features.commandline.options.php"
+        },
+        {
+          "title": "PHP proc_open",
+          "url": "https://www.php.net/manual/en/function.proc-open.php"
+        }
+      ]
+    },
+    {
+      "concept": "generate-from-declaration",
+      "correspondence": "none",
+      "alternative": {
+        "description": "객체의 공개 인스턴스 속성을 Reflection으로 읽고 속성마다 조회 클로저 하나를 만들어 반환한다.",
+        "example": "final class Station\n{\n    public int $north = 21;\n    public int $south = 23;\n}\n\nfunction getters(object $instance): array\n{\n    $fields = (new ReflectionObject($instance))->getProperties(ReflectionProperty::IS_PUBLIC);\n    $readers = [];\n    foreach ($fields as $field) {\n        if (!$field->isStatic()) {\n            $readers[$field->getName()] = static fn (): mixed => $field->getValue($instance);\n        }\n    }\n    return $readers;\n}\n\n$station = new Station();\n$read = getters($station);\nksort($read);\necho '생성: ', implode(' ', array_keys($read)), PHP_EOL;\n$station->north = 25;\necho '조회: ', $read['north'](), ' ', $read['south'](), PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "생성은 getters를 실행할 때 일어나며 새 PHP 메서드나 소스 파일을 컴파일하지 않는다. 목록에서 제외한 비공개·정적 속성은 조회 함수를 만들지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP Reflection",
+          "url": "https://www.php.net/manual/en/book.reflection.php"
+        },
+        {
+          "title": "PHP ReflectionClass::getProperties",
+          "url": "https://www.php.net/manual/en/reflectionclass.getproperties.php"
+        },
+        {
+          "title": "PHP ReflectionProperty::getValue",
+          "url": "https://www.php.net/manual/en/reflectionproperty.getvalue.php"
+        },
+        {
+          "title": "PHP 익명 함수",
+          "url": "https://www.php.net/manual/en/functions.anonymous.php"
+        }
+      ]
+    },
+    {
+      "concept": "include-code-conditionally",
+      "correspondence": "none",
+      "alternative": {
+        "description": "런타임에 조건을 확인하고 필요한 함수만 조건부 선언으로 등록한다.",
+        "example": "$reportEnabled = false;\nif ($reportEnabled) {\n    function extraReport(): int\n    {\n        return 21;\n    }\n}\n\necho function_exists('extraReport') ? '추가 기능 등록' : '기본 기능 실행', PHP_EOL;"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "이는 파일의 일부를 빌드에서 빼는 기능이 아니다. PHP는 실행되지 않을 분기의 문법도 파싱한다. 배포 산출물에서 코드 자체를 제외하려면 파일을 분리하고 빌드 단계에서 포함 파일을 선택한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "php",
+            "version": "8.2.35"
+          },
+          {
+            "runtime": "php",
+            "version": "8.3.36"
+          },
+          {
+            "runtime": "php",
+            "version": "8.4.27"
+          },
+          {
+            "runtime": "php",
+            "version": "8.5.12"
+          },
+          {
+            "runtime": "php",
+            "version": "8.6.0"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "PHP if",
+          "url": "https://www.php.net/manual/en/control-structures.if.php"
+        },
+        {
+          "title": "PHP 조건부 함수 선언",
+          "url": "https://www.php.net/manual/en/functions.user-defined.php"
+        }
+      ]
     }
   ]
 }

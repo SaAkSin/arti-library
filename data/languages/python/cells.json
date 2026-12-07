@@ -6914,6 +6914,318 @@
           "url": "https://peps.python.org/pep-0343/"
         }
       ]
+    },
+    {
+      "concept": "attach-metadata",
+      "correspondence": "same",
+      "syntax": "def sample() -> Annotated[int, \"측정 결과\"]: …",
+      "example": "from typing import Annotated, get_type_hints\n\n\ndef sample() -> Annotated[int, \"측정 결과\"]:\n    return 21\n\n\nplain = get_type_hints(sample)[\"return\"]\nmarked = get_type_hints(sample, include_extras=True)[\"return\"]\nprint(\"기본 타입:\", plain.__name__)\nprint(\"메타데이터:\", marked.__metadata__[0])\nprint(\"함수 값:\", sample())",
+      "introduced": "3.9",
+      "previous": {
+        "description": "표준 Annotated 이전에는 함수 객체의 별도 속성이나 등록표에 사용자 정보를 저장할 수 있다."
+      },
+      "differences": [],
+      "notes": [
+        "get_type_hints에 include_extras=True를 주면 Annotated의 정보를 읽는다. 표기가 sample의 동작을 감싸거나 반환값을 검사하지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 타입 표기 Annotated",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Annotated"
+        },
+        {
+          "title": "Python get_type_hints",
+          "url": "https://docs.python.org/3/library/typing.html#typing.get_type_hints"
+        },
+        {
+          "title": "Annotated 도입 PEP 593",
+          "url": "https://peps.python.org/pep-0593/"
+        }
+      ]
+    },
+    {
+      "concept": "decorate-definition",
+      "correspondence": "same",
+      "syntax": "@record\ndef sample(value): …",
+      "example": "# -*- coding: utf-8 -*-\nfrom functools import wraps\n\n\ndef record(function):\n    @wraps(function)\n    def wrapped(value):\n        print(\"기록 시작\")\n        result = function(value)\n        print(\"기록 종료\")\n        return result\n\n    return wrapped\n\n\n@record\ndef sample(value):\n    return value * 2\n\n\nprint(sample(21))\nprint(sample.__name__)",
+      "introduced": "2.5",
+      "previous": {
+        "description": "함수 데코레이터 자체는 Python 2.4에 도입됐다. functools.wraps가 없는 버전에서는 이름 복사를 생략하거나 명시적으로 처리한다."
+      },
+      "differences": [],
+      "notes": [
+        "정의가 평가될 때 record가 반환한 함수에 sample 이름을 바인딩한다. 기록은 나중에 sample을 호출했을 때 출력된다. wraps는 원래 함수 이름 등의 정보를 보존한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 함수 정의와 데코레이터",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+        },
+        {
+          "title": "Python functools.wraps",
+          "url": "https://docs.python.org/3/library/functools.html#functools.wraps"
+        },
+        {
+          "title": "함수 데코레이터 PEP 318",
+          "url": "https://peps.python.org/pep-0318/"
+        }
+      ]
+    },
+    {
+      "concept": "inspect-program-structure",
+      "correspondence": "none",
+      "alternative": {
+        "description": "실행 중인 함수 객체와 inspect.signature로 이름, 매개변수, 기본값, 타입 표기를 읽는다.",
+        "example": "import inspect\n\n\ndef sample(room: str, *, limit: int = 2) -> int:\n    return limit\n\n\nsignature = inspect.signature(sample)\nprint(\"이름:\", sample.__name__)\nprint(\"매개변수:\", \" \".join(signature.parameters))\nprint(\"기본값:\", signature.parameters[\"limit\"].default)\nprint(\"반환:\", signature.return_annotation.__name__)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "함수 본문은 호출하지 않는다. 표기 평가 시점은 Python 버전과 API 옵션에 따라 달라질 수 있고, 모든 내장 호출 가능 객체가 시그니처를 제공하는 것은 아니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python inspect",
+          "url": "https://docs.python.org/3/library/inspect.html"
+        },
+        {
+          "title": "Python inspect.signature",
+          "url": "https://docs.python.org/3/library/inspect.html#inspect.signature"
+        }
+      ]
+    },
+    {
+      "concept": "expand-source-macro",
+      "correspondence": "none",
+      "alternative": {
+        "description": "고정된 값 목록을 여러 AST 문장으로 만든 뒤 compile로 코드 객체를 만들고, 생성한 코드만 별도로 실행한다.",
+        "example": "import ast\n\n\ndef build_prints(values):\n    body = []\n    for value in values:\n        call = ast.Call(\n            func=ast.Name(id=\"print\", ctx=ast.Load()),\n            args=[ast.Constant(value=value)],\n            keywords=[],\n        )\n        body.append(ast.Expr(value=call))\n    return ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))\n\n\nprogram = compile(build_prints([21, 23]), \"<generated-readings>\", \"exec\")\nprint(\"변환 완료\")\nexec(program, {\"__builtins__\": {\"print\": print}})"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "AST 구성과 컴파일은 이 예제를 실행하는 도중 명시적으로 호출된다. 이 방식이 현재 파일의 Python 문법을 확장하거나 자동 컴파일 매크로가 되지는 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python 표준 ast",
+          "url": "https://docs.python.org/3/library/ast.html"
+        },
+        {
+          "title": "Python compile",
+          "url": "https://docs.python.org/3/library/functions.html#compile"
+        },
+        {
+          "title": "Python exec",
+          "url": "https://docs.python.org/3/library/functions.html#exec"
+        }
+      ]
+    },
+    {
+      "concept": "generate-from-declaration",
+      "correspondence": "none",
+      "alternative": {
+        "description": "Python 3.7 이상에서 @dataclass가 클래스의 필드 표기와 기본값을 읽고, 조건에 맞는 초기화와 비교 메서드를 만든다.",
+        "example": "from dataclasses import dataclass\n\n\n@dataclass\nclass Station:\n    room: str\n    limit: int = 2\n\n\nstation = Station(\"B\")\nprint(\"생성:\", station.room, station.limit)\nprint(\"필드 비교:\", station == Station(\"B\", 2))"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "dataclass는 클래스 정의가 평가될 때 적용된다. 파일을 빌드 단계에서 다시 쓰거나 필드 타입에 맞는지를 실행 중 자동 검사하지 않는다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python dataclasses",
+          "url": "https://docs.python.org/3/library/dataclasses.html"
+        },
+        {
+          "title": "데이터 클래스 PEP 557",
+          "url": "https://peps.python.org/pep-0557/"
+        }
+      ]
+    },
+    {
+      "concept": "include-code-conditionally",
+      "correspondence": "none",
+      "alternative": {
+        "description": "같은 고정 소스를 두 최적화 수준으로 컴파일해 assert 문이 포함된 코드와 제외된 코드를 각각 실행한다.",
+        "example": "source = 'assert False, \"진단 포함\"\\nprint(\"실행\")\\n'\n\nfor level in (0, 1):\n    program = compile(source, \"<build-profile>\", \"exec\", optimize=level)\n    print(\"최적화:\", level)\n    try:\n        exec(program)\n    except AssertionError as error:\n        print(error)"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [],
+      "notes": [
+        "최적화로 제외되는 범위는 assert처럼 컴파일러가 정한 동작에 한정된다. 임의의 모듈이나 구문을 조건에 따라 빌드에서 빼려면 별도 입력 파일을 선택한다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "python",
+            "version": "3.11.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.12.16"
+          },
+          {
+            "runtime": "python",
+            "version": "3.13.18"
+          },
+          {
+            "runtime": "python",
+            "version": "3.14.10"
+          },
+          {
+            "runtime": "python",
+            "version": "3.15.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Python compile",
+          "url": "https://docs.python.org/3/library/functions.html#compile"
+        },
+        {
+          "title": "Python assert 문",
+          "url": "https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement"
+        }
+      ]
     }
   ]
 }

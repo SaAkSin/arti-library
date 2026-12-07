@@ -265,6 +265,14 @@ class SampleTest(CheckFormatTestCase):
                     "bound-reference-lifetime",
                     "release-owned-resource-on-scope-exit",
                 },
+                22: {
+                    "attach-metadata",
+                    "decorate-definition",
+                    "inspect-program-structure",
+                    "expand-source-macro",
+                    "generate-from-declaration",
+                    "include-code-conditionally",
+                },
                 16: {
                     "raise-and-catch-error",
                     "catch-selected-error-kind",

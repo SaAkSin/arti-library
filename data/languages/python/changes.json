@@ -1680,7 +1680,7 @@
       "name": "클래스 객체에 __static_attributes__와 __firstlineno__ 메타데이터",
       "version": "3.13",
       "kind": "added",
-      "concept": null,
+      "concept": "inspect-program-structure",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1848,7 +1848,7 @@
       "name": "property 디스크립터의 __name__ 속성 제공",
       "version": "3.13",
       "kind": "added",
-      "concept": null,
+      "concept": "inspect-program-structure",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -1955,7 +1955,7 @@
       "name": "함수·클래스 등의 타입 표기를 필요한 시점에 평가",
       "version": "3.14",
       "kind": "changed",
-      "concept": null,
+      "concept": "attach-metadata",
       "verification": {
         "status": "verified",
         "verified_with": [
