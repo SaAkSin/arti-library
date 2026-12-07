@@ -8,7 +8,8 @@ docs/format.md에 정의한 형식을 지키는지 확인한다. 네트워크를
     python3 tools/check_format.py [--root 저장소-루트]
 
 위반이 있으면 `파일#/JSON-포인터: 내용` 형식으로 한 줄씩 출력하고 종료 코드 1로 끝난다.
-위반이 없으면 요약 한 줄을 출력하고 종료 코드 0으로 끝난다.
+형식이 올바르면 Git 인덱스의 Flow 동기화 한도도 검사하고 사용량을 출력한다.
+Git 작업 사본 밖에서는 기존 형식 검사만 실행한다.
 """
 
 from __future__ import annotations
@@ -16,8 +17,11 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
+import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.parse import urlsplit
@@ -27,6 +31,12 @@ ENTRY_FILE = "library.json"
 # 이 검사기가 아는 형식 버전. 주 버전이 다르거나 부 버전이 더 높으면 검사하지 않는다.
 FORMAT_MAJOR = 1
 FORMAT_MINOR = 0
+
+# Flow의 LibraryArchive가 Git 트리에 적용하는 한도.
+FLOW_ENTRY_LIMIT = 3_000
+FLOW_FILE_LIMIT = 4 * 1024 * 1024
+FLOW_TOTAL_LIMIT = 16 * 1024 * 1024
+FLOW_WARNING_PERCENT = 80
 
 CATEGORY_IDS = ("language", "framework", "database")
 
@@ -870,6 +880,101 @@ def check_repository(root: Path) -> Tuple[List[Violation], int]:
     return violations, checker.files_checked
 
 
+class FlowArchiveError(Exception):
+    """Flow와 비교할 Git 트리의 사용량을 확인할 수 없다."""
+
+
+@dataclass(frozen=True)
+class FlowArchiveUsage:
+    entries: int
+    file_bytes: int
+    total_bytes: int
+    largest_file: Optional[str] = None
+
+
+def _git_output(root: Path, *args: str, input_bytes: bytes = b"") -> bytes:
+    try:
+        result = subprocess.run(
+            ["git", "--no-pager", "--no-replace-objects", *args],
+            cwd=root,
+            env={
+                **os.environ,
+                "GIT_OPTIONAL_LOCKS": "0",
+                "GIT_NO_LAZY_FETCH": "1",
+                "GIT_ALLOW_PROTOCOL": "",
+            },
+            input=input_bytes,
+            capture_output=True,
+            check=True,
+        )
+    except FileNotFoundError as error:
+        raise FlowArchiveError("Git 명령을 찾을 수 없습니다.") from error
+    except subprocess.CalledProcessError as error:
+        detail = os.fsdecode(error.stderr).strip()
+        raise FlowArchiveError(f"git {args[0]} 실패: {detail}") from error
+    return result.stdout
+
+
+def flow_archive_usage(root: Path) -> Optional[FlowArchiveUsage]:
+    """다음 커밋의 일반 파일과 디렉터리를 Git 인덱스 기준으로 센다."""
+    if not (root / ".git").exists():
+        return None
+
+    # 빈 트리와 비교하면 다음 커밋에 실제 포함할 파일만 남는다.
+    # git add -N으로 추가 의도만 기록한 파일은 제외하고, 희소 인덱스의 트리는 펼친다.
+    empty_tree = _git_output(root, "hash-object", "-t", "tree", "--stdin").strip().decode("ascii")
+    raw = _git_output(
+        root, "diff-index", "--cached", "--raw", "-r", "-z", "--no-abbrev", "--no-renames",
+        "--ita-invisible-in-index", "--ignore-submodules=none", empty_tree, "--",
+    )
+    if not raw:
+        return FlowArchiveUsage(0, 0, 0)
+
+    fields = raw.split(b"\0")
+    files: Dict[bytes, bytes] = {}
+    directories: set[bytes] = set()
+    for header, path in zip(fields[0:-1:2], fields[1:-1:2]):
+        _, mode, _, object_id, status = header.split()
+        if status != b"A":
+            raise FlowArchiveError(f"커밋할 상태를 확정하지 못한 Git 항목입니다: {os.fsdecode(path)!r}")
+        if mode not in (b"100644", b"100755"):
+            raise FlowArchiveError(f"Flow에 보낼 수 있는 일반 파일이 아닙니다: {os.fsdecode(path)!r}")
+        files[path] = object_id
+        parent = path.rpartition(b"/")[0]
+        while parent and parent not in directories:
+            directories.add(parent)
+            parent = parent.rpartition(b"/")[0]
+
+    # 내용이 같은 두 파일은 객체 크기를 한 번 조회하되 경로별로 합산한다.
+    objects = b"\n".join(dict.fromkeys(files.values())) + b"\n"
+    metadata = _git_output(root, "cat-file", "--batch-check", input_bytes=objects)
+    sizes: Dict[bytes, int] = {}
+    for line in metadata.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[1] == b"blob":
+            sizes[parts[0]] = int(parts[2])
+    for path, object_id in files.items():
+        if object_id not in sizes:
+            raise FlowArchiveError(f"로컬 Git에서 파일의 blob 크기를 읽지 못했습니다: {os.fsdecode(path)!r}")
+
+    largest = max(files, key=lambda path: sizes[files[path]])
+    return FlowArchiveUsage(
+        len(files) + len(directories),
+        sizes[files[largest]],
+        sum(sizes[object_id] for object_id in files.values()),
+        os.fsdecode(largest),
+    )
+
+
+def _flow_measurements(usage: FlowArchiveUsage) -> Tuple[Tuple[str, int, int, str], ...]:
+    file_label = "가장 큰 파일" if usage.largest_file is None else f"가장 큰 파일 {usage.largest_file!r}"
+    return (
+        ("Git 트리 항목", usage.entries, FLOW_ENTRY_LIMIT, "개"),
+        (file_label, usage.file_bytes, FLOW_FILE_LIMIT, "바이트"),
+        ("전체 파일 크기", usage.total_bytes, FLOW_TOTAL_LIMIT, "바이트"),
+    )
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Library 원본 형식을 검사합니다.")
     parser.add_argument(
@@ -889,7 +994,27 @@ def main(argv: Optional[List[str]] = None) -> int:
     if violations:
         print(f"형식 위반 {len(violations)}건 (파일 {files_checked}개 확인)", file=sys.stderr)
         return 1
+
+    try:
+        usage = flow_archive_usage(root)
+    except FlowArchiveError as error:
+        print(f"Flow 동기화 한도 확인 실패: {error}", file=sys.stderr)
+        return 1
+    measurements = _flow_measurements(usage) if usage is not None else ()
+    exceeded = [(label, used, limit, unit) for label, used, limit, unit in measurements if used > limit]
+    if exceeded:
+        for label, used, limit, unit in exceeded:
+            print(
+                f"Flow 동기화 한도 초과: {label} {used:,}/{limit:,}{unit} ({used - limit:,}{unit} 초과)",
+                file=sys.stderr,
+            )
+        return 1
+
     print(f"형식 검사 통과: 파일 {files_checked}개, 형식 버전 {FORMAT_MAJOR}.{FORMAT_MINOR}")
+    for label, used, limit, unit in measurements:
+        print(f"Flow 동기화 사용량: {label} {used:,}/{limit:,}{unit}")
+        if used * 100 >= limit * FLOW_WARNING_PERCENT:
+            print(f"Flow 동기화 경고: {label}의 사용량이 한도의 {FLOW_WARNING_PERCENT}% 이상입니다.", file=sys.stderr)
     return 0
 
 
