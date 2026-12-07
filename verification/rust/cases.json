@@ -6453,6 +6453,83 @@
         "result": "pass",
         "stdout": "[\"X\", \"C\"]\n[\"A\", \"X\", \"C\", \"D\"]\nSome([]) None\n"
       }
+    },
+    {
+      "id": "raise-and-catch-error-example",
+      "file": "raise_and_catch_error_example.rs",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기 완료\n패닉 경계에서 감지\n"
+      }
+    },
+    {
+      "id": "raise-and-catch-error-unhandled-panic",
+      "file": "raise_and_catch_error_unhandled_panic.rs",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "manifest missing"
+      }
+    },
+    {
+      "id": "catch-selected-error-kind-example",
+      "file": "catch_selected_error_kind_example.rs",
+      "targets": [
+        "cells/catch-selected-error-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "Ok(4)\nOk(0)\nErr(Unavailable)\n"
+      }
+    },
+    {
+      "id": "cleanup-after-success-or-error-example",
+      "file": "cleanup_after_success_or_error_example.rs",
+      "targets": [
+        "cells/cleanup-after-success-or-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "닫음: 반환 경로\nOk(4)\n닫음: 반환 경로\nErr(\"읽기 실패\")\n닫음: 언와인딩 경로\n패닉 감지: true\n"
+      }
+    },
+    {
+      "id": "return-explicit-result-example",
+      "file": "return_explicit_result_example.rs",
+      "targets": [
+        "cells/return-explicit-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n예약 상한 초과\n"
+      }
+    },
+    {
+      "id": "define-domain-error-example",
+      "file": "define_domain_error_example.rs",
+      "targets": [
+        "cells/define-domain-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송 가능\n배송표 재발급: S-42\n수량 조정: 5 / 4\n"
+      }
+    },
+    {
+      "id": "preserve-error-cause-example",
+      "file": "preserve_error_cause_example.rs",
+      "targets": [
+        "cells/preserve-error-cause"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 읽기 실패\ninvalid digit found in string\ntrue\n"
+      }
     }
   ]
 }

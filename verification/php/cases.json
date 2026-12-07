@@ -4002,6 +4002,94 @@
         "result": "pass",
         "stdout": "6 3 2\n7\n0\n"
       }
+    },
+    {
+      "id": "raise-and-catch-error-example",
+      "file": "raise-and-catch-error-example.php",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기 완료\n처리: 목록 없음\n"
+      }
+    },
+    {
+      "id": "raise-and-catch-error-unhandled-exception",
+      "file": "raise-and-catch-error-unhandled-exception.php",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Uncaught Exception: manifest missing"
+      }
+    },
+    {
+      "id": "catch-selected-error-kind-example",
+      "file": "catch-selected-error-kind-example.php",
+      "targets": [
+        "cells/catch-selected-error-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입력 수정: 형식 오류\n바깥 처리: 연결 오류\n"
+      }
+    },
+    {
+      "id": "cleanup-after-success-or-error-example",
+      "file": "cleanup-after-success-or-error-example.php",
+      "targets": [
+        "cells/cleanup-after-success-or-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "닫음\n읽기 완료\n닫음\n읽기 실패\n"
+      }
+    },
+    {
+      "id": "cleanup-after-success-or-error-cleanup-error-keeps-original",
+      "file": "cleanup-after-success-or-error-cleanup-error-keeps-original.php",
+      "targets": [
+        "cells/cleanup-after-success-or-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "정리 실패\n읽기 실패\n"
+      }
+    },
+    {
+      "id": "return-explicit-result-example",
+      "file": "return-explicit-result-example.php",
+      "targets": [
+        "cells/return-explicit-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n예약 상한 초과\n"
+      }
+    },
+    {
+      "id": "define-domain-error-example",
+      "file": "define-domain-error-example.php",
+      "targets": [
+        "cells/define-domain-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 없음: S-42\n"
+      }
+    },
+    {
+      "id": "preserve-error-cause-example",
+      "file": "preserve-error-cause-example.php",
+      "targets": [
+        "cells/preserve-error-cause"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 읽기 실패\n장치 기록 없음\nbool(true)\n"
+      }
     }
   ]
 }

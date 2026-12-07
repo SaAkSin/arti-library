@@ -20692,6 +20692,1292 @@
           "url": "https://doc.rust-lang.org/std/primitive.slice.html#method.get"
         }
       ]
+    },
+    {
+      "concept": "raise-and-catch-error",
+      "correspondence": "none",
+      "alternative": {
+        "description": "복구가 예상되는 실패는 Result로 전달합니다. 이 예제는 별도로 catch_unwind에서 언와인딩하는 패닉을 경계에서 감지합니다.",
+        "example": "use std::panic;\n\nfn read_manifest(available: bool) -> &'static str {\n    if !available {\n        panic!(\"목록 없음\");\n    }\n    \"읽기 완료\"\n}\n\nfn main() {\n    let old_hook = panic::take_hook();\n    panic::set_hook(Box::new(|_| {}));\n    for available in [true, false].iter().copied() {\n        match panic::catch_unwind(|| read_manifest(available)) {\n            Ok(text) => println!(\"{}\", text),\n            Err(_) => println!(\"패닉 경계에서 감지\"),\n        }\n    }\n    panic::set_hook(old_hook);\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Rust에 일반 예외를 받는 try/catch 문은 없습니다. catch_unwind는 스택을 푸는 패닉만 받고, panic=abort 전략에서는 프로세스가 중단됩니다.",
+        "언와인딩을 허용하지 않는 외부 호출 규약의 경계 밖으로 패닉을 전파하려 해도 중단될 수 있습니다."
+      ],
+      "notes": [
+        "catch_unwind는 Rust 1.9부터 사용할 수 있습니다. 예제는 고의로 일으킨 패닉의 훅 출력을 잠시 끕니다.",
+        "Rust 1.60부터 cfg에서 선택한 패닉 전략을 확인할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 패닉과 전파 전략",
+          "url": "https://doc.rust-lang.org/reference/panic.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 catch_unwind",
+          "url": "https://doc.rust-lang.org/std/panic/fn.catch_unwind.html"
+        },
+        {
+          "title": "Rust 1.60의 panic 전략 조건식",
+          "url": "https://doc.rust-lang.org/1.100.1/releases.html#version-1600-2022-04-07"
+        },
+        {
+          "title": "Rust 1.81 외부 호출 경계의 panic 처리",
+          "url": "https://doc.rust-lang.org/1.100.1/releases.html#version-1810-2024-09-05"
+        }
+      ]
+    },
+    {
+      "concept": "catch-selected-error-kind",
+      "correspondence": "none",
+      "alternative": {
+        "description": "실패 갈래를 가진 Result를 match로 나눠, 복구할 오류 갈래에만 대체 결과를 돌려줍니다. 다른 실패 값은 호출자에게 반환합니다.",
+        "example": "#[derive(Debug)]\nenum ReadFailure {\n    MissingLabel,\n    Unavailable,\n}\n\nfn recover_known(reading: Result<u32, ReadFailure>) -> Result<u32, ReadFailure> {\n    match reading {\n        Err(ReadFailure::MissingLabel) => Ok(0),\n        other => other,\n    }\n}\n\nfn main() {\n    println!(\"{:?}\", recover_known(Ok(4)));\n    println!(\"{:?}\", recover_known(Err(ReadFailure::MissingLabel)));\n    println!(\"{:?}\", recover_known(Err(ReadFailure::Unavailable)));\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "오류는 값으로 반환됩니다. 이 예제의 match는 함수 호출 중 발생한 패닉을 받거나 복구하지 않습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Result",
+          "url": "https://doc.rust-lang.org/std/result/"
+        },
+        {
+          "title": "Rust 레퍼런스의 match",
+          "url": "https://doc.rust-lang.org/reference/expressions/match-expr.html"
+        }
+      ]
+    },
+    {
+      "concept": "cleanup-after-success-or-error",
+      "correspondence": "none",
+      "alternative": {
+        "description": "자원 소유자에 Drop을 구현해 스코프를 벗어날 때 정리를 실행합니다. 예제는 정상 반환, 오류 값 반환, 패닉 언와인딩에서 소멸 호출을 기록합니다.",
+        "example": "use std::panic;\n\nstruct ReadGuard(&'static str);\n\nimpl Drop for ReadGuard {\n    fn drop(&mut self) {\n        println!(\"닫음: {}\", self.0);\n    }\n}\n\nfn read_batch(read_fails: bool) -> Result<u32, &'static str> {\n    let _handle = ReadGuard(\"반환 경로\");\n    if read_fails {\n        return Err(\"읽기 실패\");\n    }\n    Ok(4)\n}\n\nfn main() {\n    println!(\"{:?}\", read_batch(false));\n    println!(\"{:?}\", read_batch(true));\n    let old_hook = panic::take_hook();\n    panic::set_hook(Box::new(|_| {}));\n    let unwound = panic::catch_unwind(|| {\n        let _handle = ReadGuard(\"언와인딩 경로\");\n        panic!(\"중단\");\n    });\n    panic::set_hook(old_hook);\n    println!(\"패닉 감지: {}\", unwound.is_err());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "Drop은 오류 값을 반환할 수 없습니다. 패닉의 스택을 푸는 중 Drop이 다시 패닉을 일으키면 일반적으로 프로세스가 중단됩니다.",
+        "panic=abort는 스택을 풀지 않으므로 이 예제처럼 스코프를 지나는 정리를 보장하지 않습니다."
+      ],
+      "notes": [
+        "Drop은 Rust 1.0부터 사용할 수 있습니다. 외부 호출 규약 경계에서 오류로 중단하기 전의 정리 동작은 해당 경계의 규칙을 따릅니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 스코프와 소멸",
+          "url": "https://doc.rust-lang.org/reference/destructors.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 Drop",
+          "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+        },
+        {
+          "title": "Rust 레퍼런스의 패닉과 전파 전략",
+          "url": "https://doc.rust-lang.org/reference/panic.html"
+        },
+        {
+          "title": "Rust 1.84 외부 호출 경계의 중단 전 정리",
+          "url": "https://doc.rust-lang.org/1.100.1/releases.html#version-1840-2025-01-09"
+        }
+      ]
+    },
+    {
+      "concept": "return-explicit-result",
+      "correspondence": "none",
+      "alternative": {
+        "description": "표준 라이브러리의 Result<T, E>에 Ok(성공값) 또는 Err(실패값)을 담아 반환합니다.",
+        "example": "fn remaining_slots(reserved: u32) -> Result<u32, &'static str> {\n    if reserved > 4 {\n        Err(\"예약 상한 초과\")\n    } else {\n        Ok(4 - reserved)\n    }\n}\n\nfn main() {\n    for reserved in 4..6 {\n        match remaining_slots(reserved) {\n            Ok(count) => println!(\"{}\", count),\n            Err(reason) => println!(\"{}\", reason),\n        }\n    }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "성공과 실패의 차이가 반환 타입에 들어갑니다. 0도 Ok에 담긴 정상 결과이며, 호출자는 Err와 구별할 수 있습니다."
+      ],
+      "notes": [
+        "Result는 Rust 1.0부터 쓸 수 있습니다. 1.97부터 오류 타입에 만들 수 있는 값이 없는 Result를 버리면, 성공 타입에 붙은 must_use 진단이 적용될 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Result",
+          "url": "https://doc.rust-lang.org/std/result/"
+        },
+        {
+          "title": "Rust 1.97의 항상 성공하는 Result 진단",
+          "url": "https://doc.rust-lang.org/1.100.1/releases.html#version-1970-2026-07-09"
+        }
+      ]
+    },
+    {
+      "concept": "define-domain-error",
+      "correspondence": "similar",
+      "syntax": "enum 업무오류 { 실패종류 { 업무정보: 타입 }, ... }",
+      "example": "enum ShippingFailure {\n    MissingLabel { shipment: &'static str },\n    Capacity { requested: u32, limit: u32 },\n}\n\nfn ship(has_label: bool, requested: u32) -> Result<(), ShippingFailure> {\n    if !has_label {\n        Err(ShippingFailure::MissingLabel { shipment: \"S-42\" })\n    } else if requested > 4 {\n        Err(ShippingFailure::Capacity { requested: requested, limit: 4 })\n    } else {\n        Ok(())\n    }\n}\n\nfn main() {\n    for &(has_label, requested) in [(true, 4), (false, 4), (true, 5)].iter() {\n        match ship(has_label, requested) {\n            Ok(()) => println!(\"배송 가능\"),\n            Err(ShippingFailure::MissingLabel { shipment }) => println!(\"배송표 재발급: {}\", shipment),\n            Err(ShippingFailure::Capacity { requested, limit }) => println!(\"수량 조정: {} / {}\", requested, limit),\n        }\n    }\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "오류를 전용 열거형 값으로 정의해 Result의 Err에 담습니다. 각 갈래에 다른 정보가 들어갈 수 있고, 호출자가 갈래를 고르면 필요한 필드를 얻습니다."
+      ],
+      "notes": [
+        "enum과 Result는 Rust 1.0부터 쓸 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 레퍼런스의 enum 갈래와 필드",
+          "url": "https://doc.rust-lang.org/reference/items/enumerations.html"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 Result",
+          "url": "https://doc.rust-lang.org/std/result/"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-error-cause",
+      "correspondence": "none",
+      "alternative": {
+        "description": "오류 값을 새로운 구조체에 넣고 바깥 작업의 설명을 Display로 제공합니다. Error::source로 구조체 속에 보관한 이전 오류를 돌려줍니다.",
+        "example": "use std::error::Error;\nuse std::fmt;\nuse std::num::ParseIntError;\n\n#[derive(Debug)]\nstruct BatchError {\n    source: ParseIntError,\n}\n\nimpl fmt::Display for BatchError {\n    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {\n        write!(formatter, \"묶음 읽기 실패\")\n    }\n}\n\nimpl Error for BatchError {\n    fn source(&self) -> Option<&(dyn Error + 'static)> {\n        Some(&self.source)\n    }\n}\n\nfn load_batch(raw: &str) -> Result<u32, BatchError> {\n    raw.parse::<u32>().map_err(|source| BatchError { source })\n}\n\nfn main() {\n    let wrapped = load_batch(\"unknown\").unwrap_err();\n    let original = wrapped.source().expect(\"변환 오류 원인\");\n    println!(\"{}\", wrapped);\n    println!(\"{}\", original);\n    println!(\"{}\", original.is::<ParseIntError>());\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "map_err에서 바깥 오류 값을 새로 만들고 원래 파싱 오류는 구조체 안에 보존합니다. 오류 원인은 자동으로 생기지 않습니다."
+      ],
+      "notes": [
+        "Error::source는 Rust 1.30부터 제공됩니다. 예제는 원인의 표시와 구체 오류 타입을 각각 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "rust",
+            "version": "1.56.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.57.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.58.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.59.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.60.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.61.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.62.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.63.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.64.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.65.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.66.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.67.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.68.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.69.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.70.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.71.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.72.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.73.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.74.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.75.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.76.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.77.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.78.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.79.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.80.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.81.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.82.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.83.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.84.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.85.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.86.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.87.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.88.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.89.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.90.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.91.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.92.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.93.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.94.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.95.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.96.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.97.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.98.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.99.0"
+          },
+          {
+            "runtime": "rust",
+            "version": "1.100.1"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "Rust 표준 라이브러리의 Error::source",
+          "url": "https://doc.rust-lang.org/std/error/trait.Error.html#method.source"
+        },
+        {
+          "title": "Rust 표준 라이브러리의 Result::map_err",
+          "url": "https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err"
+        }
+      ]
     }
   ]
 }

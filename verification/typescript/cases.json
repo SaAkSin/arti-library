@@ -4904,6 +4904,112 @@
         "result": "pass",
         "stdout": "6 3 2\n[]\n"
       }
+    },
+    {
+      "id": "raise-and-catch-error-example",
+      "file": "raise-and-catch-error-example.ts",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "읽기 완료\n처리: 목록 없음\n"
+      }
+    },
+    {
+      "id": "raise-and-catch-error-unhandled-error",
+      "file": "raise-and-catch-error-unhandled-error.ts",
+      "targets": [
+        "cells/raise-and-catch-error"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "Error: manifest missing"
+      }
+    },
+    {
+      "id": "catch-selected-error-kind-example",
+      "file": "catch-selected-error-kind-example.ts",
+      "targets": [
+        "cells/catch-selected-error-kind"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "입력 수정: 범위 초과\n바깥 처리: true\n"
+      }
+    },
+    {
+      "id": "catch-selected-error-kind-reject-unchecked-catch-property",
+      "file": "catch-selected-error-kind-reject-unchecked-catch-property.ts",
+      "targets": [
+        "cells/catch-selected-error-kind"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS18046: 'caught' is of type 'unknown'"
+      }
+    },
+    {
+      "id": "cleanup-after-success-or-error-example",
+      "file": "cleanup-after-success-or-error-example.ts",
+      "targets": [
+        "cells/cleanup-after-success-or-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "열려 있음: false\n읽기 완료\n열려 있음: false\n읽기 실패 false\n열려 있음: false\n정리 실패 false\n"
+      }
+    },
+    {
+      "id": "return-explicit-result-example",
+      "file": "return-explicit-result-example.ts",
+      "targets": [
+        "cells/return-explicit-result"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "0\n예약 상한 초과\n"
+      }
+    },
+    {
+      "id": "return-explicit-result-reject-unchecked-result-field",
+      "file": "return-explicit-result-reject-unchecked-result-field.ts",
+      "targets": [
+        "cells/return-explicit-result"
+      ],
+      "expect": {
+        "result": "fail",
+        "output": "TS2339: Property 'remaining' does not exist on type 'SlotResult'"
+      }
+    },
+    {
+      "id": "define-domain-error-example",
+      "file": "define-domain-error-example.ts",
+      "targets": [
+        "cells/define-domain-error"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "배송표 없음 S-42\n"
+      }
+    },
+    {
+      "id": "preserve-error-cause-example",
+      "file": "preserve-error-cause-example.ts",
+      "targets": [
+        "cells/preserve-error-cause"
+      ],
+      "expect": {
+        "result": "pass",
+        "stdout": "묶음 읽기 실패\n장치 기록 없음\ntrue\n"
+      },
+      "options": {
+        "flags": [
+          "--strict",
+          "--lib",
+          "es2022,dom"
+        ]
+      }
     }
   ]
 }

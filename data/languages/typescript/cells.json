@@ -8094,6 +8094,519 @@
           "url": "https://tc39.es/ecma262/#sec-array.prototype.slice"
         }
       ]
+    },
+    {
+      "concept": "raise-and-catch-error",
+      "correspondence": "similar",
+      "syntax": "try { 호출(); } catch (오류) { 처리(); } 안쪽에서는 throw new Error(...);",
+      "example": "function readManifest(available: boolean): string {\n  if (!available) {\n    throw new Error(\"목록 없음\");\n  }\n  return \"읽기 완료\";\n}\n\nfor (var index = 0; index < 2; index += 1) {\n  try {\n    console.log(readManifest(index === 0));\n  } catch (problem) {\n    if (problem instanceof Error) {\n      console.log(\"처리:\", problem.message);\n    } else {\n      throw problem;\n    }\n  }\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "throw는 실행 중에 JavaScript 호출 스택을 따라 전파됩니다. TypeScript 함수 타입에 던질 값의 종류가 자동으로 표시되지는 않습니다.",
+        "JavaScript는 Error 객체 외의 값도 던질 수 있으므로, 메시지에 접근하기 전에 종류를 확인할 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 try·catch·finally 실행 규칙",
+          "url": "https://tc39.es/ecma262/#sec-try-statement"
+        },
+        {
+          "title": "ECMAScript의 throw 문",
+          "url": "https://tc39.es/ecma262/#sec-throw-statement"
+        },
+        {
+          "title": "TypeScript 1.0.1 컴파일러",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-1.0.1.tgz"
+        },
+        {
+          "title": "TypeScript의 catch 변수와 unknown",
+          "url": "https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html"
+        }
+      ]
+    },
+    {
+      "concept": "catch-selected-error-kind",
+      "correspondence": "similar",
+      "syntax": "catch (오류: unknown) { if (오류 instanceof 오류유형) ...; else throw 오류; }",
+      "example": "function dispatch(problem: unknown): void {\n  try {\n    throw problem;\n  } catch (caught: unknown) {\n    if (caught instanceof RangeError) {\n      console.log(\"입력 수정:\", caught.message);\n    } else {\n      throw caught;\n    }\n  }\n}\n\ndispatch(new RangeError(\"범위 초과\"));\nconst unexpected = \"연결 응답 없음\";\ntry {\n  dispatch(unexpected);\n} catch (caught: unknown) {\n  console.log(\"바깥 처리:\", caught === unexpected);\n}",
+      "introduced": "4.0",
+      "previous": {
+        "description": "TypeScript 3.x에서는 catch 변수에 unknown을 적을 수 없지만, catch 본문에서 instanceof로 구분하고 나머지를 다시 던질 수 있습니다."
+      },
+      "differences": [
+        "catch 절 자체는 던진 값의 타입을 골라 받지 않습니다. 본문에서 확인한 유형만 처리하고 다른 값은 그대로 다시 던집니다.",
+        "unknown은 타입 검사에서 속성 사용을 제한하며, 런타임에서 들어오는 값을 검사하거나 바꾸지는 않습니다."
+      ],
+      "notes": [
+        "TypeScript 4.4부터 strict 설정에서는 catch 변수를 따로 표기하지 않아도 기본 타입이 unknown입니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 try·catch·finally 실행 규칙",
+          "url": "https://tc39.es/ecma262/#sec-try-statement"
+        },
+        {
+          "title": "TypeScript의 catch 변수와 unknown",
+          "url": "https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html"
+        },
+        {
+          "title": "TypeScript 4.4의 strict catch 기본값",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html#defaulting-to-the-unknown-type-in-catch-variables---useunknownincatchvariables"
+        }
+      ]
+    },
+    {
+      "concept": "cleanup-after-success-or-error",
+      "correspondence": "similar",
+      "syntax": "try { 작업(); } finally { 정리(); }",
+      "example": "function readBatch(readFails: boolean, cleanupFails: boolean): string {\n  var handle = { open: true };\n  try {\n    if (readFails) {\n      throw new Error(\"읽기 실패\");\n    }\n    return \"읽기 완료\";\n  } finally {\n    handle.open = false;\n    console.log(\"열려 있음:\", handle.open);\n    if (cleanupFails) {\n      throw new Error(\"정리 실패\");\n    }\n  }\n}\n\nvar inputs = [[false, false], [true, false], [true, true]];\nfor (var index = 0; index < inputs.length; index += 1) {\n  try {\n    console.log(readBatch(inputs[index][0], inputs[index][1]));\n  } catch (problem) {\n    if (problem instanceof Error) {\n      console.log(problem.message, \"cause\" in problem);\n    } else {\n      throw problem;\n    }\n  }\n}",
+      "introduced": "1.0",
+      "previous": null,
+      "differences": [
+        "JavaScript가 정상 반환이나 예외를 처리하는 경로에서 finally를 실행합니다. 프로세스가 강제로 종료될 때도 실행된다는 보장은 없습니다.",
+        "정리에서 새 예외를 던지면 진행 중이던 반환이나 예외가 덮입니다. 읽기 실패를 원인으로 자동 연결해 주지 않습니다."
+      ],
+      "notes": [
+        "예제는 열린 상태를 모형으로 만들어 정리가 먼저 상태를 바꾸는지 확인합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 try·catch·finally 실행 규칙",
+          "url": "https://tc39.es/ecma262/#sec-try-statement"
+        },
+        {
+          "title": "TypeScript 1.0.1 컴파일러",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-1.0.1.tgz"
+        },
+        {
+          "title": "ECMAScript의 Error 생성자와 cause",
+          "url": "https://tc39.es/ecma262/#sec-error-message"
+        }
+      ]
+    },
+    {
+      "concept": "return-explicit-result",
+      "correspondence": "similar",
+      "syntax": "type 결과 = { status: \"ok\"; 값: 타입 } | { status: \"failed\"; 이유: 타입 };",
+      "example": "type SlotResult = { status: \"ok\"; remaining: number } | { status: \"failed\"; reason: string };\n\nfunction remainingSlots(reserved: number): SlotResult {\n  if (reserved > 4) {\n    return { status: \"failed\", reason: \"예약 상한 초과\" };\n  }\n  return { status: \"ok\", remaining: 4 - reserved };\n}\n\nfor (var reserved = 4; reserved <= 5; reserved += 1) {\n  var result = remainingSlots(reserved);\n  console.log(result.status === \"ok\" ? result.remaining : result.reason);\n}",
+      "introduced": "2.0",
+      "previous": {
+        "description": "판별 유니언 이전에는 결과 객체에 상태 필드를 두고, 각 분기의 구조를 호출 코드에서 직접 검사합니다."
+      },
+      "differences": [
+        "TypeScript는 상태 필드를 검사한 분기에서 그 상태에 맞는 객체 타입으로 범위를 좁힙니다. 실행 중 동작은 JavaScript의 평범한 객체 반환과 분기입니다.",
+        "남은 슬롯 0은 성공 값이며, 별도 상태 필드로 실패와 구별합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 2.0의 태그가 붙은 유니언",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#tagged-union-types"
+        },
+        {
+          "title": "TypeScript 핸드북의 판별 유니언",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions"
+        }
+      ]
+    },
+    {
+      "concept": "define-domain-error",
+      "correspondence": "similar",
+      "syntax": "class 업무오류 extends Error { ... }; const 오류 = new 업무오류(값);",
+      "example": "class MissingShippingLabel extends Error {\n  shipment: string;\n\n  constructor(shipment: string) {\n    super(\"배송표 없음\");\n    this.shipment = shipment;\n  }\n}\n\nconst issue = new MissingShippingLabel(\"S-42\");\ntry {\n  throw issue;\n} catch (problem) {\n  if (problem instanceof MissingShippingLabel) {\n    console.log(problem.message, problem.shipment);\n  } else {\n    throw problem;\n  }\n}",
+      "introduced": "1.6",
+      "previous": {
+        "description": "TypeScript 1.5까지는 내장 Error를 예제처럼 직접 상속할 수 없습니다. 별도 필드가 있는 일반 객체를 만들고 구분값으로 오류를 식별합니다."
+      },
+      "differences": [
+        "오류 클래스와 배송 번호를 별도로 저장해 호출자가 메시지 문장을 분석하지 않고 복구 경로를 고를 수 있습니다.",
+        "예제는 ES2015 이상을 대상으로 내장 Error의 상속을 유지합니다. 이전 대상으로 변환하면 프로토타입 때문에 instanceof 판정이 달라질 수 있습니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "TypeScript 핸드북의 내장 타입 상속",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#inheriting-built-in-types"
+        },
+        {
+          "title": "TypeScript 1.6의 내장 Error 상속",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#extending-expressions"
+        }
+      ]
+    },
+    {
+      "concept": "preserve-error-cause",
+      "correspondence": "none",
+      "alternative": {
+        "description": "잡은 값이 Error이면 새 Error를 만들고 두 번째 인수의 cause로 이전 오류를 넘깁니다. 호출자는 새 메시지와 원래 오류를 따로 읽을 수 있습니다.",
+        "example": "const original = new Error(\"장치 기록 없음\");\nfunction loadBatch(): never {\n  try {\n    throw original;\n  } catch (cause) {\n    if (!(cause instanceof Error)) {\n      throw cause;\n    }\n    throw new Error(\"묶음 읽기 실패\", { cause });\n  }\n}\n\ntry {\n  loadBatch();\n} catch (wrapped) {\n  if (wrapped instanceof Error && wrapped.cause instanceof Error) {\n    console.log(wrapped.message);\n    console.log(wrapped.cause.message);\n    console.log(wrapped.cause === original);\n  } else {\n    throw wrapped;\n  }\n}"
+      },
+      "introduced": null,
+      "previous": null,
+      "differences": [
+        "cause는 반드시 Error 객체인 것은 아니므로 원래 오류의 속성을 쓰기 전에 유형을 확인합니다.",
+        "예제처럼 명시적으로 전달하면 cause에 원래 객체가 남습니다. 일반적으로 새 Error를 던지는 동작이 자동으로 원인을 연결하지는 않습니다."
+      ],
+      "notes": [
+        "TypeScript 4.6의 ES2022 라이브러리 선언과, Error의 cause 옵션을 구현한 JavaScript 실행 환경이 필요합니다."
+      ],
+      "verification": {
+        "status": "verified",
+        "verified_with": [
+          {
+            "runtime": "node",
+            "version": "26.13.1"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.0.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.1.6"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.2.2"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.3.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.4.5"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.5.4"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.6.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.7.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.8.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "5.9.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "6.0.3"
+          },
+          {
+            "runtime": "typescript",
+            "version": "7.0.2"
+          }
+        ],
+        "checked_on": "2026-12-07"
+      },
+      "sources": [
+        {
+          "title": "ECMAScript의 Error 생성자와 cause",
+          "url": "https://tc39.es/ecma262/#sec-error-message"
+        },
+        {
+          "title": "TypeScript 4.6의 ES2022 Error 옵션",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html#--target-es2022"
+        }
+      ]
     }
   ]
 }

@@ -593,6 +593,42 @@
       "name": "묶음의 연속한 일부 가져오기",
       "area": 8,
       "intent": "연속된 범위만 꺼내고 원본과 데이터를 공유하는지 확인한다"
+    },
+    {
+      "id": "raise-and-catch-error",
+      "name": "실패 알리고 바깥에서 처리하기",
+      "area": 16,
+      "intent": "작업 중 실패를 전달하고 처리할 위치에서 성공 경로와 나눈다"
+    },
+    {
+      "id": "catch-selected-error-kind",
+      "name": "다루기로 한 오류만 받기",
+      "area": 16,
+      "intent": "알고 있는 실패 종류를 골라 처리하고 다른 실패는 위로 전달한다"
+    },
+    {
+      "id": "cleanup-after-success-or-error",
+      "name": "성공하든 실패하든 정리하기",
+      "area": 16,
+      "intent": "작업이 끝나는 경로와 상관없이 자원 해제 같은 정리 동작을 실행한다"
+    },
+    {
+      "id": "return-explicit-result",
+      "name": "성공이나 실패를 반환값에 담기",
+      "area": 16,
+      "intent": "호출자가 반환값을 통해 성공 결과와 실패 이유를 구분하게 한다"
+    },
+    {
+      "id": "define-domain-error",
+      "name": "업무에 맞는 오류 만들기",
+      "area": 16,
+      "intent": "실패 종류와 필요한 정보를 담아 호출한 쪽이 복구 방법을 고르게 한다"
+    },
+    {
+      "id": "preserve-error-cause",
+      "name": "오류에 설명을 더하고 원인 남기기",
+      "area": 16,
+      "intent": "지금 실패한 동작의 설명을 붙이면서 이전 실패의 원인도 보존한다"
     }
   ]
 }

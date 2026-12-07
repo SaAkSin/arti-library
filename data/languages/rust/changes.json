@@ -3071,7 +3071,7 @@
       "name": "cfg 속성에서 panic 전략을 조건으로 사용",
       "version": "1.60",
       "kind": "added",
-      "concept": null,
+      "concept": "raise-and-catch-error",
       "verification": {
         "status": "verified",
         "verified_with": [
@@ -13407,7 +13407,7 @@
       "name": "extern C 경계 밖으로 전파하려는 panic은 중단",
       "version": "1.81",
       "kind": "changed",
-      "concept": null,
+      "concept": "raise-and-catch-error",
       "verification": {
         "status": "unverified"
       },
@@ -15651,7 +15651,7 @@
       "name": "extern C 경계를 벗어날 때 중단 전에 정리 코드 실행",
       "version": "1.84",
       "kind": "changed",
-      "concept": null,
+      "concept": "cleanup-after-success-or-error",
       "verification": {
         "status": "unverified"
       },
@@ -20576,7 +20576,7 @@
       "name": "거주하지 않는 오류의 Result에서 성공값의 must_use를 적용",
       "version": "1.97",
       "kind": "changed",
-      "concept": null,
+      "concept": "return-explicit-result",
       "verification": {
         "status": "verified",
         "verified_with": [
